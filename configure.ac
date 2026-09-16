@@ -9,9 +9,9 @@ AC_PREREQ([2.69])
 
 AC_INIT([Digital Filter Coefficients Generator (GTK+)],
         [0.7],
-        [dfcgen@rho62.de],
+        [dfcgen@gmail.com],
         [dfcgen-gtk],
-        [https://dfcgen.rho62.de])
+        [https://www.dfcgen.de])
 
 AC_CONFIG_HEADERS([config.h])
 
@@ -91,7 +91,7 @@ AC_ARG_ENABLE([debug],
 
 dnl Additional Substitutions and Defines
 AC_SUBST(PACKAGE_AUTHOR, ["Ralf Hoppe"])
-AC_SUBST(COPYRIGHT_HOLDER, ["Copyright (C) 2006-2022 $PACKAGE_AUTHOR"])
+AC_SUBST(COPYRIGHT_HOLDER, ["Copyright (C) 2006-2026 $PACKAGE_AUTHOR"])
 AC_DEFINE_UNQUOTED(PACKAGE_AUTHOR, ["$PACKAGE_AUTHOR"], [package author])
 AC_DEFINE_UNQUOTED(PACKAGE_COPYRIGHT, ["$COPYRIGHT_HOLDER"], [copyright holder])
 AC_DEFINE(PACKAGE_ICON, ["dfcgen-gtk.png"], [package icon])
