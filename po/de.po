@@ -6,7 +6,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: dfcgen-gtk 0.6\n"
+"Project-Id-Version: dfcgen-gtk 0.7\n"
 "Report-Msgid-Bugs-To: dfcgen@gmail.com\n"
 "POT-Creation-Date: 2022-07-14 21:37+0200\n"
 "PO-Revision-Date: 2022-05-24 21:55+0200\n"

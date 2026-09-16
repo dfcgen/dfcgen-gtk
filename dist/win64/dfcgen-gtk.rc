@@ -9,8 +9,8 @@
 #include "../../config.h"
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION    0, 6, 0, 0 /* 0x00040000 */
-PRODUCTVERSION 0, 6, 0, 0 /* 0x00040000 */
+FILEVERSION    0, 7, 0, 0 /* 0x00040000 */
+PRODUCTVERSION 0, 7, 0, 0 /* 0x00040000 */
 FILEFLAGSMASK  VS_FFI_FILEFLAGSMASK
 FILEFLAGS      VS_FF_PRERELEASE |VS_FF_DEBUG
 FILEOS         VOS__WINDOWS32
@@ -27,7 +27,7 @@ BEGIN
 			VALUE "CompanyName", "Dipl.-Ing. R. Hoppe\000"
             VALUE "LegalCopyright", "Copyright (C) 2006-2022 Ralf Hoppe\000"
 			VALUE "FileDescription", "Digital Filter Coefficients Generator (DFCGen) GTK+\000"
-			VALUE "FileVersion", "0.6\000"
+			VALUE "FileVersion", "0.7\000"
 			VALUE "InternalName", PACKAGE "\000"
 			VALUE "OriginalFilename", PACKAGE ".exe\000"
 			VALUE "ProductName", PACKAGE " for Windows\000"
