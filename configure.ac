@@ -1,6 +1,6 @@
 dnl -*- mode: autoconf; coding: utf-8 -*-
 dnl
-dnl Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+dnl Copyright (C) 2006-2026 Ralf Hoppe <dfcgen@rho62.de>
 dnl
 dnl Process this file with autoconf to produce a configure script.
 dnl
@@ -143,7 +143,7 @@ dnl effect - it disables any intl/ subdirectory handling. This seems
 dnl appropriate because libintl should be available on all GNU Linux systems.
 dnl For details see the explanations on AM_GNU_GETTEXT() in the gettext manual.
 AM_GNU_GETTEXT([external])
-AM_GNU_GETTEXT_VERSION([0.19.7])
+AM_GNU_GETTEXT_VERSION([0.21])
 
 
 dnl (After AC_PROG_CC) check for MinGW platform in host := cpu-company-os.
