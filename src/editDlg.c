@@ -1,7 +1,7 @@
 /**
  * \file        editDlg.c
  * \brief       Edit dialog(s).
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 
@@ -166,7 +166,7 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget, const CFG_DESKTOP* pP
         gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (widget), unitT[i].name);
     } /* for */
 
-    gtk_combo_box_set_active (GTK_COMBO_BOX (widget), 
+    gtk_combo_box_set_active (GTK_COMBO_BOX (widget),
                               searchUnit (unitT, N_ELEMENTS (unitT),
                                           pPrefs->timeUnit.name));
 
@@ -180,13 +180,14 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget, const CFG_DESKTOP* pP
                                 gtk_notebook_get_nth_page (
                                     GTK_NOTEBOOK (notebook), 0), label);
 
+#if 0                                      /* R(eserved) for F(uture) U(se) */
     box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
     gtk_container_add (GTK_CONTAINER (notebook), box);
-
     label = gtk_label_new (_("RFU"));
     gtk_notebook_set_tab_label (GTK_NOTEBOOK (notebook),
                                 gtk_notebook_get_nth_page (
                                     GTK_NOTEBOOK (notebook), 1), label);
+#endif
 
     widget = createImageButton (GUI_BUTTON_LABEL_HELP, GUI_BUTTON_IMAGE_HELP);
     gtk_widget_show (widget);
