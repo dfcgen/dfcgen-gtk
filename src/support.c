@@ -2,7 +2,7 @@
  * \file        support.c
  * \brief       Support functions, defines and macros, mostly for \e gettext,
  *              widget and file handling.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2022, 2026 Ralf Hoppe <dfcgen@rho62.de>
  */
 
 #include "gui.h"     /* includes base.h and config.h */
@@ -220,6 +220,10 @@ GtkWidget* createImageButton (const gchar* name, const gchar* img)
     GtkWidget *widget = gtk_button_new_from_icon_name (img, GTK_ICON_SIZE_BUTTON);
     gtk_button_set_label (GTK_BUTTON (widget), name);
     gtk_button_set_use_underline (GTK_BUTTON (widget), TRUE);
+
+#if GTK_CHECK_VERSION(3, 10, 0)     /* else button images not shown anymore */
+    gtk_button_set_always_show_image (GTK_BUTTON (widget), TRUE);
+#endif
 
     return widget;
 }
