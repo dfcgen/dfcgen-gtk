@@ -2,7 +2,7 @@
  * \file        miscFilter.h
  * \brief       Miscellaneous FIR/IIR filter design functions.
  * \note        Includes raw filters (filters without a design, except \f$f_{Sample}\f$).
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 #ifndef MISC_FILTER_H
@@ -53,15 +53,6 @@ typedef struct
 
 
 
-/* GLOBAL CONSTANT DECLARATIONS ***********************************************/
-
-
-/* GLOBAL VARIABLE DECLARATIONS ***********************************************/
-
-
-/* GLOBAL MACRO DEFINITIONS ***************************************************/
-
-
 /* EXPORTED FUNCTIONS *********************************************************/
 
 
@@ -71,10 +62,10 @@ typedef struct
  *  - \e Hilbert transformer (linear FIR): \f$\displaystyle{c_{n/2\pm k}=-\frac{2}{k\pi}}\f$ for odd k, else 0
  *  - Perfect integrator (FIR): \f$\displaystyle{c_{n/2\pm k}=\frac{1}{2}-\frac{1}{\pi}\Si(k\pi)}\f$
  *  - Perfect differentiator (linear FIR): \f$\displaystyle{c_{n/2\pm k}=\frac{(-1)^{k+1}}{k\pi}}\f$
- *  - Moving average (FIR): \f$H(z)=1+z^{-1}+z^{-2}+\cdots+z^{-n}\f$
- *  - Moving average (IIR): \f$\displaystyle{H(z)=\frac{1-z^{-n}}{1-z^{-1}}}\f$
- *  - Comb filter (FIR):  \f$H(z)=1-z^{-n}\f$
- *  - Exponential average (IIR): \f$\displaystyle{H(z)=\frac{1}{n-(n-1)z^{-1}}}\f$
+ *  - Moving average (FIR): \f$T(z)=1+z^{-1}+z^{-2}+\cdots+z^{-n}\f$
+ *  - Moving average (IIR): \f$\displaystyle{T(z)=\frac{1-z^{-n}}{1-z^{-1}}}\f$
+ *  - Comb filter (FIR):  \f$T(z)=1-z^{-n}\f$
+ *  - Exponential average (IIR): \f$\displaystyle{T(z)=\frac{1}{n-(n-1)z^{-1}}}\f$
  *
  *  \param pDesign      Pointer to misc filter design data.
  *  \param pFilter      Pointer to buffer which gets the generated filter.
@@ -101,9 +92,3 @@ int miscFilterGen (const MISCFLT_DESIGN *pDesign, FLTCOEFF *pFilter);
 
 
 #endif /* MISC_FILTER_H */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/
-

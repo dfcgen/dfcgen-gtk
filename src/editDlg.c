@@ -122,7 +122,7 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget, const CFG_DESKTOP* pP
     spinAdjust = gtk_adjustment_new (pPrefs->outprec, 1, DBL_DIG, 1, 1, 0);
     widget = gtk_spin_button_new (spinAdjust, 1, 0);
     gtk_grid_attach (GTK_GRID (table), widget, 1, 0, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("The number of digits following the decimal point of a floating point number"));
+    gtk_widget_set_tooltip_text (widget, _("Max. number of significant digits when output floating point decimal numbers"));
     gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (widget), TRUE);
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     GLADE_HOOKUP_OBJECT (dialog, widget, EDITSETDLG_SPIN_PREC);
@@ -134,7 +134,7 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget, const CFG_DESKTOP* pP
 
     box = gtk_event_box_new ();
     gtk_grid_attach (GTK_GRID (table), box, 1, 1, 1, 1);
-    gtk_widget_set_tooltip_text (box, _("Frequency unit to be used for in-/output"));
+    gtk_widget_set_tooltip_text (box, _("Frequency unit to be used for input/output"));
 
     widget = gtk_combo_box_text_new ();
     gtk_container_add (GTK_CONTAINER (box), widget);
@@ -155,7 +155,7 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget, const CFG_DESKTOP* pP
 
     box = gtk_event_box_new ();
     gtk_grid_attach (GTK_GRID (table), box, 1, 2, 1, 1);
-    gtk_widget_set_tooltip_text (box, _("Time unit to be used for in-/output"));
+    gtk_widget_set_tooltip_text (box, _("Time unit to be used for input/output"));
 
     widget = gtk_combo_box_text_new ();
     gtk_container_add (GTK_CONTAINER (box), widget);

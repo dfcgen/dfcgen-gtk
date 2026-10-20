@@ -5,9 +5,9 @@
 	<title>Simpson rule integrator (IIR)</title>
 	<title lang="de">Simpson-Regel Integrator (IIR)</title>
 	<description>&lt;i&gt;Simpson&lt;/i&gt; rule integrator. The transfer function is:
-H(z)=⅓(1+4z&lt;sup&gt;-1&lt;/sup&gt;+z&lt;sup&gt;-2&lt;/sup&gt;)/(1-z&lt;sup&gt;-2&lt;/sup&gt;).</description>
+T(z)=⅓(1+4z&lt;sup&gt;-1&lt;/sup&gt;+z&lt;sup&gt;-2&lt;/sup&gt;)/(1-z&lt;sup&gt;-2&lt;/sup&gt;).</description>
 	<description lang="de">&lt;i&gt;Simpson&lt;/i&gt;-Regel Integrator. Die Übertragungsfunktion lautet:
-H(z)=⅓(1+4z&lt;sup&gt;-1&lt;/sup&gt;+z&lt;sup&gt;-2&lt;/sup&gt;)/(1-z&lt;sup&gt;-2&lt;/sup&gt;).</description>
+T(z)=⅓(1+4z&lt;sup&gt;-1&lt;/sup&gt;+z&lt;sup&gt;-2&lt;/sup&gt;)/(1-z&lt;sup&gt;-2&lt;/sup&gt;).</description>
 	<filter>
 		<sample>44100</sample>
 		<numerator>

@@ -1,7 +1,7 @@
 /**
  * \file        rootsPlot.c
  * \brief       Roots plot functions.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 
@@ -13,18 +13,6 @@
 #include "rootsPlot.h"
 #include "cairoPlot.h"
 #include "cfgSettings.h"
-
-
-/* GLOBAL CONSTANT DEFINITIONS ************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
-
-
-/* LOCAL TYPE DECLARATIONS ****************************************************/
-
-
-/* LOCAL CONSTANT DEFINITIONS *************************************************/
 
 
 /* LOCAL VARIABLE DEFINITIONS *************************************************/
@@ -460,7 +448,7 @@ GtkWidget *rootsPlotCreate ()
 
 
 /* FUNCTION *******************************************************************/
-/** Re-calculates the roots of transfer \f$H(z)\f$ of a filter.
+/** Re-calculates the roots of transfer \f$T(z)\f$ of a filter.
  *
  *  \param pFilter      Pointer to filter coefficients, for which the roots
  *                      shall be calculated. Set this to NULL, if the filter
@@ -498,8 +486,3 @@ void rootsPlotRedraw ()
         gdk_window_invalidate_rect (rootsPlotWindow, NULL, FALSE);
     }
 } /* rootsPlotRedraw() */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/

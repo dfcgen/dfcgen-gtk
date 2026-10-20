@@ -276,7 +276,7 @@ void designDlgApply (GtkButton *button, gpointer data)
                 if (err != INT_MAX)
                 {
                     dlgError (topWidget, _("Cannot generate such a filter."
-                                           " Please check sample frequency, degree"
+                                           " Please check sample frequency, order"
                                            " and other design parameters."));
                 } /* if */
             } /* if */

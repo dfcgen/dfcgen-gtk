@@ -1,7 +1,7 @@
 /**
  * \file        stdIirDesignDlg.c
  * \brief       Standard IIR filter dialog functions.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 
@@ -15,12 +15,6 @@
 #include "filterSupport.h"
 #include "dialogSupport.h"
 #include "stdIirDesignDlg.h"
-
-
-/* GLOBAL CONSTANT DEFINITIONS ************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
 
 
 /* LOCAL TYPE DECLARATIONS ****************************************************/
@@ -92,9 +86,6 @@ static const gboolean ftrEntry[FTR_SIZE][5] =
     [FTR_BANDSTOP] = {FALSE,     TRUE,         TRUE,           TRUE,           TRUE},
 };
 
-
-
-/* LOCAL MACRO DEFINITIONS ****************************************************/
 
 
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
@@ -285,9 +276,9 @@ void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     comboFtr = gtk_combo_box_text_new ();   /* frequency transform combobox */
     gtk_container_add (GTK_CONTAINER (widget), comboFtr);
     gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (comboFtr), _("None"));
-    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (comboFtr), _("Highpass"));
-    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (comboFtr), _("Bandpass"));
-    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (comboFtr), _("Bandstop"));
+    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (comboFtr), _("High-pass"));
+    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (comboFtr), _("Band-pass"));
+    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (comboFtr), _("Band-stop"));
 
     GLADE_HOOKUP_OBJECT (topWidget, comboFtr, STDIIRDLG_COMBO_FTR);
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), comboFtr);
@@ -313,8 +304,8 @@ void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     widget = gtk_entry_new ();                            /* center frequency */
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, 1, 1, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("Cutoff frequency (highpass) or center"
-                                           " frequency (bandpass, bandstop)"));
+    gtk_widget_set_tooltip_text (widget, _("Cutoff frequency (high-pass) or center"
+                                           " frequency (band-pass, band-stop)"));
     gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_WIDTH_CHARS);
     GLADE_HOOKUP_OBJECT (topWidget, widget, STDIIRDLG_ENTRY_CENTER);
 
@@ -344,7 +335,7 @@ void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     gtk_grid_attach (GTK_GRID (stdIirDesignDlgMain), frame, 0, 0, 1, 1);
     gtk_container_set_border_width (GTK_CONTAINER (frame), 6);
 
-    label = gtk_label_new (_("<b>Lowpass</b>"));
+    label = gtk_label_new (_("<b>Low-pass</b>"));
     gtk_frame_set_label_widget (GTK_FRAME (frame), label);
     gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
 
@@ -397,11 +388,11 @@ void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     widget = gtk_spin_button_new (spinAdjust, 1, 0);
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, 1, 0, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("Degree of filter"));
+    gtk_widget_set_tooltip_text (widget, _("Order of filter"));
     gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (widget), TRUE);
     GLADE_HOOKUP_OBJECT (topWidget, widget, STDIIRDLG_SPIN_DEGREE);
 
-    label = gtk_label_new_with_mnemonic (_("_Degree"));
+    label = gtk_label_new_with_mnemonic (_("_Order"));
     gtk_grid_attach (GTK_GRID (table), label, 0, 0, 1, 1);
     gtk_widget_set_halign (label, GTK_ALIGN_END);
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
@@ -704,7 +695,7 @@ int stdIirDesignDlgApply (GtkWidget *topWidget, const CFG_DESKTOP* pPrefs)
 
         if (ftrEntry[design.ftr.type][4] && GSL_IS_ODD(design.order))
         {
-            dlgError(topWidget, _("Degree must be even for bandpass/bandstop."));
+            dlgError(topWidget, _("Order must be even for band-pass/band-stop."));
             return INT_MAX;
         }
 
@@ -765,8 +756,3 @@ int stdIirDesignDlgApply (GtkWidget *topWidget, const CFG_DESKTOP* pPrefs)
 
     return err;
 } /* stdIirDesignDlgApply() */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/

@@ -1,17 +1,17 @@
 # -*- mode: po; coding: utf-8 -*-
 #
 # dfcgen-gtk German Translations
-# Copyright (C) 2006-2026 Ralf Hoppe <dfcgen@rho62.de>
+# Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
 # This file is distributed under the same license as the dfcgen-gtk package.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: dfcgen-gtk 0.7\n"
 "Report-Msgid-Bugs-To: dfcgen@gmail.com\n"
-"POT-Creation-Date: 2022-07-14 21:37+0200\n"
-"PO-Revision-Date: 2022-05-24 21:55+0200\n"
-"Last-Translator: Ralf Hoppe <dfcgen@rho62.de>\n"
-"Language-Team: Ralf Hoppe\n"
+"POT-Creation-Date: 2026-11-07 20:59+0100\n"
+"PO-Revision-Date: 2026-11-07 21:00+0100\n"
+"Last-Translator: Ralf Hoppe <ralf.hoppe@dfcgen.de>\n"
+"Language-Team: German <ralf.hoppe@dfcgen.de>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -33,7 +33,7 @@ msgstr "_Neu"
 msgid "_Export"
 msgstr "_Export"
 
-#: include/gui.h:109 src/editDlg.c:294
+#: include/gui.h:109 src/editDlg.c:292
 msgid "Project Info"
 msgstr "Projektinfo"
 
@@ -81,16 +81,16 @@ msgstr ""
 
 #: src/designDlg.c:278
 msgid ""
-"Cannot generate such a filter. Please check sample frequency, degree and "
+"Cannot generate such a filter. Please check sample frequency, order and "
 "other design parameters."
 msgstr ""
 "Kann die Filterkoeffizienten für ein Filter mit diesen Parametern nicht "
-"erzeugen. Bitte prüfen Sie die Werte für den Grad, die Abtastfrequenz sowie "
-"alle weiteren Parameter."
+"erzeugen. Bitte prüfen Sie die Werte für die Ordnung, die Abtastfrequenz "
+"sowie alle weiteren Parameter."
 
 #: src/mainDlg.c:115
-msgid "Change"
-msgstr "Ändern"
+msgid "Edit"
+msgstr "Bearbeiten"
 
 #: src/mainDlg.c:117
 msgid "Edit a single coefficient"
@@ -126,14 +126,15 @@ msgid ""
 msgstr ""
 "Ändert den Koeffizient von Abzweig z<sup>-%d</sup> in der ausgewählten Liste"
 
+# Tooltip
 #: src/mainDlg.c:283
-msgid "Change coefficient"
-msgstr "Koeffizient ändern"
+msgid "Edit coefficient"
+msgstr "Koeffizient bearbeiten"
 
 # Tooltip
 #: src/mainDlg.c:311
 msgid "Multiply coefficients"
-msgstr "Koeffizient modifizieren"
+msgstr "Koeffizienten multiplizieren"
 
 #: src/mainDlg.c:312
 msgid "_Factor"
@@ -195,8 +196,8 @@ msgid "_Magnitude Response"
 msgstr "_Amplitudengang"
 
 #: src/mainDlg.c:833
-msgid "_Attenuation"
-msgstr "_Dämpfung"
+msgid "_Attenuation Curve"
+msgstr "_Dämpfungsverlauf"
 
 #: src/mainDlg.c:839
 msgid "_Characteristic Function"
@@ -223,48 +224,48 @@ msgid "_Step Response"
 msgstr "_Sprungantwort"
 
 # Label for filter class combobox
-#: src/mainDlg.c:966
+#: src/mainDlg.c:965
 msgid "<b>_Class</b>"
 msgstr "<b>_Klasse</b>"
 
 # Tooltip
-#: src/mainDlg.c:972
+#: src/mainDlg.c:971
 msgid "Class of filter (or system)"
 msgstr "Filterklasse"
 
 # Tooltip for help button
-#: src/mainDlg.c:987
+#: src/mainDlg.c:986
 msgid "Help"
 msgstr "Hilfe"
 
 # Tooltip
-#: src/mainDlg.c:997
+#: src/mainDlg.c:994
 msgid "Apply input data"
 msgstr "Eingabe anwenden"
 
-#: src/mainDlg.c:1014
+#: src/mainDlg.c:1011
 msgid "<b>Roots</b>"
 msgstr "<b>Wurzeln</b>"
 
 # Tooltip
-#: src/mainDlg.c:1035
+#: src/mainDlg.c:1032
 msgid "Denominator coefficients"
 msgstr "Nennerkoeffizienten"
 
 # Tooltip
-#: src/mainDlg.c:1048
+#: src/mainDlg.c:1045
 msgid "Numerator coefficients"
 msgstr "Zählerkoeffizienten"
 
-#: src/mainDlg.c:1050
+#: src/mainDlg.c:1047
 msgid "<b>Numerator</b>"
 msgstr "<b>Zähler</b>"
 
-#: src/mainDlg.c:1056
+#: src/mainDlg.c:1053
 msgid "<b>Denominator</b>"
 msgstr "<b>Nenner</b>"
 
-#: src/mainDlg.c:1194
+#: src/mainDlg.c:1191
 msgid ""
 "Filter generation has dropped some (near zero) coefficients, but the filter "
 "is still valid."
@@ -275,16 +276,16 @@ msgstr ""
 
 # Displayed if title, author or filename (may be a conversion error from filesystem
 # into UTF-8 coding) are unknown.
-#: src/mainDlg.c:1257 src/fileDlg.c:85 src/fileDlg.c:90 src/dialogSupport.c:130
+#: src/mainDlg.c:1254 src/fileDlg.c:85 src/fileDlg.c:90 src/dialogSupport.c:130
 msgid "<i>Unknown</i>"
 msgstr "<i>Unbekannt</i>"
 
-#: src/helpDlg.c:58
+#: src/helpDlg.c:55
 #, c-format
 msgid "Version %s"
 msgstr "Version %s"
 
-#: src/helpDlg.c:77
+#: src/helpDlg.c:72
 msgid "translator-credits"
 msgstr "Ralf Hoppe"
 
@@ -336,8 +337,8 @@ msgstr "<b>h(t)</b>"
 
 # impulse response
 #: src/responseWin.c:172
-msgid "<b>g(t)</b>"
-msgstr "<b>g(t)</b>"
+msgid "<b>v(t)</b>"
+msgstr "<b>v(t)</b>"
 
 #: src/responseWin.c:357
 msgid "Print this response plot"
@@ -458,8 +459,8 @@ msgid "Logarithmic"
 msgstr "Logarithmisch"
 
 #: src/responseDlg.c:197
-msgid "Show Grid"
-msgstr "Grid"
+msgid "Grid Lines"
+msgstr "Rasterlinien"
 
 #: src/responseDlg.c:307
 msgid "Response Settings"
@@ -557,7 +558,7 @@ msgstr "Achsenbeschriftung"
 
 #: src/responseDlg.c:561
 msgid "Grid"
-msgstr "Grid"
+msgstr "Raster"
 
 #: src/responseDlg.c:563
 msgid "Box"
@@ -573,28 +574,30 @@ msgstr "Einstellungen"
 
 #: src/editDlg.c:125
 msgid ""
-"The number of digits following the decimal point of a floating point number"
-msgstr "Die Anzahl der signifikaten Ziffern bei der Ausgabe von Zahlen"
+"Max. number of significant digits when output floating point decimal numbers"
+msgstr ""
+"Max. Anzahl von signifikanten Stellen bei der Ausgabe von Gleitkomma-"
+"Dezimalzahlen"
 
 #: src/editDlg.c:130
 msgid "Output _Precision"
-msgstr "Ausgabe_präzision"
+msgstr "Ausgabe_genauigkeit"
 
 #: src/editDlg.c:137
-msgid "Frequency unit to be used for in-/output"
-msgstr "Einheit von Frequenzwerten bei der Ein- und Ausgabe"
+msgid "Frequency unit to be used for input/output"
+msgstr "Einheit für Frequenz-Werte bei der Ein-/Ausgabe"
 
 #: src/editDlg.c:151
 msgid "_Frequency Unit"
-msgstr "Einheit _Frequenz"
+msgstr "Einheit der _Frequenz"
 
 #: src/editDlg.c:158
-msgid "Time unit to be used for in-/output"
-msgstr "Einheit von Zeitwerten bei der Ein- und Ausgabe"
+msgid "Time unit to be used for input/output"
+msgstr "Einheit für Zeit-Werte bei der Ein-/Ausgabe"
 
 #: src/editDlg.c:173
 msgid "_Time Unit"
-msgstr "Einheit _Zeit"
+msgstr "Einheit der _Zeit"
 
 #: src/editDlg.c:178
 msgid "_In-/Output"
@@ -605,27 +608,27 @@ msgid "RFU"
 msgstr "RFU"
 
 # Tooltip
-#: src/editDlg.c:317
+#: src/editDlg.c:315
 msgid "Author of filter/system"
 msgstr "Autor des Filters/Systems"
 
-#: src/editDlg.c:326
+#: src/editDlg.c:324
 msgid "_Author"
 msgstr "_Autor"
 
-#: src/editDlg.c:343
+#: src/editDlg.c:341
 msgid "Project title"
 msgstr "Projekttitel"
 
-#: src/editDlg.c:346
+#: src/editDlg.c:344
 msgid "_Title"
 msgstr "_Titel"
 
-#: src/editDlg.c:363
+#: src/editDlg.c:361
 msgid "Project description"
 msgstr "Projektbeschreibung"
 
-#: src/editDlg.c:373
+#: src/editDlg.c:371
 msgid "_Description"
 msgstr "_Beschreibung"
 
@@ -674,7 +677,7 @@ msgstr "<b>Transformation</b>"
 msgid "Type of frequency transformation"
 msgstr "Art der Frequenztransformation"
 
-#: src/stdIirDesignDlg.c:281 src/linFirDesignDlg.c:288
+#: src/stdIirDesignDlg.c:281 src/miscDesignDlg.c:153 src/linFirDesignDlg.c:288
 msgid "_Type"
 msgstr "_Typ"
 
@@ -682,16 +685,16 @@ msgstr "_Typ"
 msgid "None"
 msgstr "Keine"
 
-#: src/stdIirDesignDlg.c:288 src/linFirDesignDlg.c:295
-msgid "Highpass"
+#: src/stdIirDesignDlg.c:279 src/linFirDesignDlg.c:286
+msgid "High-pass"
 msgstr "Hochpaß"
 
-#: src/stdIirDesignDlg.c:289 src/linFirDesignDlg.c:296
-msgid "Bandpass"
+#: src/stdIirDesignDlg.c:280 src/linFirDesignDlg.c:287
+msgid "Band-pass"
 msgstr "Bandpaß"
 
-#: src/stdIirDesignDlg.c:290 src/linFirDesignDlg.c:297
-msgid "Bandstop"
+#: src/stdIirDesignDlg.c:281 src/linFirDesignDlg.c:288
+msgid "Band-stop"
 msgstr "Bandsperre"
 
 #: src/stdIirDesignDlg.c:298 src/linFirDesignDlg.c:305
@@ -702,8 +705,8 @@ msgstr "Bandbreite"
 msgid "f<sub>Bandw.</sub>"
 msgstr "Bandbr."
 
-#: src/stdIirDesignDlg.c:316 src/linFirDesignDlg.c:323
-msgid "Cutoff frequency (highpass) or center frequency (bandpass, bandstop)"
+#: src/stdIirDesignDlg.c:307 src/linFirDesignDlg.c:314
+msgid "Cutoff frequency (high-pass) or center frequency (band-pass, band-stop)"
 msgstr "Grenzfrequenz (Hochpaß) oder Mittenfrequenz (Bandpaß, Bandsperre)"
 
 #: src/stdIirDesignDlg.c:333 src/linFirDesignDlg.c:340
@@ -719,8 +722,8 @@ msgstr ""
 "unterer und oberer Grenzfrequenz angesehen werden soll (sonst arithmetisches "
 "Mittel)."
 
-#: src/stdIirDesignDlg.c:347 src/linFirDesignDlg.c:354
-msgid "<b>Lowpass</b>"
+#: src/stdIirDesignDlg.c:338 src/linFirDesignDlg.c:345
+msgid "<b>Low-pass</b>"
 msgstr "<b>Tiefpaß</b>"
 
 #: src/stdIirDesignDlg.c:362 src/linFirDesignDlg.c:369
@@ -736,12 +739,12 @@ msgid "f<sub>_Sample</sub>"
 msgstr "Abtastfr."
 
 #: src/stdIirDesignDlg.c:400 src/linFirDesignDlg.c:407
-msgid "Degree of filter"
-msgstr "Grad des Filters"
+msgid "Order of filter"
+msgstr "Ordnung des Filters"
 
-#: src/stdIirDesignDlg.c:404 src/miscDesignDlg.c:163 src/linFirDesignDlg.c:411
-msgid "_Degree"
-msgstr "_Grad"
+#: src/stdIirDesignDlg.c:404 src/miscDesignDlg.c:195 src/linFirDesignDlg.c:411
+msgid "_Order"
+msgstr "_Ordnung"
 
 #: src/stdIirDesignDlg.c:415
 msgid "<b>Parameters</b>"
@@ -767,9 +770,9 @@ msgstr "Modulwinkel in Grad"
 msgid "Angle"
 msgstr "Modul"
 
-#: src/stdIirDesignDlg.c:707
-msgid "Degree must be even for bandpass/bandstop."
-msgstr "Für eine(n) Bandsperre/Bandpaß muß der Grad gerade sein."
+#: src/stdIirDesignDlg.c:698
+msgid "Order must be even for band-pass/band-stop."
+msgstr "Für eine(n) Bandsperre/Bandpaß muß die Ordnung gerade sein."
 
 #: src/miscDesignDlg.c:53
 msgid "Hilbert transformer (FIR)"
@@ -778,14 +781,16 @@ msgstr "Hilbert Transformator (FIR)"
 #: src/miscDesignDlg.c:54
 msgid ""
 "A <i>Hilbert</i> transformer is a 90° phase shifter with the impulse "
-"response g(t)=<sup>1</sup>/<sub>ϖt</sub>. The approximation is based on "
-"<i>Fourier</i> series expansion of the repetitive frequency response:\n"
-"H(f)=-j sgn(f)."
+"response h(t)=<sup>1</sup>/<sub>ωt</sub>. The approximation is based on "
+"<i>Fourier</i> series expansion of the periodically continued frequency "
+"response:\n"
+"H(f)=-ⅈ sgn(f)."
 msgstr ""
 "Der <i>Hilbert</i>-Transformator ist ein 90° Phasenschieber mit der "
-"Impulsantwort g(t)=<sup>1</sup>/<sub>ϖt</sub>. Die Approximation basiert auf "
-"<i>Fourier</i>-Reihenentwicklung des (periodischen) Amplitudenganges:\n"
-"H(f)=-j sgn(f)."
+"Impulsantwort h(t)=<sup>1</sup>/<sub>ωt</sub>. Die Approximation basiert auf "
+"<i>Fourier</i>-Reihenentwicklung des (periodisch fortgesetzten) "
+"Amplitudenganges:\n"
+"H(f)=-ⅈ sgn(f)."
 
 #: src/miscDesignDlg.c:57
 msgid "Perfect Integrator (FIR)"
@@ -795,29 +800,29 @@ msgstr "Idealer Integrator (FIR)"
 msgid ""
 "A perfect integrator has the <i>Heaviside</i> unit step function as it&apos;"
 "s impulse response. The approximation is based on <i>Fourier</i> series "
-"expansion of the repetitive frequency response:\n"
-"H(f)=½δ(f)+<sup>1</sup>/<sub>j2ϖf</sub>."
+"expansion of the periodically continued frequency response:\n"
+"H(f)=½δ(f) - <sup>ⅈ</sup>/<sub>2πf</sub>."
 msgstr ""
 "Ein idealer Integrator hat die <i>Heaviside</i>-Spungfunktion als "
 "Impulsantwort. Die Approximation basiert auf <i>Fourier</i>-"
-"Reihenentwicklung des (periodischen) Amplitudenganges:\n"
-"H(f)=½δ(f)+<sup>1</sup>/<sub>j2ϖf</sub>."
+"Reihenentwicklung des (periodisch fortgesetzten) Amplitudenganges:\n"
+"H(f)=½δ(f) - <sup>ⅈ</sup>/<sub>2πf</sub>."
 
 #: src/miscDesignDlg.c:61
 msgid "Perfect Differentiator (FIR)"
-msgstr "Differenzierer (FIR)"
+msgstr "Idealer Differenzierer (FIR)"
 
 #: src/miscDesignDlg.c:62
 msgid ""
 "A perfect differentiator has the <i>Dirac</i> impulse as it&apos;s impulse "
 "response.  The approximation is based on <i>Fourier</i> series expansion of "
-"the repetitive frequency response:\n"
-"H(f)=j2ϖf."
+"the periodically continued frequency response:\n"
+"H(f)=ⅈ 2πf."
 msgstr ""
 "Der ideale Differenzierer hat den <i>Dirac</i>-Stoß als Impulsantwort. Die "
-"Approximation basiert auf <i>Fourier</i>-Reihenentwicklung des "
-"(periodischen) Amplitudenganges:\n"
-"H(f)=j2ϖf."
+"Approximation basiert auf <i>Fourier</i>-Reihenentwicklung des (periodisch "
+"fortgesetzten) Amplitudenganges:\n"
+"H(f)=ⅈ 2πf."
 
 #: src/miscDesignDlg.c:65
 msgid "Comb filter (FIR)"
@@ -827,12 +832,12 @@ msgstr "Kammfilter (FIR)"
 msgid ""
 "The comb filter is a computational physical model of a single discrete echo. "
 "It has the transfer function:\n"
-"H(z)=1-z<sup>-n</sup>\n"
+"T(z)=(1-z<sup>-n</sup>)/2\n"
 "and thus a linear phase."
 msgstr ""
 "Das Kammfilter bildet das physikalische Modell eines einzelnen Echos nach. "
 "Es hat die Übertragungsfunktion:\n"
-"H(z)=1-z<sup>-n</sup>\n"
+"T(z)=(1-z<sup>-n</sup>)/2\n"
 "und deshalb eine lineare Phase."
 
 #: src/miscDesignDlg.c:69
@@ -841,15 +846,13 @@ msgstr "Spalttiefpaß (FIR)"
 
 #: src/miscDesignDlg.c:70
 msgid ""
-"The moving average filter (also called digital window integrator or sinc "
-"filter) is an approximation of the impulse response of the ideal lowpass. As "
-"a FIR implementation it&apos;s transfer function is:\n"
-"H(z)=1+z<sup>-1</sup>+z<sup>-2</sup>+...+z<sup>-n</sup>."
+"The moving average filter is an approximation of the impulse response of the "
+"perfect low-pass. As a FIR implementation it&apos;s transfer function is:\n"
+"T(z)=(1+z<sup>-1</sup>+z<sup>-2</sup>+...+z<sup>-n</sup>)/(n+1)."
 msgstr ""
-"Das gleitende Mittelwertfilter (auch digitaler Fensterintegrator oder sinc-"
-"Filter genannt) ist eine Approximation der Impulsantwort des idealen "
+"Der Spalttiefpaß ist eine Approximation der Impulsantwort des idealen "
 "Tiefpaß. Als FIR-Realisierung hat es die Übertragungsfunktion:\n"
-"H(z)=1+z<sup>-1</sup>+z<sup>-2</sup>+...+z<sup>-n</sup>."
+"T(z)=(1+z<sup>-1</sup>+z<sup>-2</sup>+...+z<sup>-n</sup>)/(n+1)."
 
 #: src/miscDesignDlg.c:73
 msgid "Moving average (IIR)"
@@ -857,15 +860,13 @@ msgstr "Spalttiefpaß (IIR)"
 
 #: src/miscDesignDlg.c:74
 msgid ""
-"The moving average filter (also called digital window integrator or sinc "
-"filter) is an approximation of the impulse response of the ideal lowpass. As "
-"an IIR implementation it&apos;s transfer function is:\n"
-"H(z)=(1-z<sup>-n</sup>)/(1-z<sup>-1</sup>)."
+"The moving average filter is an approximation of the impulse response of the "
+"perfect low-pass. As an IIR implementation it&apos;s transfer function is:\n"
+"T(z)=(1-z<sup>-n</sup>)/(1-z<sup>-1</sup>)/n."
 msgstr ""
-"Das gleitende Mittelwertfilter (auch digitaler Fensterintegrator oder sinc-"
-"Filter genannt) ist eine Approximation der Impulsantwort des idealen "
+"Der Spalttiefpaß ist eine Approximation der Impulsantwort des idealen "
 "Tiefpaß. Als IIR-Realisierung hat es die Übertragungsfunktion:\n"
-"H(z)=(1-z<sup>-n</sup>)/(1-z<sup>-1</sup>)."
+"T(z)=(1-z<sup>-n</sup>)/(1-z<sup>-1</sup>)/n."
 
 #: src/miscDesignDlg.c:77
 msgid "Exponential average (IIR)"
@@ -873,23 +874,19 @@ msgstr "Exponentielles Mittelwertfilter (IIR)"
 
 #: src/miscDesignDlg.c:78
 msgid ""
-"The exponential average lowpass approximates a first order (analog RC-) "
-"lowpass. The transfer function is:\n"
-"H(z)=1/[n-(n-1)z<sup>-1</sup>]."
+"The exponential moving average filter approximates a first order analog low-"
+"pass. The transfer function is:\n"
+"T(z)=1/[n-(n-1)z<sup>-1</sup>]."
 msgstr ""
-"Das exponentielle Mittelwertfilter approximiert einen (analogen RC-) Tiefpaß "
+"Das exponentielle Mittelwertfilter approximiert einen analogen Tiefpaß "
 "erster Ordnung. Die Übertragungsfunktion lautet:\n"
-"H(z)=1/[n-(n-1)z<sup>-1</sup>]."
+"T(z)=1/[n-(n-1)z<sup>-1</sup>]."
 
-#: src/miscDesignDlg.c:140
-msgid "<b>_Type</b>"
-msgstr "<b>_Typ</b>"
+#: src/miscDesignDlg.c:203
+msgid "Order of system"
+msgstr "Ordnung des Systems"
 
-#: src/miscDesignDlg.c:171
-msgid "Degree of system"
-msgstr "Grad des Systems"
-
-#: src/miscDesignDlg.c:184
+#: src/miscDesignDlg.c:197
 msgid "<i>Description</i>:"
 msgstr "<i>Beschreibung</i>:"
 
@@ -993,8 +990,8 @@ msgid "α="
 msgstr "α="
 
 #: src/linFirDesignDlg.c:664
-msgid "Degree must be even for frequency transformation."
-msgstr "Für eine Frequenztransformation muß der Grad gerade sein."
+msgid "Order must be even for frequency transformation."
+msgstr "Für eine Frequenztransformation muß die Ordnung gerade sein."
 
 #: src/rootsPlot.c:295
 msgid "Re(z)"

@@ -1,7 +1,7 @@
 /**
  * \file        mainDlg.c
  * \brief       Main dialog elements (right, bottom of window) handling.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 
@@ -112,7 +112,7 @@ static MAINDLG_COEFF_ACTION mainDlgCoeffBtn[] =
 {
     {
         .btn = NULL, .menu = NULL, .op = mainDlgCoeffEdit,
-        .label = N_("Change"),
+        .label = N_("Edit"),
         .stock = GUI_BUTTON_IMAGE_COEFF_EDIT,
         .tooltip = N_("Edit a single coefficient")
     },
@@ -280,7 +280,7 @@ static BOOL mainDlgCoeffEdit (FLTCOEFF *pFilter, MATHPOLY *poly, int index)
                            " the selected list to a new value."), index);
 
     BOOL ret = dlgPopupDouble (GTK_WINDOW (topWidget),
-                               _("Change coefficient"),
+                               _("Edit coefficient"),
                                _("_New"), intro, poly->coeff + index);
     g_free (intro);
 
@@ -830,7 +830,7 @@ GtkWidget* mainDlgCreate (void)
                       G_CALLBACK (responseWinMenuActivate),
                       GINT_TO_POINTER (RESPONSE_TYPE_MAGNITUDE));
 
-    menuItem = gtk_check_menu_item_new_with_mnemonic (_("_Attenuation"));
+    menuItem = gtk_check_menu_item_new_with_mnemonic (_("_Attenuation Curve"));
     gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
     g_signal_connect ((gpointer) menuItem, "activate",
                       G_CALLBACK (responseWinMenuActivate),

@@ -1,7 +1,7 @@
 /**
  * \file        filterResponse.h
  * \brief       Filter response functions.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 #ifndef FILTER_RESPONSE_H
@@ -37,15 +37,6 @@ typedef struct
 } FLTRESP_TIME_WORKSPACE;
 
 
-/* GLOBAL CONSTANT DECLARATIONS ***********************************************/
-
-
-/* GLOBAL VARIABLE DECLARATIONS ***********************************************/
-
-
-/* GLOBAL MACRO DEFINITIONS ***************************************************/
-
-
 /* EXPORTED FUNCTIONS *********************************************************/
 
 
@@ -53,7 +44,7 @@ typedef struct
 /** Evaluates absolute magnitude associated with a polynomial in \e Z domain.
  *  The function returns the absolute value of the following polynomial:
     \f[
-    H(z)=a_0+a_1 z^{-1}+a_2 z^{-2}+\cdots a_n z^{-n}
+    T(z)=a_0+a_1 z^{-1}+a_2 z^{-2}+\cdots a_n z^{-n}
     \f]
  *  with \f$z^{-1}=\exp(-j\omega)\f$ at circular frequency
  *  \f$\omega=2\pi f/f_0\f$, given in rad/s.
@@ -88,7 +79,7 @@ typedef struct
 /** Computes the attenuation of a time-discrete system at a given frequency in
  *  \e Z domain.
     \f[
-       A(f) = -20\log[H(f)]
+       A(f) = -20\log|H(f)|
     \f]
  *
  *  \param f            Frequency point in Hz.
@@ -207,9 +198,3 @@ FLTRESP_TIME_WORKSPACE* filterResponseTimeNew (double start, double stop,
 
 
 #endif /* FILTER_RESPONSE_H */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/
-

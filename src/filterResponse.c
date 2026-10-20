@@ -1,7 +1,7 @@
 /**
  * \file        filterResponse.c
  * \brief       Filter response functions.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 
@@ -13,21 +13,9 @@
 #include <string.h> /* memset() */
 
 
-/* GLOBAL CONSTANT DEFINITIONS ************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
-
-
-/* LOCAL TYPE DECLARATIONS ****************************************************/
-
-
 /* LOCAL CONSTANT DEFINITIONS *************************************************/
 
 #define FLTRESP_TIME_SAMPLES_LIMIT      2048   /**< Maximum number of samples */
-
-
-/* LOCAL VARIABLE DEFINITIONS *************************************************/
 
 
 /* LOCAL MACRO DEFINITIONS ****************************************************/
@@ -78,7 +66,7 @@ static double timeResponseProcNext (FLTRESP_TIME_WORKSPACE *pWorkspace);
  *  \f$\omega=2\pi f/f_0\f$. The calculation is performed by the following
  *  algorithm:
     \f{eqnarray*}
-        H(z) &=& a_0+a_1 z^{-1}+a_2 z^{-2}+\cdots a_n z^{-n} \\ 
+        T(z) &=& a_0+a_1 z^{-1}+a_2 z^{-2}+\cdots a_n z^{-n} \\ 
              &=& (\cdots((a_n z^{-1}+a_{n-1}) z^{-1}+a_{n-2})z^{-1}+\cdots+a_0
     \f}
  *  with \f$z^{-1}=\exp(-j\omega)\f$.
@@ -117,7 +105,7 @@ static gsl_complex evalPolyZ(double omega, const MATHPOLY *poly)
 /** Evaluates the angle (in rad) associated with a polynomial in \e Z domain.
  *  The function returns the angle of the following complex polynomial:
     \f[
-    H(z)=a_0+a_1 z^{-1}+a_2 z^{-2}+\cdots a_n z^{-n}
+    T(z)=a_0+a_1 z^{-1}+a_2 z^{-2}+\cdots a_n z^{-n}
     \f]
  *  with \f$z^{-1}=\exp(-j\omega)\f$ at circular frequency
  *  \f$\omega=2\pi f/f_0\f$, given in rad/s.
@@ -140,7 +128,7 @@ static double evalPolyAngleZ(double omega, const MATHPOLY *poly)
  *  domain. The function returns the group delay of the following complex
  *  polynomial:
     \f[
-    H(z)=a_0+a_1 z^{-1}+a_2 z^{-2}+\cdots a_n z^{-n}
+    T(z)=a_0+a_1 z^{-1}+a_2 z^{-2}+\cdots a_n z^{-n}
     \f]
  *  with \f$z^{-1}=\exp(-j\omega)\f$ at circular frequency
  *  \f$\omega=2\pi f/f_0\f$, given in rad/s.
@@ -267,7 +255,7 @@ static double timeResponseProcNext (FLTRESP_TIME_WORKSPACE *pWorkspace)
 /** Evaluates absolute magnitude associated with a polynomial in \e Z domain.
  *  The function returns the absolute value of the following polynomial:
     \f[
-    H(z)=a_0+a_1 z^{-1}+a_2 z^{-2}+\cdots a_n z^{-n}
+    T(z)=a_0+a_1 z^{-1}+a_2 z^{-2}+\cdots a_n z^{-n}
     \f]
  *  with \f$z^{-1}=\exp(-j\omega)\f$ at circular frequency
  *  \f$\omega=2\pi f/f_0\f$, given in rad/s.
@@ -311,7 +299,7 @@ double filterResponseMagnitude (double f, const FLTCOEFF* pFilter)
 /** Computes the attenuation of a time-discrete system at a given frequency in
  *  \e Z domain.
     \f[
-       A(f)=-20\log[H(f)]
+       A(f)=-20\log|H(f)|
     \f]
  *
  *  \param f            Frequency point in Hz.
@@ -577,10 +565,3 @@ void filterResponseTimeFree (FLTRESP_TIME_WORKSPACE *pWorkspace)
     g_free(pWorkspace);
 
 } /* filterResponseTimeFree() */
-
-
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/

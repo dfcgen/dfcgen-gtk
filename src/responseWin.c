@@ -1,7 +1,7 @@
 /**
  * \file        responseWin.c
  * \brief       Digital filter response window creation and callbacks.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 
@@ -14,12 +14,6 @@
 #include "filterPrint.h" /* filterPrintResponse() */
 #include "cfgSettings.h" /* cfgSaveResponseSettings(), cfgRestoreResponseSettings */
 #include "mathFuncs.h"
-
-
-/* LOCAL CONSTANT DEFINITIONS *************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
 
 
 /* LOCAL TYPE DECLARATIONS ****************************************************/
@@ -169,16 +163,13 @@ static RESPONSE_WIN responseWidget[RESPONSE_TYPE_SIZE] =
         "step.png",                                               /* iconFile */
         {                                                             /* diag */
             .x = {.name = N_("<b>t</b>")},
-            .y = {.name = N_("<b>g(t)</b>")},
+            .y = {.name = N_("<b>v(t)</b>")},
             .pData = &responseWidget[RESPONSE_TYPE_STEP], /* pData (backward ptr) */
             .thickness = RESPONSE_WIN_GRAPH_THICKNESS,    /* graph thickness */
         }
     }
 }; /* responseWidget[] */
 
-
-
-/* LOCAL MACRO DEFINITIONS ****************************************************/
 
 
 /* LOCAL FUNCTION DEFINITIONS *************************************************/

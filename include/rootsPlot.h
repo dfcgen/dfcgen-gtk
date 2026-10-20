@@ -1,7 +1,7 @@
 /**
  * \file        rootsPlot.h
  * \brief       Roots plot functions.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 #ifndef ROOTSPLOT_H
@@ -19,18 +19,6 @@ extern "C" {
 #endif
 
 
-/* GLOBAL TYPE DECLARATIONS ***************************************************/
-
-
-/* GLOBAL CONSTANT DECLARATIONS ***********************************************/
-
-
-/* GLOBAL VARIABLE DECLARATIONS ***********************************************/
-
-
-/* GLOBAL MACRO DEFINITIONS ***************************************************/
-
-
 /* EXPORTED FUNCTIONS *********************************************************/
 
 
@@ -45,7 +33,7 @@ extern "C" {
 
 
 /* FUNCTION *******************************************************************/
-/** Re-calculates the roots of transfer \f$H(z)\f$ of a filter.
+/** Re-calculates the roots of transfer \f$T(z)\f$ of a filter.
  *
  *  \param pFilter      Pointer to filter coefficients, for which the roots
  *                      shall be calculated. Set this to NULL, if the filter
@@ -69,9 +57,3 @@ extern "C" {
 
 
 #endif /* ROOTSPLOT_H */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/
-

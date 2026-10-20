@@ -5,9 +5,9 @@
 	<title>1st order differentiator (FIR)</title>
 	<title lang="de">Differenzierer 1. Ordnung (FIR)</title>
 	<description>Differentiator of first order designed by backward differences. The transfer function is:
-H(z)=½(1-z&lt;sup&gt;-1&lt;/sup&gt;).</description>
+T(z)=½(1-z&lt;sup&gt;-1&lt;/sup&gt;).</description>
 	<description lang="de">Differenzierer erster Ordnung gebildet durch Rückwärts-Differenzen. Die Übertragungsfunktion lautet:
-H(z)=½(1-z&lt;sup&gt;-1&lt;/sup&gt;).</description>
+T(z)=½(1-z&lt;sup&gt;-1&lt;/sup&gt;).</description>
 	<filter>
 		<sample>44100</sample>
 		<numerator>

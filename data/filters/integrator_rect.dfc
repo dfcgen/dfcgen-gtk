@@ -5,9 +5,9 @@
 	<title>Rectangle rule integrator (IIR)</title>
 	<title lang="de">Rechteck-Regel Integrator (IIR)</title>
 	<description>Rectangle rule integrator. The transfer function is:
-H(z)=1/(1-z&lt;sup&gt;-1&lt;/sup&gt;).</description>
+T(z)=1/(1-z&lt;sup&gt;-1&lt;/sup&gt;).</description>
 	<description lang="de">Rechteck-Regel Integrator. Die Übertragungsfunktion lautet:
-H(z)=1/(1-z&lt;sup&gt;-1&lt;/sup&gt;).</description>
+T(z)=1/(1-z&lt;sup&gt;-1&lt;/sup&gt;).</description>
 	<filter>
 		<sample>44100</sample>
 		<numerator>

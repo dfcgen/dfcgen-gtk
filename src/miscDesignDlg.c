@@ -2,7 +2,7 @@
  * \file        miscDesignDlg.c
  * \brief       Miscellaneous FIR/IIR design dialogs.
  * \note        Includes raw filters (filters without a design).
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 
@@ -49,33 +49,65 @@ typedef struct
 
 static MISCDLG_FILTER_DESC miscFilterList[MISCFLT_SIZE] =
 {
+    [MISCFLT_HILBERT] =
     {                             /* MISCFLT_HILBERT (0): Hilbert transformer */
         1, NULL, N_("Hilbert transformer (FIR)"),
-        N_("A <i>Hilbert</i> transformer is a 90° phase shifter with the impulse response g(t)=<sup>1</sup>/<sub>ϖt</sub>. The approximation is based on <i>Fourier</i> series expansion of the repetitive frequency response:\nH(f)=-j sgn(f).")
+        N_("A <i>Hilbert</i> transformer is a 90° phase shifter with the "
+           "impulse response h(t)=<sup>1</sup>/<sub>ωt</sub>. The "
+           "approximation is based on <i>Fourier</i> series expansion of the "
+           "periodically continued frequency response:\nH(f)=-ⅈ sgn(f).")
     },
+
+    [MISCFLT_INT] =
     {                                          /* MISCFLT_INT (1): Integrator */
         1, NULL, N_("Perfect Integrator (FIR)"),
-        N_("A perfect integrator has the <i>Heaviside</i> unit step function as it&apos;s impulse response. The approximation is based on <i>Fourier</i> series expansion of the repetitive frequency response:\nH(f)=½δ(f)+<sup>1</sup>/<sub>j2ϖf</sub>.")
+        N_("A perfect integrator has the <i>Heaviside</i> unit step function "
+           "as it&apos;s impulse response. The approximation is based on "
+           "<i>Fourier</i> series expansion of the periodically continued "
+           "frequency response:\nH(f)=½δ(f) - <sup>ⅈ</sup>/<sub>2πf</sub>.")
     },
+
+    [MISCFLT_DIFF] =
     {                                     /* MISCFLT_DIFF (2): Differentiator */
         1, NULL, N_("Perfect Differentiator (FIR)"),
-        N_("A perfect differentiator has the <i>Dirac</i> impulse as it&apos;s impulse response.  The approximation is based on <i>Fourier</i> series expansion of the repetitive frequency response:\nH(f)=j2ϖf.")
+        N_("A perfect differentiator has the <i>Dirac</i> impulse as "
+           "it&apos;s impulse response.  The approximation is based on "
+           "<i>Fourier</i> series expansion of the periodically continued "
+           "frequency response:\nH(f)=ⅈ 2πf.")
     },
+
+    [MISCFLT_COMB] =
     {                                        /* MISCFLT_COMB (3): Comb filter */
         1, NULL, N_("Comb filter (FIR)"),
-        N_("The comb filter is a computational physical model of a single discrete echo. It has the transfer function:\nH(z)=1-z<sup>-n</sup>\nand thus a linear phase.")
+        N_("The comb filter is a computational physical model of a single "
+           "discrete echo. It has the transfer function:\n"
+           "T(z)=(1-z<sup>-n</sup>)/2\nand thus a linear phase.")
     },
+
+    [MISCFLT_AVGFIR] =
     {            /* MISCFLT_AVGFIR (4): Moving average filter (non-recursive) */
         1, NULL, N_("Moving average (FIR)"),
-        N_("The moving average filter (also called digital window integrator or sinc filter) is an approximation of the impulse response of the ideal lowpass. As a FIR implementation it&apos;s transfer function is:\nH(z)=1+z<sup>-1</sup>+z<sup>-2</sup>+...+z<sup>-n</sup>.")
+        N_("The moving average filter is an approximation of the impulse "
+           "response of the perfect low-pass. As a FIR implementation "
+           "it&apos;s transfer function is:\n"
+           "T(z)=(1+z<sup>-1</sup>+z<sup>-2</sup>+...+z<sup>-n</sup>)/(n+1).")
     },
+
+    [MISCFLT_AVGIIR] =
     {                /* MISCFLT_AVGIIR (5): Moving average filter (recursive) */
         1, NULL, N_("Moving average (IIR)"),
-        N_("The moving average filter (also called digital window integrator or sinc filter) is an approximation of the impulse response of the ideal lowpass. As an IIR implementation it&apos;s transfer function is:\nH(z)=(1-z<sup>-n</sup>)/(1-z<sup>-1</sup>).")
+        N_("The moving average filter is an approximation of the impulse "
+           "response of the perfect low-pass. As an IIR implementation "
+           "it&apos;s transfer function is:\n"
+           "T(z)=(1-z<sup>-n</sup>)/(1-z<sup>-1</sup>)/n.")
     },
+
+    [MISCFLT_AVGEXP] =
     {                       /* MISCFLT_AVGEXP (6): Exponential average filter */
         1, NULL, N_("Exponential average (IIR)"),
-        N_("The exponential average lowpass approximates a first order (analog RC-) lowpass. The transfer function is:\nH(z)=1/[n-(n-1)z<sup>-1</sup>].")
+        N_("The exponential moving average filter approximates a first order "
+           "analog low-pass. The transfer function is:\n"
+           "T(z)=1/[n-(n-1)z<sup>-1</sup>].")
     },
 };
 
@@ -137,7 +169,7 @@ static GtkWidget* createDialog (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
                             NULL);
     GLADE_HOOKUP_OBJECT (topWidget, combo, MISCDLG_COMBO_TYPE);
 
-    label = gtk_label_new_with_mnemonic (_("<b>_Type</b>"));
+    label = gtk_label_new_with_mnemonic (_("_Type"));
     gtk_frame_set_label_widget (GTK_FRAME (miscDesignDlgMain), label);
     gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), combo);
@@ -160,7 +192,7 @@ static GtkWidget* createDialog (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     gtk_widget_set_halign (label, GTK_ALIGN_START);
     GLADE_HOOKUP_OBJECT (topWidget, label, MISCDLG_UNIT_SAMPLE);
 
-    label = gtk_label_new_with_mnemonic (_("_Degree"));
+    label = gtk_label_new_with_mnemonic (_("_Order"));
     gtk_grid_attach (GTK_GRID (miscDesignDlgTable), label, 0, 1, 1, 1);
     gtk_widget_set_halign (label, GTK_ALIGN_END);
 
@@ -168,7 +200,7 @@ static GtkWidget* createDialog (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     widget = gtk_spin_button_new (spinAdjust, 1, 0);
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     gtk_grid_attach (GTK_GRID (miscDesignDlgTable), widget, 1, 1, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("Degree of system"));
+    gtk_widget_set_tooltip_text (widget, _("Order of system"));
     gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (widget), TRUE);
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
     GLADE_HOOKUP_OBJECT (topWidget, widget, MISCDLG_SPIN_DEGREE);
@@ -631,8 +663,3 @@ int miscDesignDlgApply (GtkWidget *topWidget, const CFG_DESKTOP* pPrefs)
 
     return err;
 } /* miscDesignDlgApply() */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/

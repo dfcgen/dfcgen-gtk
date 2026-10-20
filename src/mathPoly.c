@@ -1,7 +1,7 @@
 /**
  * \file        mathPoly.c
  * \brief       Polynomial functions.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 
@@ -11,24 +11,6 @@
 #include "mathMisc.h"
 
 #include <string.h> /* memcpy() */
-
-
-/* GLOBAL CONSTANT DEFINITIONS ************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
-
-
-/* LOCAL TYPE DECLARATIONS ****************************************************/
-
-
-/* LOCAL CONSTANT DEFINITIONS *************************************************/
-
-
-/* LOCAL VARIABLE DEFINITIONS *************************************************/
-
-
-/* LOCAL MACRO DEFINITIONS ****************************************************/
 
 
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
@@ -565,7 +547,7 @@ void mathPolyDebugLog (MATHPOLY *poly)
 
     for (i = 0; i < poly->degree; i++)
     {
-        DEBUG_LOG (" root[%d] = %G +j %G", i,
+        DEBUG_LOG (" root[%d] = %G +ⅈ %G", i,
                    GSL_REAL (poly->root[i]), GSL_IMAG (poly->root[i]));
     } /* for */
 
@@ -573,8 +555,3 @@ void mathPolyDebugLog (MATHPOLY *poly)
 } /* mathPolyDebugLog() */
 
 #endif /* DEBUG */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/

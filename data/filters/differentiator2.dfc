@@ -5,9 +5,9 @@
 	<title>2nd order differentiator (FIR)</title>
 	<title lang="de">Differenzierer 2. Ordnung (FIR)</title>
 	<description>Differentiator of second order based on three point interpolation. The transfer function is:
-H(z)=⅛(3-4z&lt;sup&gt;-1&lt;/sup&gt;+8z&lt;sup&gt;-2&lt;/sup&gt;).</description>
+T(z)=⅛(3-4z&lt;sup&gt;-1&lt;/sup&gt;+8z&lt;sup&gt;-2&lt;/sup&gt;).</description>
 	<description lang="de">Differenzierer zweiter Ordnung (Interpolation durch drei Punkte). Die Übertragungsfunktion lautet:
-H(z)=⅛(3-4z&lt;sup&gt;-1&lt;/sup&gt;+8z&lt;sup&gt;-2&lt;/sup&gt;).</description>
+T(z)=⅛(3-4z&lt;sup&gt;-1&lt;/sup&gt;+8z&lt;sup&gt;-2&lt;/sup&gt;).</description>
 	<filter>
 		<sample>44100</sample>
 		<numerator>

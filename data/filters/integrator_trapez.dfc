@@ -5,9 +5,9 @@
 	<title>Trapezoid rule integrator (IIR)</title>
 	<title lang="de">Trapez-Regel Integrator (IIR)</title>
 	<description>&lt;small&gt;Trapezoidal rule integrator. The transfer function is:
-H(z)=½(1+z&lt;sup&gt;-1&lt;/sup&gt;)/(1-z&lt;sup&gt;-1&lt;/sup&gt;).&lt;/small&gt;</description>
+T(z)=½(1+z&lt;sup&gt;-1&lt;/sup&gt;)/(1-z&lt;sup&gt;-1&lt;/sup&gt;).&lt;/small&gt;</description>
 	<description lang="de">Trapez-Regel Integrator. Die Übertragungsfunktion lautet:
-H(z)=½(1+z&lt;sup&gt;-1&lt;/sup&gt;)/(1-z&lt;sup&gt;-1&lt;/sup&gt;).</description>
+T(z)=½(1+z&lt;sup&gt;-1&lt;/sup&gt;)/(1-z&lt;sup&gt;-1&lt;/sup&gt;).</description>
 	<filter>
 		<sample>44100</sample>
 		<numerator>

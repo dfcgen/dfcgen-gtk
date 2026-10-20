@@ -1,7 +1,7 @@
 /**
  * \file        responseDlg.c
  * \brief       Response settings/properties dialog.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 
@@ -14,15 +14,6 @@
 
 #include <errno.h>
 #include <string.h> /* memcpy() */
-
-
-/* GLOBAL CONSTANT DEFINITIONS ************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
-
-
-/* LOCAL TYPE DECLARATIONS ****************************************************/
 
 
 /* LOCAL CONSTANT DEFINITIONS *************************************************/
@@ -49,9 +40,6 @@
 
 static GdkRGBA responseDlgColorVals[PLOT_COLOR_SIZE]; /**< Colors (modified in dialog) */
 static PLOT_COLOR responseDlgColorItem; /**< Curently selected color item (labels, graph, etc.) */
-
-
-/* LOCAL MACRO DEFINITIONS ****************************************************/
 
 
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
@@ -194,7 +182,7 @@ static void createLogGridButton (GtkWidget *topWidget, GtkGrid *table,
                                   pAxis->flags & PLOT_AXIS_FLAG_LOG);
     GLADE_HOOKUP_OBJECT (topWidget, checkbutton, logBtnName);
 
-    checkbutton = gtk_check_button_new_with_mnemonic (_("Show Grid"));
+    checkbutton = gtk_check_button_new_with_mnemonic (_("Grid Lines"));
     gtk_grid_attach (table, checkbutton, 1, 3, 2, 1);
     gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (checkbutton),
                                   pAxis->flags & PLOT_AXIS_FLAG_GRID);
@@ -665,9 +653,3 @@ int responseDlgApply (GtkWidget *dialog, PLOT_DIAG *pDiag)
 
     return err;
 } /* responseDlgApply() */
-
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/
