@@ -1,0 +1,35 @@
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic"
+      id="dialog-prjinfo">
+  <info>
+    <link type="guide" xref="index#dialogs"/>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  </info>
+
+  <title><gui>Project Info</gui> Dialog</title>
+
+  <p>The <gui>Project Info</gui> dialog offers the ability to assign some
+  extra information to the generated system:</p>
+
+  <terms>
+    <item>
+      <title><gui>Author</gui></title>
+      <p>project author(s)</p>
+    </item>
+    <item>
+      <title><gui>Title</gui></title>
+      <p>project title</p>
+    </item>
+    <item>
+      <title><gui>Description</gui></title>
+      <p>project description</p>
+    </item>
+  </terms>
+
+  <note>
+    <p>The data listed here (project title, description and author) are for
+    informational purposes only.</p>
+  </note>
+
+</page>

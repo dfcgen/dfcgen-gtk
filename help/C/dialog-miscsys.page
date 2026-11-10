@@ -1,0 +1,116 @@
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      xmlns:mml="http://www.w3.org/1998/Math/MathML"
+      type="topic"
+      id="dialog-miscsys">
+  <info>
+    <title type="sort">2</title>
+    <link type="guide" xref="index#views"/>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  </info>
+
+  <title><em>Miscellaneous FIR/IIR</em> Synthesis View</title>
+
+  <note>
+    <p>Dialog elements common to all synthesis views are described on page
+    <link xref="dialog-synthesis">Synthesis View Overview</link>.</p>
+  </note>
+
+  <p>The specific dialog elements of the <em>Miscellaneous FIR/IIR</em>
+  synthesis view are:</p>
+
+  <terms>
+    <item>
+      <title>Type</title>
+      <p>Defines the type of the predefined system.  The following systems
+      with varying order are currently available:</p>
+      <list>
+        <item>
+          <p><link xref="knowhow-predef#hilbert-transformer"><em>Hilbert</em>
+          transformer (FIR)</link></p>
+        </item>
+        <item>
+          <p><link xref="knowhow-predef#perfect-integr">Perfect Integrator
+          (FIR)</link></p>
+        </item>
+        <item>
+          <p><link xref="knowhow-predef#perfect-diffr">Perfect Differentiator (FIR)</link></p>
+        </item>
+        <item>
+          <p><link xref="knowhow-predef#comb-filter">Comb filter
+          (FIR)</link></p>
+        </item>
+        <item>
+          <p><link xref="knowhow-predef#avg-fir">Moving average
+          (FIR)</link></p>
+        </item>
+        <item>
+          <p><link xref="knowhow-predef#avg-iir">Moving average
+          (IIR)</link></p>
+        </item>
+        <item>
+          <p><link xref="knowhow-predef#avg-exp">
+          Exponential average (IIR)</link></p>
+        </item>
+      </list>
+
+      <p>This list is extended by systems with a fix order, which are load
+      from pre-installed <file>.dfc</file> files:</p>
+
+      <list>
+        <item><p>Rectangle rule integrator (IIR)</p></item>
+        <item><p>Trapezoid rule integrator (IIR)</p></item>
+        <item><p>3/8 rule integrator (IIR)</p></item>
+        <item><p><em>Simpson</em> rule integrator (IIR)</p></item>
+        <item><p>1st order differentiator (FIR)</p></item>
+        <item><p>2nd order differentiator (FIR)</p></item>
+        <item><p>Fitting filter 5, 2 (FIR)</p></item>
+        <item><p>Fitting filter 7, 2 (FIR)</p></item>
+        <item><p>Fitting filter 9, 2 (FIR)</p></item>
+        <item><p>Fitting filter 15, 2 (FIR)</p></item>
+        <item><p>Fitting filter 21, 2 (FIR)</p></item>
+        <item><p>Fitting filter 7, 4 (FIR)</p></item>
+        <item><p>Fitting filter 9, 4 (FIR)</p></item>
+      </list>
+
+      <note style="important">
+        <p>The order of list items might differ in reality.</p>
+      </note>
+ 
+      <p>For more information about the system type, see the
+      <gui>Description</gui> field displayed.</p>
+    </item>
+    <item>
+      <title>Order</title>
+      <p>The system order <em>n</em>.</p>
+
+      <note style="tip">
+        <p>In most cases the system order <em>n</em> is the degree of numerator
+        or denominator polynomial of <link xref="knowhow-response#transfer">
+        transfer function T(z)</link>.</p>
+      </note>
+    </item>
+    <item>
+      <title>
+        <mml:math display="inline">
+          <mml:msub>
+            <mml:mi>f</mml:mi>
+            <mml:mi><mml:mtext>Sample</mml:mtext></mml:mi>
+          </mml:msub>
+        </mml:math>
+      </title>
+      <p>Sampling frequency.</p>
+
+      <note style="tip">
+        <p>The unit is determined by setting <gui>Frequency Unit</gui> in
+        <app>DFCGen</app> <link xref="dialog-settings"><gui>Settings</gui>
+        dialog</link>.</p>
+      </note>
+    </item>
+  </terms>
+
+  <p>For other dialog elements please see the topic <link
+  xref="dialog-synthesis">Synthesis View Overview</link>.</p>
+
+
+</page>

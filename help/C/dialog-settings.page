@@ -1,0 +1,32 @@
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic"
+      id="dialog-settings">
+  <info>
+    <link type="guide" xref="index#dialogs"/>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  </info>
+
+  <title><app>DFCGen</app> <gui>Settings</gui> Dialog</title>
+
+  <p>The <gui>Settings</gui> dialog allows to configure some general
+  settings:</p>
+
+  <terms>
+    <item>
+      <title><gui>Output Precision</gui></title>
+      <p>Defines the maximum number of significant digits when output decimal
+      numbers in (double) floating-point format.</p>
+    </item>
+    <item>
+      <title><gui>Frequency Unit</gui></title>
+      <p>Unit to be used when input/output frequency values.</p>
+    </item>
+    <item>
+      <title><gui>Time Unit</gui></title>
+      <p>Unit to be used when input/output time values.</p>
+    </item>
+  </terms>
+
+
+</page>

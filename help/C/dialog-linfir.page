@@ -1,0 +1,240 @@
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      xmlns:mml="http://www.w3.org/1998/Math/MathML"
+      type="topic"
+      id="dialog-linfir">
+  <info>
+    <title type="sort">3</title>
+    <link type="guide" xref="index#views"/>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  </info>
+
+  <title><em>Linear FIR Filter</em> Synthesis View</title>
+
+  <note>
+    <p>Dialog elements common to all synthesis views are described on page
+    <link xref="dialog-synthesis">Synthesis View Overview</link>.</p>
+  </note>
+
+  <p>The specific dialog elements of <em>Linear FIR Filter</em>
+  synthesis view are explained in the following sections.</p>
+
+
+  <section  id="lowpass">
+    <title><gui>Low-pass</gui></title>
+
+    <p>This group contains synthesis parameters to be provided in general
+    (or in particular for a low-pass).</p>
+
+    <terms>
+      <item>
+        <title><gui>Order</gui></title>
+        <p>The system order <em>n</em>.</p>
+
+        <note style="tip">
+          <p>For an linear FIR system the order <em>n</em> is the degree of
+          the numerator polynomial of <link xref="knowhow-response#transfer">
+          transfer function T(z)</link>.</p>
+        </note>
+      </item>
+      <item>
+        <title>
+          <mml:math display="inline">
+            <mml:msub>
+              <mml:mi>f</mml:mi>
+              <mml:mi><mml:mtext>Sample</mml:mtext></mml:mi>
+            </mml:msub>
+          </mml:math>
+        </title>
+        <p>Sampling frequency.</p>
+
+        <note style="tip">
+          <p>Generally, the unit of frequency values in this synthesis
+          view is determined by setting <gui>Frequency Unit</gui> in
+          <app>DFCGen</app> <link xref="dialog-settings"><gui>Settings</gui>
+          dialog</link>.</p>
+        </note>
+      </item>
+      <item>
+        <title>
+          <mml:math display="inline">
+            <mml:msub>
+              <mml:mi>f</mml:mi>
+              <mml:mi><mml:mtext>Cutoff</mml:mtext></mml:mi>
+            </mml:msub>
+          </mml:math>
+        </title>
+        <p>If you want to synthesize a low-pass then enter the desired 3dB
+        cutoff frequency here.  You do not need to specify it if you intend to
+        define a high-pass, band-pass, or band-stop filter.</p>
+        <note style="important">
+          <p>The cutoff frequency refers to the analog reference low-pass and
+          can only be approximated (due to the nature of the method). The
+          approximation improves as the system order and sampling frequency
+          increase.</p>
+        </note>
+      </item>
+    </terms>
+
+  </section>
+
+
+  <section id="transform">
+    <title><gui>Transform</gui></title>
+
+    <p>You only need to enter data here if you want to synthesize a
+    high-pass, band-pass, or band-stop filter.  By default (without
+    frequency transformation) coefficients for low-pass filters are
+    generated.</p>
+
+    <terms>
+      <item>
+        <title><gui>Type</gui></title>
+        <p>Linear frequency transformation target:</p>
+        <terms>
+          <item>
+            <title><gui>None</gui></title>
+            <p>no frequency transformation</p>
+          </item>
+          <item>
+            <title><gui>High-pass</gui></title>
+            <p>perform low-pass → high-pass transformation</p>
+          </item>
+          <item>
+            <title><gui>Band-pass</gui></title>
+            <p>perform low-pass → band-pass transformation</p>
+          </item>
+          <item>
+            <title><gui>Band-stop</gui></title>
+            <p>perform low-pass → band-stop transformation</p>
+          </item>
+        </terms>
+      </item>
+      <item>
+        <title>
+          <mml:math display="inline">
+            <mml:msub>
+              <mml:mi>f</mml:mi>
+              <mml:mi><mml:mtext>Cutoff</mml:mtext></mml:mi>
+            </mml:msub>
+          </mml:math>
+        </title>
+        <p>If you want to synthesize a high-pass filter then enter the
+        desired cutoff frequency here.</p>
+      </item>
+      <item>
+        <title>
+          <mml:math display="inline">
+            <mml:msub>
+              <mml:mi>f</mml:mi>
+              <mml:mi><mml:mtext>Center</mml:mtext></mml:mi>
+            </mml:msub>
+          </mml:math>
+        </title>
+        <p>If you want to synthesize a band-pass or band-stop filter then
+        enter the desired (arithmetic or geometric) center frequency
+        <mml:math display="inline">
+          <mml:msub><mml:mi>f</mml:mi><mml:mn>0</mml:mn></mml:msub>
+        </mml:math>
+        here.</p>
+      </item>
+      <item>
+        <title>
+          <mml:math display="inline">
+            <mml:msub>
+              <mml:mi>f</mml:mi>
+              <mml:mi><mml:mtext>Bandw.</mml:mtext></mml:mi>
+            </mml:msub>
+          </mml:math>
+        </title>
+        <p>If you want to synthesize a band-pass or band-stop filter then
+        enter the desired bandwidth here.  The bandwidth is defined
+        as difference between upper and lower cutoff frequency.</p>
+      </item>  
+      <item>
+        <title><gui>Geometric</gui></title>
+        <p>If you select this option, when designing a band-pass or
+        band-stop filter, the center frequency
+        <mml:math display="inline">
+          <mml:msub><mml:mi>f</mml:mi><mml:mn>0</mml:mn></mml:msub>
+        </mml:math>
+        is interpreted as the geometric mean between upper and lower
+        cutoff frequencies, i.e. the following applies:</p>
+
+        <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+                  its:translate="no" display="block">
+          <msubsup><mi>f</mi><mn>0</mn><mn>2</mn></msubsup><mo>=</mo>
+          <msub><mi>f</mi><mn>1</mn></msub><mo>⋅</mo>
+          <msub><mi>f</mi><mn>2</mn></msub>
+          <mspace width="0.5em"/><mtext>.</mtext>
+        </mml:math>
+        <p>Normally however, the center frequency is defined as the
+        arithmetic mean:</p>
+        <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+                  its:translate="no" display="block">
+          <msub><mi>f</mi><mn>0</mn></msub><mo>=</mo>
+          <mfrac>
+            <mrow>
+              <msub><mi>f</mi><mn>1</mn></msub><mo>+</mo>
+              <msub><mi>f</mi><mn>2</mn></msub>
+            </mrow>
+            <mn>2</mn>
+          </mfrac>
+          <mspace width="0.5em"/><mtext>.</mtext>
+        </mml:math>
+      </item>
+    </terms>
+
+    </section>
+
+
+  <section id="characteristic">
+    <title><gui>Characteristic</gui></title>
+
+    <p>This radio box defines the type of the analog reference low-pass to
+    be approximated.  Several characteristics are available for selection:</p>
+
+    <list>
+      <item>
+        <p><link xref="knowhow-linfir#rectangle">Rectangular (perfect)</link></p>
+      </item>
+      <item>
+        <p><link xref="knowhow-linfir#cosine">Cosine</link></p>
+      </item>
+      <item>
+        <p><link xref="knowhow-linfir#cosine2">Squared cosine</link></p>
+      </item>
+      <item>
+        <p><link xref="knowhow-linfir#gauss">Gaussian</link></p>
+      </item>
+      <item>
+        <p><link xref="knowhow-linfir#sqr1order">Squared 1st order</link></p>
+      </item>
+    </list>
+
+  </section>
+
+
+  <section id="window">
+    <title><gui>Window</gui></title>
+
+    <p>Use this radio box to select one of the well-known <link
+    xref="knowhow-windowing">windowing functions</link> to be applied to the
+    sampled <link xref="knowhow-response#impulse">impulse response</link> of
+    the analog reference system.</p>
+
+    <note style="tip">
+      <p>Truncating the impulse response after a finite number of samples
+      (the system order is limited) leads to undesirable convolution with
+      the <em>sinc</em> function in frequency domain.  Use of windowing functions
+      is an attempt to circumvent this phenomenon by smoothing the
+      beginning and end of the sampled sequence.</p>
+    </note>
+
+    <p>When selecting a <link xref="knowhow-windowing#kaiser">
+    <em>Kaiser</em> window</link>, an extra parameter is required: α.</p>
+
+  </section>
+
+
+</page>

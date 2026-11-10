@@ -547,6 +547,13 @@ static void responseWinBtnPropActivate (GtkButton *button, gpointer user_data)
 
                 break;
 
+            case GTK_RESPONSE_HELP:
+                gtk_show_uri_on_window (GTK_WINDOW (dialog),
+                                        GUI_HELP_URI_PLOT_SETTINGS,
+                                        GDK_CURRENT_TIME,
+                                        NULL);
+                break;
+
             default:
                 break;
         } /* switch */

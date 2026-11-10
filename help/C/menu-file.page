@@ -1,0 +1,145 @@
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic"
+      id="menu-file">
+  <info>
+    <title type="sort">1</title>
+    <link type="guide" xref="index#menus"/>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  </info>
+
+  <title><gui>File</gui> Menu</title>
+
+  <p>The <gui>File</gui> menu contains menu items for opening and saving
+  <app>DFCGen</app> project files (of type <file>.dfc</file>), for export and
+  printing system coefficients, and for exiting <app>DFCGen</app>.</p>
+
+
+  <section id="file-new">
+    <title><guiseq><gui>File</gui> <gui>New</gui></guiseq></title>
+
+    <p>The menu item <gui>New</gui> offers the ability to create a new
+    discrete-time system of class:</p>
+
+    <list>
+      <item>
+        <p><link xref="dialog-linfir"><gui>Linear FIR</gui></link>; or</p>
+      </item>
+      <item>
+        <p><link xref="dialog-stdiir"><gui>Standard IIR</gui></link>; or</p>
+      </item>
+      <item>
+        <p><link xref="dialog-miscsys"><gui>Miscellaneous</gui></link>.</p>
+      </item>
+    </list>
+
+    <note>
+      <p>If you have un-saved changes (with respect to an already defined
+      discrete-time system), a confirmation prompt will pop-up.</p>
+    </note>
+
+  </section>
+
+
+  <section id="file-open">
+    <title><guiseq><gui>File</gui> <gui>Open</gui></guiseq></title>
+
+    <p>The <gui>Open</gui> menu item opens the <link xref="dialog-file">file
+    selection dialog</link> box <gui>Load project file</gui>, where you can
+    select the project <file>.dfc</file> file to load.  The following
+    information is loaded from the selected file:</p>
+
+    <list>
+      <item><p>project information (project title, description and author);</p></item>
+      <item><p>sampling frequency;</p></item>
+      <item>
+        <p><link xref="knowhow-response#transfer">system transfer
+        function</link> coefficients;</p>
+      </item>
+      <item><p>synthesis parameters (system class and sub-type, cutoff frequency if
+      applicable, frequency transformation, and other parameters from the
+      synthesis view).</p></item>
+    </list>
+
+    <note>
+      <p>The <app>DFCGen</app> default settings remain unchanged.</p>
+    </note>
+
+  </section>
+
+
+  <section id="file-save">
+    <title><guiseq><gui>File</gui> <gui>Save</gui></guiseq></title>
+
+    <p>The <gui>Save</gui> menu item saves all data from the discrete-time
+    system to the current project <file>.dfc</file> file.  If such a file does
+    not yet exist, the <link xref="dialog-file">file selection dialog</link> box
+    <gui>Save project file</gui> appears, where you can specify the file name
+    and path.</p>
+
+  </section>
+
+
+  <section id="file-save-as">
+    <title><guiseq><gui>File</gui> <gui>Save As</gui></guiseq></title>
+
+    <p>The <gui>Save As</gui> menu item opens the <link xref="dialog-file">file
+    selection dialog</link> box <gui>Save project file</gui>, regardless of
+    whether a project file name had already been assigned or not.  When you
+    confirm the <link xref="dialog-file">file selection dialog</link>, the
+    system is saved under the new project <file>.dfc</file> file name.</p>
+
+  </section>
+
+
+  <section id="file-export">
+    <title><guiseq><gui>File</gui> <gui>Export</gui></guiseq></title>
+
+    <p>The <gui>Export</gui> menu item opens the <link xref="dialog-file">file
+    selection dialog</link> <gui>Export coefficients</gui>, allowing to export
+    the <link xref="knowhow-response#transfer">system transfer function</link>
+    coeffcients to some foreign file formats:</p>
+
+    <list>
+      <item><p>plain text (<file>*.txt</file>);</p></item>
+      <item><p><em>C</em> language source (<file>*.c</file>);</p></item>
+      <item><p><em>MATLAB</em> script (<file>*.m</file>).</p></item>
+    </list>
+
+    <note style="tip">
+      <p>A <file>.dfc</file> file instead contains a wealth of information
+      about the generated system and the associated synthesis settings, and can
+      be read with any text editor. Of particular interest are the <code
+      mime="text/xml">&lt;numerator&gt;</code> and <code
+      mime="text/xml">&lt;denominator&gt;</code> sections in such a file, as
+      they contain the <link xref="knowhow-response#transfer">system transfer
+      function</link> coefficients (of numerator and denominator polynomials).</p>
+    </note>
+
+  </section>
+
+
+  <section id="file-print">
+    <title><guiseq><gui>File</gui> <gui>Print</gui></guiseq></title>
+
+    <p>The <gui>Print</gui> menu item opens the <gui>Print</gui> dialog box,
+    where you can specify the printer to use (and it's settings) for printing
+    the generated systems coefficients and other project information.</p>
+
+  </section>
+
+
+  <section id="file-exit">
+    <title><guiseq><gui>File</gui> <gui>Exit</gui></guiseq></title>
+
+    <p>The <gui>Exit</gui> menu item closes the <app>DFCGen</app> application.</p>
+
+    <note>
+      <p>If you have un-saved changes (with respect to the defined discrete-time
+      system), a confirmation prompt will pop-up.</p>
+    </note>
+
+  </section>
+
+
+</page>

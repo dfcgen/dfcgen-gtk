@@ -24,12 +24,6 @@
 #include "dialogSupport.h"
 
 
-/* GLOBAL CONSTANT DEFINITIONS ************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
-
-
 /* LOCAL TYPE DECLARATIONS ****************************************************/
 
 
@@ -66,9 +60,6 @@ typedef enum
 } MAINDLG_LIST_COLUMN;
 
 
-
-
-/* LOCAL MACRO DEFINITIONS ****************************************************/
 
 
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
@@ -879,17 +870,19 @@ GtkWidget* mainDlgCreate (void)
     menuContainer = gtk_menu_new ();
     gtk_menu_item_set_submenu (GTK_MENU_ITEM (menuMainItem), menuContainer);
 
-#ifdef TODO
     menuItem = createImageMenuItem (
-        GUI_MENU_LABEL_HELP, GUI_MENU_IMAGE_HELP, accel_group, GDK_KEY_h);
+        GUI_MENU_LABEL_MANUAL, GUI_MENU_IMAGE_HELP, accel_group, GDK_KEY_h);
+    gtk_widget_set_sensitive (menuItem, FALSE);
     gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
-#endif
+    g_signal_connect ((gpointer) menuItem, "activate",
+                      G_CALLBACK (helpDlgMenuManualActivate),
+                      NULL);
 
     menuItem = createImageMenuItem (
         GUI_MENU_LABEL_ABOUT, GUI_MENU_IMAGE_ABOUT, accel_group, GDK_KEY_VoidSymbol);
     gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
     g_signal_connect ((gpointer) menuItem, "activate",
-                      G_CALLBACK (helpDlgMenuActivate),
+                      G_CALLBACK (helpDlgMenuAboutActivate),
                       NULL);
 
     toolbarMain = gtk_toolbar_new ();
@@ -986,9 +979,9 @@ GtkWidget* mainDlgCreate (void)
     button = createImageButton (GUI_BUTTON_LABEL_HELP, GUI_BUTTON_IMAGE_HELP);
     gtk_container_add (GTK_CONTAINER (widget), button);
     gtk_widget_set_tooltip_text (button, _("Help"));
-#ifndef TODO
     gtk_widget_set_sensitive (button, FALSE);
-#endif
+    g_signal_connect ((gpointer) button, "clicked",
+                      G_CALLBACK (designDlgHelp), comboFilterClass);
 
     button = createImageButton (GUI_BUTTON_LABEL_APPLY, GUI_BUTTON_IMAGE_APPLY);
     gtk_container_add (GTK_CONTAINER (widget), button);
@@ -1268,9 +1261,3 @@ void mainDlgUpdateAll (const char* filename)
 
     gtk_window_set_title (GTK_WINDOW (topWidget), PACKAGE);
 } /* mainDlgUpdateAll() */
-
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/

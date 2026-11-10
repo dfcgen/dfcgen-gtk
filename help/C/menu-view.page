@@ -1,0 +1,44 @@
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic"
+      id="menu-view">
+  <info>
+    <title type="sort">3</title>
+    <link type="guide" xref="index#menus"/>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  </info>
+
+  <title><gui>View</gui> Menu</title>
+
+  <p>The <gui>View</gui> menu contains check buttons for turning on/off system
+  response plot windows, as there are:</p>
+
+  <list>
+    <item>
+      <p><link xref="knowhow-response#magnitude">Magnitude Response</link>;</p>
+    </item>
+    <item>
+      <p><link xref="knowhow-response#attenuation">Attenuation Curve</link>;</p>
+    </item>
+    <item>
+      <p><link xref="knowhow-response#chrfunc">Characteristic Function</link>;</p>
+    </item>
+    <item>
+      <p><link xref="knowhow-response#phase">Phase Response</link>;</p>
+    </item>
+    <item>
+      <p><link xref="knowhow-response#grpdelay">Group Delay</link>;</p>
+    </item>
+    <item>
+      <p><link xref="knowhow-response#phasedelay">Phase Delay</link>;</p>
+    </item>
+    <item>
+      <p><link xref="knowhow-response#impulse">Impulse Response</link>;</p>
+    </item>
+    <item>
+      <p><link xref="knowhow-response#step">Step Response</link>.</p>
+    </item>
+  </list>
+
+
+</page>

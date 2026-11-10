@@ -1,0 +1,657 @@
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      xmlns:mml="http://www.w3.org/1998/Math/MathML"
+      type="topic"
+      id="knowhow-stdiir">
+  <info>
+    <link type="guide" xref="index#knowhow"/>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  </info>
+
+
+  <title>Standard IIR Filter</title>
+
+  <p>In <app>DFCGen</app> standard IIR filters are synthesized using
+  bilinear transformation of well-known analog reference filters from
+  <em>Laplace</em> domain transfer function H(s) into <em>z</em>-domain
+  <link xref="knowhow-response#transfer">transfer function T(z)</link>.</p>
+
+  <note>
+    <p>In the following sections this notation is used:</p>
+    <terms>
+      <item>
+        <title><em>ω</em></title>
+        <p>angular frequency (normalized, w/o unit)</p>
+      </item>
+      <item>
+        <title>A</title>
+        <p>attenuation</p>
+      </item>
+      <item>
+        <title>
+          <mml:math its:translate="no" display="inline">
+            <mml:msub><mml:mo>B</mml:mo><mml:mi>n</mml:mi></mml:msub>
+            <mml:mo stretchy="false">(</mml:mo><mml:mi>x</mml:mi>
+            <mml:mo stretchy="false">)</mml:mo>
+          </mml:math>
+        </title>
+        <p><em>n</em>-th order<em>Bessel</em> polynomial</p>
+      </item>
+      <item>
+        <title>
+          <mml:math its:translate="no" display="inline">
+            <mml:msub><mml:mo>T</mml:mo><mml:mi>n</mml:mi></mml:msub>
+            <mml:mo stretchy="false">(</mml:mo><mml:mi>x</mml:mi>
+            <mml:mo stretchy="false">)</mml:mo>
+          </mml:math>
+        </title>
+        <p><em>n</em>-th order <em>Chebyshev</em> polynomial of first kind</p>
+      </item>
+      <item>
+        <title>
+          <mml:math its:translate="no" display="inline">
+            <mml:msub><mml:mo>C</mml:mo><mml:mi>n</mml:mi></mml:msub>
+            <mml:mo stretchy="false">(</mml:mo>
+            <mml:mi>x</mml:mi><mml:mo>;</mml:mo><mml:mi>k</mml:mi>
+            <mml:mo stretchy="false">)</mml:mo>
+          </mml:math> 
+        </title>
+        <p><em>n</em>-th order elliptic transformation function with module
+        <em>k</em>, honoring <em>E. I. Zolotarev</em> (solution of his third
+        approximation problem) and <em>W. Cauer</em> (for it's application to
+        electrical engineering)</p>
+      </item>
+    </terms>
+  </note>
+
+
+  <section id="butterworth">
+    <title><em>Butterworth</em> Low-pass</title>
+
+    <p>The <em>Butterworth</em> low-pass filter has a monotonic and
+    maximally flat <link xref="knowhow-response#magnitude">magnitude
+    response</link>.  In contrast to a <link
+    xref="knowhow-stdiir#cheby1"><em>Chebyshev</em> low-pass</link> or <link
+    xref="knowhow-stdiir#cauer1"><em>Cauer</em> low-pass</link>, there are
+    no ripples in the passband or attenuation minima in the stopband.</p>
+
+    <p>It's magnitude response is defined as follows:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo stretchy="false">|</mo><mo>H</mo>
+      <mo stretchy="false">(</mo><mi>&#x03C9;</mi>
+      <mo stretchy="false">)</mo>
+      <mo stretchy="false">|</mo>
+      <mo>=</mo>
+      <mfrac>
+        <mn>1</mn>
+        <msqrt>
+          <mn>1</mn><mo>+</mo>
+          <msup><mi>&#x03C3;</mi><mn>2</mn></msup>
+          <msup><mi>&#x03C9;</mi><mrow><mn>2</mn><mi>n</mi></mrow></msup>
+        </msqrt>
+      </mfrac>
+      <mspace width="0.5em"/><mtext>.</mtext>
+    </mml:math>
+
+    <p>The image below illustrates this.</p>
+    <figure>
+      <title><em>Butterworth</em> Low-pass Magnitude Response</title>
+      <media type="image" mime="image/png" src="figures/butterworth_amplitude.png"/>
+    </figure>
+
+    <p>The <link xref="knowhow-response#chrfunc">characteristic
+    function</link> of this low-pass can be derived as follows:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo>D</mo><mo stretchy="false">(</mo>
+      <mi>&#x03C9;</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mi>&#x03C3;</mi><msup><mi>&#x03C9;</mi><mi>n</mi></msup>
+      <mtext>.</mtext>
+    </mml:math>
+
+    <p>With parameter <em>σ</em> the maximum attenuation in passband can be
+    controlled (if we define end of passband at
+    <mml:math display="inline">
+      <mml:mi>&#x03C9;</mml:mi><mml:mo>=</mml:mo><mml:mn>1</mml:mn>
+    </mml:math>):</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mi>&#x03C3;</mi><mo>=</mo>
+      <msqrt>
+        <msup>
+          <mn>10</mn>
+          <mrow><msub><mi>A</mi><mo>max</mo></msub><mo>/</mo><mn>10</mn></mrow>
+        </msup>
+        <mo>-</mo><mn>1</mn>
+      </msqrt>
+    </mml:math>
+
+    <p>and thus, for a typical cutoff frequency of 3dB, the value is
+    <mml:math display="inline">
+      <mml:mi>&#x03C3;</mml:mi><mml:mo>=</mml:mo><mml:mn>1</mml:mn>
+    </mml:math>.</p>
+
+    <note style="tip">
+      <p>All poles of a <em>Butterworth</em> low-pass are located (in
+      <em>Laplace</em> domain) on a circle with radius of
+      <mml:math display="inline">
+        <mml:msup>
+          <mml:mi>&#x03C3;</mml:mi>
+          <mml:mrow><mml:mo>-</mml:mo><mml:mi>n</mml:mi></mml:mrow>
+        </mml:msup>
+      </mml:math>.</p>
+    </note>
+
+  </section>
+
+
+  <section id="cheby1">
+    <title><em>Chebyshev</em> Low-pass</title>
+
+    <p>Although a <em>Chebyshev</em> low-pass exhibits some ripple in the
+    passband, it has sharper selectivity than, for example, <link
+    xref="knowhow-stdiir#butterworth"><em>Butterworth</em> low-pass</link>
+    or <link xref="knowhow-stdiir#bessel"><em>Bessel</em> low-pass</link>.
+    The <link xref="knowhow-response#magnitude">magnitude response</link>
+    can be expressed using the following formula:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo stretchy="false">|</mo><mo>H</mo>
+      <mo stretchy="false">(</mo><mi>&#x03C9;</mi>
+      <mo stretchy="false">)</mo>
+      <mo stretchy="false">|</mo>
+      <mo>=</mo>
+      <mfrac>
+        <mn>1</mn>
+        <msqrt>
+          <mn>1</mn><mo>+</mo>
+          <msup><mi>&#x03C3;</mi><mn>2</mn></msup>
+          <msubsup><mo>T</mo><mi>n</mi><mn>2</mn></msubsup>
+          <mo stretchy="false">(</mo>
+          <mi>&#x03C9;</mi><mo stretchy="false">)</mo>
+        </msqrt>
+      </mfrac>
+      <mspace width="0.5em"/><mtext>,</mtext>
+    </mml:math>
+
+    <p>with <mml:math display="inline">
+    <mml:msub><mml:mo>T</mml:mo>
+    <mml:mi>n</mml:mi></mml:msub></mml:math> the <em>n</em>-th order
+    <em>Chebyshev</em> polynomial of first kind.</p>
+
+    <p>The image below illustrates this.</p>
+    <figure>
+      <title><em>Cheybyshev</em> Low-pass Magnitude Response</title>
+      <media type="image" mime="image/png" src="figures/cheby1_amplitude.png"/>
+    </figure>
+
+    <p>The <link xref="knowhow-response#chrfunc">characteristic
+    function</link> of this low-pass can be derived as follows:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo>D</mo><mo stretchy="false">(</mo>
+      <mi>&#x03C9;</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mi>&#x03C3;</mi>
+      <msub><mo>T</mo><mi>n</mi></msub>
+      <mo stretchy="false">(</mo><mi>&#x03C9;</mi>
+      <mo stretchy="false">)</mo>
+      <mtext>.</mtext>
+    </mml:math>
+
+    <note style="tip">
+      <p>The passband approximation using a <em>Chebyshev</em> polynomial of
+      the first kind represents a so-called <em>minimax</em> approximation
+      of the zero-line, means: the maximum absolute deviation to the target
+      function is a minimum (<em>Chebyshev</em> equioscillation
+      theorem).</p>
+    </note>
+
+    <p>With parameter <em>σ</em> the passband ripple <mml:math display="inline">
+    <mml:msub><mml:mi>A</mml:mi><mml:mo>max</mml:mo></mml:msub></mml:math>
+    can be controlled (if we define end of passband at
+    <mml:math display="inline">
+      <mml:mi>&#x03C9;</mml:mi><mml:mo>=</mml:mo><mml:mn>1</mml:mn>
+    </mml:math>):</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mi>&#x03C3;</mi><mo>=</mo>
+      <msqrt>
+        <msup>
+          <mn>10</mn>
+          <mrow><msub><mi>A</mi><mo>max</mo></msub><mo>/</mo><mn>10</mn></mrow>
+        </msup>
+        <mo>-</mo><mn>1</mn>
+      </msqrt>
+      <mtext>.</mtext>
+    </mml:math>
+
+    <note style="tip">
+      <p>All poles of a <em>Chebyshev</em> low-pass are located (in
+      <em>Laplace</em> domain) on an ellipse.</p>
+    </note>
+
+  </section>
+
+
+  <section id="cheby2">
+    <title><em>Chebyshev</em> Inverse Low-pass</title>
+
+    <p>A <em>Chebyshev</em> Inverse low-pass does not has any ripple in
+    passband, but some "ripple" in stopband, with respect to
+    <mml:math display="inline">
+      <mml:msup>
+        <mml:mrow>
+          <mml:mo stretchy="false">|</mml:mo><mml:mo>H</mml:mo>
+          <mml:mo stretchy="false">(</mml:mo><mml:mi>&#x03C9;</mml:mi>
+          <mml:mo stretchy="false">)</mml:mo>
+          <mml:mo stretchy="false">|</mml:mo>
+        </mml:mrow>
+        <mml:mrow><mml:mo>-</mml:mo><mml:mn>1</mml:mn></mml:mrow>
+      </mml:msup>
+    </mml:math>.  The <link xref="knowhow-response#magnitude">magnitude
+    response</link> can be expressed using the following formula:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo stretchy="false">|</mo><mo>H</mo>
+      <mo stretchy="false">(</mo><mi>&#x03C9;</mi>
+      <mo stretchy="false">)</mo>
+      <mo stretchy="false">|</mo>
+      <mo>=</mo>
+      <mfrac>
+        <mn>1</mn>
+        <msqrt>
+          <mn>1</mn><mo>+</mo>
+          <mfrac>
+            <mrow><msup><mi>&#x03C3;</mi><mn>2</mn></msup></mrow>
+            <mrow>
+              <msubsup><mo>T</mo><mi>n</mi><mn>2</mn></msubsup>
+              <mo stretchy="false">(</mo>
+              <msup><mi>&#x03C9;</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup>
+              <mo stretchy="false">)</mo>
+            </mrow>
+          </mfrac>
+        </msqrt>
+      </mfrac>
+      <mspace width="0.5em"/><mtext>,</mtext>
+    </mml:math>
+
+    <p>with <mml:math display="inline">
+    <mml:msub><mml:mo>T</mml:mo>
+    <mml:mi>n</mml:mi></mml:msub></mml:math> the <em>n</em>-th order
+    <em>Chebyshev</em> polynomial of first kind.</p>
+
+    <p>The image below illustrates this.</p>
+    <figure>
+      <title><em>Chebyshev</em> Inverse Low-pass Magnitude Response</title>
+      <media type="image" mime="image/png" src="figures/cheby2_amplitude.png"/>
+    </figure>
+
+    <p>The <link xref="knowhow-response#chrfunc">characteristic
+    function</link> of this low-pass can be derived as follows:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo>D</mo><mo stretchy="false">(</mo>
+      <mi>&#x03C9;</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mfrac>
+        <mi>&#x03C3;</mi>
+        <mrow>
+          <msub><mo>T</mo><mi>n</mi></msub>
+          <mo stretchy="false">(</mo>
+          <msup><mi>&#x03C9;</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup>
+          <mo stretchy="false">)</mo>
+        </mrow>
+      </mfrac>
+      <mtext>.</mtext>
+    </mml:math>
+
+    <p>With parameter <em>σ</em> the minimum stopband attenuation
+    <mml:math display="inline">
+      <mml:msub><mml:mi>A</mml:mi><mml:mo>min</mml:mo></mml:msub>
+    </mml:math> can be controlled:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mi>&#x03C3;</mi><mo>=</mo>
+      <msqrt>
+        <msup>
+          <mn>10</mn>
+          <mrow><msub><mi>A</mi><mo>min</mo></msub><mo>/</mo><mn>10</mn></mrow>
+        </msup>
+        <mo>-</mo><mn>1</mn>
+      </msqrt>
+      <mtext>.</mtext>
+    </mml:math>
+
+    <note style="tip">
+      <p>All poles of a <em>Chebyshev</em> Inverse low-pass are located (in
+      <em>Laplace</em> domain) on an ellipse.  In contrast all zeros are
+      located on the imaginary ω-axis.  Interestingly, for odd order
+      <em>n</em> there is one zero at infinity, which is why filters of odd
+      order would be preferable.</p>
+    </note>
+
+  </section>
+
+
+  <section id="cauer1">
+    <title><em>Cauer</em> Case I Low-pass</title>
+
+    <p>The <em>Cauer</em> low-pass combines passband ripple (like <link
+    xref="knowhow-stdiir#cheby1"><em>Chebyshev</em> low-pass</link>) with
+    poles in stopband (as <link xref="knowhow-stdiir#cheby2">
+    <em>Chebyshev</em> Inverse low-pass</link>), so providing sharpest
+    selectivity of all.</p>
+
+    <note style="tip">
+      <p>The characterstic function is a minimax approximation of the
+      zero-line in passband and of infinity in stopband.</p>
+    </note>  
+
+    <p>The <link xref="knowhow-response#magnitude">magnitude response</link>
+    can be expressed using the following formula:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo stretchy="false">|</mo><mo>H</mo>
+      <mo stretchy="false">(</mo><mi>&#x03C9;</mi>
+      <mo stretchy="false">)</mo>
+      <mo stretchy="false">|</mo>
+      <mo>=</mo>
+      <mfrac>
+        <mn>1</mn>
+        <msqrt>
+          <mn>1</mn><mo>+</mo>
+          <msup><mi>&#x03C3;</mi><mn>2</mn></msup>
+          <msubsup><mo>C</mo><mi>n</mi><mn>2</mn></msubsup>
+          <mo stretchy="false">(</mo>
+          <mi>&#x03C9;</mi><mo>;</mo><mi>k</mi>
+          <mo stretchy="false">)</mo>
+        </msqrt>
+      </mfrac>
+      <mspace width="0.5em"/><mtext>.</mtext>
+    </mml:math>
+
+    <p>Function <mml:math display="inline">
+      <mml:msub><mml:mo>C</mml:mo><mml:mi>n</mml:mi></mml:msub>
+      <mml:mo stretchy="false">(</mml:mo>
+      <mml:mo>&#x03C9;</mml:mo><mml:mo>;</mml:mo><mml:mi>k</mml:mi>
+      <mml:mo stretchy="false">)</mml:mo>
+    </mml:math> can be traced back to an approximation problem solved by
+    <em>E. I. Zolotarev</em> using <em>Jacobian</em> elliptic functions,
+    later applied to electrical engineering by <em>W. Cauer</em>.
+    It can be expressed as follows:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <msub><mo>C</mo><mi>n</mi></msub>
+      <mo stretchy="false">(</mo>
+      <mi>x</mi><mo>;</mo><mi>k</mi>
+      <mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mfenced open="{" close="">
+        <mrow>
+          <mtable columnalign="left right" rowspacing="0.5em">
+            <mtr>
+              <mtd>
+                <munderover displaystyle="true">
+                  <mo>&#x220F;</mo>
+                  <mrow>
+                    <mi>l</mi><mo>=</mo><mn>1</mn><mo>,</mo>
+                    <mn>3</mn><mo>,</mo><mn>5</mn>,<mo>&#x2026;</mo>
+                  </mrow>
+                  <mrow>
+                    <mi>n</mi><mo>-</mo><mn>1</mn>
+                  </mrow>
+                </munderover>
+                <mfrac>
+                  <mrow>
+                    <mn>1</mn><mo>-</mo>
+                    <msup><mi>x</mi><mn>2</mn></msup>
+                    <mo>/</mo>
+                    <msubsup><mi>a</mi><mi>l</mi><mn>2</mn></msubsup>
+                  </mrow>
+                  <mrow>
+                    <mn>1</mn><mo>-</mo><msup>
+                    <mi>k</mi><mn>2</mn></msup>
+                    <msubsup><mi>a</mi><mi>l</mi><mn>2</mn></msubsup>
+                    <msup><mi>x</mi><mn>2</mn></msup>
+                  </mrow>
+                </mfrac>
+                <mspace width="0.25em"/><mo>,</mo>
+              </mtd>
+              <mtd>
+                <mi>n</mi><mspace width="0.5em"/><mtext>even</mtext>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mfrac>
+                  <mi>x</mi>
+                  <mi>M</mi>
+                </mfrac>
+                <munderover displaystyle="true">
+                  <mo>&#x220F;</mo>
+                  <mrow>
+                    <mi>l</mi><mo>=</mo><mn>2</mn><mo>,</mo>
+                    <mn>4</mn><mo>,</mo><mn>6</mn>,<mo>&#x2026;</mo>
+                  </mrow>
+                  <mrow>
+                    <mi>n</mi><mo>-</mo><mn>1</mn>
+                  </mrow>
+                </munderover>
+                <mfrac>
+                  <mrow>
+                    <mn>1</mn><mo>-</mo>
+                    <msup><mi>x</mi><mn>2</mn></msup>
+                    <mo>/</mo>
+                    <msubsup><mi>a</mi><mi>l</mi><mn>2</mn></msubsup>
+                  </mrow>
+                  <mrow>
+                    <mn>1</mn><mo>-</mo><msup>
+                    <mi>k</mi><mn>2</mn></msup>
+                    <msubsup><mi>a</mi><mi>l</mi><mn>2</mn></msubsup>
+                    <msup><mi>x</mi><mn>2</mn></msup>
+                  </mrow>
+                </mfrac>
+                <mspace width="0.25em"/><mo>,</mo>
+              </mtd>
+              <mtd>
+                <mi>n</mi><mspace width="0.5em"/><mtext>odd</mtext>
+              </mtd>
+            </mtr>
+          </mtable>
+        </mrow>
+      </mfenced>
+    </mml:math>
+
+    <p>with:</p>
+
+    <terms>
+      <item>
+        <title><em>k</em></title>
+        <p>the module of <em>Jacobian</em> elliptic function,
+        related to modular angle <em>Θ</em> as follows:</p>
+        <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+                  its:translate="no" display="block">
+          <mi>k</mi><mo>=</mo><mo>sin</mo><mi>&#x0398;</mi>
+        </mml:math>
+      </item>
+      <item>
+        <title>
+          <mml:math display="inline" its:translate="no">
+            <mml:msub><mml:mi>a</mml:mi><mml:mi>l</mml:mi></mml:msub>
+          </mml:math>
+        </title>
+        <p>determines root(s) of polynomial and is calculated by the help of
+        <em>Jacobian</em> elliptic sine and complete elliptic integral:</p>
+        <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+                  its:translate="no" display="block">
+          <msub><mi>a</mi><mi>l</mi></msub><mo>=</mo><mo>sn</mo>
+          <mfenced open="[" close="]">
+            <mrow>
+              <mi>l</mi><mspace width="0.25em"/>
+              <mfrac>
+                <mrow><mo>K</mo><mo stretchy="false">(</mo>
+                <mi>k</mi><mo stretchy="false">)</mo>
+                </mrow>
+                <mi>n</mi>
+              </mfrac>
+              <mo>;</mo><mi>k</mi>
+            </mrow>
+          </mfenced>
+        </mml:math>
+      </item>
+
+    </terms>
+
+    <p>The image below illustrates this.</p>
+    <figure>
+      <title><em>Cauer</em> Low-pass Magnitude Response</title>
+      <media type="image" mime="image/png" src="figures/cauer_odd_amplitude.png"/>
+    </figure>
+
+    <note style="tip">
+      <p>All poles of a <em>Cauer</em> low-pass are located (in
+      <em>Laplace</em> domain) on an ellipse.  In contrast all zeros are
+      located on the imaginary ω-axis.</p>
+    </note>
+
+    <p>For the <em>Cauer</em> low-pass identified by <em>Case I</em> the
+    maximum ripple in passband <mml:math display="inline">
+    <mml:msub><mml:mi>A</mml:mi><mml:mo>max</mml:mo></mml:msub></mml:math>
+    is one of the key design parameters.  It's relation to <em>σ</em> is
+    the same as for a <link xref="knowhow-stdiir#cheby1"><em>Chebyshev</em>
+    low-pass</link>.</p>
+
+  </section>
+
+
+  <section id="cauer2">
+    <title><em>Cauer</em> Case II Low-pass</title>
+
+    <p>For a <em>Cauer</em> Case II low-pass, the same conclusions apply as
+    for <link xref="knowhow-stdiir#cauer1"><em>Cauer</em> Case I</link>,
+    except that the passband ripple isn't a key design parameter.  Instead
+    the minimum attenuation in stopband <mml:math display="inline">
+    <mml:msub><mml:mi>A</mml:mi><mml:mo>min</mml:mo></mml:msub></mml:math>
+    is a key design parameter, the same way as it's relation to
+    <em>σ</em> for a <link xref="knowhow-stdiir#cheby1"><em>Chebyshev</em>
+    Inverse low-pass</link>.</p>
+
+  </section>
+
+
+  <section id="bessel">
+    <title><em>Bessel</em> Low-pass</title>
+
+    <p>The <em>Bessel</em> (also known as <em>Thomson</em>) low-pass is an
+    approximation of the perfect <link
+    xref="knowhow-response#impulse">impulse response</link> of a
+    (distortion-free) LTI system:
+    <mml:math display="inline">
+      <mml:mo>&#x03B4;</mml:mo><mml:mo stretchy="false">(</mml:mo>
+      <mml:mi>t</mml:mi><mml:mo>-</mml:mo><mml:mi>&#x03C4;</mml:mi>
+      <mml:mo stretchy="false">)</mml:mo> </mml:math>, respective it's
+      linear <link xref="knowhow-response#phase">phase response</link>:</p>
+
+      <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+                its:translate="no" display="block">
+        <mo>H</mo><mo stretchy="false">(</mo>
+        <mi>s</mi><mo stretchy="false">)</mo>
+        <mo>=</mo>
+        <msup>
+          <mo>e</mo>
+          <mrow><mo>-</mo><mi>s</mi><mi>&#x03C4;</mi></mrow>
+        </msup>
+        <mtext>.</mtext>
+      </mml:math>
+
+      <note style="tip">
+        <p>So the <link xref="knowhow-response#grpdelay">group delay</link>
+        of such a filter is maximally flat and the <link
+        xref="knowhow-response#phase">phase response</link> (in passband)
+        nearly linear.</p>
+      </note>
+
+      <p>The exponential function can be expressed in terms of continued
+      fractions of the hyperbolic Cotangens, which then leads to a transfer
+      function in <em>Laplace</em> domain based on <em>Bessel</em>
+      polynomials:</p>
+
+      <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+                its:translate="no" display="block">
+        <mo>H</mo><mo stretchy="false">(</mo>
+        <mi>s</mi><mo stretchy="false">)</mo>
+        <mo>=</mo>
+        <mfrac>
+          <mn>1</mn>
+          <mrow>
+            <msub><mo>B</mo><mi>n</mi></msub>
+            <mo stretchy="false">(</mo><mi>s</mi>
+            <mo stretchy="false">)</mo>
+          </mrow>
+        </mfrac>
+        <mspace width="0.5em"/><mtext>,</mtext>
+      </mml:math>
+
+      <p>with recursive definition:</p>
+
+      <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+                its:translate="no" display="block">
+        <msub><mo>B</mo><mi>n</mi></msub>
+        <mo stretchy="false">(</mo><mi>x</mi>
+        <mo stretchy="false">)</mo>
+        <mo>=</mo>
+        <mo stretchy="false">(</mo>
+        <mn>2</mn><mi>n</mi><mo>-</mo><mn>1</mn>
+        <mo stretchy="false">)</mo>
+        <msub><mo>B</mo><mrow><mi>n</mi><mo>-</mo><mn>1</mn></mrow></msub>
+        <mo stretchy="false">(</mo><mi>x</mi>
+        <mo stretchy="false">)</mo>
+        <mo>+</mo><msup><mi>x</mi><mn>2</mn></msup>
+        <msub><mo>B</mo><mrow><mi>n</mi><mo>-</mo><mn>2</mn></mrow></msub>
+        <mo stretchy="false">(</mo><mi>x</mi>
+        <mo stretchy="false">)</mo>
+      </mml:math>
+
+      <p>and</p>
+
+      <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+                its:translate="no" display="block">
+        <mtable>
+          <mtr>
+            <mtd>
+              <msub><mo>B</mo><mn>0</mn></msub>
+              <mo stretchy="false">(</mo><mi>x</mi>
+              <mo stretchy="false">)</mo>
+              <mo>=</mo><mn>1</mn>
+              <mtext>,</mtext>
+            </mtd>
+            <mtd>
+              <mspace width="1em"/>
+              <msub><mo>B</mo><mn>1</mn></msub>
+              <mo stretchy="false">(</mo><mi>x</mi>
+              <mo stretchy="false">)</mo>
+              <mo>=</mo><mn>1</mn><mo>+</mo><mi>x</mi>
+              <mtext>.</mtext>
+            </mtd>
+          </mtr>
+        </mtable>
+      </mml:math>
+
+  </section>
+
+
+</page>

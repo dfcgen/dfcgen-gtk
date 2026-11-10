@@ -1,0 +1,563 @@
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      xmlns:mml="http://www.w3.org/1998/Math/MathML"
+      type="topic"
+      id="knowhow-predef">
+  <info>
+    <link type="guide" xref="index#knowhow"/>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  </info>
+
+
+  <title>Pre-defined Systems</title>
+
+
+  <section id="hilbert-transformer">
+    <title><em>Hilbert</em> Transformer</title>
+
+    <p>A <em>Hilbert</em> transformer, also known as 90° phase shifter, has
+    the (analog) impulse response:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo>g</mo><mo stretchy="false">(</mo>
+      <mi>t</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mfrac>
+        <mn>1</mn>
+        <mrow><mo>&#x03C0;</mo><mi>t</mi></mrow>
+      </mfrac>
+    </mml:math>
+
+    <p>which is associated with the following <em>Fourier</em>
+    representation:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo>H</mo><mo stretchy="false">(</mo>
+      <mi>f</mi><mo stretchy="false">)</mo>
+      <mo>=</mo><mo>-</mo>
+      <mo>&#x2148;</mo><mspace width="0.25em"/><mo>sgn</mo><mi>f</mi>
+      <mspace width="0.5em"/><mtext>.</mtext>
+    </mml:math>
+
+    <p>The discret-time <link xref="knowhow-response#transfer">transfer
+    function T(z)</link> of such a system can be obtained by
+    <em>Fourier</em> series expansion of the periodically continued analog
+    transfer function H(f).</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+
+      <mo>T</mo><mo stretchy="false">(</mo>
+      <mi>z</mi><mo stretchy="false">)</mo>
+      <mo>=</mo><mo>-</mo>
+      <mfrac>
+        <mn>2</mn>
+        <mi>&#x03C0;</mi>
+      </mfrac>
+      <munderover displaystyle="true">
+        <mo>&#x2211;</mo>
+        <mrow>
+          <mi>k</mi><mo>=</mo><mn>0</mn><mo>,</mo>
+          <mn>2</mn><mo>,</mo><mn>4</mn>,<mo>&#x2026;</mo>
+        </mrow>
+        <mi>n</mi>
+      </munderover>
+      <mfrac>
+        <mn>1</mn>
+        <mrow>
+          <mo stretchy="false">(</mo>
+          <mi>n</mi><mo>/</mo><mn>2</mn><mo>-</mo><mi>k</mi>
+          <mo stretchy="false">)</mo>
+        </mrow>
+      </mfrac>
+      <mspace width="0.5em"/>
+      <msup>
+        <mi>z</mi>
+        <mrow>
+          <mo>-</mo><mi>k</mi>
+        </mrow>
+      </msup>
+    </mml:math>
+
+    <p>The order <em>n</em> of this system must be even.  In addition the final
+    (computed) order satisfies the condition that <mml:math display="inline">
+    <mml:mi>n</mml:mi><mml:mo>/</mml:mo><mml:mn>2</mml:mn></mml:math>
+    is odd.  So the order always is 2, 6, 10, 14, 18, ...</p>
+
+    <note style="important">
+      <p>The formula for T(z) shown above holds only under the
+      specified conditions regarding the order <em>n</em>.</p>
+    </note>
+
+  </section>
+
+
+  <section id="perfect-integr">
+    <title>Perfect Integrator</title>
+
+    <p>A perfect (analog) integrator has the <em>Heaviside</em> unit step
+    function as it's impulse response.  The frequency domain representation
+    of this system is:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo>H</mo><mo stretchy="false">(</mo>
+      <mi>f</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mfrac>
+        <mrow>
+          <mo>&#x03B4;</mo><mo stretchy="false">(</mo>
+          <mi>f</mi><mo stretchy="false">)</mo>
+        </mrow>
+        <mn>2</mn>
+      </mfrac>
+      <mo>-</mo>
+      <mfrac>
+        <mo>&#x2148;</mo>
+        <mrow>
+          <mn>2</mn><mi>&#x03C0;</mi><mi>f</mi>
+        </mrow>
+      </mfrac>
+      <mspace width="0.5em"/><mtext>.</mtext>
+    </mml:math>
+
+    <p>The discret-time <link xref="knowhow-response#transfer">transfer
+    function T(z)</link> of such a system can be obtained by
+    <em>Fourier</em> series expansion of the periodically continued analog
+    transfer function H(f).</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+
+      <mo>T</mo><mo stretchy="false">(</mo>
+      <mi>z</mi><mo stretchy="false">)</mo>
+      <mo>=</mo><mi>A</mi>
+      <munderover displaystyle="true">
+        <mo>&#x2211;</mo>
+        <mrow>
+          <mi>k</mi><mo>=</mo><mn>0</mn><mo>,</mo>
+          <mn>2</mn><mo>,</mo><mn>4</mn>,<mo>&#x2026;</mo>
+        </mrow>
+        <mi>n</mi>
+      </munderover>
+      <mfenced open="[" close="]">
+        <mrow>
+          <mfrac>
+            <mn>1</mn>
+            <mn>2</mn>
+          </mfrac>
+          <mo>-</mo>
+          <mfrac>
+            <mn>1</mn>
+            <mi>&#x03C0;</mi>
+          </mfrac>
+          <mo>Si</mo>
+          <mo stretchy="false">(</mo>
+          <mi>n</mi><mo>/</mo><mn>2</mn><mo>-</mo><mi>k</mi>
+          <mo stretchy="false">)</mo><mi>&#x03C0;</mi>
+        </mrow>
+      </mfenced>
+      <mspace width="0.5em"/>
+      <msup>
+        <mi>z</mi>
+        <mrow>
+          <mo>-</mo><mi>k</mi>
+        </mrow>
+      </msup>
+    </mml:math>
+
+    <p>The order <em>n</em> of this system must be even.</p>
+
+    <note style="tip">
+      <p>Si(x) is the sine integral function.</p>
+
+      <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+                its:translate="no" display="block">
+
+        <mo>Si</mo><mo stretchy="false">(</mo>
+        <mi>x</mi><mo stretchy="false">)</mo>
+        <mo>=</mo>
+        <munderover>
+          <mo>&#x222B;</mo>
+          <mn>0</mn>
+          <mi>x</mi>
+        </munderover>
+        <mfrac>
+          <mrow><mo>sin</mo><mi>t</mi></mrow>
+          <mi>t</mi>
+        </mfrac>
+        <mo>&#x2146;</mo><mi>t</mi>
+      </mml:math>
+    </note>
+
+  </section>
+
+
+  <section id="perfect-diffr">
+    <title>Perfect Differentiator</title>
+
+    <p>A perfect (analog) differentiator has the <em>Dirac</em> impulse as
+    it's impulse response.  The frequency domain representation of this
+    system is:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo>H</mo><mo stretchy="false">(</mo>
+      <mi>f</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mo>&#x2148;</mo><mspace width="0.25em"/>
+      <mn>2</mn><mi>&#x03C0;</mi><mi>f</mi>
+      <mspace width="0.5em"/><mtext>.</mtext>
+    </mml:math>
+
+    <p>The discret-time <link xref="knowhow-response#transfer">transfer
+    function T(z)</link> of such a system can be obtained by
+    <em>Fourier</em> series expansion of the periodically continued analog
+    transfer function H(f).</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+
+      <mo>T</mo><mo stretchy="false">(</mo>
+      <mi>z</mi><mo stretchy="false">)</mo>
+      <mo>=</mo><mo>-</mo>
+      <munderover displaystyle="true">
+        <mo>&#x2211;</mo>
+        <mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow>
+        <mi>n</mi>
+      </munderover>
+      <mfrac>
+        <mrow>
+          <msup>
+            <mrow>
+              <mo stretchy="false">(</mo>
+              <mo>-</mo><mn>1</mn><mo stretchy="false">)</mo>
+            </mrow>
+            <mrow>
+              <mi>n</mi><mo>/</mo><mn>2</mn><mo>-</mo><mi>k</mi>
+            </mrow>
+          </msup>
+        </mrow>
+        <mrow>
+          <mi>n</mi><mo>/</mo><mn>2</mn><mo>-</mo><mi>k</mi>
+        </mrow>
+      </mfrac>
+      <mspace width="0.5em"/>
+      <msup>
+        <mi>z</mi>
+        <mrow>
+          <mo>-</mo><mi>k</mi>
+        </mrow>
+      </msup>
+    </mml:math>
+
+    <p>The order <em>n</em> of this system must be even.</p>
+  </section>
+
+
+  <section id="comb-filter">
+    <title>Comb Filter</title>
+
+    <p>A comb filter has the following <link
+    xref="knowhow-response#transfer">transfer function</link> in
+    <em>z</em>-domain:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+
+      <mo>T</mo><mo stretchy="false">(</mo>
+      <mi>z</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mfrac>
+        <mn>1</mn>
+        <mn>2</mn>
+      </mfrac>
+      <mspace width="0.25em"/>
+      <mo stretchy="false">(</mo>
+      <mn>1</mn><mo>-</mo>
+      <msup>
+        <mi>z</mi>
+        <mrow><mo>-</mo><mi>n</mi></mrow>
+      </msup>
+      <mo stretchy="false">)</mo>
+      <mspace width="0.5em"/><mtext>.</mtext>
+    </mml:math>
+
+    <p>In time domain this difference equation is equivalent:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+
+      <mo>y</mo><mo stretchy="false">(</mo>
+      <mi>k</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mo>x</mo><mo stretchy="false">(</mo>
+      <mi>k</mi>
+      <mo stretchy="false">)</mo>
+      <mo>-</mo>
+      <mo>x</mo><mo stretchy="false">(</mo>
+      <mi>k</mi><mo>-</mo><mi>n</mi>
+      <mo stretchy="false">)</mo>
+      <mspace width="0.5em"/><mtext>.</mtext>
+    </mml:math>
+
+    <p>It is a computational physical model of a single discrete echo.</p>
+
+  </section>
+
+
+  <section id="avg-fir">
+    <title>Moving Average FIR Filter</title>
+
+    <p>A moving average filter (also called window integrator or
+    <em>sinc</em> filter) as an FIR implementation has the following
+    <link xref="knowhow-response#transfer">transfer function</link>:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+
+      <mo>T</mo><mo stretchy="false">(</mo>
+      <mi>z</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mfrac>
+        <mn>1</mn>
+        <mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow>
+      </mfrac>
+      <mspace width="0.25em"/>
+      <munderover displaystyle="true">
+        <mo>&#x2211;</mo>
+        <mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow>
+        <mi>n</mi>
+      </munderover>
+      <msup>
+        <mi>z</mi>
+        <mrow><mo>-</mo><mi>k</mi></mrow>
+      </msup>
+      <mspace width="0.5em"/><mtext>.</mtext>
+    </mml:math>
+
+    <p>The moving average filter is an approximation of the impulse response
+    of the perfect low-pass.</p>
+
+  </section>
+
+
+  <section id="avg-iir">
+    <title>Moving Average IIR Filter</title>
+
+    <p>The IIR implementation of a moving average filter has the following
+    <link xref="knowhow-response#transfer">transfer function</link>:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+
+      <mo>T</mo><mo stretchy="false">(</mo>
+      <mi>z</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mfrac>
+        <mn>1</mn>
+        <mi>n</mi>
+      </mfrac>
+      <mo>&#x22C5;</mo>
+      <mfrac>
+        <mrow>
+          <mn>1</mn><mo>-</mo>
+          <msup>
+            <mi>z</mi><mrow><mo>-</mo><mi>n</mi></mrow>
+          </msup>
+        </mrow>
+        <mrow>
+          <mn>1</mn><mo>-</mo>
+          <msup>
+            <mi>z</mi><mrow><mo>-</mo><mn>1</mn></mrow>
+          </msup>
+        </mrow>
+      </mfrac>
+      <mspace width="0.5em"/><mtext>.</mtext>
+    </mml:math>
+
+    <p>Using polynomial division, this formula can be simplified as
+    follows:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+
+      <mo>T</mo><mo stretchy="false">(</mo>
+      <mi>z</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mfrac>
+        <mn>1</mn>
+        <mi>n</mi>
+      </mfrac>
+      <mspace width="0.25em"/>
+      <munderover displaystyle="true">
+        <mo>&#x2211;</mo>
+        <mrow><mi>k</mi><mo>=</mo><mn>0</mn></mrow>
+        <mrow><mi>n</mi><mo>-</mo><mn>1</mn></mrow>
+      </munderover>
+      <msup>
+        <mi>z</mi>
+        <mrow><mo>-</mo><mi>k</mi></mrow>
+      </msup>
+      <mspace width="0.5em"/><mtext>,</mtext>
+    </mml:math>
+
+    <p>which is again the FIR implementation (see there) of a moving average
+    filter for
+    <mml:math display="inline">
+      <mml:mi>n</mml:mi><mml:mo>≥</mml:mo><mml:mn>1</mml:mn>
+    </mml:math>.</p>
+
+  </section>
+
+
+  <section id="avg-exp">
+    <title>Exponential Moving Average Filter</title>
+
+    <p>The exponential (weighted) moving average filter has the following
+    <link xref="knowhow-response#transfer">transfer function</link>:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+
+      <mo>T</mo><mo stretchy="false">(</mo>
+      <mi>z</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mfrac>
+        <mn>1</mn>
+        <mrow>
+          <mi>n</mi><mo>-</mo>
+          <mo stretchy="false">(</mo>
+          <mi>n</mi><mo>-</mo><mn>1</mn>
+          <mo stretchy="false">)</mo>
+          <msup>
+            <mi>z</mi><mrow><mo>-</mo><mn>1</mn></mrow>
+          </msup>
+        </mrow>
+      </mfrac>
+      <mo>=</mo>
+      <mfrac>
+        <msup><mi>n</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup>
+        <mrow>
+          <mn>1</mn><mo>-</mo>
+          <mo stretchy="false">(</mo>
+          <mn>1</mn><mo>-</mo>
+          <msup><mi>n</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup>
+          <mo stretchy="false">)</mo>
+          <mspace width="0.25em"/>
+          <msup>
+            <mi>z</mi><mrow><mo>-</mo><mn>1</mn></mrow>
+          </msup>
+        </mrow>
+      </mfrac>
+      <mspace width="0.5em"/><mtext>.</mtext>
+    </mml:math>
+
+    <note>
+      <p>Notice that <em>n</em> in this particular case does <em
+      style="strong">not</em> indicate the degree of any polynomial.</p>
+    </note>
+
+    <p>In time domain the following difference equation is equivalent:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+
+      <mo>y</mo><mo stretchy="false">(</mo>
+      <mi>k</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mo>y</mo><mo stretchy="false">(</mo>
+      <mi>k</mi><mo>-</mo><mn>1</mn>
+      <mo stretchy="false">)</mo>
+      <mo>+</mo>
+      <mfrac>
+        <mrow>
+          <mi>x</mi><mo stretchy="false">(</mo>
+          <mi>k</mi><mo stretchy="false">)</mo>
+          <mo>-</mo>
+          <mi>y</mi><mo stretchy="false">(</mo>
+          <mi>k</mi><mo>-</mo><mn>1</mn><mo stretchy="false">)</mo>
+        </mrow>
+        <mn>n</mn>
+      </mfrac>
+      <mspace width="0.5em"/><mtext>.</mtext>
+    </mml:math>
+
+    <note style="tip">
+      <p>It can be obtained by discretizing the differential equation
+      associated with an analog low-pass filter of first order.</p>
+    </note>
+
+    <p>With the common substitution 
+    <mml:math display="inline">
+      <mml:mi>n</mml:mi><mml:mo>=</mml:mo>
+      <mml:msup>
+        <mml:mrow>
+          <mml:mo stretchy="false">(</mml:mo>
+          <mml:mn>1</mml:mn><mml:mo>-</mml:mo><mml:mi>&#x03B1;</mml:mi>
+          <mml:mo stretchy="false">)</mml:mo>
+        </mml:mrow>
+        <mml:mrow>
+          <mml:mo>-</mml:mo>
+          <mml:mn>1</mml:mn>
+        </mml:mrow>
+      </mml:msup>
+    </mml:math>, which is equivalent to
+    <mml:math display="inline">
+      <mml:mi><mml:mi>&#x03B1;</mml:mi></mml:mi><mml:mo>=</mml:mo>
+      <mml:mn>1</mml:mn><mml:mo>-</mml:mo>
+      <mml:msup>
+        <mml:mi>n</mml:mi>
+        <mml:mrow><mml:mo>-</mml:mo><mml:mn>1</mml:mn></mml:mrow>
+      </mml:msup>
+    </mml:math>, it can be written as:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+
+      <mo>y</mo><mo stretchy="false">(</mo>
+      <mi>k</mi><mo stretchy="false">)</mo>
+      <mo>=</mo><mi>&#x03B1;</mi>
+      <mo>y</mo><mo stretchy="false">(</mo>
+      <mi>k</mi><mo>-</mo><mn>1</mn>
+      <mo stretchy="false">)</mo>
+      <mo>+</mo>
+      <mo stretchy="false">(</mo>
+      <mn>1</mn><mo>-</mo><mi>&#x03B1;</mi>
+      <mo stretchy="false">)</mo>
+      <mspace width="0.25em"/>
+      <mi>x</mi><mo stretchy="false">(</mo>
+      <mi>k</mi><mo stretchy="false">)</mo>
+      <mspace width="0.5em"/><mtext>.</mtext>
+    </mml:math>
+
+    <p>The <link xref="knowhow-response#transfer">transfer function
+    T(z)</link> changes accordingly:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+
+      <mo>T</mo><mo stretchy="false">(</mo>
+      <mi>z</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mfrac>
+        <mrow>
+          <mn>1</mn><mo>-</mo><mi>&#x03B1;</mi>
+        </mrow>
+        <mrow>
+          <mn>1</mn><mo>-</mo><mi>&#x03B1;</mi>
+          <msup>
+            <mi>z</mi><mrow><mo>-</mo><mn>1</mn></mrow>
+          </msup>
+        </mrow>
+      </mfrac>
+      <mspace width="0.5em"/><mtext>.</mtext>
+    </mml:math>
+
+  </section>
+
+
+
+</page>

@@ -16,6 +16,10 @@ po/*.sed
 po/*.sin
 po/*.in
 po/*.header
+help/*.pot
+help/de/*.mo
+help/de/*.stamp
+help/de/*.page
 m4/
 build/
 doc/html/

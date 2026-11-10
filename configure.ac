@@ -1,6 +1,6 @@
 dnl -*- mode: autoconf; coding: utf-8 -*-
 dnl
-dnl Copyright (C) 2006-2026 Ralf Hoppe <dfcgen@rho62.de>
+dnl Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
 dnl
 dnl Process this file with autoconf to produce a configure script.
 dnl
@@ -27,6 +27,7 @@ AC_CONFIG_FILES([Makefile
                  data/filters/Makefile
                  data/templates/Makefile
                  doc/Makefile
+                 help/Makefile
                  dist/Makefile
                  dist/debian/Makefile
                  dist/debian/source/Makefile
@@ -121,9 +122,8 @@ dnl Autoconf 2.61)
 AC_USE_SYSTEM_EXTENSIONS
 
 
-dnl TODO: Help (see https://wiki.gnome.org/Apps/Yelp/Tools/yelp.m4)
-dnl AX_REQUIRE_DEFINED([YELP_HELP_INIT])
-dnl YELP_HELP_INIT
+dnl Help (see https://wiki.gnome.org/Apps/Yelp/Tools/yelp.m4)
+YELP_HELP_INIT([no-lc-media-links])
 
 
 dnl GNU gettext

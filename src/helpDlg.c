@@ -1,7 +1,7 @@
 /**
  * \file        helpDlg.c
- * \brief       Dialogs from the \e Help menu.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \brief       Dialog functions associated with the \e Help menu.
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 
@@ -11,48 +11,21 @@
 #include "helpDlg.h"
 
 
-/* GLOBAL CONSTANT DEFINITIONS ************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
-
-
-/* LOCAL TYPE DECLARATIONS ****************************************************/
-
-
-/* LOCAL CONSTANT DEFINITIONS *************************************************/
-
-
-/* LOCAL VARIABLE DEFINITIONS *************************************************/
-
-
-/* LOCAL MACRO DEFINITIONS ****************************************************/
-
-
-/* LOCAL FUNCTION DECLARATIONS ************************************************/
-
-
-/* LOCAL FUNCTION DEFINITIONS *************************************************/
-
-
 /* EXPORTED FUNCTION DEFINITIONS **********************************************/
 
 
 /* FUNCTION *******************************************************************/
-/** About dialog creation callback from menu.
+/** \e About dialog (activated from menu item \e Help \e About).
  *
  *  \param menuitem     \e Help \e About menu item.
  *  \param user_data    User data as passed to function g_signal_connect (unused).
  *
  *  \return     Widget pointer.
  ******************************************************************************/
-void helpDlgMenuActivate (GtkMenuItem* menuitem, gpointer user_data)
+void helpDlgMenuAboutActivate (GtkMenuItem* menuitem, gpointer user_data)
 {
     static const gchar *authors[] = {PACKAGE_AUTHOR, NULL};
-
-#ifdef TODO
     static const gchar *documenters[] = {PACKAGE_AUTHOR, NULL};
-#endif
 
     GdkPixbuf* pixbuf = createPixbufFromFile (PACKAGE_ICON);
     gchar* version = g_strdup_printf (_("Version %s"), VERSION);
@@ -70,9 +43,7 @@ void helpDlgMenuActivate (GtkMenuItem* menuitem, gpointer user_data)
     gtk_about_dialog_set_website (GTK_ABOUT_DIALOG (dialog), PACKAGE_URL);
     gtk_about_dialog_set_website_label (GTK_ABOUT_DIALOG (dialog), PACKAGE_URL);
     gtk_about_dialog_set_authors (GTK_ABOUT_DIALOG (dialog), authors);
-#ifdef TODO
     gtk_about_dialog_set_documenters (GTK_ABOUT_DIALOG (dialog), documenters);
-#endif
     gtk_about_dialog_set_translator_credits (GTK_ABOUT_DIALOG (dialog),
                                              _("translator-credits"));
 
@@ -85,9 +56,20 @@ void helpDlgMenuActivate (GtkMenuItem* menuitem, gpointer user_data)
     (void) gtk_dialog_run (GTK_DIALOG (dialog));
     gtk_widget_destroy (dialog);
 
-} /* helpDlgMenuActivate() */
+} /* helpDlgMenuAboutActivate() */
 
 
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/
+/* FUNCTION *******************************************************************/
+/** \e Manual request (activated from menu item \e Help \e Manual).
+ *
+ *  \param menuitem     \e Help \e Manual menu item.
+ *  \param user_data    User data as passed to function g_signal_connect (unused).
+ *
+ *  \return     Widget pointer.
+ ******************************************************************************/
+void helpDlgMenuManualActivate (GtkMenuItem* menuitem, gpointer user_data)
+{
+    gtk_show_uri_on_window (
+        GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (menuitem))),
+        GUI_HELP_URI_MANUAL, GDK_CURRENT_TIME, NULL);
+} /* helpDlgMenuManualActivate() */

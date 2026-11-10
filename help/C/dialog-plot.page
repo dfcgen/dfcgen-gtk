@@ -1,0 +1,94 @@
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic"
+      id="dialog-plot">
+  <info>
+    <link type="guide" xref="index#dialogs"/>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  </info>
+
+  <title><gui>Response Settings</gui> Dialog</title>
+
+  <p>The <gui>Response Settings</gui> dialog allows to adjust the current
+  response plot.</p>
+
+  <p>The dialog container <gui>Style</gui> (at the bottom of dialog), which is
+  initially collapsed, provides some cosmetic settings, regarding curve style
+  and colors.</p>
+
+  <p>Other dialog buttons and edit fields exist for both axes, but will be
+  explained only once here:</p>
+
+  <terms>
+    <item>
+      <title><gui>Start</gui></title>
+      <p>Defines the physical start value of the axis.</p>
+
+      <note style="important">
+        <p>A start value or end value equal to or less than zero is not accepted
+        when using logarithmic axis scaling (see below).</p>
+      </note>
+
+    </item>
+    <item>
+      <title><gui>Stop</gui></title>
+      <p>Defines the physical stop value of the axis.</p>
+
+      <note style="tip">
+        <p>For zooming in you can also adjust the start and end values for the
+        axis directly in the plot window.  To do this, simply left-click in the
+        response plot and drag until the area you want to enlarge is framed,
+        then release the mouse button.</p>
+      </note>
+    </item>
+    <item>
+      <title><gui>Logarithmic</gui></title>
+      <p>Do logarithmic axis scaling.</p>
+
+      <note style="important">
+        <p>A logarithmic axis scaling might be impossible in case
+        <gui>Autoscaling</gui> is enabled <em>AND</em> any Y-value of the
+        response curve is zero or negative.  In that case the plot simply uses linear
+        Y-axis scaling without further notice.</p>
+      </note>
+    </item>
+    <item>
+      <title><gui>Grid Lines</gui></title>
+      <p>Turns the display of grid lines on.</p>
+    </item>
+    <item>
+      <title><gui>Autoscaling</gui></title>
+
+      <note style="sidebar">
+        <p>(Y-axis only)</p>
+      </note>
+
+      <p>Automatic scaling of y-axis (with respect to <gui>Start</gui> and
+      <gui>Stop</gui> values).</p>
+    </item>
+    <item>
+      <title><gui>Samples</gui></title>
+
+      <note style="sidebar">
+        <p>(X-axis only)</p>
+      </note>
+
+      <p>Number of samples to be calculated for plotting the curve (zero means
+      <em>automatic</em>).</p>
+
+      <p>Normally, the number of curve points calculated depends on the size of
+      the plot window in X-direction (<gui>Samples</gui> is zero in this case).
+      But if the number in <gui>Samples</gui> is greater than zero then the
+      curve will be drawn using exactly this number of sample points.</p>
+
+      <note style="tip">
+        <p>Using a value unequal to zero in <gui>Samples</gui> reduces
+        <em>OR</em> increases the calculation effort, depending on it's value
+        <em>AND</em> the size of the response plot window.</p>
+      </note>
+    </item>
+
+  </terms>
+
+
+</page>

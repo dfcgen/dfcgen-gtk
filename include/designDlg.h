@@ -1,7 +1,7 @@
 /**
  * \file        designDlg.h
- * \brief       Design dialogs handler.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \brief       Design (synthesis) dialog handler.
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 #ifndef DESIGNDLG_H
@@ -50,12 +50,6 @@ typedef union dlg
 /* GLOBAL CONSTANT DECLARATIONS ***********************************************/
 
 #define DESIGNDLG_COMBO_CLASS   "comboFilterClass" /**< Filter class combobox widget name */
-
-
-/* GLOBAL VARIABLE DECLARATIONS ***********************************************/
-
-
-/* GLOBAL MACRO DEFINITIONS ***************************************************/
 
 
 /* EXPORTED FUNCTIONS *********************************************************/
@@ -107,14 +101,22 @@ typedef union dlg
 void designDlgApply (GtkButton *button, gpointer data);
 
 
+/* FUNCTION *******************************************************************/
+/** This function should be called if the \e Help button emits the \e clicked
+ *  signal.
+ *
+ *  \param button       \e Help button widget handle.
+ *  \param data         User data as passed to function g_signal_connect. In
+ *                      that case (here) it is the filter class combobox widget
+ *                      handle.
+ *
+ ******************************************************************************/
+void designDlgHelp (GtkButton *button, gpointer data);
+
+
 #ifdef  __cplusplus
 }
 #endif
 
 
 #endif /* DESIGNDLG_H */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/

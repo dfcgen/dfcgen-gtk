@@ -1,0 +1,35 @@
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic"
+      id="menu-help">
+  <info>
+    <title type="sort">4</title>
+    <link type="guide" xref="index#menus"/>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  </info>
+
+  <title><gui>Help</gui> Menu</title>
+
+  <p>The <gui>Help</gui> menu contains menu items for opening the
+  <app>DFCGen</app> manual and for getting <app>DFCGen</app> software
+  information.</p>
+
+  <section id="help-manual">
+    <title><guiseq><gui>Help</gui> <gui>Manual</gui></guiseq></title>
+
+    <p>You can access and read the <app>DFCGen</app> manual by selecting the
+    <gui>Manual</gui> menu item.</p>
+
+  </section>
+
+
+  <section id="help-about">
+    <title><guiseq><gui>Help</gui> <gui>About</gui></guiseq></title>
+
+    <p>The menu item <gui>About</gui> provides information about the
+    <app>DFCGen</app> application, like version, copyright, author(s) etc.</p>
+
+  </section>
+
+
+</page>

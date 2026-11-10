@@ -1,11 +1,11 @@
 ## -*- mode: makefile-automake -*-
 ##
-## Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+## Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
 ##
 
 ACLOCAL_AMFLAGS = -I m4
 
-SUBDIRS = po include src data doc dist
+SUBDIRS = po include src data doc help dist
 
 doc_DATA = \
 	README\

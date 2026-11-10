@@ -1,0 +1,303 @@
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      xmlns:mml="http://www.w3.org/1998/Math/MathML"
+      type="topic"
+      id="knowhow-linfir">
+  <info>
+    <link type="guide" xref="index#knowhow"/>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  </info>
+
+
+  <title>Linear FIR Filter</title>
+
+  <p>In <app>DFCGen</app> linear FIR filters are synthesized using the
+  window function method (sampling the <link
+  xref="knowhow-response#impulse">impulse response</link> of an ideal analog
+  reference low-pass). As the name implies, such filters have a linear
+  frequency response, which is impossible to achieve with conventional
+  analog standard filters.</p>
+
+  <note>
+    <p>In the following sections this notation is used:</p>
+    <terms>
+      <item>
+        <title><em>f</em></title>
+        <p>frequency (continuous)</p>
+      </item>
+      <item>
+        <title>
+          <mml:math display="inline">
+            <mml:msub><mml:mi>f</mml:mi><mml:mo>c</mml:mo></mml:msub>
+          </mml:math>
+        </title>
+        <p>3dB cutoff frequency</p>
+      </item>
+    </terms>
+  </note>
+
+
+  <section id="rectangle">
+    <title>Perfect (<em>Küpfmüller</em>) Low-pass</title>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo stretchy="false">|</mo><mo>H</mo>
+      <mo stretchy="false">(</mo><mi>f</mi>
+      <mo stretchy="false">)</mo>
+      <mo stretchy="false">|</mo>
+      <mo>=</mo>
+      <mfenced open="{" close="">
+        <mrow>
+          <mtable columnalign="left right" rowspacing="0.5em">
+            <mtr>
+              <mtd>
+                <mn>1</mn><mspace width="0.25em"/><mo>,</mo>
+              </mtd>
+              <mtd>
+                <mo stretchy="false">|</mo><mi>f</mi>
+                <mo stretchy="false">|</mo><mo>≤</mo>
+                <msub><mi>f</mi><mo>c</mo></msub>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mn>0</mn><mspace width="0.25em"/><mo>,</mo>
+              </mtd>
+              <mtd>
+              <mo stretchy="false">|</mo><mi>f</mi>
+              <mo stretchy="false">|</mo><mo>&gt;</mo>
+              <msub><mi>f</mi><mo>c</mo></msub></mtd>
+            </mtr>
+          </mtable>
+        </mrow>
+      </mfenced>
+    </mml:math>
+
+  </section>
+
+
+  <section id="cosine">
+    <title>Cosine Low-pass</title>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo stretchy="false">|</mo><mo>H</mo>
+      <mo stretchy="false">(</mo><mi>f</mi>
+      <mo stretchy="false">)</mo>
+      <mo stretchy="false">|</mo>
+      <mo>=</mo>
+      <mfenced open="{" close="">
+        <mrow>
+          <mtable columnalign="left right" rowspacing="0.5em">
+            <mtr>
+              <mtd>
+                <mo>cos</mo>
+                <mfenced>
+                  <mrow>
+                    <mi>&#x03B3;</mi><mspace width="0.25em"/>
+                    <mfrac>
+                      <mi>f</mi><msub><mi>f</mi><mo>c</mo></msub>
+                    </mfrac>
+                  </mrow>
+                </mfenced>
+                <mo>,</mo>
+              </mtd>
+              <mtd>
+                <mo stretchy="false">|</mo><mi>f</mi>
+                <mo stretchy="false">|</mo><mo>≤</mo>
+                <mn>2</mn><msub><mi>f</mi><mo>c</mo></msub>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mn>0</mn><mspace width="0.25em"/><mo>,</mo>
+              </mtd>
+              <mtd>
+                <mo stretchy="false">|</mo><mi>f</mi>
+                <mo stretchy="false">|</mo><mo>&gt;</mo>
+                <mn>2</mn><msub><mi>f</mi><mo>c</mo></msub>
+              </mtd>
+            </mtr>
+          </mtable>
+        </mrow>
+      </mfenced>
+    </mml:math>
+
+    <p>with:
+    <mml:math display="inline">
+      <mml:mi>&#x03B3;</mml:mi><mml:mo>=</mml:mo>
+      <mml:mfrac><mml:mo>&#x03C0;</mml:mo><mml:mn>4</mml:mn></mml:mfrac>
+    </mml:math>.</p>
+
+  </section>
+
+
+  <section id="cosine2">
+    <title>Squared Cosine Low-pass</title>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo stretchy="false">|</mo><mo>H</mo>
+      <mo stretchy="false">(</mo><mi>f</mi>
+      <mo stretchy="false">)</mo>
+      <mo stretchy="false">|</mo>
+      <mo>=</mo>
+      <mfenced open="{" close="">
+        <mrow>
+          <mtable columnalign="left right" rowspacing="0.5em">
+            <mtr>
+              <mtd>
+                <msup><mo>cos</mo><mn>2</mn></msup>
+                <mfenced>
+                  <mrow>
+                    <mi>&#x03B3;</mi><mspace width="0.25em"/>
+                    <mfrac>
+                      <mi>f</mi><msub><mi>f</mi><mo>c</mo></msub>
+                    </mfrac>
+                  </mrow>
+                </mfenced>
+                <mo>,</mo>
+              </mtd>
+              <mtd>
+                <mo stretchy="false">|</mo><mi>f</mi>
+                <mo stretchy="false">|</mo><mo>≤</mo>
+                <mfrac>
+                  <mi>&#x03C0;</mi>
+                  <mrow><mn>2</mn><mi>&#x03B3;</mi></mrow>
+                </mfrac>
+                <mspace width="0.25em"/>
+                <msub><mi>f</mi><mo>c</mo></msub>
+                <mo>&#x2248;</mo><mn>2.75</mn>
+                <msub><mi>f</mi><mo>c</mo></msub>
+              </mtd>
+            </mtr>
+            <mtr>
+              <mtd>
+                <mn>0</mn><mspace width="0.25em"/><mo>,</mo>
+              </mtd>
+              <mtd>
+                <mo stretchy="false">|</mo><mi>f</mi>
+                <mo stretchy="false">|</mo><mo>&gt;</mo>
+                <mfrac>
+                  <mi>&#x03C0;</mi>
+                  <mrow><mn>2</mn><mi>&#x03B3;</mi></mrow>
+                </mfrac>
+                <mspace width="0.25em"/>
+                <msub><mi>f</mi><mo>c</mo></msub>
+                <mo>&#x2248;</mo><mn>2.75</mn>
+                <msub><mi>f</mi><mo>c</mo></msub>
+              </mtd>
+            </mtr>
+          </mtable>
+        </mrow>
+      </mfenced>
+    </mml:math>
+
+    <p>with:
+    <mml:math display="inline">
+      <mml:mi>&#x03B3;</mml:mi><mml:mo>=</mml:mo>
+      <mml:mo>arccos</mml:mo>
+      <mml:mroot>
+        <mml:mrow>
+          <mml:mn>1</mml:mn><mml:mo>/</mml:mo><mml:mn>2</mml:mn>
+        </mml:mrow>
+        <mml:mn>4</mml:mn>
+      </mml:mroot>
+      <mml:mspace width="0.5em"/>
+    </mml:math>.</p>
+
+  </section>
+
+
+  <section id="gauss">
+    <title><em>Gaussian</em> Low-pass</title>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo stretchy="false">|</mo><mo>H</mo>
+      <mo stretchy="false">(</mo><mi>f</mi>
+      <mo stretchy="false">)</mo>
+      <mo stretchy="false">|</mo>
+      <mo>=</mo>
+      <msup>
+        <mo>e</mo>
+        <mrow>
+          <mo>-</mo>
+          <mi>&#x03B3;</mi><mspace width="0.25em"/>
+          <msup>
+            <mfenced>
+              <mfrac>
+                <mi>f</mi><msub><mi>f</mi><mo>c</mo></msub>
+              </mfrac>
+            </mfenced>
+            <mn>2</mn>
+          </msup>
+        </mrow>
+      </msup>
+    </mml:math>
+
+    <p>with:
+    <mml:math display="inline">
+      <mml:mi>&#x03B3;</mml:mi><mml:mo>=</mml:mo>
+      <mml:mfrac>
+        <mml:mrow><mml:mo>ln</mml:mo><mml:mn>2</mml:mn></mml:mrow>
+        <mml:mn>2</mml:mn>
+      </mml:mfrac>
+    </mml:math>.</p>
+
+    <note style="important">
+      <p>In addition to the truncation error (because of finite number of
+      samples resp. finite order of the discrete-time system), this system
+      is also subject to aliasing error due to the infinitely wide frequency
+      spectrum.</p>
+    </note>
+
+  </section>
+
+
+  <section id="sqr1order">
+    <title>Squared First Order Low-pass</title>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo stretchy="false">|</mo><mo>H</mo>
+      <mo stretchy="false">(</mo><mi>f</mi>
+      <mo stretchy="false">)</mo>
+      <mo stretchy="false">|</mo>
+      <mo>=</mo>
+      <mfrac>
+        <mn>1</mn>
+        <mrow>
+          <mn>1</mn><mo>+</mo>
+          <mi>&#x03B3;</mi><mspace width="0.25em"/>
+          <msup>
+            <mfenced>
+              <mfrac>
+                <mi>f</mi><msub><mi>f</mi><mo>c</mo></msub>
+              </mfrac>
+            </mfenced>
+            <mn>2</mn>
+          </msup>
+        </mrow>
+      </mfrac>
+    </mml:math>
+
+    <p>with:
+    <mml:math display="inline">
+      <mml:mi>&#x03B3;</mml:mi><mml:mo>=</mml:mo>
+      <mml:msqrt><mml:mn>2</mml:mn></mml:msqrt>
+      <mml:mo>-</mml:mo><mml:mn>1</mml:mn>
+    </mml:math>.</p>
+
+    <note style="important">
+      <p>In addition to the truncation error (because of finite number of
+      samples resp. finite order of the discrete-time system), this system
+      is also subject to aliasing error due to the infinitely wide frequency
+      spectrum.</p>
+    </note>
+
+  </section>
+
+
+</page>

@@ -1,0 +1,49 @@
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic"
+      id="dialog-coeffs">
+  <info>
+    <link type="guide" xref="index#dialogs"/>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  </info>
+
+  <title>Coefficients Dialogs</title>
+
+  <p>There are three dialogs associated with two coefficients lists in synthesis
+  view.  The dialogs provide the ability to change single/all coefficients
+  currently selected.  After making such changes, all windows are updated to
+  reflect the modified discrete-time system.</p>
+
+  <section id="coeff-edit">
+    <title><gui>Edit coefficient</gui> Dialog Box</title>
+
+    <p>This dialog allows you to edit the selected coefficient.</p>
+
+    <note style="tip">
+      <p>You can also select coefficients directly for editing by
+      double-clicking them (with the left mouse button) in the respective
+      coefficients list.</p>
+    </note>
+
+  </section>
+
+
+  <section id="coeff-scale">
+    <title><gui>Multiply coefficients</gui> Dialog Box</title>
+
+    <p>This dialog allows you to multiply <em>all</em> coefficients (in the
+    selected coefficients list) with a factor.</p>
+
+  </section>
+
+
+  <section id="coeff-round">
+    <title><gui>Round coefficients</gui> Dialog Box</title>
+
+    <p>This dialog allows you to round <em>all</em> coefficients (in the
+    selected) coefficients list to integer numbers.</p>
+
+  </section>
+
+
+</page>

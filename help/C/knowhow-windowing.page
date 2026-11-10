@@ -1,0 +1,181 @@
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      xmlns:mml="http://www.w3.org/1998/Math/MathML"
+      type="topic"
+      id="knowhow-windowing">
+  <info>
+    <link type="guide" xref="index#knowhow"/>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  </info>
+
+
+  <title>Windowing Functions</title>
+
+  <note>
+    <p>In the following sections this notation is used:</p>
+    <terms>
+      <item>
+        <title>
+          <mml:math display="inline">
+            <mml:msub><mml:mi>f</mml:mi><mml:mo>s</mml:mo></mml:msub>
+          </mml:math>
+        </title>
+        <p>sampling frequency</p>
+      </item>
+      <item>
+        <title><em>t</em></title>
+        <p>time (at discrete points 
+        <mml:math display="inline">
+            <mml:mi>k</mml:mi><mml:mo>/</mml:mo>
+            <mml:msub><mml:mi>f</mml:mi><mml:mo>s</mml:mo></mml:msub>
+        </mml:math>, with:
+        <mml:math display="inline">
+          <mml:mn>0</mml:mn><mml:mo>≤</mml:mo><mml:mi>k</mml:mi>
+          <mml:mo>≤</mml:mo><mml:mi>n</mml:mi>
+        </mml:math>)</p>
+      </item>
+      <item>
+        <title><em>n</em></title>
+        <p>number of samples - 1</p>
+      </item>
+    </terms>
+  </note>
+
+
+  <section id="hamming">
+    <title><em>Hamming</em> Window</title>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo>w</mo><mo stretchy="false">(</mo>
+      <mi>t</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mn>0.54</mn><mo>-</mo><mn>0.46</mn><mo>cos</mo>
+      <mfenced><mrow>
+        <mfrac>
+          <mrow><mn>2</mn><mi>&#x03C0;</mi></mrow>
+          <mi>n</mi>
+        </mfrac>
+        <msub><mi>f</mi><mo>s</mo></msub><mi>t</mi>
+      </mrow></mfenced>
+    </mml:math>
+
+  </section>
+
+
+  <section id="hann">
+    <title><em>Van Hann</em> Window</title>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo>w</mo><mo stretchy="false">(</mo>
+      <mi>t</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mn>0.5</mn><mo>-</mo><mn>0.5</mn><mo>cos</mo>
+      <mfenced><mrow>
+        <mfrac>
+          <mrow><mn>2</mn><mi>&#x03C0;</mi></mrow>
+          <mi>n</mi>
+        </mfrac>
+        <msub><mi>f</mi><mo>s</mo></msub><mi>t</mi>
+      </mrow></mfenced>
+    </mml:math>
+
+    <note style="important">
+      <p>For this window the first (<em>k</em> = 0) and last (<em>k</em> =
+      <em>n</em>) sample are always zero.  So a synthesized <link
+      xref="dialog-linfir">Linear FIR Filter</link> gets a reduced order.</p>
+    </note>
+
+  </section>
+
+
+  <section id="blackman">
+    <title><em>Blackman</em> Window</title>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo>w</mo><mo stretchy="false">(</mo>
+      <mi>t</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mn>0.42</mn><mo>-</mo>
+      <mn>0.5</mn><mo>cos</mo>
+      <mfenced><mrow>
+        <mfrac>
+          <mrow><mn>2</mn><mi>&#x03C0;</mi></mrow>
+          <mi>n</mi>
+        </mfrac>
+        <msub><mi>f</mi><mo>s</mo></msub><mi>t</mi>
+      </mrow></mfenced>
+      <mo>+</mo>
+      <mn>0.08</mn><mo>cos</mo>
+      <mfenced><mrow>
+        <mfrac>
+          <mrow><mn>4</mn><mi>&#x03C0;</mi></mrow>
+          <mi>n</mi>
+        </mfrac>
+        <msub><mi>f</mi><mo>s</mo></msub><mi>t</mi>
+      </mrow></mfenced>
+    </mml:math>
+
+    <note style="important">
+      <p>Like for <em>van Hann</em> window the associated <link
+      xref="dialog-linfir">Linear FIR Filter</link> gets a reduced order.</p>
+    </note>
+
+  </section>
+
+
+  <section id="kaiser">
+    <title><em>Kaiser</em> Window</title>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo>w</mo><mo stretchy="false">(</mo>
+      <mi>t</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mfrac>
+        <mrow>
+          <msub><mo>J</mo><mn>0</mn></msub>
+          <mfenced open="[" close="]"><mrow>
+            <mn>2</mn><mi>&#x03B1;</mi>
+            <msqrt>
+              <mfrac>
+                <mrow>
+                  <msub><mi>f</mi><mo>s</mo></msub><mi>t</mi>
+                </mrow>
+                <mi>n</mi>
+              </mfrac>
+              <mfenced><mrow>
+                <mn>1</mn><mo>-</mo>
+                <mfrac>
+                  <mrow>
+                    <msub><mi>f</mi><mo>s</mo></msub><mi>t</mi>
+                  </mrow>
+                  <mi>n</mi>
+                </mfrac>
+              </mrow></mfenced>
+            </msqrt>
+          </mrow></mfenced>
+        </mrow>
+        <mrow>
+          <msub><mo>J</mo><mn>0</mn></msub>
+          <mo stretchy="false">(</mo><mi>&#x03B1;</mi>
+          <mo stretchy="false">)</mo>
+        </mrow>
+      </mfrac>
+    </mml:math>
+
+    <p><mml:math display="inline">
+      <mml:msub><mml:mo>J</mml:mo><mml:mn>0</mml:mn></mml:msub>
+    </mml:math>
+    is the <em>Bessel</em> function of first kind of order zero.
+    Parameter α can be used to control the main lobe amplitude
+    relative to the secondary lobes (in magnitude response), or the
+    steepness of transition regions.  Values in range from 2 to 10 are
+    allowed (and make sense) for α.</p>
+
+  </section>
+
+
+</page>

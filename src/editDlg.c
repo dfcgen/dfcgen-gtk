@@ -19,15 +19,6 @@
 
 
 
-/* GLOBAL CONSTANT DEFINITIONS ************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
-
-
-/* LOCAL TYPE DECLARATIONS ****************************************************/
-
-
 /* LOCAL CONSTANT DEFINITIONS *************************************************/
 
 #define EDITSETDLG_COMBO_UNIT_FREQU    "comboUnitFrequ"
@@ -64,9 +55,6 @@ static PLOT_UNIT unitT[] =
 };
 
 
-
-
-/* LOCAL MACRO DEFINITIONS ****************************************************/
 
 
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
@@ -193,9 +181,7 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget, const CFG_DESKTOP* pP
     gtk_widget_show (widget);
     gtk_dialog_add_action_widget (GTK_DIALOG (dialog), widget,
                                   GTK_RESPONSE_HELP);
-#ifndef TODO
     gtk_widget_set_sensitive (widget, FALSE);
-#endif
     gtk_widget_set_can_default (widget, TRUE);
 
     widget = createImageButton (GUI_BUTTON_LABEL_CANCEL, GUI_BUTTON_IMAGE_CANCEL);
@@ -378,9 +364,7 @@ static GtkWidget* createInfoDlg (GtkWidget *topWidget, const DFCPRJ_INFO *pInfo)
 
     widget = createImageButton (GUI_BUTTON_LABEL_HELP, GUI_BUTTON_IMAGE_HELP);
     gtk_dialog_add_action_widget (GTK_DIALOG (dialog), widget, GTK_RESPONSE_HELP);
-#ifndef TODO
     gtk_widget_set_sensitive (widget, FALSE);
-#endif
     gtk_widget_set_can_default (widget, TRUE);
 
     widget = createImageButton (GUI_BUTTON_LABEL_CANCEL, GUI_BUTTON_IMAGE_CANCEL);
@@ -458,6 +442,10 @@ void editDlgSettingsActivate (GtkWidget* widget, gpointer user_data)
                 break;
 
             case GTK_RESPONSE_HELP:
+                gtk_show_uri_on_window (GTK_WINDOW (dialog),
+                                        GUI_HELP_URI_APP_SETTINGS,
+                                        GDK_CURRENT_TIME,
+                                        NULL);
                 result = GTK_RESPONSE_REJECT;
                 break;
 
@@ -525,6 +513,10 @@ void editDlgInfoActivate (GtkWidget* widget, gpointer user_data)
                 break;
 
             case GTK_RESPONSE_HELP:
+                gtk_show_uri_on_window (GTK_WINDOW (dialog),
+                                        GUI_HELP_URI_PRJ_INFO,
+                                        GDK_CURRENT_TIME,
+                                        NULL);
                 result = GTK_RESPONSE_REJECT;
                 break;
 
@@ -537,8 +529,3 @@ void editDlgInfoActivate (GtkWidget* widget, gpointer user_data)
     gtk_widget_destroy (dialog);
 
 } /* editDlgInfoActivate() */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/

@@ -1,0 +1,471 @@
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      xmlns:mml="http://www.w3.org/1998/Math/MathML"
+      type="topic"
+      id="knowhow-response">
+  <info>
+    <link type="guide" xref="index#knowhow"/>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  </info>
+
+  <title>System Description</title>
+
+  <section id="transfer">
+    <title>Introduction</title>
+
+    <p>The system response plots (see sections below) are based on the
+    following well-known system transfer function formula in
+    <em>z</em>-domain:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo>T</mo><mo stretchy="false">(</mo>
+      <mi>z</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mfrac>
+        <mrow>
+          <munderover displaystyle="true">
+            <mo>&#x2211;</mo>
+            <mrow><mi>l</mi><mo>=</mo><mn>0</mn></mrow>
+            <mi>m</mi>
+          </munderover>
+          <msub><mi>a</mi><mi>l</mi></msub>
+          <msup><mi>z</mi><mrow><mo>-</mo><mi>l</mi></mrow></msup>
+        </mrow>
+        <mrow>
+          <munderover displaystyle="true">
+            <mo>&#x2211;</mo>
+            <mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow>
+            <mi>n</mi>
+          </munderover>
+          <msub><mi>b</mi><mi>i</mi></msub>
+          <msup><mi>z</mi><mrow><mo>-</mo><mi>i</mi></mrow></msup>
+        </mrow>
+      </mfrac>
+      <mspace width="0.5em" />
+      <mo>,</mo>
+      <mspace width="2em" />
+      <mi>z</mi><mo>=</mo>
+      <msup>
+        <mo>e</mo>
+        <mrow>
+          <mo>&#x2148;</mo><mspace width="0.25em"/>
+          <mn>2</mn><mi>&#x03C0;</mi>
+          <mi>f</mi><mo>/</mo>
+          <msub><mi>f</mi><mo>s</mo></msub>
+        </mrow>
+      </msup>
+    </mml:math>
+
+    <p>with <mml:math display="inline">
+    <mml:msub><mml:mi>f</mml:mi><mml:mo>s</mml:mo></mml:msub></mml:math>
+    the sampling frequency.</p>
+
+    <note>
+      <p>In <app>DFCGen</app> the transfer function T(z) is computed using
+      <em>Horner</em>'s scheme:</p>
+
+      <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+                its:translate="no" display="block">
+        <mo>T</mo><mo stretchy="false">(</mo>
+        <mi>z</mi><mo stretchy="false">)</mo>
+        <mo>=</mo>
+        <mfrac>
+          <mrow>
+            <mo>(</mo><mo>(</mo><mo>&#x22EF;</mo>
+            <mo>(</mo><mo>(</mo>
+            <msub><mi>a</mi><mi>m</mi></msub>
+            <msup><mi>z</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup>
+            <mo>+</mo>
+            <msub><mi>a</mi><mrow><mi>m</mi><mo>-</mo><mn>1</mn></mrow></msub>
+            <mo>)</mo>
+            <msup><mi>z</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup>
+            <mo>+</mo><mo>&#x2026;</mo><mo>+</mo>
+            <msub><mi>a</mi><mn>1</mn></msub><mo>)</mo>
+            <msup><mi>z</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup>
+            <mo>+</mo>
+            <msub><mi>a</mi><mn>0</mn></msub>
+          </mrow>
+          <mrow>
+            <mo>(</mo><mo>(</mo><mo>&#x22EF;</mo>
+            <mo>(</mo><mo>(</mo>
+            <msub><mi>b</mi><mi>n</mi></msub>
+            <msup><mi>z</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup>
+            <mo>+</mo>
+            <msub><mi>b</mi><mrow><mi>n</mi><mo>-</mo><mn>1</mn></mrow></msub>
+            <mo>)</mo>
+            <msup><mi>z</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup>
+            <mo>+</mo><mo>&#x2026;</mo><mo>+</mo>
+            <msub><mi>b</mi><mn>1</mn></msub><mo>)</mo>
+            <msup><mi>z</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup>
+            <mo>+</mo>
+            <msub><mi>b</mi><mn>0</mn></msub>
+          </mrow>
+        </mfrac>
+      </mml:math>
+    </note>
+
+
+    <p>FIR systems are typically characterized by
+    <mml:math display="inline">
+      <mml:mi>n</mml:mi><mml:mo>=</mml:mo><mml:mn>0</mml:mn>
+    </mml:math>, so the following holds:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo>T</mo><mo stretchy="false">(</mo>
+      <mi>z</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <munderover>
+        <mo>&#x2211;</mo>
+        <mrow><mi>l</mi><mo>=</mo><mn>0</mn></mrow>
+        <mi>m</mi>
+      </munderover>
+      <msub><mi>a</mi><mi>l</mi></msub>
+      <msup><mi>z</mi><mrow><mo>-</mo><mi>l</mi></mrow></msup>
+    </mml:math>
+
+    <p>When synthesizing <link xref="knowhow-linfir">linear FIR
+    systems</link> or <link xref="knowhow-stdiir">standard IIR
+    filters</link>, the coefficient
+    <mml:math display="inline">
+      <mml:msub><mml:mi>b</mml:mi><mml:mn>0</mml:mn></mml:msub>
+    </mml:math>
+    is normed to 1 in most cases.  If this causes other coefficients to become
+    too small, a corresponding warning is displayed. This may result in a
+    reduction in the order <em>n</em> or <em>m</em>.</p>
+
+  </section>
+
+
+  <section id="magnitude">
+    <title>Magnitude Response</title>
+
+    <p>The magnitude response plot displays the magnitude of vector
+    T(z) as a function of frequency <em>f</em>.</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo>H</mo><mo stretchy="false">(</mo>
+      <mi>f</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mfenced open="|" close="|"><mrow>
+        <mo>T</mo><mo stretchy="false">(</mo>
+        <mi>z</mi><mo stretchy="false">)</mo>
+      </mrow></mfenced>
+      <mo>=</mo>
+      <msqrt>
+        <msup><mo>&#x211C;</mo><mn>2</mn></msup>
+        <mfenced open="{" close="}"><mrow>
+          <mo>T</mo><mo stretchy="false">(</mo>
+          <mi>z</mi><mo stretchy="false">)</mo>
+        </mrow></mfenced>
+        <mo>+</mo>
+        <msup><mo>&#x2111;</mo><mn>2</mn></msup>
+        <mfenced open="{" close="}"><mrow>
+          <mo>T</mo><mo stretchy="false">(</mo>
+          <mi>z</mi><mo stretchy="false">)</mo>
+        </mrow></mfenced>
+      </msqrt>
+    </mml:math>
+
+  </section>
+
+
+  <section id="attenuation">
+    <title>Attenuation Curve</title>
+
+    <p>The attenuation curve displays the logarithmic amplitude of <link
+    xref="knowhow-response#transfer">transfer function T(z)</link> in
+    decibel as a function of frequency <em>f</em>.</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo>A</mo><mo stretchy="false">(</mo>
+      <mi>f</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mn>20</mn><mo>lg</mo>
+      <mo>H</mo><mo stretchy="false">(</mo>
+      <mi>f</mi><mo stretchy="false">)</mo>
+    </mml:math>
+
+  </section>
+
+
+  <section id="chrfunc">
+    <title>Characteristic Function</title>
+
+    <p>The characteristic function plot displays:</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo>D</mo><mo stretchy="false">(</mo>
+      <mi>f</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <msqrt>
+        <mfenced open="|" close="|"><mrow>
+          <mfrac>
+            <mn>1</mn>
+            <mrow>
+              <msup><mo>H</mo><mn>2</mn></msup>
+              <mo stretchy="false">(</mo>
+              <mi>f</mi>
+              <mo stretchy="false">)</mo>
+            </mrow>
+          </mfrac>
+          <mo>-</mo>
+          <mn>1</mn>
+        </mrow></mfenced>
+      </msqrt>
+    </mml:math>
+
+    <p>as a function of frequency <em>f</em>.</p>
+
+    <note style="tip">
+      <p>The significance of this characteristic is something reduced if you
+      <link xref="dialog-coeffs">manually change system coefficients</link> or
+      synthesize <link xref="dialog-miscsys">Miscellaneous FIR/IIR</link>, that
+      actually have nothing to do with the classical filter problem. On the
+      other hand the following equation may show it's importance:</p>
+
+      <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+                its:translate="no" display="block">
+        <msup><mo>H</mo><mn>2</mn></msup><mo stretchy="false">(</mo>
+        <mi>f</mi><mo stretchy="false">)</mo>
+        <mo>=</mo>
+        <mfrac>
+          <mn>1</mn>
+          <mrow>
+            <mn>1</mn><mo>+</mo>
+            <msup><mo>D</mo><mn>2</mn></msup>
+            <mo stretchy="false">(</mo>
+            <mi>f</mi>
+            <mo stretchy="false">)</mo>
+          </mrow>
+        </mfrac>
+      </mml:math>
+    </note>
+
+  </section>
+
+
+  <section id="phase">
+    <title>Phase Response</title>
+
+    <p>The phase response plot displays the negative angle of vector
+    T(z) in the complex Z-plane as a function of frequency <em>f</em>.</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mo>B</mo><mo stretchy="false">(</mo>
+      <mi>f</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mo>-</mo>
+      <mo>&#x2221;</mo>
+      <mo>T</mo><mo stretchy="false">(</mo>
+      <mi>z</mi><mo stretchy="false">)</mo>
+      <mo>=</mo>
+      <mo>-</mo><mo>arctan</mo>
+      <mfrac>
+        <mrow>
+          <mo>&#x2111;</mo>
+          <mfenced open="{" close="}"><mrow>
+            <mo>T</mo><mo stretchy="false">(</mo>
+            <mi>z</mi><mo stretchy="false">)</mo>
+          </mrow></mfenced>
+        </mrow>
+        <mrow>
+          <mo>&#x211C;</mo>
+          <mfenced open="{" close="}"><mrow>
+            <mo>T</mo><mo stretchy="false">(</mo>
+            <mi>z</mi><mo stretchy="false">)</mo>
+          </mrow></mfenced>
+        </mrow>
+      </mfrac>
+    </mml:math>
+
+    <note style="tip">
+      <p>Since many systems have zeros on the unit circle, discontinuities may
+      occur in the curve when plotted in the range [-180°, +180°].</p>
+    </note>
+
+  </section>
+
+
+  <section id="phasedelay">
+    <title>Phase Delay</title>
+
+    <p>The phase delay plot displays time <mml:math display="inline">
+    <mml:msub><mml:mi>t</mml:mi><mml:mo>p</mml:mo></mml:msub></mml:math> as a
+    function of frequency <em>f</em>, that a single sine wave consumes while
+    passing through the discrete-time system T(z).  This is also referred to as
+    the propagation time of a constant phase through the system.</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <msub><mi>t</mi><mo>p</mo></msub><mo stretchy="false">(</mo>
+      <mi>f</mi><mo stretchy="false">)</mo><mo>=</mo>
+      <mfrac>
+        <mn>1</mn>
+        <mrow><mn>2</mn><mi>&#x03C0;</mi></mrow>
+      </mfrac>
+      <mo>&#x22C5;</mo>
+      <mfrac>
+        <mrow>
+          <mo>B</mo><mo stretchy="false">(</mo>
+          <mi>f</mi><mo stretchy="false">)</mo>
+        </mrow>
+        <mi>f</mi>
+      </mfrac>
+    </mml:math>
+
+    <note style="tip">
+      <p>Due to possible discontinuities in the phase response, the phase delay
+      may also exhibit jumps.</p>
+    </note>
+
+  </section>
+
+
+  <section id="grpdelay">
+    <title>Group Delay</title>
+
+    <p>The group delay plot displays time <mml:math display="inline">
+    <mml:msub><mml:mi>t</mml:mi><mml:mo>g</mml:mo></mml:msub></mml:math> as a
+    function of frequency <em>f</em>, that a group of closely spaced frequencies
+    requires to pass through the discrete-time system T(z).  In this context, it
+    is also often asked what the propagation time is for a sinusoidal change in
+    the useful signal until it reaches the output of the system.  This is why it
+    is also referred to as the propagation time of a constant amplitude through
+    the system.</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <msub><mi>t</mi><mo>g</mo></msub><mo stretchy="false">(</mo>
+      <mi>f</mi><mo stretchy="false">)</mo><mo>=</mo>
+      <mfrac>
+        <mn>1</mn>
+        <mrow><mn>2</mn><mi>&#x03C0;</mi></mrow>
+      </mfrac>
+      <mo>&#x22C5;</mo>
+      <mfrac>
+        <mrow>
+          <mo>&#x2146;</mo><mo>B</mo><mo stretchy="false">(</mo>
+          <mi>f</mi><mo stretchy="false">)</mo>
+        </mrow>
+        <mrow>
+          <mo>&#x2146;</mo><mi>f</mi>
+        </mrow>
+      </mfrac>
+    </mml:math>
+
+    <note style="tip">
+      <p>It can be shown that systems with highly non-linear group delay in
+      the time domain tend to overshoot when the input signal changes
+      rapidly.  A typical example of such systems is the <em>Cauer</em>
+      filter, whereas <em>Bessel</em> filters embody exactly the opposite
+      behavior.</p>
+    </note>
+
+  </section>
+
+
+  <section id="impulse">
+    <title>Impulse Response</title>
+
+    <p>The impulse response plot displays the discrete-time output signal y(k)
+    as a function of time <em>k</em>⋅<em>T</em> when the input signal x(k) is the
+    <em>Dirac</em> delta function δ(k).</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mi>y</mi><mo stretchy="false">(</mo>
+      <mi>k</mi><mo stretchy="false">)</mo><mo>=</mo>
+      <mfrac>
+        <mn>1</mn>
+        <mrow><msub><mi>b</mi><mn>0</mn></msub></mrow>
+      </mfrac>
+      <mfenced open="[" close="]"><mrow>
+        <munderover>
+          <mo>&#x2211;</mo>
+          <mrow><mi>l</mi><mo>=</mo><mn>0</mn></mrow>
+          <mi>m</mi>
+        </munderover>
+        <msub><mi>a</mi><mi>l</mi></msub>
+        <mo>&#x03B4;</mo><mo stretchy="false">(</mo>
+        <mi>k</mi><mo>-</mo><mi>l</mi>
+        <mo stretchy="false">)</mo>
+        <mo>-</mo>
+        <munderover>
+          <mo>&#x2211;</mo>
+          <mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow>
+          <mi>n</mi>
+        </munderover>
+        <msub><mi>b</mi><mi>i</mi></msub>
+        <mi>y</mi><mo stretchy="false">(</mo>
+        <mi>k</mi><mo>-</mo><mi>i</mi>
+        <mo stretchy="false">)</mo>
+      </mrow></mfenced>
+    </mml:math>
+
+    <p>The factors <mml:math display="inline"><mml:msub>
+    <mml:mi>a</mml:mi><mml:mi>l</mml:mi></mml:msub></mml:math> and <mml:math
+    display="inline"><mml:msub>
+    <mml:mi>b</mml:mi><mml:mi>i</mml:mi></mml:msub></mml:math> are the
+    system coefficients of <link xref="knowhow-response#transfer">transfer
+    function T(z)</link>, which are displayed in <link
+    xref="dialog-synthesis"> Synthesis View</link>.</p>
+
+  </section>
+
+
+  <section id="step">
+    <title>Step Response</title>
+
+    <p>The step response plot displays the discrete-time output signal y(k)
+    as a function of time <em>k</em>⋅<em>T</em> when the input signal x(k) is the
+    <em>Heaviside</em> step function u(k).</p>
+
+    <mml:math xmlns="http://www.w3.org/1998/Math/MathML"
+              its:translate="no" display="block">
+      <mi>y</mi><mo stretchy="false">(</mo>
+      <mi>k</mi><mo stretchy="false">)</mo><mo>=</mo>
+      <mfrac>
+        <mn>1</mn>
+        <mrow><msub><mi>b</mi><mn>0</mn></msub></mrow>
+      </mfrac>
+      <mfenced open="[" close="]"><mrow>
+        <munderover>
+          <mo>&#x2211;</mo>
+          <mrow><mi>l</mi><mo>=</mo><mn>0</mn></mrow>
+          <mi>m</mi>
+        </munderover>
+        <msub><mi>a</mi><mi>l</mi></msub>
+        <mo>u</mo><mo stretchy="false">(</mo>
+        <mi>k</mi><mo>-</mo><mi>l</mi>
+        <mo stretchy="false">)</mo>
+        <mo>-</mo>
+        <munderover>
+          <mo>&#x2211;</mo>
+          <mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow>
+          <mi>n</mi>
+        </munderover>
+        <msub><mi>b</mi><mi>i</mi></msub>
+        <mi>y</mi><mo stretchy="false">(</mo>
+        <mi>k</mi><mo>-</mo><mi>i</mi>
+        <mo stretchy="false">)</mo>
+      </mrow></mfenced>
+    </mml:math>
+
+    <p>The factors <mml:math display="inline"><mml:msub>
+    <mml:mi>a</mml:mi><mml:mi>l</mml:mi></mml:msub></mml:math> and <mml:math
+    display="inline"><mml:msub>
+    <mml:mi>b</mml:mi><mml:mi>i</mml:mi></mml:msub></mml:math> are the
+    system coefficients of <link xref="knowhow-response#transfer">transfer
+    function T(z)</link>, which are displayed in <link
+    xref="dialog-synthesis"> Synthesis View</link>.</p>
+
+  </section>
+
+
+</page>

@@ -1,0 +1,43 @@
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic"
+      id="dialog-file">
+  <info>
+    <link type="guide" xref="index#dialogs"/>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  </info>
+
+  <title>File Selection Dialog</title>
+
+  <p>The file selection dialog box opens when you select one of the following
+  menu items:</p>
+
+  <list>
+    <item>
+      <p><link xref="menu-file#file-open"><guiseq><gui>File</gui>
+      <gui>Open</gui></guiseq></link>;</p>
+    </item>
+    <item>
+      <p><link xref="menu-file#file-save"><guiseq><gui>File</gui>
+      <gui>Save</gui></guiseq></link>;</p>
+    </item>
+    <item>
+      <p><link xref="menu-file#file-save-as"><guiseq><gui>File</gui>
+      <gui>Save as</gui></guiseq></link>;</p>
+    </item>
+    <item>
+      <p><link xref="menu-file#file-export"><guiseq><gui>File</gui>
+      <gui>Export</gui></guiseq></link>;</p>
+    </item>
+  </list>
+
+  <p>This way you can select a file, mostly a <app>DFCGen</app> project file
+  (except for <link xref="menu-file#file-export"><guiseq><gui>File</gui>
+  <gui>Export</gui></guiseq></link>).</p>
+
+  <p>When you select a <file>.dfc</file> file while navigating, the
+  project information extracted from that file is displayed on the right side of the
+  file selection dialog box.</p>
+
+
+</page>

@@ -1,7 +1,7 @@
 /**
  * \file        designDlg.c
- * \brief       Design dialogs management.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \brief       Design (synthesis) dialog management.
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 
@@ -16,12 +16,6 @@
 #include "stdIirDesignDlg.h"
 #include "miscDesignDlg.h"
 #include "dfcProject.h"
-
-
-/* GLOBAL CONSTANT DEFINITIONS ************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
 
 
 /* LOCAL TYPE DECLARATIONS ****************************************************/
@@ -44,6 +38,7 @@ typedef BOOL (*DESIGNDLG_ACTIVE_FUNC)(GtkWidget *topWidget);
 typedef struct
 {
     char *name;                                     /**< Name of filter class */
+    char *help;                                                 /**< Help URI */
     DESIGNDLG_CREATE_FUNC create;        /**< Design dialog creation function */
     DESIGNDLG_PRESET_FUNC preset;          /**< Design dialog preset function */
     DESIGNDLG_DESTROY_FUNC destroy;       /**< Design dialog destroy function */
@@ -63,24 +58,21 @@ typedef struct
 static DESIGNDLG_DESC dlgDesc[FLTCLASS_SIZE] =
 {
     {                                                        /* FLTCLASS_MISC */
-        N_("Miscellaneous"),
+        N_("Miscellaneous"), GUI_HELP_URI_DESIGN_MISC,
         miscDesignDlgCreate, (DESIGNDLG_PRESET_FUNC)miscDesignDlgPreset,
         miscDesignDlgDestroy, miscDesignDlgApply, miscDesignDlgActive
     },
     {                                                      /* FLTCLASS_LINFIR */
-        N_("Linear FIR"),
+        N_("Linear FIR"), GUI_HELP_URI_DESIGN_LINFIR,
         linFirDesignDlgCreate, (DESIGNDLG_PRESET_FUNC)linFirDesignDlgPreset,
         linFirDesignDlgDestroy, linFirDesignDlgApply, linFirDesignDlgActive
     },
     {                                                      /* FLTCLASS_STDIIR */
-        N_("Standard IIR"),
+        N_("Standard IIR"), GUI_HELP_URI_DESIGN_STDIIR,
         stdIirDesignDlgCreate, (DESIGNDLG_PRESET_FUNC)stdIirDesignDlgPreset,
         stdIirDesignDlgDestroy, stdIirDesignDlgApply, stdIirDesignDlgActive
     }
 };
-
-
-/* LOCAL MACRO DEFINITIONS ****************************************************/
 
 
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
@@ -286,7 +278,32 @@ void designDlgApply (GtkButton *button, gpointer data)
 } /* designDlgApply() */
 
 
+/* FUNCTION *******************************************************************/
+/** This function is called if the \e Help button emits the \e clicked signal.
+ *
+ *  \param button       \e Help button widget handle.
+ *  \param data         User data as passed to function g_signal_connect. In
+ *                      that case (here) it is the filter class combobox widget
+ *                      handle.
+ *
+ ******************************************************************************/
+void designDlgHelp (GtkButton *button, gpointer data)
+{
+    char* uri;
 
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/
+    GtkWidget *topWidget = gtk_widget_get_toplevel (GTK_WIDGET (button));
+    GtkComboBox* combobox = GTK_COMBO_BOX (data);
+    FLTCLASS type = gtk_combo_box_get_active (combobox);
+
+    if (type >= 0)
+    {
+        uri = dlgDesc[type].help;
+    } /* if */
+    else
+    {
+        uri = GUI_HELP_URI_DESIGN_UNDEF;
+    } /* else */
+
+    gtk_show_uri_on_window (GTK_WINDOW (topWidget),
+                            uri, GDK_CURRENT_TIME, NULL);
+} /* designDlgApply() */

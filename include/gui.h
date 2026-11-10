@@ -1,7 +1,7 @@
 /**
  * \file        gui.h
  * \brief       GUI header files.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 #ifndef GUI_H
@@ -98,6 +98,7 @@ extern "C" {
 #define GUI_BUTTON_LABEL_PREFS          _("_Preferences")
 
 #define GUI_MENU_LABEL_HELP             G_("_Help")
+#define GUI_MENU_LABEL_MANUAL           _("Manual")
 #define GUI_MENU_LABEL_ABOUT            G_("About")
 #define GUI_MENU_LABEL_PRINT            GUI_BUTTON_LABEL_PRINT
 #define GUI_MENU_LABEL_OPEN             G_("_Open")
@@ -108,6 +109,22 @@ extern "C" {
 #define GUI_MENU_LABEL_PREFS            GUI_BUTTON_LABEL_PREFS
 #define GUI_MENU_LABEL_INFO             _("Project Info")
 #define GUI_MENU_LABEL_QUIT             _("_Quit")
+
+/** @} */
+
+
+/** @defgroup gui_help Help URIs
+ *
+ *  @{
+ */
+#define GUI_HELP_URI_MANUAL             "help:" PACKAGE
+#define GUI_HELP_URI_DESIGN_UNDEF       GUI_HELP_URI_MANUAL "/dialog-synthesis"
+#define GUI_HELP_URI_DESIGN_LINFIR      GUI_HELP_URI_MANUAL "/dialog-linfir"
+#define GUI_HELP_URI_DESIGN_STDIIR      GUI_HELP_URI_MANUAL "/dialog-stdiir"
+#define GUI_HELP_URI_DESIGN_MISC        GUI_HELP_URI_MANUAL "/dialog-miscsys"
+#define GUI_HELP_URI_APP_SETTINGS       GUI_HELP_URI_MANUAL "/dialog-settings"
+#define GUI_HELP_URI_PLOT_SETTINGS      GUI_HELP_URI_MANUAL "/dialog-plot"
+#define GUI_HELP_URI_PRJ_INFO           GUI_HELP_URI_MANUAL "/dialog-prjinfo"
 
 /** @} */
 

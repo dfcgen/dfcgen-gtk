@@ -1,0 +1,77 @@
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic"
+      id="intro">
+  <info>
+    <link type="guide" xref="index#intro"/>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  </info>
+
+  <title>Introduction</title>
+
+  <p><cmd>dfcgen-gtk</cmd> (in short <app>DFCGen</app>) always starts in
+  <link xref="dialog-miscsys">synthesis view <em>Miscellaneous FIR/IIR</em></link>.</p>
+
+  <steps>
+    <title>The basic steps in synthesis of any discrete-time system with
+    <app>DFCGen</app> are:</title>
+    <item>
+      <p>Select menu item <link xref="menu-file#file-new">
+      <guiseq><gui>File</gui> <gui>New</gui></guiseq></link> and then the
+      desired system class.  The dialog layout updates to:</p>
+      <list>
+        <item>
+          <p><link xref="dialog-linfir"><em>Linear FIR System</em> synthesis view</link>; or</p>
+        </item>
+        <item>
+          <p><link xref="dialog-stdiir"><em>Standard IIR Filter</em> synthesis view</link>; or</p>
+        </item>
+        <item>
+          <p><link xref="dialog-miscsys"><em>Miscellaneous FIR/IIR</em> synthesis view</link>.</p>
+        </item>
+      </list>
+    </item>
+    <item>
+      <p>After entering (with confirmation) all parameters of a particular
+      system class, the <link xref="knowhow-response#transfer">system
+      transfer function</link> coefficients of T(z) are generated.</p>
+    </item>
+    <item>
+      <p>Analyze the generated system by turning on the characteristic under
+      observation, using sub-menu <gui>View</gui>.</p>
+      <note style="tip">
+        <p>If you are interested in the locations of the poles and zeros of
+        <link xref="knowhow-response#transfer">system transfer function
+        T(z)</link>, then the (always shown) pole/zero plot might be your
+        friend.</p>
+      </note>
+    </item>
+    <item>
+      <p>If desired, you can add some extra information to the generated system
+      using menu item <guiseq><gui>Edit</gui><gui>Project Info</gui></guiseq>.</p>
+      <note style="tip">
+        <p>The information entered in <gui>Project Info</gui> dialog is both
+        saved and printed.</p>
+      </note>
+    </item>
+    <item>
+      <p>If everything meets your expectations, you should save the system data
+      using menu item <link xref="menu-file#file-save"><guiseq><gui>File</gui><gui>Save</gui></guiseq></link> or
+      <link xref="menu-file#file-save-as"><guiseq><gui>File</gui><gui>Save As</gui></guiseq></link>.</p>
+      <p>To further process the data in other formats use menu item <link
+      xref="menu-file#file-export"><guiseq><gui>File</gui><gui>Export</gui></guiseq></link>.</p>
+
+      <note style="tip">
+        <p>You can also <link xref="dialog-coeffs">change the system
+        coefficients</link> manually by using the
+        <guiseq><gui>Edit</gui><gui>Coefficients</gui></guiseq> menu
+        item.</p>
+      </note>
+    </item>
+    <item>
+      <p>Print the system information and filter coefficients using menu item
+      <link xref="menu-file#file-print"><guiseq><gui>File</gui><gui>Print</gui></guiseq></link>.</p>
+    </item>
+  </steps>
+
+</page>

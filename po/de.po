@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dfcgen-gtk 0.7\n"
 "Report-Msgid-Bugs-To: dfcgen@gmail.com\n"
-"POT-Creation-Date: 2026-11-07 20:59+0100\n"
-"PO-Revision-Date: 2026-11-07 21:00+0100\n"
+"POT-Creation-Date: 2026-11-10 22:33+0100\n"
+"PO-Revision-Date: 2026-11-10 22:34+0100\n"
 "Last-Translator: Ralf Hoppe <ralf.hoppe@dfcgen.de>\n"
 "Language-Team: German <ralf.hoppe@dfcgen.de>\n"
 "Language: de\n"
@@ -21,23 +21,27 @@ msgstr ""
 msgid "_Preferences"
 msgstr "_Einstellungen"
 
-#: include/gui.h:105
+#: include/gui.h:101
+msgid "Manual"
+msgstr "Handbuch"
+
+#: include/gui.h:106
 msgid "Save _As"
 msgstr "Speichern _unter"
 
-#: include/gui.h:106 src/mainDlg.c:284
+#: include/gui.h:107 src/mainDlg.c:275
 msgid "_New"
 msgstr "_Neu"
 
-#: include/gui.h:107
+#: include/gui.h:108
 msgid "_Export"
 msgstr "_Export"
 
-#: include/gui.h:109 src/editDlg.c:292
+#: include/gui.h:110 src/editDlg.c:281
 msgid "Project Info"
 msgstr "Projektinfo"
 
-#: include/gui.h:110
+#: include/gui.h:111
 msgid "_Quit"
 msgstr "_Beenden"
 
@@ -57,19 +61,19 @@ msgstr "Konnte Bilddatei '%s' nicht finden"
 msgid "Failed to create pixbuf from file '%s': %s"
 msgstr "Konnte Bild nicht aus Datei '%s' erzeugen: %s"
 
-#: src/designDlg.c:66
+#: src/designDlg.c:61
 msgid "Miscellaneous"
 msgstr "Verschiedene"
 
-#: src/designDlg.c:71
+#: src/designDlg.c:66
 msgid "Linear FIR"
 msgstr "Linear FIR"
 
-#: src/designDlg.c:76
+#: src/designDlg.c:71
 msgid "Standard IIR"
 msgstr "Standard IIR"
 
-#: src/designDlg.c:261
+#: src/designDlg.c:253
 msgid ""
 "Somewhere along the way you made some direct changes at the coefficients of "
 "current filter. Would you really forget these changes and generate new "
@@ -79,7 +83,7 @@ msgstr ""
 "Sie diese Änderungen wirklich verwerfen und alle Filterkoeffizienten jetzt "
 "neu generieren?"
 
-#: src/designDlg.c:278
+#: src/designDlg.c:270
 msgid ""
 "Cannot generate such a filter. Please check sample frequency, order and "
 "other design parameters."
@@ -88,27 +92,27 @@ msgstr ""
 "erzeugen. Bitte prüfen Sie die Werte für die Ordnung, die Abtastfrequenz "
 "sowie alle weiteren Parameter."
 
-#: src/mainDlg.c:115
+#: src/mainDlg.c:106
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: src/mainDlg.c:117
+#: src/mainDlg.c:108
 msgid "Edit a single coefficient"
 msgstr "Einen einzelnen Koeffizienten ändern"
 
-#: src/mainDlg.c:121
+#: src/mainDlg.c:112
 msgid "Multiply"
 msgstr "Multiplizieren"
 
-#: src/mainDlg.c:123
+#: src/mainDlg.c:114
 msgid "Multiply all coefficients with a constant"
 msgstr "Alle Koeffizienten mit einer Konstante multiplizieren"
 
-#: src/mainDlg.c:127
+#: src/mainDlg.c:118
 msgid "Round"
 msgstr "Runden"
 
-#: src/mainDlg.c:129
+#: src/mainDlg.c:120
 msgid "Round all coefficients"
 msgstr "Alle Koeffizienten runden"
 
@@ -118,7 +122,7 @@ msgstr ""
 "Das aktuelle Filter/System wurde noch nicht gespeichert. Wollen Sie trotzdem "
 "beenden?"
 
-#: src/mainDlg.c:279
+#: src/mainDlg.c:270
 #, c-format
 msgid ""
 "Changes coefficient of tap z<sup>-%d</sup> in the selected list to a new "
@@ -127,31 +131,31 @@ msgstr ""
 "Ändert den Koeffizient von Abzweig z<sup>-%d</sup> in der ausgewählten Liste"
 
 # Tooltip
-#: src/mainDlg.c:283
+#: src/mainDlg.c:274
 msgid "Edit coefficient"
 msgstr "Koeffizient bearbeiten"
 
 # Tooltip
-#: src/mainDlg.c:311
+#: src/mainDlg.c:302
 msgid "Multiply coefficients"
 msgstr "Koeffizienten multiplizieren"
 
-#: src/mainDlg.c:312
+#: src/mainDlg.c:303
 msgid "_Factor"
 msgstr "_Faktor"
 
-#: src/mainDlg.c:313
+#: src/mainDlg.c:304
 msgid "Multiplies all coefficients in the selected list with the given factor."
 msgstr ""
 "Multipliziert alle Koeffizienten in der ausgewählten Liste mit dem "
 "eingegebenen Faktor."
 
-#: src/mainDlg.c:351
+#: src/mainDlg.c:342
 msgid "Do you really want to round all coefficients in the selected list?"
 msgstr ""
 "Wollen Sie wirklich alle Koeffizienten in der ausgewählten Liste runden?"
 
-#: src/mainDlg.c:404
+#: src/mainDlg.c:395
 msgid ""
 "Cannot implement such a filter. Maybe the result of such an operation leads "
 "to vanishing coefficients at all."
@@ -159,7 +163,7 @@ msgstr ""
 "Kann ein solches Filter nicht erzeugen. Möglicherweise führt die Operation "
 "zu einem Ergebnis, in dem alle Koeffizienten annähernd Null sind."
 
-#: src/mainDlg.c:418
+#: src/mainDlg.c:409
 msgid ""
 "Cannot perform the desired operation. It seems that all the memory is "
 "exhausted."
@@ -167,101 +171,101 @@ msgstr ""
 "Kann die gewünschte Operation nicht ausführen. Es scheint, als ob Ihr "
 "Hauptspeicher nicht ausreicht."
 
-#: src/mainDlg.c:580
+#: src/mainDlg.c:572
 msgid "Tap"
 msgstr "Abzw."
 
-#: src/mainDlg.c:591
+#: src/mainDlg.c:583
 msgid "Coefficient"
 msgstr "Koeffizient"
 
-#: src/mainDlg.c:716
+#: src/mainDlg.c:707
 msgid "_File"
 msgstr "_Datei"
 
-#: src/mainDlg.c:782
+#: src/mainDlg.c:773
 msgid "_Edit"
 msgstr "_Bearbeiten"
 
-#: src/mainDlg.c:794
+#: src/mainDlg.c:785
 msgid "Coefficient(s)"
 msgstr "Koeffizient(en)"
 
-#: src/mainDlg.c:821
+#: src/mainDlg.c:812
 msgid "_View"
 msgstr "_Ansicht"
 
-#: src/mainDlg.c:827
+#: src/mainDlg.c:818
 msgid "_Magnitude Response"
 msgstr "_Amplitudengang"
 
-#: src/mainDlg.c:833
+#: src/mainDlg.c:824
 msgid "_Attenuation Curve"
 msgstr "_Dämpfungsverlauf"
 
-#: src/mainDlg.c:839
+#: src/mainDlg.c:830
 msgid "_Characteristic Function"
 msgstr "D_rosselung"
 
-#: src/mainDlg.c:845
+#: src/mainDlg.c:836
 msgid "_Phase Response"
 msgstr "_Phasengang"
 
-#: src/mainDlg.c:851
+#: src/mainDlg.c:842
 msgid "Phase _Delay"
 msgstr "Phasen_laufzeit"
 
-#: src/mainDlg.c:857
+#: src/mainDlg.c:848
 msgid "_Group Delay"
 msgstr "_Gruppenlaufzeit"
 
-#: src/mainDlg.c:863
+#: src/mainDlg.c:854
 msgid "_Impulse Response"
 msgstr "_Impulsantwort"
 
-#: src/mainDlg.c:869
+#: src/mainDlg.c:860
 msgid "_Step Response"
 msgstr "_Sprungantwort"
 
 # Label for filter class combobox
-#: src/mainDlg.c:965
+#: src/mainDlg.c:959
 msgid "<b>_Class</b>"
 msgstr "<b>_Klasse</b>"
 
 # Tooltip
-#: src/mainDlg.c:971
+#: src/mainDlg.c:965
 msgid "Class of filter (or system)"
 msgstr "Filterklasse"
 
 # Tooltip for help button
-#: src/mainDlg.c:986
+#: src/mainDlg.c:980
 msgid "Help"
 msgstr "Hilfe"
 
 # Tooltip
-#: src/mainDlg.c:994
+#: src/mainDlg.c:990
 msgid "Apply input data"
 msgstr "Eingabe anwenden"
 
-#: src/mainDlg.c:1011
+#: src/mainDlg.c:1007
 msgid "<b>Roots</b>"
 msgstr "<b>Wurzeln</b>"
 
 # Tooltip
-#: src/mainDlg.c:1032
+#: src/mainDlg.c:1028
 msgid "Denominator coefficients"
 msgstr "Nennerkoeffizienten"
 
 # Tooltip
-#: src/mainDlg.c:1045
+#: src/mainDlg.c:1041
 msgid "Numerator coefficients"
 msgstr "Zählerkoeffizienten"
 
-#: src/mainDlg.c:1047
+#: src/mainDlg.c:1043
 msgid "<b>Numerator</b>"
 msgstr "<b>Zähler</b>"
 
-#: src/mainDlg.c:1053
+#: src/mainDlg.c:1049
 msgid "<b>Denominator</b>"
 msgstr "<b>Nenner</b>"
 
@@ -276,80 +280,80 @@ msgstr ""
 
 # Displayed if title, author or filename (may be a conversion error from filesystem
 # into UTF-8 coding) are unknown.
-#: src/mainDlg.c:1254 src/fileDlg.c:85 src/fileDlg.c:90 src/dialogSupport.c:130
+#: src/mainDlg.c:1272 src/fileDlg.c:85 src/fileDlg.c:90 src/dialogSupport.c:130
 msgid "<i>Unknown</i>"
 msgstr "<i>Unbekannt</i>"
 
-#: src/helpDlg.c:55
+#: src/helpDlg.c:31
 #, c-format
 msgid "Version %s"
 msgstr "Version %s"
 
-#: src/helpDlg.c:72
+#: src/helpDlg.c:48
 msgid "translator-credits"
 msgstr "Ralf Hoppe"
 
 # f means the physical unit Frequency
-#: src/responseWin.c:94 src/responseWin.c:105 src/responseWin.c:116
-#: src/responseWin.c:127 src/responseWin.c:138 src/responseWin.c:149
+#: src/responseWin.c:88 src/responseWin.c:99 src/responseWin.c:110
+#: src/responseWin.c:121 src/responseWin.c:132 src/responseWin.c:143
 msgid "<b>f</b>"
 msgstr "<b>f</b>"
 
 # magnitude response H(f)
-#: src/responseWin.c:95
+#: src/responseWin.c:89
 msgid "<b>H(f)</b>"
 msgstr "<b>H(f)</b>"
 
 # attenuation
-#: src/responseWin.c:106
+#: src/responseWin.c:100
 msgid "<b>A(f)</b>"
 msgstr "<b>A(f)</b>"
 
 # characteristic function
-#: src/responseWin.c:117
+#: src/responseWin.c:111
 msgid "<b>D(f)</b>"
 msgstr "<b>D(f)</b>"
 
 # phase response
-#: src/responseWin.c:128
+#: src/responseWin.c:122
 msgid "<b>B(f)</b>"
 msgstr "<b>B(f)</b>"
 
 # phase delay
-#: src/responseWin.c:139
+#: src/responseWin.c:133
 msgid "<b>T<sub>p</sub>(f)</b>"
 msgstr "<b>T<sub>p</sub>(f)</b>"
 
 # group delay
-#: src/responseWin.c:150
+#: src/responseWin.c:144
 msgid "<b>T<sub>g</sub>(f)</b>"
 msgstr "<b>T<sub>g</sub>(f)</b>"
 
 # t means the physical unit Time
-#: src/responseWin.c:160 src/responseWin.c:171
+#: src/responseWin.c:154 src/responseWin.c:165
 msgid "<b>t</b>"
 msgstr "<b>t</b>"
 
 # step response
-#: src/responseWin.c:161
+#: src/responseWin.c:155
 msgid "<b>h(t)</b>"
 msgstr "<b>h(t)</b>"
 
-# impulse response
-#: src/responseWin.c:172
+# step response
+#: src/responseWin.c:166
 msgid "<b>v(t)</b>"
 msgstr "<b>v(t)</b>"
 
-#: src/responseWin.c:357
+#: src/responseWin.c:348
 msgid "Print this response plot"
 msgstr "Diagramm drucken"
 
 # Tooltip
-#: src/responseWin.c:362
+#: src/responseWin.c:353
 msgid "Set response plot preferences"
 msgstr "Plot Einstellungen"
 
-#: src/responseWin.c:463
+#: src/responseWin.c:454
 #, c-format
 msgid "%d Points"
 msgstr "%d Stützwerte"
@@ -449,239 +453,239 @@ msgstr "unbenannt.txt"
 msgid "Error exporting to file '%s'."
 msgstr "Fehler beim Exportieren in die Datei '%s'."
 
-#: src/responseDlg.c:159
+#: src/responseDlg.c:147
 #, c-format
 msgid "Range (start, stop) for axis '%s' is invalid."
 msgstr "Intervall (Start, Stop) für Achse '%s' ist ungültig."
 
-#: src/responseDlg.c:190
+#: src/responseDlg.c:178
 msgid "Logarithmic"
 msgstr "Logarithmisch"
 
-#: src/responseDlg.c:197
+#: src/responseDlg.c:185
 msgid "Grid Lines"
 msgstr "Rasterlinien"
 
-#: src/responseDlg.c:307
+#: src/responseDlg.c:295
 msgid "Response Settings"
 msgstr "Diagramm-Einstellungen"
 
-#: src/responseDlg.c:324 src/responseDlg.c:421
+#: src/responseDlg.c:312 src/responseDlg.c:409
 msgid "Axis"
 msgstr "Achse"
 
-#: src/responseDlg.c:338 src/responseDlg.c:435
+#: src/responseDlg.c:326 src/responseDlg.c:423
 msgid "Start"
 msgstr "Start"
 
-#: src/responseDlg.c:344
+#: src/responseDlg.c:332
 msgid "Start of x-axis interval"
 msgstr "Startpunkt der x-Achse"
 
-#: src/responseDlg.c:354 src/responseDlg.c:451 src/stdIirDesignDlg.c:459
+#: src/responseDlg.c:342 src/responseDlg.c:439 src/stdIirDesignDlg.c:450
 msgid "Stop"
 msgstr "Stop"
 
-#: src/responseDlg.c:360
+#: src/responseDlg.c:348
 msgid "End of x-axis interval"
 msgstr "Endepunkt der x-Achse"
 
-#: src/responseDlg.c:368
+#: src/responseDlg.c:356
 msgid "Samples"
 msgstr "Stützwerte"
 
-#: src/responseDlg.c:375
+#: src/responseDlg.c:363
 msgid "The number of samples to be used (0 = all)"
 msgstr "Die Anzahl der zu verwendenden Stützwerte (0 = Anzahl Pixel)"
 
-#: src/responseDlg.c:441
+#: src/responseDlg.c:429
 msgid "Start of y-axis interval"
 msgstr "Startpunkt der y-Achse"
 
-#: src/responseDlg.c:457
+#: src/responseDlg.c:445
 msgid "End of y-axis interval"
 msgstr "Endepunkt der y-Achse"
 
-#: src/responseDlg.c:491
+#: src/responseDlg.c:479
 msgid "Autoscaling"
 msgstr "Auto-Skalierung"
 
-#: src/responseDlg.c:492
+#: src/responseDlg.c:480
 msgid ""
 "Autoscaling of y-axis with respect to minimum and maximum values in interval"
 msgstr ""
 "Automatische Skalierung der y-Achse entsprechend Maximal- und Minimalwert"
 
-#: src/responseDlg.c:510
+#: src/responseDlg.c:498
 msgid "<b>Style</b>"
 msgstr "<b>Stil</b>"
 
-#: src/responseDlg.c:522 src/responseDlg.c:562
+#: src/responseDlg.c:510 src/responseDlg.c:550
 msgid "Graph"
 msgstr "Kurve"
 
-#: src/responseDlg.c:526
+#: src/responseDlg.c:514
 msgid "Color"
 msgstr "Farbe"
 
-#: src/responseDlg.c:542
+#: src/responseDlg.c:530
 msgid "Style of graph"
 msgstr "Stil der Kurve"
 
-#: src/responseDlg.c:546
+#: src/responseDlg.c:534
 msgid "Line (continuous)"
 msgstr "Linie (kontinuierlich)"
 
-#: src/responseDlg.c:547
+#: src/responseDlg.c:535
 msgid "Circle (discrete)"
 msgstr "Kreis (diskret)"
 
-#: src/responseDlg.c:548
+#: src/responseDlg.c:536
 msgid "Samples (discrete)"
 msgstr "Abtastwert (diskret)"
 
-#: src/responseDlg.c:549
+#: src/responseDlg.c:537
 msgid "Cross (discrete)"
 msgstr "Kreuz (diskret)"
 
-#: src/responseDlg.c:550
+#: src/responseDlg.c:538
 msgid "Box (discrete)"
 msgstr "Viereck (diskret)"
 
-#: src/responseDlg.c:556
+#: src/responseDlg.c:544
 msgid "Choose the color item to be changed, then modify the color"
 msgstr "Wählen Sie das Objekt, für welches die Farbe geändert werden soll"
 
-#: src/responseDlg.c:560
+#: src/responseDlg.c:548
 msgid "Labels"
 msgstr "Achsenbeschriftung"
 
-#: src/responseDlg.c:561
+#: src/responseDlg.c:549
 msgid "Grid"
 msgstr "Raster"
 
-#: src/responseDlg.c:563
+#: src/responseDlg.c:551
 msgid "Box"
 msgstr "Rahmen"
 
-#: src/responseDlg.c:564
+#: src/responseDlg.c:552
 msgid "Units"
 msgstr "Einheiten"
 
-#: src/editDlg.c:104
+#: src/editDlg.c:92
 msgid " Settings"
 msgstr "Einstellungen"
 
-#: src/editDlg.c:125
+#: src/editDlg.c:113
 msgid ""
 "Max. number of significant digits when output floating point decimal numbers"
 msgstr ""
 "Max. Anzahl von signifikanten Stellen bei der Ausgabe von Gleitkomma-"
 "Dezimalzahlen"
 
-#: src/editDlg.c:130
+#: src/editDlg.c:118
 msgid "Output _Precision"
 msgstr "Ausgabe_genauigkeit"
 
-#: src/editDlg.c:137
+#: src/editDlg.c:125
 msgid "Frequency unit to be used for input/output"
 msgstr "Einheit für Frequenz-Werte bei der Ein-/Ausgabe"
 
-#: src/editDlg.c:151
+#: src/editDlg.c:139
 msgid "_Frequency Unit"
 msgstr "Einheit der _Frequenz"
 
-#: src/editDlg.c:158
+#: src/editDlg.c:146
 msgid "Time unit to be used for input/output"
 msgstr "Einheit für Zeit-Werte bei der Ein-/Ausgabe"
 
-#: src/editDlg.c:173
+#: src/editDlg.c:161
 msgid "_Time Unit"
 msgstr "Einheit der _Zeit"
 
-#: src/editDlg.c:178
+#: src/editDlg.c:166
 msgid "_In-/Output"
 msgstr "_Ein-/Ausgabe"
 
-#: src/editDlg.c:186
+#: src/editDlg.c:174
 msgid "RFU"
 msgstr "RFU"
 
 # Tooltip
-#: src/editDlg.c:315
+#: src/editDlg.c:304
 msgid "Author of filter/system"
 msgstr "Autor des Filters/Systems"
 
-#: src/editDlg.c:324
+#: src/editDlg.c:313
 msgid "_Author"
 msgstr "_Autor"
 
-#: src/editDlg.c:341
+#: src/editDlg.c:330
 msgid "Project title"
 msgstr "Projekttitel"
 
-#: src/editDlg.c:344
+#: src/editDlg.c:333
 msgid "_Title"
 msgstr "_Titel"
 
-#: src/editDlg.c:361
+#: src/editDlg.c:350
 msgid "Project description"
 msgstr "Projektbeschreibung"
 
-#: src/editDlg.c:371
+#: src/editDlg.c:360
 msgid "_Description"
 msgstr "_Beschreibung"
 
-#: src/stdIirDesignDlg.c:45 src/linFirDesignDlg.c:52
+#: src/stdIirDesignDlg.c:39 src/linFirDesignDlg.c:46
 msgid "f<sub>Center</sub>"
 msgstr "Mittenfr."
 
 # f means the physical unit Frequency
-#: src/stdIirDesignDlg.c:49 src/linFirDesignDlg.c:56
+#: src/stdIirDesignDlg.c:43 src/linFirDesignDlg.c:50
 msgid "f<sub>Cutoff</sub>"
 msgstr "Grenzfr."
 
-#: src/stdIirDesignDlg.c:78
+#: src/stdIirDesignDlg.c:72
 msgid "Butterworth"
 msgstr "Butterworth"
 
-#: src/stdIirDesignDlg.c:79
+#: src/stdIirDesignDlg.c:73
 msgid "Chebyshev"
 msgstr "Tschebyscheff"
 
-#: src/stdIirDesignDlg.c:80
+#: src/stdIirDesignDlg.c:74
 msgid "Chebyshev Inv."
 msgstr "Tschebyscheff Inv."
 
-#: src/stdIirDesignDlg.c:81
+#: src/stdIirDesignDlg.c:75
 msgid "Cauer (Case I)"
 msgstr "Cauer (Fall I)"
 
-#: src/stdIirDesignDlg.c:82
+#: src/stdIirDesignDlg.c:76
 msgid "Cauer (Case II)"
 msgstr "Cauer (Fall II)"
 
-#: src/stdIirDesignDlg.c:83
+#: src/stdIirDesignDlg.c:77
 msgid "Bessel"
 msgstr "Bessel"
 
-#: src/stdIirDesignDlg.c:235 src/linFirDesignDlg.c:245
+#: src/stdIirDesignDlg.c:226 src/linFirDesignDlg.c:236
 msgid "<b>Characteristic</b>"
 msgstr "<b>Charakteristik</b>"
 
-#: src/stdIirDesignDlg.c:266 src/linFirDesignDlg.c:273
+#: src/stdIirDesignDlg.c:257 src/linFirDesignDlg.c:264
 msgid "<b>Transform</b>"
 msgstr "<b>Transformation</b>"
 
-#: src/stdIirDesignDlg.c:279 src/linFirDesignDlg.c:286
+#: src/stdIirDesignDlg.c:270 src/linFirDesignDlg.c:277
 msgid "Type of frequency transformation"
 msgstr "Art der Frequenztransformation"
 
-#: src/stdIirDesignDlg.c:281 src/miscDesignDlg.c:153 src/linFirDesignDlg.c:288
+#: src/stdIirDesignDlg.c:272 src/miscDesignDlg.c:172 src/linFirDesignDlg.c:279
 msgid "_Type"
 msgstr "_Typ"
 
-#: src/stdIirDesignDlg.c:287 src/linFirDesignDlg.c:95 src/linFirDesignDlg.c:294
+#: src/stdIirDesignDlg.c:278 src/linFirDesignDlg.c:89 src/linFirDesignDlg.c:285
 msgid "None"
 msgstr "Keine"
 
@@ -697,11 +701,11 @@ msgstr "Bandpaß"
 msgid "Band-stop"
 msgstr "Bandsperre"
 
-#: src/stdIirDesignDlg.c:298 src/linFirDesignDlg.c:305
+#: src/stdIirDesignDlg.c:289 src/linFirDesignDlg.c:296
 msgid "Bandwidth"
 msgstr "Bandbreite"
 
-#: src/stdIirDesignDlg.c:303 src/linFirDesignDlg.c:310
+#: src/stdIirDesignDlg.c:294 src/linFirDesignDlg.c:301
 msgid "f<sub>Bandw.</sub>"
 msgstr "Bandbr."
 
@@ -709,11 +713,11 @@ msgstr "Bandbr."
 msgid "Cutoff frequency (high-pass) or center frequency (band-pass, band-stop)"
 msgstr "Grenzfrequenz (Hochpaß) oder Mittenfrequenz (Bandpaß, Bandsperre)"
 
-#: src/stdIirDesignDlg.c:333 src/linFirDesignDlg.c:340
+#: src/stdIirDesignDlg.c:324 src/linFirDesignDlg.c:331
 msgid "_Geometric"
 msgstr "_Geometrisch"
 
-#: src/stdIirDesignDlg.c:336 src/linFirDesignDlg.c:343
+#: src/stdIirDesignDlg.c:327 src/linFirDesignDlg.c:334
 msgid ""
 "Check this if the center frequency shall be the geometric mean between both "
 "cutoff frequencies (otherwise it is the arithmetic mean)."
@@ -726,47 +730,47 @@ msgstr ""
 msgid "<b>Low-pass</b>"
 msgstr "<b>Tiefpaß</b>"
 
-#: src/stdIirDesignDlg.c:362 src/linFirDesignDlg.c:369
+#: src/stdIirDesignDlg.c:353 src/linFirDesignDlg.c:360
 msgid "Cutoff frequency"
 msgstr "Grenzfrequenz"
 
-#: src/stdIirDesignDlg.c:379 src/miscDesignDlg.c:153 src/linFirDesignDlg.c:386
+#: src/stdIirDesignDlg.c:370 src/miscDesignDlg.c:185 src/linFirDesignDlg.c:377
 msgid "Sample frequency"
 msgstr "Abtastfrequenz"
 
-#: src/stdIirDesignDlg.c:384 src/miscDesignDlg.c:145 src/linFirDesignDlg.c:391
+#: src/stdIirDesignDlg.c:375 src/miscDesignDlg.c:177 src/linFirDesignDlg.c:382
 msgid "f<sub>_Sample</sub>"
 msgstr "Abtastfr."
 
-#: src/stdIirDesignDlg.c:400 src/linFirDesignDlg.c:407
+#: src/stdIirDesignDlg.c:391 src/linFirDesignDlg.c:398
 msgid "Order of filter"
 msgstr "Ordnung des Filters"
 
-#: src/stdIirDesignDlg.c:404 src/miscDesignDlg.c:195 src/linFirDesignDlg.c:411
+#: src/stdIirDesignDlg.c:395 src/miscDesignDlg.c:195 src/linFirDesignDlg.c:402
 msgid "_Order"
 msgstr "_Ordnung"
 
-#: src/stdIirDesignDlg.c:415
+#: src/stdIirDesignDlg.c:406
 msgid "<b>Parameters</b>"
 msgstr "<b>Parameter</b>"
 
-#: src/stdIirDesignDlg.c:441
+#: src/stdIirDesignDlg.c:432
 msgid "Passband ripple in dB"
 msgstr "Welligkeit im Durchlaßbereich in dB"
 
-#: src/stdIirDesignDlg.c:446
+#: src/stdIirDesignDlg.c:437
 msgid "Ripple"
 msgstr "Welligkeit"
 
-#: src/stdIirDesignDlg.c:454
+#: src/stdIirDesignDlg.c:445
 msgid "Stopband attenuation in dB"
 msgstr "Minimale Sperrdämpfung in dB"
 
-#: src/stdIirDesignDlg.c:468
+#: src/stdIirDesignDlg.c:459
 msgid "Modular angle in degree"
 msgstr "Modulwinkel in Grad"
 
-#: src/stdIirDesignDlg.c:473
+#: src/stdIirDesignDlg.c:464
 msgid "Angle"
 msgstr "Modul"
 
@@ -774,11 +778,11 @@ msgstr "Modul"
 msgid "Order must be even for band-pass/band-stop."
 msgstr "Für eine(n) Bandsperre/Bandpaß muß die Ordnung gerade sein."
 
-#: src/miscDesignDlg.c:53
+#: src/miscDesignDlg.c:54
 msgid "Hilbert transformer (FIR)"
 msgstr "Hilbert Transformator (FIR)"
 
-#: src/miscDesignDlg.c:54
+#: src/miscDesignDlg.c:55
 msgid ""
 "A <i>Hilbert</i> transformer is a 90° phase shifter with the impulse "
 "response h(t)=<sup>1</sup>/<sub>ωt</sub>. The approximation is based on "
@@ -792,11 +796,11 @@ msgstr ""
 "Amplitudenganges:\n"
 "H(f)=-ⅈ sgn(f)."
 
-#: src/miscDesignDlg.c:57
+#: src/miscDesignDlg.c:63
 msgid "Perfect Integrator (FIR)"
 msgstr "Idealer Integrator (FIR)"
 
-#: src/miscDesignDlg.c:58
+#: src/miscDesignDlg.c:64
 msgid ""
 "A perfect integrator has the <i>Heaviside</i> unit step function as it&apos;"
 "s impulse response. The approximation is based on <i>Fourier</i> series "
@@ -808,11 +812,11 @@ msgstr ""
 "Reihenentwicklung des (periodisch fortgesetzten) Amplitudenganges:\n"
 "H(f)=½δ(f) - <sup>ⅈ</sup>/<sub>2πf</sub>."
 
-#: src/miscDesignDlg.c:61
+#: src/miscDesignDlg.c:72
 msgid "Perfect Differentiator (FIR)"
 msgstr "Idealer Differenzierer (FIR)"
 
-#: src/miscDesignDlg.c:62
+#: src/miscDesignDlg.c:73
 msgid ""
 "A perfect differentiator has the <i>Dirac</i> impulse as it&apos;s impulse "
 "response.  The approximation is based on <i>Fourier</i> series expansion of "
@@ -824,11 +828,11 @@ msgstr ""
 "fortgesetzten) Amplitudenganges:\n"
 "H(f)=ⅈ 2πf."
 
-#: src/miscDesignDlg.c:65
+#: src/miscDesignDlg.c:81
 msgid "Comb filter (FIR)"
 msgstr "Kammfilter (FIR)"
 
-#: src/miscDesignDlg.c:66
+#: src/miscDesignDlg.c:82
 msgid ""
 "The comb filter is a computational physical model of a single discrete echo. "
 "It has the transfer function:\n"
@@ -840,11 +844,11 @@ msgstr ""
 "T(z)=(1-z<sup>-n</sup>)/2\n"
 "und deshalb eine lineare Phase."
 
-#: src/miscDesignDlg.c:69
+#: src/miscDesignDlg.c:89
 msgid "Moving average (FIR)"
 msgstr "Spalttiefpaß (FIR)"
 
-#: src/miscDesignDlg.c:70
+#: src/miscDesignDlg.c:90
 msgid ""
 "The moving average filter is an approximation of the impulse response of the "
 "perfect low-pass. As a FIR implementation it&apos;s transfer function is:\n"
@@ -854,11 +858,11 @@ msgstr ""
 "Tiefpaß. Als FIR-Realisierung hat es die Übertragungsfunktion:\n"
 "T(z)=(1+z<sup>-1</sup>+z<sup>-2</sup>+...+z<sup>-n</sup>)/(n+1)."
 
-#: src/miscDesignDlg.c:73
+#: src/miscDesignDlg.c:98
 msgid "Moving average (IIR)"
 msgstr "Spalttiefpaß (IIR)"
 
-#: src/miscDesignDlg.c:74
+#: src/miscDesignDlg.c:99
 msgid ""
 "The moving average filter is an approximation of the impulse response of the "
 "perfect low-pass. As an IIR implementation it&apos;s transfer function is:\n"
@@ -868,11 +872,11 @@ msgstr ""
 "Tiefpaß. Als IIR-Realisierung hat es die Übertragungsfunktion:\n"
 "T(z)=(1-z<sup>-n</sup>)/(1-z<sup>-1</sup>)/n."
 
-#: src/miscDesignDlg.c:77
+#: src/miscDesignDlg.c:107
 msgid "Exponential average (IIR)"
 msgstr "Exponentielles Mittelwertfilter (IIR)"
 
-#: src/miscDesignDlg.c:78
+#: src/miscDesignDlg.c:108
 msgid ""
 "The exponential moving average filter approximates a first order analog low-"
 "pass. The transfer function is:\n"
@@ -886,16 +890,16 @@ msgstr ""
 msgid "Order of system"
 msgstr "Ordnung des Systems"
 
-#: src/miscDesignDlg.c:197
+#: src/miscDesignDlg.c:216
 msgid "<i>Description</i>:"
 msgstr "<i>Beschreibung</i>:"
 
-#: src/miscDesignDlg.c:417
+#: src/miscDesignDlg.c:449
 #, c-format
 msgid "Could not load predefined filter(s) from '%s'"
 msgstr "Konnte das vordefinierte Filter von '%s' nicht laden"
 
-#: src/miscDesignDlg.c:477
+#: src/miscDesignDlg.c:509
 msgid ""
 "For this digital system only a limited set of design data is available. Thus "
 "the <i>Type</i> box and <i>Description</i> field will not reflect the "
@@ -906,7 +910,7 @@ msgstr ""
 "<i>Beschreibung</i> nicht aktualisiert (natürlich aber die angezeigten "
 "Koeffizienten)."
 
-#: src/miscDesignDlg.c:623
+#: src/miscDesignDlg.c:655
 #, c-format
 msgid "Could not load predefined filter from '%s'"
 msgstr "Konnte das vor definierte Filter nicht von '%s' laden"
@@ -941,96 +945,96 @@ msgstr "Irgendetwas scheint mit dem Projekt in '%s' nicht in Ordnung."
 msgid "Input \"<b>%s</b>\" is invalid for <b>%s</b> (min. %G, max. %G)."
 msgstr "Eingabe \"<b>%s</b>\" für <b>%s</b> ist ungültig (Min. %G, Max. %G)."
 
-#: src/linFirDesignDlg.c:83
+#: src/linFirDesignDlg.c:77
 msgid "Rectangular (perfect)"
 msgstr "Rechteck (ideal)"
 
-#: src/linFirDesignDlg.c:84
+#: src/linFirDesignDlg.c:78
 msgid "Cosine"
 msgstr "Cosinus"
 
-#: src/linFirDesignDlg.c:85
+#: src/linFirDesignDlg.c:79
 msgid "Squared cosine"
 msgstr "Quadratischer Cosinus"
 
-#: src/linFirDesignDlg.c:86
+#: src/linFirDesignDlg.c:80
 msgid "Gaussian"
 msgstr "Gaußkurve"
 
-#: src/linFirDesignDlg.c:87
+#: src/linFirDesignDlg.c:81
 msgid "Squared 1st order"
 msgstr "Quadratisch 1. Ordnung"
 
-#: src/linFirDesignDlg.c:96
+#: src/linFirDesignDlg.c:90
 msgid "Hamming"
 msgstr "Hamming"
 
-#: src/linFirDesignDlg.c:97
+#: src/linFirDesignDlg.c:91
 msgid "van Hann"
 msgstr "van Hann"
 
-#: src/linFirDesignDlg.c:98
+#: src/linFirDesignDlg.c:92
 msgid "Blackman"
 msgstr "Blackman"
 
-#: src/linFirDesignDlg.c:99
+#: src/linFirDesignDlg.c:93
 msgid "Kaiser"
 msgstr "Kaiser"
 
-#: src/linFirDesignDlg.c:423
+#: src/linFirDesignDlg.c:414
 msgid "<b>Window</b>"
 msgstr "<b>Fensterfunktion</b>"
 
-#: src/linFirDesignDlg.c:452
+#: src/linFirDesignDlg.c:443
 msgid "Parameter of Kaiser window"
 msgstr "Parameter des Kaiser-Fensters"
 
-#: src/linFirDesignDlg.c:457
+#: src/linFirDesignDlg.c:448
 msgid "α="
 msgstr "α="
 
-#: src/linFirDesignDlg.c:664
+#: src/linFirDesignDlg.c:655
 msgid "Order must be even for frequency transformation."
 msgstr "Für eine Frequenztransformation muß die Ordnung gerade sein."
 
-#: src/rootsPlot.c:295
+#: src/rootsPlot.c:243
 msgid "Re(z)"
 msgstr "Re(z)"
 
-#: src/rootsPlot.c:296
+#: src/rootsPlot.c:244
 msgid "Im(z)"
 msgstr "Im(z)"
 
-#: src/filterPrint.c:158
+#: src/filterPrint.c:151
 #, c-format
 msgid "Page %d / %d"
 msgstr "Seite %d / %d"
 
-#: src/filterPrint.c:187
+#: src/filterPrint.c:180
 #, c-format
 msgid "<b>Title: </b>%s"
 msgstr "<b>Titel: </b>%s"
 
-#: src/filterPrint.c:197
+#: src/filterPrint.c:190
 #, c-format
 msgid "<b>Author: </b>%s"
 msgstr "<b>Autor: </b>%s"
 
-#: src/filterPrint.c:207
+#: src/filterPrint.c:200
 #, c-format
 msgid "<b>Description: </b>%s"
 msgstr "<b>Beschreibung: </b>%s"
 
-#: src/filterPrint.c:223
+#: src/filterPrint.c:216
 msgid "<b>Coefficients:</b>"
 msgstr "<b>Koeffizienten: </b>"
 
-#: src/filterPrint.c:228
+#: src/filterPrint.c:221
 #, c-format
 msgid "Numerator (%d)"
 msgstr "Zähler (%d)"
 
-#: src/filterPrint.c:233
+#: src/filterPrint.c:226
 #, c-format
 msgid "Denominator (%d)"
 msgstr "Nenner (%d)"

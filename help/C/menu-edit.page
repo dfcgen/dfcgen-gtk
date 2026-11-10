@@ -1,0 +1,61 @@
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic"
+      id="menu-edit">
+  <info>
+    <title type="sort">2</title>
+    <link type="guide" xref="index#menus"/>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  </info>
+
+  <title><gui>Edit</gui> Menu</title>
+
+  <p>The <gui>Edit</gui> menu contains commands for editing project information,
+  system coefficients and <app>DFCGen</app> settings.</p>
+
+  <section id="edit-prjinfo">
+    <title><guiseq><gui>Edit</gui> <gui>Project Info</gui></guiseq></title>
+
+    <p>The menu item <gui>Project Info</gui> opens the <link
+    xref="dialog-prjinfo"><gui>Project Info</gui> dialog box</link>, where you
+    can add some informational data to the generated system: project title,
+    description and author(s).</p>
+
+  </section>
+
+
+  <section id="edit-coeffs">
+    <title><guiseq><gui>Edit</gui> <gui>Coefficients</gui></guiseq></title>
+
+    <p>The <gui>Coefficients</gui> sub-menu provides functions to <link
+    xref="dialog-coeffs">change coefficient(s)</link> in the currently selected
+    coefficients list:</p>
+    <terms>
+      <item>
+        <title><gui>Edit</gui></title>
+        <p>Edit a single (currently selected) coefficient.</p>
+      </item>
+      <item>
+        <title><gui>Multiply</gui></title>
+        <p>Scale all coefficients in (currently selected) list.</p>
+      </item>
+      <item>
+        <title><gui>Round</gui></title>
+        <p>Round all coefficients in (currently selected) list.</p>
+      </item>
+    </terms>
+
+  </section>
+
+
+  <section id="edit-prefs">
+    <title><guiseq><gui>Edit</gui> <gui>Preferences</gui></guiseq></title>
+
+    <p>The <gui>Preferences</gui> menu item opens the <link
+    xref="dialog-settings"><gui>Preferences</gui> dialog box</link>
+    where you can configure general <app>DFCGen</app> settings.</p>
+
+  </section>
+
+
+</page>

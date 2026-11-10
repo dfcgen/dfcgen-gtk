@@ -1,0 +1,68 @@
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic"
+      id="dialog-synthesis">
+  <info>
+    <title type="sort">1</title>
+    <link type="guide" xref="index#views"/>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  </info>
+
+  <title>Synthesis View Overview</title>
+
+  <p>There are three views associated with the synthesis of discrete-time
+  systems in <app>DFCGen</app>:</p>
+
+  <list>
+    <item>
+      <p><link xref="dialog-miscsys">
+        <em>Miscellaneous FIR/IIR</em> synthesis view</link>;</p>
+    </item>
+    <item>
+      <p><link xref="dialog-linfir">
+        <em>Linear FIR Filter</em> synthesis view</link>;</p>
+    </item>
+    <item>
+      <p><link xref="dialog-stdiir">
+        <em>Standard IIR Filter</em> synthesis view</link>.</p>
+    </item>
+  </list>
+
+  <p>The synthesis view changes as soon as you select a different
+  <gui>Class</gui> for the discrete-time system. However, the right-hand
+  side of the view has a fixed layout and displays the following:</p>
+
+  <list>
+    <item>
+      <p>the generated numerator/denominator coefficients of <link
+      xref="knowhow-response#transfer"> system transfer function
+      T(z)</link>;</p>
+    </item>
+    <item>
+      <p>a pole/zero plot of T(z) in <em>z</em>-plane, for stability
+      analysis;</p>
+    </item>
+    <item>
+      <p>three buttons for <link xref="dialog-coeffs">manually
+      changing</link> the coefficients (<gui>Edit</gui>,
+      <gui>Multiply</gui>, <gui>Round</gui>).</p>
+    </item>
+  </list>
+
+  <p>The <link xref="knowhow-response#transfer">system transfer
+  function</link> coefficients are presented in two lists, a numerator and a
+  denominator coefficients list.</p>
+
+  <note style="tip">
+    <p>The output precision can be adjusted in
+    <app>DFCGen</app> <link xref="dialog-settings"><gui>Settings</gui>
+    dialog</link>.</p>
+  </note>
+
+  <p>The post-processing buttons mentioned above are only enabled when a
+  coefficient is selected.  In this case, clicking the button affects only the
+  selected list (or the selected coefficient).  See topic <link
+  xref="dialog-coeffs">Coefficients Dialogs</link> for details on that.</p>
+
+
+</page>

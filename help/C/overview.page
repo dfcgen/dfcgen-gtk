@@ -1,0 +1,78 @@
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="topic"
+      id="overview">
+  <info>
+    <link type="guide" xref="index#overview"/>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+  </info>
+
+  <title>Overview</title>
+
+  <p><app>DFCGen</app> assists the engineer in design of digital
+  filters/systems.</p>
+
+  <p>It supports in analysis/synthesis of linear time-invariant (LTI),
+  discrete-time systems from the theoretical point of view.  For that it
+  performs generation of <link xref="knowhow-response#transfer">system
+  transfer function</link> coefficients in <em>z</em>-domain, based on the
+  specific parameters of a chosen system class.</p>
+
+  <p><app>DFCGen</app> supports:</p>
+
+  <list>
+    <item>
+      <p>Linear FIR systems of various characteristics with <link
+      xref="knowhow-windowing">windowing functions</link> as
+      <em>Hamming</em>, <em>van Hann</em>, <em>Blackman</em> or
+      <em>Kaiser</em> window;</p>
+    </item>
+    <item>
+      <p><link xref="dialog-stdiir">Standard IIR filters</link> like
+      <em>Cauer</em>, <em>Chebyshev</em>, <em>Butterworth</em> and
+      <em>Bessel</em>;</p>
+    </item>
+    <item>
+      <p><link xref="dialog-miscsys">Various systems</link> of free order as
+      e.g. Integrator, <em>Hilbert</em> transformer, Comb filter etc.;</p>
+    </item>
+    <item>
+      <p><link xref="dialog-miscsys">Predefined systems</link> with
+      pre-determined coefficients (and order) as fitting filters,
+      differentiators;</p>
+    </item>
+    <item>
+      <p>Frequency transformation into high-pass, band-pass and band-stop;</p>
+    </item>
+    <item>
+      <p><link xref="dialog-coeffs">Modify coefficients</link> manually
+      (edit, scale, round);</p>
+    </item>
+    <item>
+      <p><link xref="dialog-synthesis">Pole/Zero analysis</link>;</p>
+    </item>
+    <item>
+      <p><link xref="menu-view">Graphical visualisation</link> of <link
+      xref="knowhow-response">system response functions</link> (magnitude
+      response, phase response, attenuation curve, characteristic function,
+      group delay, phase delay, impulse response and step response);</p>
+    </item>
+    <item>
+      <p><link xref="dialog-plot">In plots</link>: zoom, lin./log. and
+      auto-scaling;</p>
+    </item>
+    <item>
+      <p><link xref="menu-file#file-print">Printing</link> of coefficients
+      and response plots;</p>
+    </item>
+    <item>
+      <p><link xref="menu-file#file-save">Save</link> and <link
+      xref="menu-file#file-open">load</link> of the generated system;</p>
+    </item>
+    <item>
+      <p><link xref="menu-file#file-export">Export</link> of coefficients to
+      plain text, <em>C</em> language and <em>MATLAB</em> scripts.</p>
+    </item>
+  </list>
+
+</page>

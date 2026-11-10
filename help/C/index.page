@@ -1,0 +1,44 @@
+<page xmlns="http://projectmallard.org/1.0/"
+      xmlns:its="http://www.w3.org/2005/11/its"
+      type="guide"
+      id="index">
+  <info>
+    <revision docversion="0.7" status="draft"/>
+    <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
+
+    <credit type="author copyright">
+      <name>Ralf Hoppe</name>
+      <email>ralf.hoppe@dfcgen.de</email>
+      <years>2006-2026</years>
+    </credit>
+
+    <desc>Index of DFCGen Manual</desc>
+  </info>
+
+  <title>DFCGen Manual</title>
+
+  <section id="overview">
+    <title>Overview</title>
+  </section>
+
+  <section id="intro">
+    <title>Introduction</title>
+  </section>
+
+  <section id="views">
+    <title>Synthesis Views</title>
+  </section>
+
+  <section id="menus" style="2column">
+    <title>Main Menu</title>
+  </section>
+
+  <section id="dialogs" style="2column">
+    <title>Dialog Boxes</title>
+  </section>
+
+  <section id="knowhow" style="2column">
+    <title>Knowhow</title>
+  </section>
+
+</page>

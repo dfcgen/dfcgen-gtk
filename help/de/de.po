@@ -1,0 +1,3275 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: dfcgen-gtk 0.7\n"
+"POT-Creation-Date: 2026-11-18 19:33+0100\n"
+"PO-Revision-Date: 2026-11-18 19:38+0100\n"
+"Last-Translator: Ralf Hoppe <ralf.hoppe@dfcgen.de>\n"
+"Language-Team: German <ralf.hoppe@dfcgen.de>\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. Put one translator per line, in the form NAME <EMAIL>, YEAR1, YEAR2
+msgctxt "_"
+msgid "translator-credits"
+msgstr "Ralf Hoppe <ralf.hoppe@dfcgen.de>, 2006, 2026"
+
+#. (itstool) path: credit/name
+#: C/index.page:10
+msgid "Ralf Hoppe"
+msgstr ""
+
+#. (itstool) path: credit/years
+#: C/index.page:12
+msgid "2006-2026"
+msgstr ""
+
+#. (itstool) path: info/desc
+#: C/index.page:15
+msgid "Index of DFCGen Manual"
+msgstr "Index zum Manual von DFCGen"
+
+#. (itstool) path: page/title
+#: C/index.page:18
+msgid "DFCGen Manual"
+msgstr "DFCGen Handbuch"
+
+#. (itstool) path: section/title
+#. (itstool) path: page/title
+#: C/index.page:21 C/overview.page:10
+msgid "Overview"
+msgstr "Überblick"
+
+#. (itstool) path: section/title
+#. (itstool) path: page/title
+#: C/index.page:25 C/intro.page:10 C/knowhow-response.page:14
+msgid "Introduction"
+msgstr "Einführung"
+
+#. (itstool) path: section/title
+#: C/index.page:29
+msgid "Synthesis Views"
+msgstr "Syntheseansichten"
+
+#. (itstool) path: section/title
+#: C/index.page:33
+msgid "Main Menu"
+msgstr "Hauptmenü"
+
+#. (itstool) path: section/title
+#: C/index.page:37
+msgid "Dialog Boxes"
+msgstr "Dialogfenster"
+
+#. (itstool) path: section/title
+#: C/index.page:41
+msgid "Knowhow"
+msgstr "Wissen"
+
+#. (itstool) path: page/p
+#: C/overview.page:12
+msgid ""
+"<app>DFCGen</app> assists the engineer in design of digital filters/systems."
+msgstr ""
+"<app>DFCGen</app> unterstützt den Ingenieur beim Design von digitalen "
+"Filtern/Systemen."
+
+#. (itstool) path: page/p
+#: C/overview.page:15
+msgid ""
+"It supports in analysis/synthesis of linear time-invariant (LTI), discrete-"
+"time systems from the theoretical point of view. For that it performs "
+"generation of <link xref=\"knowhow-response#transfer\">system transfer "
+"function</link> coefficients in <em>z</em>-domain, based on the specific "
+"parameters of a chosen system class."
+msgstr ""
+"Es unterstützt die Analyse/Synthese von linearen zeit-invarianten (LTI), "
+"zeit-diskreten Systemen aus theoretischer Sicht.  Dazu generiert es die "
+"Koeffizienten der <link xref=\"knowhow-response#transfer\">Z-"
+"Übertragungsfunktion</link>, ausgehend von den spezifischen Parametern der "
+"gewählten Systemklasse."
+
+#. (itstool) path: page/p
+#: C/overview.page:21
+msgid "<app>DFCGen</app> supports:"
+msgstr "<app>DFCGen</app> unterstützt:"
+
+#. (itstool) path: item/p
+#: C/overview.page:25
+msgid ""
+"Linear FIR systems of various characteristics with <link xref=\"knowhow-"
+"windowing\">windowing functions</link> as <em>Hamming</em>, <em>van Hann</"
+"em>, <em>Blackman</em> or <em>Kaiser</em> window;"
+msgstr ""
+"Lineare FIR Systeme verschiedenster Charakterstiken mit <link xref=\"knowhow-"
+"windowing\">Fensterfunktionen</link>, wie die von <em>Hamming</em>, <em>van "
+"Hann</em>, <em>Blackman</em> oder <em>Kaiser</em>."
+
+#. (itstool) path: item/p
+#: C/overview.page:31
+msgid ""
+"<link xref=\"dialog-stdiir\">Standard IIR filters</link> like <em>Cauer</"
+"em>, <em>Chebyshev</em>, <em>Butterworth</em> and <em>Bessel</em>;"
+msgstr ""
+"<link xref=\"dialog-stdiir\">Standard IIR Filter</link>, wie <em>Cauer</em>, "
+"<em>Tschebyscheff</em>, <em>Butterworth</em> und <em>Bessel</em> Filter;"
+
+#. (itstool) path: item/p
+#: C/overview.page:36
+msgid ""
+"<link xref=\"dialog-miscsys\">Various systems</link> of free order as e.g. "
+"Integrator, <em>Hilbert</em> transformer, Comb filter etc.;"
+msgstr ""
+"<link xref=\"dialog-miscsys\">Verschiedene Systeme</link> freier Ordnung, z."
+"B. ein Integrator, <em>Hilbert</em>-Transformator, Kammfilter usw."
+
+#. (itstool) path: item/p
+#: C/overview.page:40
+msgid ""
+"<link xref=\"dialog-miscsys\">Predefined systems</link> with pre-determined "
+"coefficients (and order) as fitting filters, differentiators;"
+msgstr ""
+"<link xref=\"dialog-miscsys\">Vordefinierte Systeme</link> mit festen "
+"Koeffizienten (und Ordnung), wie einige Glättungsfilter oder ein "
+"Differentiator;"
+
+#. (itstool) path: item/p
+#: C/overview.page:45
+msgid "Frequency transformation into high-pass, band-pass and band-stop;"
+msgstr "Frequenztransformation in Hochpaß, Bandpaß und Bandsperre;"
+
+#. (itstool) path: item/p
+#: C/overview.page:48
+msgid ""
+"<link xref=\"dialog-coeffs\">Modify coefficients</link> manually (edit, "
+"scale, round);"
+msgstr ""
+"<link xref=\"dialog-coeffs\">Manuelles Ändern von Koeffizienten</link> "
+"(Bearbeiten, Skalieren, Runden);"
+
+#. (itstool) path: item/p
+#: C/overview.page:52
+msgid "<link xref=\"dialog-synthesis\">Pole/Zero analysis</link>;"
+msgstr "<link xref=\"dialog-synthesis\">Pol/Nullstellen-Analyse</link>;"
+
+#. (itstool) path: item/p
+#: C/overview.page:55
+msgid ""
+"<link xref=\"menu-view\">Graphical visualisation</link> of <link "
+"xref=\"knowhow-response\">system response functions</link> (magnitude "
+"response, phase response, attenuation curve, characteristic function, group "
+"delay, phase delay, impulse response and step response);"
+msgstr ""
+"<link xref=\"menu-view\">Diagramme</link> der <link xref=\"knowhow-"
+"response\">Systemcharakteristiken</link> wie Amplitudengang, Phasengang, "
+"Dämpfungsverlauf, Drosselung, Gruppenlaufzeit, Phasenlaufzeit, Impuls- und "
+"Sprungantwort;"
+
+#. (itstool) path: item/p
+#: C/overview.page:61
+msgid ""
+"<link xref=\"dialog-plot\">In plots</link>: zoom, lin./log. and auto-scaling;"
+msgstr ""
+"<link xref=\"dialog-plot\">In den Diagrammen</link>: Zoom, lineare/"
+"logarithmische und autom. Achsenteilung;"
+
+#. (itstool) path: item/p
+#: C/overview.page:65
+msgid ""
+"<link xref=\"menu-file#file-print\">Printing</link> of coefficients and "
+"response plots;"
+msgstr ""
+"<link xref=\"menu-file#file-print\">Drucken</link> von Koeffizienten und "
+"Diagrammen;"
+
+#. (itstool) path: item/p
+#: C/overview.page:69
+msgid ""
+"<link xref=\"menu-file#file-save\">Save</link> and <link xref=\"menu-"
+"file#file-open\">load</link> of the generated system;"
+msgstr ""
+"<link xref=\"menu-file#file-save\">Speichern</link> und <link xref=\"menu-"
+"file#file-open\">Laden</link> von erzeugten Systemen;"
+
+#. (itstool) path: item/p
+#: C/overview.page:73
+msgid ""
+"<link xref=\"menu-file#file-export\">Export</link> of coefficients to plain "
+"text, <em>C</em> language and <em>MATLAB</em> scripts."
+msgstr ""
+"<link xref=\"menu-file#file-export\">Export</link> von Koeffizienten in "
+"reinen Text, Strukturen der Programmiersprache <em>C</em> und <em>MATLAB</"
+"em> Skripte;"
+
+#. (itstool) path: page/p
+#: C/intro.page:12
+msgid ""
+"<cmd>dfcgen-gtk</cmd> (in short <app>DFCGen</app>) always starts in <link "
+"xref=\"dialog-miscsys\">synthesis view <em>Miscellaneous FIR/IIR</em></link>."
+msgstr ""
+"<cmd>dfcgen-gtk</cmd> (kurz: <app>DFCGen</app>) startet immer zuerst in der "
+"<link xref=\"dialog-miscsys\">Syntheseansicht <em>Verschiedene FIR/IIR</em></"
+"link>."
+
+#. (itstool) path: steps/title
+#: C/intro.page:16
+msgid ""
+"The basic steps in synthesis of any discrete-time system with <app>DFCGen</"
+"app> are:"
+msgstr ""
+"Grundlegende Schritte bei der Synthese eines zeitdiskreten Systems mit "
+"<app>DFCGen</app> sind:"
+
+#. (itstool) path: item/p
+#: C/intro.page:19
+msgid ""
+"Select menu item <link xref=\"menu-file#file-new\"> <guiseq><gui>File</gui> "
+"<gui>New</gui></guiseq></link> and then the desired system class. The dialog "
+"layout updates to:"
+msgstr ""
+"Wähle den Menüpunkt <link xref=\"menu-file#file-new\"><guiseq><gui>Datei</"
+"gui> <gui>Neu</gui></guiseq></link> und dann die gewünschte Systemklasse.  "
+"Eine der folgenden (Synthese-) Sichten baut sich auf:"
+
+#. (itstool) path: item/p
+#: C/intro.page:24
+msgid ""
+"<link xref=\"dialog-linfir\"><em>Linear FIR System</em> synthesis view</"
+"link>; or"
+msgstr ""
+"<link xref=\"dialog-linfir\"><em>Lineare FIR Systeme</em> Syntheseansicht</"
+"link>; oder"
+
+#. (itstool) path: item/p
+#: C/intro.page:27
+msgid ""
+"<link xref=\"dialog-stdiir\"><em>Standard IIR Filter</em> synthesis view</"
+"link>; or"
+msgstr ""
+"<link xref=\"dialog-stdiir\"><em>Standard IIR Filter</em> Syntheseansicht</"
+"link>; oder"
+
+#. (itstool) path: item/p
+#: C/intro.page:30
+msgid ""
+"<link xref=\"dialog-miscsys\"><em>Miscellaneous FIR/IIR</em> synthesis view</"
+"link>."
+msgstr ""
+"<link xref=\"dialog-miscsys\"><em>Verschiedene FIR/IIR</em> Syntheseansicht</"
+"link>."
+
+#. (itstool) path: item/p
+#: C/intro.page:35
+msgid ""
+"After entering (with confirmation) all parameters of a particular system "
+"class, the <link xref=\"knowhow-response#transfer\">system transfer "
+"function</link> coefficients of T(z) are generated."
+msgstr ""
+"Nach der Eingabe (mit Bestätigung) aller Parameter einer spezifischen "
+"Systemklasse werden die Koffizienten der <link xref=\"knowhow-"
+"response#transfer\">Übertragungsfunktion T(z)</link> erzeugt."
+
+#. (itstool) path: item/p
+#: C/intro.page:40
+msgid ""
+"Analyze the generated system by turning on the characteristic under "
+"observation, using sub-menu <gui>View</gui>."
+msgstr ""
+"Analyse des erzeugten Systems indem man die interessanten Diagramme im "
+"Untermenü <gui>Ansicht</gui> einschaltet."
+
+#. (itstool) path: note/p
+#: C/intro.page:43
+msgid ""
+"If you are interested in the locations of the poles and zeros of <link "
+"xref=\"knowhow-response#transfer\">system transfer function T(z)</link>, "
+"then the (always shown) pole/zero plot might be your friend."
+msgstr ""
+"Wenn Interesse an der Lage der Pol- und Nullstellen von <link xref=\"knowhow-"
+"response#transfer\">T(z)</link> besteht, dann wird der (immer) angezeigte P/"
+"N-Plan möglicherweise hilfreich sein."
+
+#. (itstool) path: item/p
+#: C/intro.page:50
+msgid ""
+"If desired, you can add some extra information to the generated system using "
+"menu item <guiseq><gui>Edit</gui><gui>Project Info</gui></guiseq>."
+msgstr ""
+"Bei Bedarf kann man mit Hilfe des Menüpunkts <guiseq><gui>Bearbeiten</gui> "
+"<gui>Projekt Info</gui></guiseq> dem generierten System noch zusätzliche "
+"Projektinformationen zuordnen."
+
+#. (itstool) path: note/p
+#: C/intro.page:53
+msgid ""
+"The information entered in <gui>Project Info</gui> dialog is both saved and "
+"printed."
+msgstr ""
+"Die Projektinformation werden zusammen mit dem generierten System "
+"gespeichert als auch mitgedruckt."
+
+#. (itstool) path: item/p
+#: C/intro.page:58
+msgid ""
+"If everything meets your expectations, you should save the system data using "
+"menu item <link xref=\"menu-file#file-save\"><guiseq><gui>File</"
+"gui><gui>Save</gui></guiseq></link> or <link xref=\"menu-file#file-save-"
+"as\"><guiseq><gui>File</gui><gui>Save As</gui></guiseq></link>."
+msgstr ""
+"Wenn Alles den Vorstellungen entspricht, dann sollte das System über den "
+"Menüpunkt <link xref=\"menu-file#file-save\"><guiseq><gui>Datei</gui> "
+"<gui>Speichern</gui></guiseq></link> oder <link xref=\"menu-file#file-save-"
+"as\"><guiseq><gui>Datei</gui> <gui>Speichern unter</gui></guiseq></link> "
+"gespeichert werden."
+
+#. (itstool) path: item/p
+#: C/intro.page:61
+msgid ""
+"To further process the data in other formats use menu item <link xref=\"menu-"
+"file#file-export\"><guiseq><gui>File</gui><gui>Export</gui></guiseq></link>."
+msgstr ""
+"Um die Koeffizienten in anderen Formaten weiter zu verarbeiten, sollte der "
+"Menüpunkt <link xref=\"menu-file#file-export\"><guiseq><gui>Datei</gui> "
+"<gui>Export</gui></guiseq></link> verwendet werden."
+
+#. (itstool) path: note/p
+#: C/intro.page:65
+msgid ""
+"You can also <link xref=\"dialog-coeffs\">change the system coefficients</"
+"link> manually by using the <guiseq><gui>Edit</gui><gui>Coefficients</gui></"
+"guiseq> menu item."
+msgstr ""
+"Sie können die <link xref=\"dialog-coeffs\">Systemkoeffizienten auch "
+"händisch verändern</link>, wozu der Menüpunkt <guiseq><gui>Bearbeiten</"
+"gui><gui>Koeffizienten</gui></guiseq> dient."
+
+#. (itstool) path: item/p
+#: C/intro.page:72
+msgid ""
+"Print the system information and filter coefficients using menu item <link "
+"xref=\"menu-file#file-print\"><guiseq><gui>File</gui><gui>Print</gui></"
+"guiseq></link>."
+msgstr ""
+"Bei Bedarf drucken Sie die Systemkoeffizienten (sowie Projektinformationen) "
+"über den Menüpunkt <link xref=\"menu-file#file-print\"><guiseq><gui>Datei</"
+"gui> <gui>Drucken</gui></guiseq></link> aus."
+
+#. (itstool) path: info/title
+#: C/menu-file.page:6 C/dialog-synthesis.page:6
+msgctxt "sort"
+msgid "1"
+msgstr ""
+
+#. (itstool) path: page/title
+#: C/menu-file.page:11
+msgid "<gui>File</gui> Menu"
+msgstr "<gui>Datei</gui> Menü"
+
+#. (itstool) path: page/p
+#: C/menu-file.page:13
+msgid ""
+"The <gui>File</gui> menu contains menu items for opening and saving "
+"<app>DFCGen</app> project files (of type <file>.dfc</file>), for export and "
+"printing system coefficients, and for exiting <app>DFCGen</app>."
+msgstr ""
+"Das Untermenü <gui>Datei</gui> enthält Menüpunkte zum Speichern und Laden "
+"von <app>DFCGen</app> Projektdateien (vom Dateityp <file>.dfc</file>), zum "
+"Exportieren und Drucken der Systemkoeffizienten sowie zum Beenden von "
+"<app>DFCGen</app>."
+
+#. (itstool) path: section/title
+#: C/menu-file.page:19
+msgid "<guiseq><gui>File</gui> <gui>New</gui></guiseq>"
+msgstr "<guiseq><gui>Datei</gui> <gui>Neu</gui></guiseq>"
+
+#. (itstool) path: section/p
+#: C/menu-file.page:21
+msgid ""
+"The menu item <gui>New</gui> offers the ability to create a new discrete-"
+"time system of class:"
+msgstr ""
+"Mit Hilfe des Menüpunkts <gui>Neu</gui> kann man ein neues zeit-diskretes "
+"System erzeugen:"
+
+#. (itstool) path: item/p
+#: C/menu-file.page:26
+msgid "<link xref=\"dialog-linfir\"><gui>Linear FIR</gui></link>; or"
+msgstr "<link xref=\"dialog-linfir\"><gui>Linear FIR</gui></link>; oder"
+
+#. (itstool) path: item/p
+#: C/menu-file.page:29
+msgid "<link xref=\"dialog-stdiir\"><gui>Standard IIR</gui></link>; or"
+msgstr "<link xref=\"dialog-stdiir\"><gui>Standard IIR</gui></link>; oder"
+
+#. (itstool) path: item/p
+#: C/menu-file.page:32
+msgid "<link xref=\"dialog-miscsys\"><gui>Miscellaneous</gui></link>."
+msgstr "<link xref=\"dialog-miscsys\"><gui>Verschiedene</gui></link>."
+
+#. (itstool) path: note/p
+#: C/menu-file.page:37
+msgid ""
+"If you have un-saved changes (with respect to an already defined discrete-"
+"time system), a confirmation prompt will pop-up."
+msgstr ""
+"Wenn ungesicherte Änderungen (in Bezug auf ein existierendes System/Projekt) "
+"vorhanden sind, dann wird eine Bestätigung erforderlich."
+
+#. (itstool) path: section/title
+#: C/menu-file.page:45
+msgid "<guiseq><gui>File</gui> <gui>Open</gui></guiseq>"
+msgstr "<guiseq><gui>Datei</gui> <gui>Öffnen</gui></guiseq>"
+
+#. (itstool) path: section/p
+#: C/menu-file.page:47
+msgid ""
+"The <gui>Open</gui> menu item opens the <link xref=\"dialog-file\">file "
+"selection dialog</link> box <gui>Load project file</gui>, where you can "
+"select the project <file>.dfc</file> file to load. The following information "
+"is loaded from the selected file:"
+msgstr ""
+"Der Menüpunkt <gui>Öffnen</gui> startet den <link xref=\"dialog-"
+"file\">Dateiauswahl-Dialog</link> <gui>Projektdatei laden</gui>, in welchem "
+"die zu öffnende <file>.dfc</file> Datei ausgewählt werden kann.  Dann werden "
+"aus ihr die folgenden Informationen gelesen: "
+
+#. (itstool) path: item/p
+#: C/menu-file.page:53
+msgid "project information (project title, description and author);"
+msgstr "Projektinformationen (Projekt-Titel, Beschreibung und Autor);"
+
+#. (itstool) path: item/p
+#: C/menu-file.page:54
+msgid "sampling frequency;"
+msgstr "Abtastfrequenz;"
+
+#. (itstool) path: item/p
+#: C/menu-file.page:56
+msgid ""
+"<link xref=\"knowhow-response#transfer\">system transfer function</link> "
+"coefficients;"
+msgstr ""
+"Koeffizienten der <link xref=\"knowhow-response#transfer\">System-"
+"Übertragungsfunktion</link>;"
+
+#. (itstool) path: item/p
+#: C/menu-file.page:59
+msgid ""
+"synthesis parameters (system class and sub-type, cutoff frequency if "
+"applicable, frequency transformation, and other parameters from the "
+"synthesis view)."
+msgstr ""
+"Synthese-Parameter (Systemklasse, mglw. die Grenzfrequenz, "
+"Frequenztransformation und andere Parameter der Syntheseansicht)."
+
+#. (itstool) path: note/p
+#: C/menu-file.page:65
+msgid "The <app>DFCGen</app> default settings remain unchanged."
+msgstr "Die Einstellungen von <app>DFCGen</app> bleiben unverändert."
+
+#. (itstool) path: section/title
+#: C/menu-file.page:72
+msgid "<guiseq><gui>File</gui> <gui>Save</gui></guiseq>"
+msgstr "<guiseq><gui>Datei</gui> <gui>Speichern</gui></guiseq>"
+
+#. (itstool) path: section/p
+#: C/menu-file.page:74
+msgid ""
+"The <gui>Save</gui> menu item saves all data from the discrete-time system "
+"to the current project <file>.dfc</file> file. If such a file does not yet "
+"exist, the <link xref=\"dialog-file\">file selection dialog</link> box "
+"<gui>Save project file</gui> appears, where you can specify the file name "
+"and path."
+msgstr ""
+"Der Menüpunkt <gui>Speichern</gui> speichert die Daten des zeit-diskreten "
+"Systems in die aktuelle <file>.dfc</file> Projektdatei.  Existiert eine "
+"solche Datei noch nicht, dann erscheint der <link xref=\"dialog-"
+"file\">Dateiauswahl-Dialog</link> <gui>Projektdatei speichern</gui>, um "
+"Dateiname und Pfad auszuwählen."
+
+#. (itstool) path: section/title
+#: C/menu-file.page:84
+msgid "<guiseq><gui>File</gui> <gui>Save As</gui></guiseq>"
+msgstr "<guiseq><gui>Datei</gui> <gui>Speichern unter</gui></guiseq>"
+
+#. (itstool) path: section/p
+#: C/menu-file.page:86
+msgid ""
+"The <gui>Save As</gui> menu item opens the <link xref=\"dialog-file\">file "
+"selection dialog</link> box <gui>Save project file</gui>, regardless of "
+"whether a project file name had already been assigned or not. When you "
+"confirm the <link xref=\"dialog-file\">file selection dialog</link>, the "
+"system is saved under the new project <file>.dfc</file> file name."
+msgstr ""
+"Der Menüpunkt <gui>Speichern unter</gui> startet den <link xref=\"dialog-"
+"file\">Dateiauswahl-Dialog</link> <gui>Projektdatei speichern</gui>, "
+"uabhängig davon ob eine Projektdatei schon zugeordnet war.  Nach Bestätigung "
+"von Dateiname und Pfad wird das aktuelle zeit-diskrete System unter dem "
+"Namen der neuen <file>.dfc</file> Projektdatei gespeichert."
+
+#. (itstool) path: section/title
+#: C/menu-file.page:96
+msgid "<guiseq><gui>File</gui> <gui>Export</gui></guiseq>"
+msgstr "<guiseq><gui>Datei</gui> <gui>Export</gui></guiseq>"
+
+#. (itstool) path: section/p
+#: C/menu-file.page:98
+msgid ""
+"The <gui>Export</gui> menu item opens the <link xref=\"dialog-file\">file "
+"selection dialog</link> <gui>Export coefficients</gui>, allowing to export "
+"the <link xref=\"knowhow-response#transfer\">system transfer function</link> "
+"coeffcients to some foreign file formats:"
+msgstr ""
+"Der Menüpunkt <gui>Export</gui> öffnet den <link xref=\"dialog-"
+"file\">Dateiauswahl-Dialog</link> <gui>Export Koeffizienten</gui>, welcher "
+"den Export der <link xref=\"knowhow-response#transfer\">Systemkoeffizienten</"
+"link> in andere Formate ermöglicht:"
+
+#. (itstool) path: item/p
+#: C/menu-file.page:104
+msgid "plain text (<file>*.txt</file>);"
+msgstr "unstrukturierter Text (<file>*.txt</file>);"
+
+#. (itstool) path: item/p
+#: C/menu-file.page:105
+msgid "<em>C</em> language source (<file>*.c</file>);"
+msgstr "Quelltext der Programmiersprache <em>C</em> (<file>*.c</file>);"
+
+#. (itstool) path: item/p
+#: C/menu-file.page:106
+msgid "<em>MATLAB</em> script (<file>*.m</file>)."
+msgstr "<em>MATLAB</em> Script (<file>*.m</file>)."
+
+#. (itstool) path: note/p
+#: C/menu-file.page:110
+msgid ""
+"A <file>.dfc</file> file instead contains a wealth of information about the "
+"generated system and the associated synthesis settings, and can be read with "
+"any text editor. Of particular interest are the <code mime=\"text/xml\">&lt;"
+"numerator&gt;</code> and <code mime=\"text/xml\">&lt;denominator&gt;</code> "
+"sections in such a file, as they contain the <link xref=\"knowhow-"
+"response#transfer\">system transfer function</link> coefficients (of "
+"numerator and denominator polynomials)."
+msgstr ""
+"Die <file>.dfc</file> Projektdatei enthält eine Menge von Daten über das "
+"erzeugte System und die zugehörigen Synthese-Parameter, welche mit einem "
+"gewöhnlichen Texteditor angeschaut werden können.  Insbesondere die mit "
+"<code mime=\"text/xml\">&lt;numerator&gt;</code> bzw. <code mime=\"text/"
+"xml\">&lt;denominator&gt;</code> gekennzeichneten Abschnitte sind "
+"interessant, denn sie enthalten die Koeffizienten der <link xref=\"knowhow-"
+"response#transfer\">System-Übertragungsfunktion</link> (d.h. die "
+"Koeffizienten der zugehörigen Nenner- und Zählerpolynome)."
+
+#. (itstool) path: section/title
+#: C/menu-file.page:123
+msgid "<guiseq><gui>File</gui> <gui>Print</gui></guiseq>"
+msgstr "<guiseq><gui>Datei</gui> <gui>Drucken</gui></guiseq>"
+
+#. (itstool) path: section/p
+#: C/menu-file.page:125
+msgid ""
+"The <gui>Print</gui> menu item opens the <gui>Print</gui> dialog box, where "
+"you can specify the printer to use (and it's settings) for printing the "
+"generated systems coefficients and other project information."
+msgstr ""
+"Der Menüpunkt <gui>Drucken</gui> öffnet den <gui>Drucken</gui> Systemdialog, "
+"in welchem man den zu benutzenden Drucker (und seine Einstellungen) "
+"auswählt, bevor die Systemkoeffizienten und Projektinformationen dann "
+"gedruckt werden."
+
+#. (itstool) path: section/title
+#: C/menu-file.page:133
+msgid "<guiseq><gui>File</gui> <gui>Exit</gui></guiseq>"
+msgstr "<guiseq><gui>Datei</gui> <gui>Beenden</gui></guiseq>"
+
+#. (itstool) path: section/p
+#: C/menu-file.page:135
+msgid "The <gui>Exit</gui> menu item closes the <app>DFCGen</app> application."
+msgstr ""
+"Der Menüpunkt <gui>Beenden</gui> schließt die <app>DFCGen</app> Anwendung."
+
+#. (itstool) path: note/p
+#: C/menu-file.page:138
+msgid ""
+"If you have un-saved changes (with respect to the defined discrete-time "
+"system), a confirmation prompt will pop-up."
+msgstr ""
+"Wenn ungesicherte Änderungen (in Bezug auf ein existierendes System/Projekt) "
+"vorhanden sind, dann wird eine Bestätigung erforderlich."
+
+#. (itstool) path: info/title
+#: C/menu-edit.page:6 C/dialog-miscsys.page:7
+msgctxt "sort"
+msgid "2"
+msgstr ""
+
+#. (itstool) path: page/title
+#: C/menu-edit.page:11
+msgid "<gui>Edit</gui> Menu"
+msgstr "<gui>Bearbeiten</gui> Menü"
+
+#. (itstool) path: page/p
+#: C/menu-edit.page:13
+msgid ""
+"The <gui>Edit</gui> menu contains commands for editing project information, "
+"system coefficients and <app>DFCGen</app> settings."
+msgstr ""
+"Das Untermenü <gui>Bearbeiten</gui> enthält Menüpunkte zum Bearbeiten von "
+"Projektinformationen, Systemkoeffizienten und <app>DFCGen</app> "
+"Einstellungen."
+
+#. (itstool) path: section/title
+#: C/menu-edit.page:17
+msgid "<guiseq><gui>Edit</gui> <gui>Project Info</gui></guiseq>"
+msgstr "<guiseq><gui>Bearbeiten</gui> <gui>Projektinfo</gui></guiseq>"
+
+#. (itstool) path: section/p
+#: C/menu-edit.page:19
+msgid ""
+"The menu item <gui>Project Info</gui> opens the <link xref=\"dialog-"
+"prjinfo\"><gui>Project Info</gui> dialog box</link>, where you can add some "
+"informational data to the generated system: project title, description and "
+"author(s)."
+msgstr ""
+"Der Menüpunkt <gui>Projektinfo</gui> öffnet den <link xref=\"dialog-"
+"prjinfo\"><gui>Projekt Info</gui> Dialog</link>, in welchem informative "
+"Daten zum generierten System hinterlegt werden können: Projekt-Titel, "
+"Beschreibung und Autor(en)."
+
+#. (itstool) path: section/title
+#: C/menu-edit.page:28
+msgid "<guiseq><gui>Edit</gui> <gui>Coefficients</gui></guiseq>"
+msgstr "<guiseq><gui>Bearbeiten</gui> <gui>Koeffizienten</gui></guiseq>"
+
+#. (itstool) path: section/p
+#: C/menu-edit.page:30
+msgid ""
+"The <gui>Coefficients</gui> sub-menu provides functions to <link "
+"xref=\"dialog-coeffs\">change coefficient(s)</link> in the currently "
+"selected coefficients list:"
+msgstr ""
+"Das Untermenü <gui>Koeffizienten</gui> stellt Funktionen zur Verfügung um "
+"<link xref=\"dialog-coeffs\">Koeffizient(en) in der ggw. selektierten Liste "
+"zu ändern</link>:"
+
+#. (itstool) path: item/title
+#: C/menu-edit.page:35
+msgid "<gui>Edit</gui>"
+msgstr "<gui>Bearbeiten</gui>"
+
+#. (itstool) path: item/p
+#: C/menu-edit.page:36
+msgid "Edit a single (currently selected) coefficient."
+msgstr "Ändern eines einzelnen (ggw. selektierten) Koeffizienten."
+
+#. (itstool) path: item/title
+#: C/menu-edit.page:39
+msgid "<gui>Multiply</gui>"
+msgstr "<gui>Multiplizieren</gui>"
+
+#. (itstool) path: item/p
+#: C/menu-edit.page:40
+msgid "Scale all coefficients in (currently selected) list."
+msgstr "Skalieren aller Koeffizienten in der (ggw. selektierten) Liste."
+
+#. (itstool) path: item/title
+#: C/menu-edit.page:43
+msgid "<gui>Round</gui>"
+msgstr "<gui>Runden</gui> Menü"
+
+#. (itstool) path: item/p
+#: C/menu-edit.page:44
+msgid "Round all coefficients in (currently selected) list."
+msgstr "Runden aller Koeffizienten in der (ggw. selektierten) Liste."
+
+#. (itstool) path: section/title
+#: C/menu-edit.page:52
+msgid "<guiseq><gui>Edit</gui> <gui>Preferences</gui></guiseq>"
+msgstr "<guiseq><gui>Bearbeiten</gui> <gui>Einstellungen</gui></guiseq>"
+
+#. (itstool) path: section/p
+#: C/menu-edit.page:54
+msgid ""
+"The <gui>Preferences</gui> menu item opens the <link xref=\"dialog-"
+"settings\"><gui>Preferences</gui> dialog box</link> where you can configure "
+"general <app>DFCGen</app> settings."
+msgstr ""
+"Der Menüpunkt <gui>Einstellungen</gui> öffnet den <link xref=\"dialog-"
+"settings\"><gui>Einstellungen</gui> Dialog</link>, in welchem man generelle "
+"Einstellungen an <app>DFCGen</app> vornehmen kann."
+
+#. (itstool) path: info/title
+#: C/menu-view.page:6 C/dialog-linfir.page:7
+msgctxt "sort"
+msgid "3"
+msgstr ""
+
+#. (itstool) path: page/title
+#: C/menu-view.page:11
+msgid "<gui>View</gui> Menu"
+msgstr "<gui>Ansicht</gui> Menü"
+
+#. (itstool) path: page/p
+#: C/menu-view.page:13
+msgid ""
+"The <gui>View</gui> menu contains check buttons for turning on/off system "
+"response plot windows, as there are:"
+msgstr ""
+"Das Menü <gui>Ansicht</gui> enthält Kontrollkästchen um Diagramme der "
+"Systemcharakteristiken ein-/auszuschalten, welche da sind:"
+
+#. (itstool) path: item/p
+#: C/menu-view.page:18
+msgid "<link xref=\"knowhow-response#magnitude\">Magnitude Response</link>;"
+msgstr "<link xref=\"knowhow-response#magnitude\">Amplitudengang</link>;"
+
+#. (itstool) path: item/p
+#: C/menu-view.page:21
+msgid "<link xref=\"knowhow-response#attenuation\">Attenuation Curve</link>;"
+msgstr "<link xref=\"knowhow-response#attenuation\">Dämpfungsverlauf</link>;"
+
+#. (itstool) path: item/p
+#: C/menu-view.page:24
+msgid "<link xref=\"knowhow-response#chrfunc\">Characteristic Function</link>;"
+msgstr "<link xref=\"knowhow-response#chrfunc\">Drosselung</link>;"
+
+#. (itstool) path: item/p
+#: C/menu-view.page:27
+msgid "<link xref=\"knowhow-response#phase\">Phase Response</link>;"
+msgstr "<link xref=\"knowhow-response#phase\">Phasengang</link>;"
+
+#. (itstool) path: item/p
+#: C/menu-view.page:30
+msgid "<link xref=\"knowhow-response#grpdelay\">Group Delay</link>;"
+msgstr "<link xref=\"knowhow-response#grpdelay\">Gruppenlaufzeit</link>;"
+
+#. (itstool) path: item/p
+#: C/menu-view.page:33
+msgid "<link xref=\"knowhow-response#phasedelay\">Phase Delay</link>;"
+msgstr "<link xref=\"knowhow-response#phasedelay\">Phasenlaufzeit</link>;"
+
+#. (itstool) path: item/p
+#: C/menu-view.page:36
+msgid "<link xref=\"knowhow-response#impulse\">Impulse Response</link>;"
+msgstr "<link xref=\"knowhow-response#impulse\">Impulsantwort</link>;"
+
+#. (itstool) path: item/p
+#: C/menu-view.page:39
+msgid "<link xref=\"knowhow-response#step\">Step Response</link>."
+msgstr "<link xref=\"knowhow-response#step\">Sprungantwort</link>."
+
+#. (itstool) path: info/title
+#: C/menu-help.page:6 C/dialog-stdiir.page:7
+msgctxt "sort"
+msgid "4"
+msgstr ""
+
+#. (itstool) path: page/title
+#: C/menu-help.page:11
+msgid "<gui>Help</gui> Menu"
+msgstr "<gui>Hilfe</gui> Menü"
+
+#. (itstool) path: page/p
+#: C/menu-help.page:13
+msgid ""
+"The <gui>Help</gui> menu contains menu items for opening the <app>DFCGen</"
+"app> manual and for getting <app>DFCGen</app> software information."
+msgstr ""
+"Das Menü <gui>Hilfe</gui> enthält Menüpunkte zum Öffnen des Handbuchs und "
+"zum Abrufen von Software-Informationen zu <app>DFCGen</app>."
+
+#. (itstool) path: section/title
+#: C/menu-help.page:18
+msgid "<guiseq><gui>Help</gui> <gui>Manual</gui></guiseq>"
+msgstr "<guiseq><gui>Hilfe</gui><gui>Handbuch</gui></guiseq>"
+
+#. (itstool) path: section/p
+#: C/menu-help.page:20
+msgid ""
+"You can access and read the <app>DFCGen</app> manual by selecting the "
+"<gui>Manual</gui> menu item."
+msgstr ""
+"Sie können das <app>DFCGen</app>-Handbuch aufrufen und lesen, indem Sie den "
+"Menüpunkt <gui>Handbuch</gui> auswählen."
+
+#. (itstool) path: section/title
+#: C/menu-help.page:27
+msgid "<guiseq><gui>Help</gui> <gui>About</gui></guiseq>"
+msgstr "<guiseq><gui>Hilfe</gui> <gui>Über</gui></guiseq>"
+
+#. (itstool) path: section/p
+#: C/menu-help.page:29
+msgid ""
+"The menu item <gui>About</gui> provides information about the <app>DFCGen</"
+"app> application, like version, copyright, author(s) etc."
+msgstr ""
+"Der Menüpunkt <gui>Über</gui> zeigt <app>DFCGen</app> Informationen zu "
+"Version, Copyright, Autor(en) usw."
+
+#. (itstool) path: page/title
+#: C/dialog-settings.page:10
+msgid "<app>DFCGen</app> <gui>Settings</gui> Dialog"
+msgstr "<app>DFCGen</app> <gui>Einstellungen</gui> Dialog"
+
+#. (itstool) path: page/p
+#: C/dialog-settings.page:12
+msgid ""
+"The <gui>Settings</gui> dialog allows to configure some general settings:"
+msgstr ""
+"Im Dialog <gui>Einstellungen</gui> können allgemeine Einstellungen "
+"vorgenommen werden:"
+
+#. (itstool) path: item/title
+#: C/dialog-settings.page:17
+msgid "<gui>Output Precision</gui>"
+msgstr "<gui>Ausgabegenauigkeit</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-settings.page:18
+msgid ""
+"Defines the maximum number of significant digits when output decimal numbers "
+"in (double) floating-point format."
+msgstr ""
+"Die maximale Anzahl der signifikanten Stellen wenn Dezimalzahlen im (doppelt-"
+"langen) Gleitkommaformat ausgegeben werden."
+
+#. (itstool) path: item/title
+#: C/dialog-settings.page:22
+msgid "<gui>Frequency Unit</gui>"
+msgstr "<gui>Einheit Frequenz</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-settings.page:23
+msgid "Unit to be used when input/output frequency values."
+msgstr "Einheit für Frequenz-Werte bei der Ein-/Ausgabe."
+
+#. (itstool) path: item/title
+#: C/dialog-settings.page:26
+msgid "<gui>Time Unit</gui>"
+msgstr "<gui>Einheit Zeit</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-settings.page:27
+msgid "Unit to be used when input/output time values."
+msgstr "Einheit für Zeit-Werte bei der Ein-/Ausgabe"
+
+#. (itstool) path: page/title
+#: C/dialog-file.page:10
+msgid "File Selection Dialog"
+msgstr "Dateiauswahl-Dialog"
+
+#. (itstool) path: page/p
+#: C/dialog-file.page:12
+msgid ""
+"The file selection dialog box opens when you select one of the following "
+"menu items:"
+msgstr ""
+"Der Dateiauswahl-Dialog erscheint, wenn einer der folgenden Menüpunkte "
+"gewählt wird:"
+
+#. (itstool) path: item/p
+#: C/dialog-file.page:17
+msgid ""
+"<link xref=\"menu-file#file-open\"><guiseq><gui>File</gui> <gui>Open</gui></"
+"guiseq></link>;"
+msgstr ""
+"<link xref=\"menu-file#file-open\"><guiseq><gui>Datei</gui> <gui>Öffnen</"
+"gui></guiseq></link>"
+
+#. (itstool) path: item/p
+#: C/dialog-file.page:21
+msgid ""
+"<link xref=\"menu-file#file-save\"><guiseq><gui>File</gui> <gui>Save</gui></"
+"guiseq></link>;"
+msgstr ""
+"<link xref=\"menu-file#file-save\"><guiseq><gui>Datei</gui> <gui>Speichern</"
+"gui></guiseq></link>"
+
+#. (itstool) path: item/p
+#: C/dialog-file.page:25
+msgid ""
+"<link xref=\"menu-file#file-save-as\"><guiseq><gui>File</gui> <gui>Save as</"
+"gui></guiseq></link>;"
+msgstr ""
+"<link xref=\"menu-file#file-save-as\"><guiseq><gui>Datei</gui> "
+"<gui>Speichern unter</gui></guiseq></link>"
+
+#. (itstool) path: item/p
+#: C/dialog-file.page:29
+msgid ""
+"<link xref=\"menu-file#file-export\"><guiseq><gui>File</gui> <gui>Export</"
+"gui></guiseq></link>;"
+msgstr ""
+"<link xref=\"menu-file#file-export\"><guiseq><gui>Datei</gui> <gui>Export</"
+"gui></guiseq></link>;"
+
+#. (itstool) path: page/p
+#: C/dialog-file.page:34
+msgid ""
+"This way you can select a file, mostly a <app>DFCGen</app> project file "
+"(except for <link xref=\"menu-file#file-export\"><guiseq><gui>File</gui> "
+"<gui>Export</gui></guiseq></link>)."
+msgstr ""
+"So wird typ. eine Datei ausgwählt, meist eine <app>DFCGen</app> Projektdatei "
+"(außer für <link xref=\"menu-file#file-export\"><guiseq><gui>Datei</gui> "
+"<gui>Export</gui></guiseq></link>)."
+
+#. (itstool) path: page/p
+#: C/dialog-file.page:38
+msgid ""
+"When you select a <file>.dfc</file> file while navigating, the project "
+"information extracted from that file is displayed on the right side of the "
+"file selection dialog box."
+msgstr ""
+"Wenn Sie beim Navigieren eine <file>.dfc</file>-Datei auswählen, werden die "
+"aus dieser Datei extrahierten Projektinformationen am rechten Rand des "
+"Dateiauswahl-Dialogs angezeigt."
+
+#. (itstool) path: page/title
+#: C/dialog-coeffs.page:10
+msgid "Coefficients Dialogs"
+msgstr "Koeffizienten-Dialoge"
+
+#. (itstool) path: page/p
+#: C/dialog-coeffs.page:12
+msgid ""
+"There are three dialogs associated with two coefficients lists in synthesis "
+"view. The dialogs provide the ability to change single/all coefficients "
+"currently selected. After making such changes, all windows are updated to "
+"reflect the modified discrete-time system."
+msgstr ""
+"Es gibt drei Dialoge die mit den beiden Koeffizientenlisten der "
+"Syntheseansicht in Zusammenhang stehen.  Sie ermöglichen die Änderung "
+"einzelner oder aller Koeffizienten (die gerade selektiert sind).  Nachdem "
+"eine solche Änderung vollzogen ist, werden alle Fenster aktualisiert."
+
+#. (itstool) path: section/title
+#: C/dialog-coeffs.page:18
+msgid "<gui>Edit coefficient</gui> Dialog Box"
+msgstr "<gui>Koeffizienten bearbeiten</gui> Dialog"
+
+#. (itstool) path: section/p
+#: C/dialog-coeffs.page:20
+msgid "This dialog allows you to edit the selected coefficient."
+msgstr ""
+"Dieser Dialog ermöglicht das Ändern eines einzelnen (ggw. selektierten) "
+"Koeffizienten."
+
+#. (itstool) path: note/p
+#: C/dialog-coeffs.page:23
+msgid ""
+"You can also select coefficients directly for editing by double-clicking "
+"them (with the left mouse button) in the respective coefficients list."
+msgstr ""
+"Sie können Koeffizienten allerdings auch direkt durch Doppelklick (mit der "
+"linken Maustaste) in die jeweilige Koeffizientenliste zum Ändern auswählen."
+
+#. (itstool) path: section/title
+#: C/dialog-coeffs.page:32
+msgid "<gui>Multiply coefficients</gui> Dialog Box"
+msgstr "<gui>Koeffizienten multiplizieren</gui> Dialog"
+
+#. (itstool) path: section/p
+#: C/dialog-coeffs.page:34
+msgid ""
+"This dialog allows you to multiply <em>all</em> coefficients (in the "
+"selected coefficients list) with a factor."
+msgstr ""
+"Dieser Dialog ermöglicht das Multiplizieren <em>aller</em> Koeffizienten in "
+"der (ggw. ausgewählten) Koeffizientenliste mit einem Faktor."
+
+#. (itstool) path: section/title
+#: C/dialog-coeffs.page:41
+msgid "<gui>Round coefficients</gui> Dialog Box"
+msgstr "<gui>Koeffizienten runden</gui> Dialog"
+
+#. (itstool) path: section/p
+#: C/dialog-coeffs.page:43
+msgid ""
+"This dialog allows you to round <em>all</em> coefficients (in the selected) "
+"coefficients list to integer numbers."
+msgstr ""
+"Dieser Dialog ermöglicht das Runden <em>aller</em> Koeffizienten in der "
+"(ggw. ausgewählten) Koeffizientenliste."
+
+#. (itstool) path: page/title
+#: C/dialog-prjinfo.page:10
+msgid "<gui>Project Info</gui> Dialog"
+msgstr "<gui>Projektinfo</gui> Dialog"
+
+#. (itstool) path: page/p
+#: C/dialog-prjinfo.page:12
+msgid ""
+"The <gui>Project Info</gui> dialog offers the ability to assign some extra "
+"information to the generated system:"
+msgstr ""
+"Der Dialog <gui>Projektinfo</gui> ermöglicht es zusätzliche "
+"Projektinformationen zu hinterlegen:"
+
+#. (itstool) path: item/title
+#: C/dialog-prjinfo.page:17
+msgid "<gui>Author</gui>"
+msgstr "<gui>Autor</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-prjinfo.page:18
+msgid "project author(s)"
+msgstr "Projekt-Autor(en)"
+
+#. (itstool) path: item/title
+#: C/dialog-prjinfo.page:21
+msgid "<gui>Title</gui>"
+msgstr "<gui>Titel</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-prjinfo.page:22
+msgid "project title"
+msgstr "Projekt-Titel"
+
+#. (itstool) path: item/title
+#: C/dialog-prjinfo.page:25
+msgid "<gui>Description</gui>"
+msgstr "<gui>Beschreibung</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-prjinfo.page:26
+msgid "project description"
+msgstr "Projekt-Beschreibung"
+
+#. (itstool) path: note/p
+#: C/dialog-prjinfo.page:31
+msgid ""
+"The data listed here (project title, description and author) are for "
+"informational purposes only."
+msgstr ""
+"Die hier aufgeführten Daten (Projekt-Titel, Beschreibung und Autor) dienen "
+"ausschließlich zu informativen Zwecken."
+
+#. (itstool) path: page/title
+#: C/dialog-plot.page:10
+msgid "<gui>Response Settings</gui> Dialog"
+msgstr "<gui>Diagramm-Einstellungen</gui> Dialog"
+
+#. (itstool) path: page/p
+#: C/dialog-plot.page:12
+msgid ""
+"The <gui>Response Settings</gui> dialog allows to adjust the current "
+"response plot."
+msgstr ""
+"Der <gui>Diagramm-Einstellungen</gui> Dialog ermöglicht Einstellungen am "
+"aktuellen Diagramm."
+
+#. (itstool) path: page/p
+#: C/dialog-plot.page:15
+msgid ""
+"The dialog container <gui>Style</gui> (at the bottom of dialog), which is "
+"initially collapsed, provides some cosmetic settings, regarding curve style "
+"and colors."
+msgstr ""
+"Der Dialog-Container <gui>Style</gui> (am unteren Rand des Dialogs), welcher "
+"zunächst ausgeblendet ist, bietet optische Einstellungsmöglichkeiten in "
+"Bezug auf Kurvenstil und Farben."
+
+#. (itstool) path: page/p
+#: C/dialog-plot.page:19
+msgid ""
+"Other dialog buttons and edit fields exist for both axes, but will be "
+"explained only once here:"
+msgstr ""
+"Für beide Achsen gibt es zumeist die gleichen Dialogelemente, die hier "
+"jedoch nur einmal erläutert werden."
+
+#. (itstool) path: item/title
+#: C/dialog-plot.page:24
+msgid "<gui>Start</gui>"
+msgstr "<gui>Start</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-plot.page:25
+msgid "Defines the physical start value of the axis."
+msgstr "Definiert den physikalischen Startwert der Achse."
+
+#. (itstool) path: note/p
+#: C/dialog-plot.page:28
+msgid ""
+"A start value or end value equal to or less than zero is not accepted when "
+"using logarithmic axis scaling (see below)."
+msgstr ""
+"Ein Start- oder Endwert, der gleich/kleiner als Null ist, wird bei "
+"Verwendung einer logarithmischen Achsenskalierung nicht akzeptiert (siehe "
+"unten)."
+
+#. (itstool) path: item/title
+#: C/dialog-plot.page:34 C/dialog-stdiir.page:236
+msgid "<gui>Stop</gui>"
+msgstr "<gui>Stop</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-plot.page:35
+msgid "Defines the physical stop value of the axis."
+msgstr "Definiert den physikalischen Endwert der Achse."
+
+#. (itstool) path: note/p
+#: C/dialog-plot.page:38
+msgid ""
+"For zooming in you can also adjust the start and end values for the axis "
+"directly in the plot window. To do this, simply left-click in the response "
+"plot and drag until the area you want to enlarge is framed, then release the "
+"mouse button."
+msgstr ""
+"Zum Vergrößern können Sie die Start- und Endwerte der Achse auch direkt im "
+"Darstellungsfenster anpassen.  Klicken Sie dazu einfach mit der linken "
+"Maustaste in das Diagramm, ziehen Sie die Maus, bis der Bereich, den Sie "
+"vergrößern möchten, eingerahmt ist.  Lassen Sie dann die Maustaste los."
+
+#. (itstool) path: item/title
+#: C/dialog-plot.page:45
+msgid "<gui>Logarithmic</gui>"
+msgstr "<gui>Logarithmisch</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-plot.page:46
+msgid "Do logarithmic axis scaling."
+msgstr "Verwende logarithmische Achsenteilung."
+
+#. (itstool) path: note/p
+#: C/dialog-plot.page:49
+msgid ""
+"A logarithmic axis scaling might be impossible in case <gui>Autoscaling</"
+"gui> is enabled <em>AND</em> any Y-value of the response curve is zero or "
+"negative. In that case the plot simply uses linear Y-axis scaling without "
+"further notice."
+msgstr ""
+"Eine logarithmische Skalierung der Y-Achse ist möglicherweise nicht möglich, "
+"wenn <gui>Auto-Skalierung</gui> aktiviert ist <em>UND</em> ein beliebiger Y-"
+"Wert der Antwortkurve Null oder negativ ist.  In diesem Fall wird das "
+"Diagramm ohne weitere Meldung einfach mit einer linearen Skalierung der Y-"
+"Achse gezeichnet."
+
+#. (itstool) path: item/title
+#: C/dialog-plot.page:56
+msgid "<gui>Grid Lines</gui>"
+msgstr "<gui>Rasterlinien</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-plot.page:57
+msgid "Turns the display of grid lines on."
+msgstr "Anzeige von Rasterlinien einschalten."
+
+#. (itstool) path: item/title
+#: C/dialog-plot.page:60
+msgid "<gui>Autoscaling</gui>"
+msgstr "<gui>Auto-Skalierung</gui>"
+
+#. (itstool) path: note/p
+#: C/dialog-plot.page:63
+msgid "(Y-axis only)"
+msgstr "(nur Y-Achse)"
+
+#. (itstool) path: item/p
+#: C/dialog-plot.page:66
+msgid ""
+"Automatic scaling of y-axis (with respect to <gui>Start</gui> and <gui>Stop</"
+"gui> values)."
+msgstr ""
+"Automatische Skalierung der Y-Achse (in Bezug auf die Werte <gui>Start</gui> "
+"und <gui>Stop</gui>)."
+
+#. (itstool) path: item/title
+#: C/dialog-plot.page:70
+msgid "<gui>Samples</gui>"
+msgstr "<gui>Stützwerte</gui>"
+
+#. (itstool) path: note/p
+#: C/dialog-plot.page:73
+msgid "(X-axis only)"
+msgstr "(nur X-Achse)"
+
+#. (itstool) path: item/p
+#: C/dialog-plot.page:76
+msgid ""
+"Number of samples to be calculated for plotting the curve (zero means "
+"<em>automatic</em>)."
+msgstr ""
+"Anzahl der für die Darstellung der Kurve zu berechnenden Stützwerte (Null "
+"bedeutet <em>automatisch</em>)."
+
+#. (itstool) path: item/p
+#: C/dialog-plot.page:79
+msgid ""
+"Normally, the number of curve points calculated depends on the size of the "
+"plot window in X-direction (<gui>Samples</gui> is zero in this case). But if "
+"the number in <gui>Samples</gui> is greater than zero then the curve will be "
+"drawn using exactly this number of sample points."
+msgstr ""
+"Normalerweise hängt die Anzahl der berechneten Kurvenpunkte von der Größe "
+"des Darstellungsfensters in X-Richtung ab (<gui>Stützwerte</gui> ist in "
+"diesem Fall Null). Ist jedoch der Wert in <gui>Stützwerte</gui> größer als "
+"Null, dann wird die Kurve mit genau dieser Anzahl von Stützwerten gezeichnet."
+
+#. (itstool) path: note/p
+#: C/dialog-plot.page:85
+msgid ""
+"Using a value unequal to zero in <gui>Samples</gui> reduces <em>OR</em> "
+"increases the calculation effort, depending on it's value <em>AND</em> the "
+"size of the response plot window."
+msgstr ""
+"Ein Wert ungleich Null in <gui>Stützwerte</gui> verringert <em>ODER</em> "
+"erhöht den Rechenaufwand, abhängig von diesem Wert <em>UND</em> der Größe "
+"des Darstellungsfensters."
+
+#. (itstool) path: page/title
+#: C/dialog-synthesis.page:11
+msgid "Synthesis View Overview"
+msgstr "Überblick zur Syntheseansicht"
+
+#. (itstool) path: page/p
+#: C/dialog-synthesis.page:13
+msgid ""
+"There are three views associated with the synthesis of discrete-time systems "
+"in <app>DFCGen</app>:"
+msgstr ""
+"In <app>DFCGen</app> gibt es drei Ansichten, die mit der Synthese von "
+"zeitdiskreten Systemen zusammenhängen:"
+
+#. (itstool) path: item/p
+#: C/dialog-synthesis.page:18
+msgid ""
+"<link xref=\"dialog-miscsys\"> <em>Miscellaneous FIR/IIR</em> synthesis "
+"view</link>;"
+msgstr ""
+"<link xref=\"dialog-miscsys\"><em>Verschiedene FIR/IIR</em> Syntheseansicht</"
+"link>."
+
+#. (itstool) path: item/p
+#: C/dialog-synthesis.page:22
+msgid ""
+"<link xref=\"dialog-linfir\"> <em>Linear FIR Filter</em> synthesis view</"
+"link>;"
+msgstr ""
+"<link xref=\"dialog-linfir\"><em>Lineare FIR Filter</em> Syntheseansicht</"
+"link>; oder"
+
+#. (itstool) path: item/p
+#: C/dialog-synthesis.page:26
+msgid ""
+"<link xref=\"dialog-stdiir\"> <em>Standard IIR Filter</em> synthesis view</"
+"link>."
+msgstr ""
+"<link xref=\"dialog-stdiir\"><em>Standard IIR Filter</em> Syntheseansicht</"
+"link>; oder"
+
+#. (itstool) path: page/p
+#: C/dialog-synthesis.page:31
+msgid ""
+"The synthesis view changes as soon as you select a different <gui>Class</"
+"gui> for the discrete-time system. However, the right-hand side of the view "
+"has a fixed layout and displays the following:"
+msgstr ""
+"Die Syntheseansicht ändert sich, sobald Sie eine andere <gui>Klasse</gui> "
+"für das zeitdiskrete System auswählen. Der rechte Bereich der Ansicht bleibt "
+"jedoch weitgehend unverändert und zeigt Folgendes an:"
+
+#. (itstool) path: item/p
+#: C/dialog-synthesis.page:37
+msgid ""
+"the generated numerator/denominator coefficients of <link xref=\"knowhow-"
+"response#transfer\"> system transfer function T(z)</link>;"
+msgstr ""
+"die erzeugten Koeffizienten für Zähler und Nenner der <link xref=\"knowhow-"
+"response#transfer\">Übertragungsfunktion T(z)</link>"
+
+#. (itstool) path: item/p
+#: C/dialog-synthesis.page:42
+msgid "a pole/zero plot of T(z) in <em>z</em>-plane, for stability analysis;"
+msgstr "ein P/N-Plan für T(z) in der <em>z</em>-Ebene, zur Stabilitätsanalyse;"
+
+#. (itstool) path: item/p
+#: C/dialog-synthesis.page:46
+msgid ""
+"three buttons for <link xref=\"dialog-coeffs\">manually changing</link> the "
+"coefficients (<gui>Edit</gui>, <gui>Multiply</gui>, <gui>Round</gui>)."
+msgstr ""
+"drei Schaltflächen zur <link xref=\"dialog-coeffs\">manuellen Änderung</"
+"link> von Koeffizienten (<gui>Bearbeiten</gui>, <gui>Multiplizieren</gui>, "
+"<gui>Runden</gui>)."
+
+#. (itstool) path: page/p
+#: C/dialog-synthesis.page:52
+msgid ""
+"The <link xref=\"knowhow-response#transfer\">system transfer function</link> "
+"coefficients are presented in two lists, a numerator and a denominator "
+"coefficients list."
+msgstr ""
+"Die Koeffizienten der <link xref=\"knowhow-response#transfer\">System-"
+"Übertragungsfunktion</link> werden in zwei Listen dargestellt: einer Liste "
+"der Zählerkoeffizienten und einer Liste der Nennerkoeffizienten."
+
+#. (itstool) path: note/p
+#: C/dialog-synthesis.page:57
+msgid ""
+"The output precision can be adjusted in <app>DFCGen</app> <link "
+"xref=\"dialog-settings\"><gui>Settings</gui> dialog</link>."
+msgstr ""
+"Die Ausgabegenauigkeit kann im Dialog der <app>DFCGen</app> <link "
+"xref=\"dialog-settings\"><gui>Einstellungen</gui></link> angepasst werden."
+
+#. (itstool) path: page/p
+#: C/dialog-synthesis.page:62
+msgid ""
+"The post-processing buttons mentioned above are only enabled when a "
+"coefficient is selected. In this case, clicking the button affects only the "
+"selected list (or the selected coefficient). See topic <link xref=\"dialog-"
+"coeffs\">Coefficients Dialogs</link> for details on that."
+msgstr ""
+"Die oben genannten Schaltflächen zur Nachbearbeitung sind nur aktiviert, "
+"wenn ein Koeffizient ausgewählt ist. In diesem Fall wirkt sich ein Klick auf "
+"die Schaltfläche nur auf die ausgewählte Liste (bzw. den ausgewählten "
+"Koeffizienten) aus. Weitere Informationen hierzu finden Sie unter dem Thema "
+"<link xref=\"dialog-coeffs\">Koeffizienten-Dialoge</link>."
+
+#. (itstool) path: page/title
+#: C/dialog-miscsys.page:12
+msgid "<em>Miscellaneous FIR/IIR</em> Synthesis View"
+msgstr "<em>Verschiedene FIR/IIR</em> Syntheseansicht"
+
+#. (itstool) path: note/p
+#: C/dialog-miscsys.page:15 C/dialog-linfir.page:15 C/dialog-stdiir.page:15
+msgid ""
+"Dialog elements common to all synthesis views are described on page <link "
+"xref=\"dialog-synthesis\">Synthesis View Overview</link>."
+msgstr ""
+"Andere (gemeinsame) Dialogelemente sind auf der Seite <link xref=\"dialog-"
+"synthesis\">Überblick zur Syntheseansicht</link> beschrieben."
+
+#. (itstool) path: page/p
+#: C/dialog-miscsys.page:19
+msgid ""
+"The specific dialog elements of the <em>Miscellaneous FIR/IIR</em> synthesis "
+"view are:"
+msgstr ""
+"Mit dieser Syntheseansicht sind vor allem die folgenden Dialogelemente "
+"verknüpft:"
+
+#. (itstool) path: item/title
+#: C/dialog-miscsys.page:24
+msgid "Type"
+msgstr "Typ"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:25
+msgid ""
+"Defines the type of the predefined system. The following systems with "
+"varying order are currently available:"
+msgstr ""
+"Legt den Typ des vordefinierten Systems fest. Derzeit stehen folgende "
+"Systeme mit variabler Ordnung zur Verfügung:"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:29
+msgid ""
+"<link xref=\"knowhow-predef#hilbert-transformer\"><em>Hilbert</em> "
+"transformer (FIR)</link>"
+msgstr ""
+"<link xref=\"knowhow-predef#hilbert-transformer\"><em>Hilbert</em>-"
+"Transformator (FIR)</link>"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:33
+msgid ""
+"<link xref=\"knowhow-predef#perfect-integr\">Perfect Integrator (FIR)</link>"
+msgstr ""
+"<link xref=\"knowhow-predef#perfect-integr\">Perfekter Integrator (FIR)</"
+"link>"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:37
+msgid ""
+"<link xref=\"knowhow-predef#perfect-diffr\">Perfect Differentiator (FIR)</"
+"link>"
+msgstr ""
+"<link xref=\"knowhow-predef#perfect-diffr\">Perfekter Differenzierer (FIR)</"
+"link>"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:40
+msgid "<link xref=\"knowhow-predef#comb-filter\">Comb filter (FIR)</link>"
+msgstr "<link xref=\"knowhow-predef#comb-filter\">Kammfilter (FIR)</link>"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:44
+msgid "<link xref=\"knowhow-predef#avg-fir\">Moving average (FIR)</link>"
+msgstr "<link xref=\"knowhow-predef#avg-fir\">Spalttiefpaß (FIR)</link>"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:48
+msgid "<link xref=\"knowhow-predef#avg-iir\">Moving average (IIR)</link>"
+msgstr "<link xref=\"knowhow-predef#avg-iir\">Spalttiefpaß (IIR)</link>;"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:52
+msgid "<link xref=\"knowhow-predef#avg-exp\"> Exponential average (IIR)</link>"
+msgstr ""
+"<link xref=\"knowhow-predef#avg-exp\">Exponentiellse Mittelwertfilter</link>"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:57
+msgid ""
+"This list is extended by systems with a fix order, which are load from pre-"
+"installed <file>.dfc</file> files:"
+msgstr ""
+"Diese Liste wird um Systeme mit fester Ordnung erweitert, welche aus den "
+"vorinstallierten <file>.dfc</file> Dateien geladen werden:"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:61
+msgid "Rectangle rule integrator (IIR)"
+msgstr "Rechteck-Regel Integrator (IIR)"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:62
+msgid "Trapezoid rule integrator (IIR)"
+msgstr "Trapez-Regel Integrator (IIR)"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:63
+msgid "3/8 rule integrator (IIR)"
+msgstr "3/8-Regel Integrator (IIR)"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:64
+msgid "<em>Simpson</em> rule integrator (IIR)"
+msgstr "Simpson-Regel Integrator (IIR)"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:65
+msgid "1st order differentiator (FIR)"
+msgstr "Differenzierer 1. Ordnung (FIR)"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:66
+msgid "2nd order differentiator (FIR)"
+msgstr "Differenzierer 2. Ordnung (FIR)"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:67
+msgid "Fitting filter 5, 2 (FIR)"
+msgstr "Glättungsfilter 5, 2 (FIR)"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:68
+msgid "Fitting filter 7, 2 (FIR)"
+msgstr "Glättungsfilter 7, 2 (FIR)"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:69
+msgid "Fitting filter 9, 2 (FIR)"
+msgstr "Glättungsfilter 9, 2 (FIR)"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:70
+msgid "Fitting filter 15, 2 (FIR)"
+msgstr "Glättungsfilter 15, 2 (FIR)"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:71
+msgid "Fitting filter 21, 2 (FIR)"
+msgstr "Glättungsfilter 21, 2 (FIR)"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:72
+msgid "Fitting filter 7, 4 (FIR)"
+msgstr "Glättungsfilter 7, 4 (FIR)"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:73
+msgid "Fitting filter 9, 4 (FIR)"
+msgstr "Glättungsfilter 9, 4 (FIR)"
+
+#. (itstool) path: note/p
+#: C/dialog-miscsys.page:77
+msgid "The order of list items might differ in reality."
+msgstr "Die Reihenfolge der Listenelemente kann in der Praxis abweichen."
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:80
+msgid ""
+"For more information about the system type, see the <gui>Description</gui> "
+"field displayed."
+msgstr ""
+"Weitere Informationen zum Typ des Systems finden Sie im angezeigten Feld "
+"<gui>Beschreibung</gui>."
+
+#. (itstool) path: item/title
+#: C/dialog-miscsys.page:84
+msgid "Order"
+msgstr "Ordnung"
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:85 C/dialog-linfir.page:32 C/dialog-stdiir.page:32
+msgid "The system order <em>n</em>."
+msgstr "Die Systemordnung <em>n</em>."
+
+#. (itstool) path: note/p
+#: C/dialog-miscsys.page:88
+msgid ""
+"In most cases the system order <em>n</em> is the degree of numerator or "
+"denominator polynomial of <link xref=\"knowhow-response#transfer\"> transfer "
+"function T(z)</link>."
+msgstr ""
+"In den meisten Fällen entspricht die Systemordnung <em>n</em> dem Grad des "
+"Zähler- oder Nenner-Polynoms der <link xref=\"knowhow-"
+"response#transfer\">Übertragungsfunktion T(z)</link>."
+
+#. (itstool) path: item/title
+#: C/dialog-miscsys.page:94 C/dialog-linfir.page:41 C/dialog-stdiir.page:41
+msgid ""
+"<mml:math display=\"inline\"> <mml:msub> <mml:mi>f</mml:mi> <mml:mi><mml:"
+"mtext>Sample</mml:mtext></mml:mi> </mml:msub> </mml:math>"
+msgstr "Abtastfr."
+
+#. (itstool) path: item/p
+#: C/dialog-miscsys.page:102 C/dialog-linfir.page:49 C/dialog-stdiir.page:49
+msgid "Sampling frequency."
+msgstr "Abtastfrequenz."
+
+#. (itstool) path: note/p
+#: C/dialog-miscsys.page:105
+msgid ""
+"The unit is determined by setting <gui>Frequency Unit</gui> in <app>DFCGen</"
+"app> <link xref=\"dialog-settings\"><gui>Settings</gui> dialog</link>."
+msgstr ""
+"Die Einheit wird durch die Einstellung <gui>Einheit Frequenz</gui> in "
+"<app>DFCGen</app> <link xref=\"dialog-settings\"><gui>Einstellungen</gui>-"
+"Dialog</link> festgelegt."
+
+#. (itstool) path: page/p
+#: C/dialog-miscsys.page:112
+msgid ""
+"For other dialog elements please see the topic <link xref=\"dialog-"
+"synthesis\">Synthesis View Overview</link>."
+msgstr ""
+"Weitere Informationen zu anderen Dialogelementen finden Sie im Thema <link "
+"xref=\"dialog-synthesis\">Überblick zur Syntheseansicht</link>."
+
+#. (itstool) path: page/title
+#: C/dialog-linfir.page:12
+msgid "<em>Linear FIR Filter</em> Synthesis View"
+msgstr "<em>Lineare FIR-Filter</em> Syntheseansicht"
+
+#. (itstool) path: page/p
+#: C/dialog-linfir.page:19
+msgid ""
+"The specific dialog elements of <em>Linear FIR Filter</em> synthesis view "
+"are explained in the following sections."
+msgstr ""
+"Die spezifischen Dialogelemente dieser Syntheseansicht werden in den "
+"folgenden Abschnitten erläutert."
+
+#. (itstool) path: section/title
+#: C/dialog-linfir.page:24 C/dialog-stdiir.page:24
+msgid "<gui>Low-pass</gui>"
+msgstr "<gui>Hochpaß</gui>"
+
+#. (itstool) path: section/p
+#: C/dialog-linfir.page:26 C/dialog-stdiir.page:26
+msgid ""
+"This group contains synthesis parameters to be provided in general (or in "
+"particular for a low-pass)."
+msgstr ""
+"Diese Gruppe enthält Syntheseparameter, die grundsätzlich (oder speziell für "
+"den Tiefpaß) eingegeben werden müssen."
+
+#. (itstool) path: item/title
+#: C/dialog-linfir.page:31 C/dialog-stdiir.page:31
+msgid "<gui>Order</gui>"
+msgstr "<gui>Ordnung</gui>"
+
+#. (itstool) path: note/p
+#: C/dialog-linfir.page:35
+msgid ""
+"For an linear FIR system the order <em>n</em> is the degree of the numerator "
+"polynomial of <link xref=\"knowhow-response#transfer\"> transfer function "
+"T(z)</link>."
+msgstr ""
+"Für ein lineares FIR-Filter entspricht die Systemordnung <em>n</em> dem Grad "
+"des Zählerpolynoms der <link xref=\"knowhow-"
+"response#transfer\">Übertragungsfunktion T(z)</link>."
+
+#. (itstool) path: note/p
+#: C/dialog-linfir.page:52 C/dialog-stdiir.page:52
+msgid ""
+"Generally, the unit of frequency values in this synthesis view is determined "
+"by setting <gui>Frequency Unit</gui> in <app>DFCGen</app> <link "
+"xref=\"dialog-settings\"><gui>Settings</gui> dialog</link>."
+msgstr ""
+"Grundsätzlich kann die Einheit für die Eingabe von Frequenzwerten durch die "
+"Konfiguration <gui>Einheit Frequenz</gui> in <app>DFCGen</app> <link "
+"xref=\"dialog-settings\"><gui>Einstellungen</gui>-Dialog</link> festgelegt "
+"werden."
+
+#. (itstool) path: item/title
+#: C/dialog-linfir.page:59 C/dialog-linfir.page:114 C/dialog-stdiir.page:59
+#: C/dialog-stdiir.page:114
+msgid ""
+"<mml:math display=\"inline\"> <mml:msub> <mml:mi>f</mml:mi> <mml:mi><mml:"
+"mtext>Cutoff</mml:mtext></mml:mi> </mml:msub> </mml:math>"
+msgstr "Abtastfr."
+
+#. (itstool) path: item/p
+#: C/dialog-linfir.page:67 C/dialog-stdiir.page:67
+msgid ""
+"If you want to synthesize a low-pass then enter the desired 3dB cutoff "
+"frequency here. You do not need to specify it if you intend to define a high-"
+"pass, band-pass, or band-stop filter."
+msgstr ""
+"Wenn Sie einen Tiefpaß synthetisieren möchten, dann geben Sie hier die "
+"gewünschte 3dB-Grenzfrequenz ein.  Sie müssen diese nicht angeben, wenn Sie "
+"einen Hochpaß, einen Bandpaß oder eine Bandsperre definieren möchten."
+
+#. (itstool) path: note/p
+#: C/dialog-linfir.page:71 C/dialog-stdiir.page:71
+msgid ""
+"The cutoff frequency refers to the analog reference low-pass and can only be "
+"approximated (due to the nature of the method). The approximation improves "
+"as the system order and sampling frequency increase."
+msgstr ""
+"Die Grenzfrequenz bezieht sich auf den analogen Referenztiefpaß und kann "
+"verfahrensbedingt nur angenähert werden. Die Genauigkeit der Näherung ist um "
+"so besser, je höher die Systemordnung und die Abtastfrequenz werden."
+
+#. (itstool) path: section/title
+#: C/dialog-linfir.page:83 C/dialog-stdiir.page:83
+msgid "<gui>Transform</gui>"
+msgstr "<gui>Transformation</gui>"
+
+#. (itstool) path: section/p
+#: C/dialog-linfir.page:85 C/dialog-stdiir.page:85
+msgid ""
+"You only need to enter data here if you want to synthesize a high-pass, band-"
+"pass, or band-stop filter. By default (without frequency transformation) "
+"coefficients for low-pass filters are generated."
+msgstr ""
+"Sie müssen hier nur dann Werte eingeben, wenn Sie ein Hochpaß, Bandpaß oder "
+"eine Bandsperre synthetisieren möchten. Standardmäßig (ohne "
+"Frequenztransformation) werden Koeffizienten für einen Tiefpaß generiert."
+
+#. (itstool) path: item/title
+#: C/dialog-linfir.page:92 C/dialog-stdiir.page:92
+msgid "<gui>Type</gui>"
+msgstr "<gui>Typ</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-linfir.page:93
+msgid "Linear frequency transformation target:"
+msgstr "Ziel der linearen Frequenztransformation"
+
+#. (itstool) path: item/title
+#: C/dialog-linfir.page:96 C/dialog-stdiir.page:96
+msgid "<gui>None</gui>"
+msgstr "<gui>Keine</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-linfir.page:97 C/dialog-stdiir.page:97
+msgid "no frequency transformation"
+msgstr "keine Frequenztransformation"
+
+#. (itstool) path: item/title
+#: C/dialog-linfir.page:100 C/dialog-stdiir.page:100
+msgid "<gui>High-pass</gui>"
+msgstr "<gui>Hochpaß</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-linfir.page:101 C/dialog-stdiir.page:101
+msgid "perform low-pass → high-pass transformation"
+msgstr "Tiefpaß → Hochpaß Frequenztransformation"
+
+#. (itstool) path: item/title
+#: C/dialog-linfir.page:104 C/dialog-stdiir.page:104
+msgid "<gui>Band-pass</gui>"
+msgstr "<gui>Bandpaß</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-linfir.page:105 C/dialog-stdiir.page:105
+msgid "perform low-pass → band-pass transformation"
+msgstr "Tiefpaß → Bandpaß Frequenztransformation"
+
+#. (itstool) path: item/title
+#: C/dialog-linfir.page:108 C/dialog-stdiir.page:108
+msgid "<gui>Band-stop</gui>"
+msgstr "<gui>Bandsperre</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-linfir.page:109 C/dialog-stdiir.page:109
+msgid "perform low-pass → band-stop transformation"
+msgstr "Tiefpaß → Bandsperre Frequenztransformation"
+
+#. (itstool) path: item/p
+#: C/dialog-linfir.page:122 C/dialog-stdiir.page:122
+msgid ""
+"If you want to synthesize a high-pass filter then enter the desired cutoff "
+"frequency here."
+msgstr ""
+"Wenn ein Hochpaß synthetisiert werden soll, dann muß hier die gewünschte "
+"Grenzfrequenz eingegeben werden."
+
+#. (itstool) path: item/title
+#: C/dialog-linfir.page:126 C/dialog-stdiir.page:126
+msgid ""
+"<mml:math display=\"inline\"> <mml:msub> <mml:mi>f</mml:mi> <mml:mi><mml:"
+"mtext>Center</mml:mtext></mml:mi> </mml:msub> </mml:math>"
+msgstr "<gui>Mittenfr.</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-linfir.page:134 C/dialog-stdiir.page:134
+msgid ""
+"If you want to synthesize a band-pass or band-stop filter then enter the "
+"desired (arithmetic or geometric) center frequency <mml:math "
+"display=\"inline\"> <mml:msub><mml:mi>f</mml:mi><mml:mn>0</mml:mn></mml:"
+"msub> </mml:math> here."
+msgstr ""
+"Wenn Sie einen Bandpaß oder eine Bandsperre synthetisieren möchten, dann "
+"geben Sie hier die gewünschte (arithmetische oder geometrische) "
+"Mittenfrequenz <mml:math display=\"inline\">\n"
+"  <mml:msub><mml:mi>f</mml:mi><mml:mn>0</mml:mn></mml:msub>\n"
+"</mml:math> ein."
+
+#. (itstool) path: item/title
+#: C/dialog-linfir.page:142 C/dialog-stdiir.page:142
+msgid ""
+"<mml:math display=\"inline\"> <mml:msub> <mml:mi>f</mml:mi> <mml:mi><mml:"
+"mtext>Bandw.</mml:mtext></mml:mi> </mml:msub> </mml:math>"
+msgstr "<gui>Bandbr.</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-linfir.page:150 C/dialog-stdiir.page:150
+msgid ""
+"If you want to synthesize a band-pass or band-stop filter then enter the "
+"desired bandwidth here. The bandwidth is defined as difference between upper "
+"and lower cutoff frequency."
+msgstr ""
+"Wenn ein Bandpaß oder eine Bandsperre synthetisiert werden soll, dann muß "
+"hier die gewünschte Bandbreite eingegeben werden.  Die Bandbreite wird als "
+"Differenz der oberen und unteren Grenzfrequenz definiert."
+
+#. (itstool) path: item/title
+#: C/dialog-linfir.page:155 C/dialog-stdiir.page:155
+msgid "<gui>Geometric</gui>"
+msgstr "<gui>Geometrisch</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-linfir.page:156 C/dialog-stdiir.page:156
+msgid ""
+"If you select this option, when designing a band-pass or band-stop filter, "
+"the center frequency <mml:math display=\"inline\"> <mml:msub><mml:mi>f</mml:"
+"mi><mml:mn>0</mml:mn></mml:msub> </mml:math> is interpreted as the geometric "
+"mean between upper and lower cutoff frequencies, i.e. the following applies:"
+msgstr ""
+"Wird beim Entwurf eines Bandpaß oder einer Bandsperre diese Option gewählt, "
+"dann wird die Mittenfrequenz\n"
+"<mml:math display=\"inline\">\n"
+"  <mml:msub><mml:mi>f</mml:mi><mml:mn>0</mml:mn></mml:msub>\n"
+"</mml:math> als geometrisches Mittel der unteren und oberen Grenzfrequenz "
+"angenommen, d.h. es gilt:"
+
+#. (itstool) path: item/p
+#: C/dialog-linfir.page:171 C/dialog-stdiir.page:171
+msgid ""
+"Normally however, the center frequency is defined as the arithmetic mean:"
+msgstr ""
+"Normalerweise jedoch ist die Mittenfrequenz als arithmetisches Mittel "
+"definiert:"
+
+#. (itstool) path: section/title
+#: C/dialog-linfir.page:192 C/dialog-stdiir.page:192
+msgid "<gui>Characteristic</gui>"
+msgstr "<gui>Charakteristik</gui>"
+
+#. (itstool) path: section/p
+#: C/dialog-linfir.page:194 C/dialog-stdiir.page:194
+msgid ""
+"This radio box defines the type of the analog reference low-pass to be "
+"approximated. Several characteristics are available for selection:"
+msgstr ""
+"Dieses Auswahlfeld legt den Typ des zu approximierenden analogen "
+"Bezugstiefpaß fest. Es stehen mehrere Charakteristiken zur Auswahl:"
+
+#. (itstool) path: item/p
+#: C/dialog-linfir.page:199
+msgid "<link xref=\"knowhow-linfir#rectangle\">Rectangular (perfect)</link>"
+msgstr "<link xref=\"knowhow-linfir#rectangle\">Rechteck (ideal)</link>"
+
+#. (itstool) path: item/p
+#: C/dialog-linfir.page:202
+msgid "<link xref=\"knowhow-linfir#cosine\">Cosine</link>"
+msgstr "<link xref=\"knowhow-linfir#cosine\">Cosinus</link>"
+
+#. (itstool) path: item/p
+#: C/dialog-linfir.page:205
+msgid "<link xref=\"knowhow-linfir#cosine2\">Squared cosine</link>"
+msgstr "<link xref=\"knowhow-linfir#cosine2\">Quadratischer Cosinus</link>;"
+
+#. (itstool) path: item/p
+#: C/dialog-linfir.page:208
+msgid "<link xref=\"knowhow-linfir#gauss\">Gaussian</link>"
+msgstr "<link xref=\"knowhow-linfir#gauss\">Gaußkurve</link>;"
+
+#. (itstool) path: item/p
+#: C/dialog-linfir.page:211
+msgid "<link xref=\"knowhow-linfir#sqr1order\">Squared 1st order</link>"
+msgstr "<link xref=\"knowhow-linfir#sqr1order\">Quadratisch 1. Ordnung</link>;"
+
+#. (itstool) path: section/title
+#: C/dialog-linfir.page:219
+msgid "<gui>Window</gui>"
+msgstr "<gui>Fensterfunktion</gui>"
+
+#. (itstool) path: section/p
+#: C/dialog-linfir.page:221
+msgid ""
+"Use this radio box to select one of the well-known <link xref=\"knowhow-"
+"windowing\">windowing functions</link> to be applied to the sampled <link "
+"xref=\"knowhow-response#impulse\">impulse response</link> of the analog "
+"reference system."
+msgstr ""
+"Verwenden Sie dieses Auswahlfeld, um eine <link xref=\"knowhow-"
+"windowing\">Fensterfunktion</link> für die abgetastete <link xref=\"knowhow-"
+"response#impulse\">Impulsantwort</link> des analogen Referenzsystems zu "
+"bestimmen."
+
+#. (itstool) path: note/p
+#: C/dialog-linfir.page:227
+msgid ""
+"Truncating the impulse response after a finite number of samples (the system "
+"order is limited) leads to undesirable convolution with the <em>sinc</em> "
+"function in frequency domain. Use of windowing functions is an attempt to "
+"circumvent this phenomenon by smoothing the beginning and end of the sampled "
+"sequence."
+msgstr ""
+"Das Abschneiden der Impulsantwort nach einer endlichen Anzahl von "
+"Abtastwerten (die Systemordnung ist begrenzt) führt im Frequenzbereich zu "
+"einer unerwünschten Faltung mit der <em>sinc</em>-Funktion.  "
+"Fensterfunktionen versuchen durch Glättung am Anfang und am Ende der "
+"Abtastserie diesem Phänomen zu begegnen."
+
+#. (itstool) path: section/p
+#: C/dialog-linfir.page:234
+msgid ""
+"When selecting a <link xref=\"knowhow-windowing#kaiser\"> <em>Kaiser</em> "
+"window</link>, an extra parameter is required: α."
+msgstr ""
+"Bei der Auswahl eines <link xref=\"knowhow-windowing#kaiser\"><em>Kaiser</"
+"em> -Fensters</link> ist ein zusätzlicher Parameter erforderlich: α."
+
+#. (itstool) path: page/title
+#: C/dialog-stdiir.page:12
+msgid "<em>Standard IIR Filter</em> Synthesis View"
+msgstr "<em>Standard IIR Filter</em> Syntheseansicht"
+
+#. (itstool) path: page/p
+#: C/dialog-stdiir.page:19
+msgid ""
+"The specific dialog elements of <em>Standard IIR Filter</em> synthesis view "
+"are explained in the following sections."
+msgstr ""
+"Die spezifischen Dialogelemente dieser Syntheseansicht werden in den "
+"folgenden Abschnitten erläutert."
+
+#. (itstool) path: note/p
+#: C/dialog-stdiir.page:35
+msgid ""
+"For a standard IIR system the order <em>n</em> is the degree of the "
+"denominator polynomial of <link xref=\"knowhow-response#transfer\"> transfer "
+"function T(z)</link>."
+msgstr ""
+"Für ein Standard IIR-Filter entspricht die Systemordnung <em>n</em> dem Grad "
+"des Nennerpolynoms der <link xref=\"knowhow-"
+"response#transfer\">Übertragungsfunktion T(z)</link>."
+
+#. (itstool) path: item/p
+#: C/dialog-stdiir.page:93
+msgid "Frequency transformation target:"
+msgstr "Ziel der Frequenztransformation"
+
+#. (itstool) path: item/p
+#: C/dialog-stdiir.page:199
+msgid "<link xref=\"knowhow-stdiir#butterworth\">Butterworth</link>"
+msgstr "<link xref=\"knowhow-stdiir#butterworth\">Butterworth</link>"
+
+#. (itstool) path: item/p
+#: C/dialog-stdiir.page:202
+msgid "<link xref=\"knowhow-stdiir#cheby1\">Chebyshev</link>"
+msgstr "<link xref=\"knowhow-stdiir#cheby1\">Tschebyscheff</link>"
+
+#. (itstool) path: item/p
+#: C/dialog-stdiir.page:205
+msgid "<link xref=\"knowhow-stdiir#cheby2\">Chebyshev Inv.</link>"
+msgstr "<link xref=\"knowhow-stdiir#cheby2\">Tschebyscheff Inv.</link>"
+
+#. (itstool) path: item/p
+#: C/dialog-stdiir.page:208
+msgid "<link xref=\"knowhow-stdiir#cauer1\">Cauer (Case I)</link>"
+msgstr "<link xref=\"knowhow-stdiir#cauer1\">Cauer (Fall I)</link>"
+
+#. (itstool) path: item/p
+#: C/dialog-stdiir.page:211
+msgid "<link xref=\"knowhow-stdiir#cauer2\">Cauer (Case II)</link>"
+msgstr "<link xref=\"knowhow-stdiir#cauer2\">Cauer (Fall II)</link>"
+
+#. (itstool) path: item/p
+#: C/dialog-stdiir.page:214
+msgid "<link xref=\"knowhow-stdiir#bessel\">Bessel</link>"
+msgstr "<link xref=\"knowhow-stdiir#bessel\">Bessel</link>"
+
+#. (itstool) path: section/title
+#: C/dialog-stdiir.page:222
+msgid "<gui>Parameters</gui>"
+msgstr "<gui>Parameter</gui>"
+
+#. (itstool) path: section/p
+#: C/dialog-stdiir.page:224
+msgid ""
+"Some filter characteristics have additional synthesis parameters that are "
+"available only when the corresponding filter is selected."
+msgstr ""
+"Einige Filtercharakteristiken verfügen über zusätzliche Syntheseparameter, "
+"die nur bei entsprechender Auswahl des Filters verfügbar sind."
+
+#. (itstool) path: item/title
+#: C/dialog-stdiir.page:229
+msgid "<gui>Ripple</gui>"
+msgstr "<gui>Welligkeit</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-stdiir.page:230
+msgid ""
+"Max. passband ripple in dB. This is an additional parameter of <link "
+"xref=\"knowhow-stdiir#cheby1\"><em>Chebyshev</em> filter</link> and <link "
+"xref=\"knowhow-stdiir#cauer1\"><em>Cauer</em> Case I filter</link>, which "
+"must be less than 3dB."
+msgstr ""
+"Max. Welligkeit im Durchlassbereich in dB. Dies ist ein zusätzlicher "
+"Parameter der <link xref=\"knowhow-stdiir#cheby1\"><em>Tschebyscheff</em>-"
+"Filter</link> und der <link xref=\"knowhow-stdiir#cauer1\"><em>Cauer</em>-"
+"Filter Fall I</link>, der kleiner als 3dB sein muss."
+
+#. (itstool) path: item/p
+#: C/dialog-stdiir.page:237
+msgid ""
+"Min. stopband attenuation in dB. This is an additional parameter of <link "
+"xref=\"knowhow-stdiir#cheby2\"><em>Chebyshev</em> Inverse filter</link> and "
+"<link xref=\"knowhow-stdiir#cauer2\"><em>Cauer</em> Case II filter</link>, "
+"which must be greater than 3dB."
+msgstr ""
+"Min. Sperrdämpfung in dB.  Dies ist ein zusätzlicher Parameter der <link "
+"xref=\"knowhow-stdiir#cheby2\"><em>Tschebyscheff</em> Invers-Filter</link> "
+"und der <link xref=\"knowhow-stdiir#cauer2\"><em>Cauer</em>-Filter Fall II</"
+"link>, die größer als 3dB sein muss."
+
+#. (itstool) path: item/title
+#: C/dialog-stdiir.page:243
+msgid "<gui>Angle</gui>"
+msgstr "<gui>Modul</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-stdiir.page:244
+msgid ""
+"Modular angle in degree. This is a parameter reserved exclusively for the "
+"<link xref=\"knowhow-stdiir#cauer1\"> <em>Cauer</em> filter</link>. It "
+"affects the transition behavior from the passband to the stopband and must "
+"be within the range of 1° to 89°."
+msgstr ""
+"(Elliptischer) Modulwinkel in Grad. Dieser Parameter ist ausschließlich für "
+"<link xref=\"knowhow-stdiir#cauer1\"><em>Cauer</em>-Filter</link> "
+"reserviert. Er beeinflusst das Übergangsverhalten vom Durchlassbereich zum "
+"Sperrbereich und muss im Bereich von 1° bis 89° liegen."
+
+#. (itstool) path: note/p
+#: C/dialog-stdiir.page:251
+msgid ""
+"The permitted range of values may be further restricted depending on other "
+"parameters."
+msgstr ""
+"Der zulässige Wertebereich kann in Abhängigkeit von anderen Parametern noch "
+"weiter eingeschränkt sein."
+
+#. (itstool) path: page/title
+#: C/knowhow-response.page:11
+msgid "System Description"
+msgstr "Systembeschreibung"
+
+#. (itstool) path: section/p
+#: C/knowhow-response.page:16
+msgid ""
+"The system response plots (see sections below) are based on the following "
+"well-known system transfer function formula in <em>z</em>-domain:"
+msgstr ""
+"Die Diagramme der Systemantworten (siehe Abschnitte unterhalb) basieren auf "
+"der folgenden bekannten Formel für die Übertragungsfunktion in der <em>z</"
+"em>-Ebene:"
+
+#. (itstool) path: section/p
+#: C/knowhow-response.page:60
+msgid ""
+"with <mml:math display=\"inline\"> <mml:msub><mml:mi>f</mml:mi><mml:mo>s</"
+"mml:mo></mml:msub></mml:math> the sampling frequency."
+msgstr ""
+"mit <mml:math display=\"inline\"> <mml:msub><mml:mi>f</mml:mi><mml:mo>s</mml:"
+"mo></mml:msub></mml:math> die Abtastfrequenz."
+
+#. (itstool) path: note/p
+#: C/knowhow-response.page:65
+msgid ""
+"In <app>DFCGen</app> the transfer function T(z) is computed using "
+"<em>Horner</em>'s scheme:"
+msgstr ""
+"In <app>DFCGen</app> wird T(z) mit Hilfe des <em>Horner</em>-Schemas "
+"berechnet:"
+
+#. (itstool) path: section/p
+#: C/knowhow-response.page:109
+msgid ""
+"FIR systems are typically characterized by <mml:math display=\"inline\"> "
+"<mml:mi>n</mml:mi><mml:mo>=</mml:mo><mml:mn>0</mml:mn> </mml:math>, so the "
+"following holds:"
+msgstr ""
+"FIR-Systeme sind typ. gekennzeichnet durch <mml:math display=\"inline\"> "
+"<mml:mi>n</mml:mi><mml:mo>=</mml:mo><mml:mn>0</mml:mn></mml:math>, womit "
+"gilt:"
+
+#. (itstool) path: section/p
+#: C/knowhow-response.page:128
+msgid ""
+"When synthesizing <link xref=\"knowhow-linfir\">linear FIR systems</link> or "
+"<link xref=\"knowhow-stdiir\">standard IIR filters</link>, the coefficient "
+"<mml:math display=\"inline\"> <mml:msub><mml:mi>b</mml:mi><mml:mn>0</mml:"
+"mn></mml:msub> </mml:math> is normed to 1 in most cases. If this causes "
+"other coefficients to become too small, a corresponding warning is "
+"displayed. This may result in a reduction in the order <em>n</em> or <em>m</"
+"em>."
+msgstr ""
+"Bei der Synthese <link xref=\"knowhow-linfir\">linearer FIR-Systeme</link> "
+"oder von <link xref=\"knowhow-stdiir\">Standard-IIR-Filtern</link> wird der "
+"Koeffizient <mml:math display=\"inline\"> <mml:msub><mml:mi>b</mml:mi><mml:"
+"mn>0</mml:mn></mml:msub> </mml:math> in den meisten Fällen auf 1 normiert. "
+"Werden dabei andere Koeffizienten zu klein, erfolgt ein entsprechender "
+"Hinweis. Möglicherweise wird der Grad <em>n</em> oder <em>m</em> dadurch "
+"verringert."
+
+#. (itstool) path: section/title
+#: C/knowhow-response.page:142
+msgid "Magnitude Response"
+msgstr "Amplitudengang"
+
+#. (itstool) path: section/p
+#: C/knowhow-response.page:144
+msgid ""
+"The magnitude response plot displays the magnitude of vector T(z) as a "
+"function of frequency <em>f</em>."
+msgstr ""
+"Der Amplitudengang zeigt den Betrag des Vektors T(z) als Funktion der "
+"Frequenz <em>f</em>."
+
+#. (itstool) path: section/title
+#: C/knowhow-response.page:176
+msgid "Attenuation Curve"
+msgstr "Dämpfungsverlauf"
+
+#. (itstool) path: section/p
+#: C/knowhow-response.page:178
+msgid ""
+"The attenuation curve displays the logarithmic amplitude of <link "
+"xref=\"knowhow-response#transfer\">transfer function T(z)</link> in decibel "
+"as a function of frequency <em>f</em>."
+msgstr ""
+"Der Dämpfungsverlauf zeigt die logarithmische Amplitude der <link "
+"xref=\"knowhow-response#transfer\">Übertragungsfunktion T(z)</link> in "
+"Dezibel als Funktion der Frequenz <em>f</em>."
+
+#. (itstool) path: section/title
+#: C/knowhow-response.page:196
+msgid "Characteristic Function"
+msgstr "Drosselung"
+
+#. (itstool) path: section/p
+#: C/knowhow-response.page:198
+msgid "The characteristic function plot displays:"
+msgstr "Die Drosselung zeigt:"
+
+#. (itstool) path: section/p
+#: C/knowhow-response.page:222
+msgid "as a function of frequency <em>f</em>."
+msgstr "als Funktion der Frequenz <em>f</em>."
+
+#. (itstool) path: note/p
+#: C/knowhow-response.page:225
+msgid ""
+"The significance of this characteristic is something reduced if you <link "
+"xref=\"dialog-coeffs\">manually change system coefficients</link> or "
+"synthesize <link xref=\"dialog-miscsys\">Miscellaneous FIR/IIR</link>, that "
+"actually have nothing to do with the classical filter problem. On the other "
+"hand the following equation may show it's importance:"
+msgstr ""
+"Die Aussagekraft dieses Diagramms reduziert sich, wenn Sie <link "
+"xref=\"dialog-coeffs\">die Systemkoeffizienten manuell ändern</link> oder "
+"<link xref=\"dialog-miscsys\">Verschiedene FIR/IIR</link> synthetisieren, "
+"welche eigentlich nichts mit dem klassischen Filterproblem zu tun haben. "
+"Ansonsten zeigt folgende Gleichung möglicherweise die eigentliche Bedeutung:"
+
+#. (itstool) path: section/title
+#: C/knowhow-response.page:253
+msgid "Phase Response"
+msgstr "Phasengang"
+
+#. (itstool) path: section/p
+#: C/knowhow-response.page:255
+msgid ""
+"The phase response plot displays the negative angle of vector T(z) in the "
+"complex Z-plane as a function of frequency <em>f</em>."
+msgstr ""
+"Der Phasengang zeigt den negativen Winkel des Vektors T(z) in der komplexen "
+"Z-Ebene als Funktion der Frequenz <em>f</em>."
+
+#. (itstool) path: note/p
+#: C/knowhow-response.page:288
+msgid ""
+"Since many systems have zeros on the unit circle, discontinuities may occur "
+"in the curve when plotted in the range [-180°, +180°]."
+msgstr ""
+"Da viele Systeme Nullstellen auf dem Einheitskreis besitzen kann es bei "
+"einer Darstellung im Bereich [-180°, +180°] zu Sprüngen in der Kurve kommen."
+
+#. (itstool) path: section/title
+#: C/knowhow-response.page:296
+msgid "Phase Delay"
+msgstr "Phasenlaufzeit"
+
+#. (itstool) path: section/p
+#: C/knowhow-response.page:298
+msgid ""
+"The phase delay plot displays time <mml:math display=\"inline\"> <mml:"
+"msub><mml:mi>t</mml:mi><mml:mo>p</mml:mo></mml:msub></mml:math> as a "
+"function of frequency <em>f</em>, that a single sine wave consumes while "
+"passing through the discrete-time system T(z). This is also referred to as "
+"the propagation time of a constant phase through the system."
+msgstr ""
+"Das Diagramm der Phasenlaufzeit stellt die Zeit <mml:math "
+"display=\"inline\"><mml:msub><mml:mi>t</mml:mi><mml:mo>p</mml:mo></mml:"
+"msub></mml:math> als Funktion der Frequenz <em>f</em> dar, die eine einzelne "
+"Sinusschwingung benötigt, um das zeitdiskrete System T(z) zu passieren.  Man "
+"spricht auch von der Laufzeit einer konstanten Phase durch das System."
+
+#. (itstool) path: note/p
+#: C/knowhow-response.page:323
+msgid ""
+"Due to possible discontinuities in the phase response, the phase delay may "
+"also exhibit jumps."
+msgstr ""
+"Aufgrund möglicher Unstetigkeiten im Phasengang kann die Phasenlaufzeit "
+"ebenfalls Sprünge aufweisen."
+
+#. (itstool) path: section/title
+#: C/knowhow-response.page:331
+msgid "Group Delay"
+msgstr "Gruppenlaufzeit"
+
+#. (itstool) path: section/p
+#: C/knowhow-response.page:333
+msgid ""
+"The group delay plot displays time <mml:math display=\"inline\"> <mml:"
+"msub><mml:mi>t</mml:mi><mml:mo>g</mml:mo></mml:msub></mml:math> as a "
+"function of frequency <em>f</em>, that a group of closely spaced frequencies "
+"requires to pass through the discrete-time system T(z). In this context, it "
+"is also often asked what the propagation time is for a sinusoidal change in "
+"the useful signal until it reaches the output of the system. This is why it "
+"is also referred to as the propagation time of a constant amplitude through "
+"the system."
+msgstr ""
+"Das Diagramm der Gruppenlaufzeit stellt die Zeit <mml:math "
+"display=\"inline\"> <mml:msub><mml:mi>t</mml:mi><mml:mo>g</mml:mo></mml:"
+"msub></mml:math> als Funktion der Frequenz <em>f</em> dar, die eine Gruppe "
+"dicht benachbarter Frequenzen benötigt, um das zeitdiskrete System T(z) zu "
+"passieren. In diesem Zusammenhang wird häufig auch gefragt, wie lange die "
+"Laufzeit einer sinusförmigen Änderung des Nutzsignals ist, bis sie den "
+"Ausgang des Systems erreicht. Man spricht deshalb auch von der Laufzeit "
+"einer konstanten Amplitude durch das System."
+
+#. (itstool) path: note/p
+#: C/knowhow-response.page:363
+msgid ""
+"It can be shown that systems with highly non-linear group delay in the time "
+"domain tend to overshoot when the input signal changes rapidly. A typical "
+"example of such systems is the <em>Cauer</em> filter, whereas <em>Bessel</"
+"em> filters embody exactly the opposite behavior."
+msgstr ""
+"Es lässt sich zeigen, dass Systeme mit stark nichtlinearer Gruppenlaufzeit "
+"im Zeitbereich zum Überschwingen neigen, wenn sich das Eingangssignal "
+"schnell ändert.  Ein typischer Vertreter solcher Systeme ist das <em>Cauer</"
+"em>-Filter, wohingegen das <em>Bessel</em>-Filter genau das Gegenteil "
+"verkörpert."
+
+#. (itstool) path: section/title
+#: C/knowhow-response.page:374
+msgid "Impulse Response"
+msgstr "Impulsantwort"
+
+#. (itstool) path: section/p
+#: C/knowhow-response.page:376
+msgid ""
+"The impulse response plot displays the discrete-time output signal y(k) as a "
+"function of time <em>k</em>⋅<em>T</em> when the input signal x(k) is the "
+"<em>Dirac</em> delta function δ(k)."
+msgstr ""
+"Das Diagramm der Impulsantwort zeigt das zeitdiskrete Ausgangssignal y(k) "
+"als Funktion der Zeit <em>k</em>⋅<em>T</em>, wenn das Eingangssignal x(k) "
+"ein <em>Dirac</em>-Stoß δ(k) ist."
+
+#. (itstool) path: section/p
+#: C/knowhow-response.page:411 C/knowhow-response.page:460
+msgid ""
+"The factors <mml:math display=\"inline\"><mml:msub> <mml:mi>a</mml:mi><mml:"
+"mi>l</mml:mi></mml:msub></mml:math> and <mml:math display=\"inline\"><mml:"
+"msub> <mml:mi>b</mml:mi><mml:mi>i</mml:mi></mml:msub></mml:math> are the "
+"system coefficients of <link xref=\"knowhow-response#transfer\">transfer "
+"function T(z)</link>, which are displayed in <link xref=\"dialog-"
+"synthesis\"> Synthesis View</link>."
+msgstr ""
+"Die Faktoren <mml:math display=\"inline\"><mml:msub> <mml:mi>a</mml:mi><mml:"
+"mi>l</mml:mi></mml:msub></mml:math> und <mml:math display=\"inline\"><mml:"
+"msub> <mml:mi>b</mml:mi><mml:mi>i</mml:mi></mml:msub></mml:math> sind die "
+"Koeffizienten der <link xref=\"knowhow-"
+"response#transfer\">Übertragungsfunktion T(z)</link>, welche in der <link "
+"xref=\"dialog-synthesis\">Syntheseansicht</link> angezeigt werden."
+
+#. (itstool) path: section/title
+#: C/knowhow-response.page:423
+msgid "Step Response"
+msgstr "Sprungantwort"
+
+#. (itstool) path: section/p
+#: C/knowhow-response.page:425
+msgid ""
+"The step response plot displays the discrete-time output signal y(k) as a "
+"function of time <em>k</em>⋅<em>T</em> when the input signal x(k) is the "
+"<em>Heaviside</em> step function u(k)."
+msgstr ""
+"Das Diagramm der Sprungantwort zeigt das zeitdiskrete Ausgangssignal y(k) "
+"als Funktion der Zeit <em>k</em>⋅<em>T</em>, wenn das Eingangssignal x(k) "
+"ein <em>Heaviside</em> Einheitssprung u(k) ist."
+
+#. (itstool) path: page/title
+#: C/knowhow-predef.page:12
+msgid "Pre-defined Systems"
+msgstr "Vordefinierte Systeme"
+
+#. (itstool) path: section/title
+#: C/knowhow-predef.page:16
+msgid "<em>Hilbert</em> Transformer"
+msgstr "<em>Hilbert</em>-Transformator"
+
+#. (itstool) path: section/p
+#: C/knowhow-predef.page:18
+msgid ""
+"A <em>Hilbert</em> transformer, also known as 90° phase shifter, has the "
+"(analog) impulse response:"
+msgstr ""
+"Ein <em>Hilbert</em>-Transformator, auch bekannt als 90° Phasenschieber, hat "
+"die (analoge) Impulsantwort:"
+
+#. (itstool) path: section/p
+#: C/knowhow-predef.page:32
+msgid "which is associated with the following <em>Fourier</em> representation:"
+msgstr ""
+"welche mit der folgenden <em>Fourier</em>-Transformierten verbunden ist:"
+
+#. (itstool) path: section/p
+#: C/knowhow-predef.page:44 C/knowhow-predef.page:126 C/knowhow-predef.page:215
+msgid ""
+"The discret-time <link xref=\"knowhow-response#transfer\">transfer function "
+"T(z)</link> of such a system can be obtained by <em>Fourier</em> series "
+"expansion of the periodically continued analog transfer function H(f)."
+msgstr ""
+"Die zeitdiskrete <link xref=\"knowhow-"
+"response#transfer\">Übertragungsfunktion T(z)</link> für dieses System kann "
+"durch <em>Fourier</em>-Reihenentwicklung der periodisch fortgesetzten "
+"Übertragungsfunktion H(f) ermittelt werden."
+
+#. (itstool) path: section/p
+#: C/knowhow-predef.page:84
+msgid ""
+"The order <em>n</em> of this system must be even. In addition the final "
+"(computed) order satisfies the condition that <mml:math display=\"inline\"> "
+"<mml:mi>n</mml:mi><mml:mo>/</mml:mo><mml:mn>2</mml:mn></mml:math> is odd. So "
+"the order always is 2, 6, 10, 14, 18, ..."
+msgstr ""
+"Die Ordnung <em>n</em> dieses Systems muß gerade sein.  Außerdem erfüllt die "
+"berechnete Ordnung immer die Bedingung, daß <mml:math display=\"inline\"> "
+"<mml:mi>n</mml:mi><mml:mo>/</mml:mo><mml:mn>2</mml:mn></mml:math> ungerade "
+"ist.  Somit treten als Werte für die Ordnung nur auf: 2, 6, 10, 14, 18, ..."
+
+#. (itstool) path: note/p
+#: C/knowhow-predef.page:90
+msgid ""
+"The formula for T(z) shown above holds only under the specified conditions "
+"regarding the order <em>n</em>."
+msgstr ""
+"Die oben angeführte Formel für T(z) gilt nur unter den erwähnten Bedingungen "
+"für die Ordnung <em>n</em> in genau dieser Form."
+
+#. (itstool) path: section/title
+#: C/knowhow-predef.page:98
+msgid "Perfect Integrator"
+msgstr "Idealer Integrator"
+
+#. (itstool) path: section/p
+#: C/knowhow-predef.page:100
+msgid ""
+"A perfect (analog) integrator has the <em>Heaviside</em> unit step function "
+"as it's impulse response. The frequency domain representation of this system "
+"is:"
+msgstr ""
+"Der ideale (analoge) Integrator hat den <em>Heaviside</em>-Einheitssprung "
+"als Impulsantwort.  Die Übertragungsfunktion dieses Systems lautet:"
+
+#. (itstool) path: section/p
+#: C/knowhow-predef.page:171 C/knowhow-predef.page:256
+msgid "The order <em>n</em> of this system must be even."
+msgstr "Die Ordnung <em>n</em> dieses Systems muß gerade sein."
+
+#. (itstool) path: note/p
+#: C/knowhow-predef.page:174
+msgid "Si(x) is the sine integral function."
+msgstr "Bei Si(x) handelt es sich um den sogenannten Integralsinus."
+
+#. (itstool) path: section/title
+#: C/knowhow-predef.page:199
+msgid "Perfect Differentiator"
+msgstr "Idealer Differenzierer"
+
+#. (itstool) path: section/p
+#: C/knowhow-predef.page:201
+msgid ""
+"A perfect (analog) differentiator has the <em>Dirac</em> impulse as it's "
+"impulse response. The frequency domain representation of this system is:"
+msgstr ""
+"Der ideale (analoge) Differenzierer hat den <em>Dirac</em>-Impuls als "
+"Impulsantwort.  Die Übertragungsfunktion dieses Systems lautet:"
+
+#. (itstool) path: section/title
+#: C/knowhow-predef.page:261
+msgid "Comb Filter"
+msgstr "Kammfilter"
+
+#. (itstool) path: section/p
+#: C/knowhow-predef.page:263
+msgid ""
+"A comb filter has the following <link xref=\"knowhow-"
+"response#transfer\">transfer function</link> in <em>z</em>-domain:"
+msgstr ""
+"Das Kammfilter hat die folgende <link xref=\"knowhow-"
+"response#transfer\">Übertragungsfunktion</link> in der <em>z</em>-Ebene:"
+
+#. (itstool) path: section/p
+#: C/knowhow-predef.page:288
+msgid "In time domain this difference equation is equivalent:"
+msgstr "Im Zeitbereich ist folgende Differenzengleichung äquivalent:"
+
+#. (itstool) path: section/p
+#: C/knowhow-predef.page:306
+msgid "It is a computational physical model of a single discrete echo."
+msgstr ""
+"Das Kammfilter bildet das physikalische Modell eines einzelnen Echos nach."
+
+#. (itstool) path: section/title
+#: C/knowhow-predef.page:312
+msgid "Moving Average FIR Filter"
+msgstr "Spalttiefpaß (FIR)"
+
+#. (itstool) path: section/p
+#: C/knowhow-predef.page:314
+msgid ""
+"A moving average filter (also called window integrator or <em>sinc</em> "
+"filter) as an FIR implementation has the following <link xref=\"knowhow-"
+"response#transfer\">transfer function</link>:"
+msgstr ""
+"Ein Spalttiefpaß (auch Fensterintegrator, Gleitendes Mittelwertfilter oder "
+"<em>sinc</em>-Filter genannt) hat als FIR-Realisierung die folgende <link "
+"xref=\"knowhow-response#transfer\">Übertragungsfunktion</link>:"
+
+#. (itstool) path: section/p
+#: C/knowhow-predef.page:341
+msgid ""
+"The moving average filter is an approximation of the impulse response of the "
+"perfect low-pass."
+msgstr ""
+"Der Spalttiefpaß ist eine Approximation der Impulsantwort des idealen "
+"Tiefpaß."
+
+#. (itstool) path: section/title
+#: C/knowhow-predef.page:348
+msgid "Moving Average IIR Filter"
+msgstr "Spalttiefpaß (IIR)"
+
+#. (itstool) path: section/p
+#: C/knowhow-predef.page:350
+msgid ""
+"The IIR implementation of a moving average filter has the following <link "
+"xref=\"knowhow-response#transfer\">transfer function</link>:"
+msgstr ""
+"Die IIR-Realisierung eines Spalttiefpaß hat folgende <link xref=\"knowhow-"
+"response#transfer\">Übertragungsfunktion</link>:"
+
+#. (itstool) path: section/p
+#: C/knowhow-predef.page:381
+msgid "Using polynomial division, this formula can be simplified as follows:"
+msgstr "Mittels Polynomdivision kann diese Formel vereinfacht werden zu:"
+
+#. (itstool) path: section/p
+#: C/knowhow-predef.page:407
+msgid ""
+"which is again the FIR implementation (see there) of a moving average filter "
+"for <mml:math display=\"inline\"> <mml:mi>n</mml:mi><mml:mo>≥</mml:mo><mml:"
+"mn>1</mml:mn> </mml:math>."
+msgstr ""
+"und führt so (unter der Nebenbedingung <mml:math display=\"inline\"> <mml:"
+"mi>n</mml:mi><mml:mo>≥</mml:mo><mml:mn>1</mml:mn></mml:math>) wieder zur FIR-"
+"Realisierung eines Spalttiefpaß (vgl. Abschnitt zuvor)."
+
+#. (itstool) path: section/title
+#: C/knowhow-predef.page:417
+msgid "Exponential Moving Average Filter"
+msgstr "Exponentielles Mittelwertfilter"
+
+#. (itstool) path: section/p
+#: C/knowhow-predef.page:419
+msgid ""
+"The exponential (weighted) moving average filter has the following <link "
+"xref=\"knowhow-response#transfer\">transfer function</link>:"
+msgstr ""
+"Das exponentielle (gewichtete) Mittelwertfilter hat die folgende <link "
+"xref=\"knowhow-response#transfer\">Übertragungsfunktion</link>:"
+
+#. (itstool) path: note/p
+#: C/knowhow-predef.page:459
+msgid ""
+"Notice that <em>n</em> in this particular case does <em "
+"style=\"strong\">not</em> indicate the degree of any polynomial."
+msgstr ""
+"In diesem speziellen Fall entspricht <em>n</em> ausnahmsweise <em "
+"style=\"strong\">nicht</em> dem Grad irgendeines Polynoms."
+
+#. (itstool) path: section/p
+#: C/knowhow-predef.page:463
+msgid "In time domain the following difference equation is equivalent:"
+msgstr "Im Zeitbereich ist die folgende Differenzengleichung gleichwertig:"
+
+#. (itstool) path: note/p
+#: C/knowhow-predef.page:489
+msgid ""
+"It can be obtained by discretizing the differential equation associated with "
+"an analog low-pass filter of first order."
+msgstr ""
+"Man erhält sie durch Diskretisierung der Differentialgleichung, die mit "
+"einem analogen Tiefpaß erster Ordnung verbunden ist."
+
+#. (itstool) path: section/p
+#: C/knowhow-predef.page:493
+msgid ""
+"With the common substitution <mml:math display=\"inline\"> <mml:mi>n</mml:"
+"mi><mml:mo>=</mml:mo> <mml:msup> <mml:mrow> <mml:mo stretchy=\"false\">(</"
+"mml:mo> <mml:mn>1</mml:mn><mml:mo>-</mml:mo><mml:mi>α</mml:mi> <mml:mo "
+"stretchy=\"false\">)</mml:mo> </mml:mrow> <mml:mrow> <mml:mo>-</mml:mo> <mml:"
+"mn>1</mml:mn> </mml:mrow> </mml:msup> </mml:math>, which is equivalent to "
+"<mml:math display=\"inline\"> <mml:mi><mml:mi>α</mml:mi></mml:mi><mml:mo>=</"
+"mml:mo> <mml:mn>1</mml:mn><mml:mo>-</mml:mo> <mml:msup> <mml:mi>n</mml:mi> "
+"<mml:mrow><mml:mo>-</mml:mo><mml:mn>1</mml:mn></mml:mrow> </mml:msup> </mml:"
+"math>, it can be written as:"
+msgstr ""
+"Mit der üblichen Ersetzung <mml:math display=\"inline\"> <mml:mi>n</mml:"
+"mi><mml:mo>=</mml:mo> <mml:msup> <mml:mrow> <mml:mo stretchy=\"false\">(</"
+"mml:mo> <mml:mn>1</mml:mn><mml:mo>-</mml:mo><mml:mi>α</mml:mi> <mml:mo "
+"stretchy=\"false\">)</mml:mo> </mml:mrow> <mml:mrow> <mml:mo>-</mml:mo> <mml:"
+"mn>1</mml:mn> </mml:mrow> </mml:msup> </mml:math>, die gleichbedeutend ist "
+"mit <mml:math display=\"inline\"> <mml:mi><mml:mi>α</mml:mi></mml:mi><mml:"
+"mo>=</mml:mo> <mml:mn>1</mml:mn><mml:mo>-</mml:mo> <mml:msup><mml:mi>n</mml:"
+"mi><mml:mrow><mml:mo>-</mml:mo><mml:mn>1</mml:mn></mml:mrow></mml:msup> </"
+"mml:math>, kann man es auch wie folgt schreiben:"
+
+#. (itstool) path: section/p
+#: C/knowhow-predef.page:536
+msgid ""
+"The <link xref=\"knowhow-response#transfer\">transfer function T(z)</link> "
+"changes accordingly:"
+msgstr ""
+"Die <link xref=\"knowhow-response#transfer\">Übertragungsfunktion T(z)</"
+"link> ändert sich entsprechend:"
+
+#. (itstool) path: page/title
+#: C/knowhow-linfir.page:12
+msgid "Linear FIR Filter"
+msgstr "Lineare FIR-Filter"
+
+#. (itstool) path: page/p
+#: C/knowhow-linfir.page:14
+msgid ""
+"In <app>DFCGen</app> linear FIR filters are synthesized using the window "
+"function method (sampling the <link xref=\"knowhow-"
+"response#impulse\">impulse response</link> of an ideal analog reference low-"
+"pass). As the name implies, such filters have a linear frequency response, "
+"which is impossible to achieve with conventional analog standard filters."
+msgstr ""
+"In <app>DFCGen</app> werden lineare FIR-Filter nach der Methode der "
+"Fensterfunktionen synthetisiert (durch Abtastung der <link xref=\"knowhow-"
+"response#impulse\">Impulsantwort</link> eines idealen analogen "
+"Bezugstiefpaß).  Wie der Name schon sagt, weisen solche Filter einen "
+"linearen Frequenzgang auf, was mit herkömmlichen analogen Standardfiltern "
+"nicht zu erreichen ist."
+
+#. (itstool) path: note/p
+#: C/knowhow-linfir.page:22 C/knowhow-stdiir.page:20
+#: C/knowhow-windowing.page:15
+msgid "In the following sections this notation is used:"
+msgstr "In den Abschnitten unterhalb wird die folgende Notation verwendet:"
+
+#. (itstool) path: item/title
+#: C/knowhow-linfir.page:25
+msgid "<em>f</em>"
+msgstr "<em>f</em>"
+
+#. (itstool) path: item/p
+#: C/knowhow-linfir.page:26
+msgid "frequency (continuous)"
+msgstr "Frequenz (kontinuierlich)"
+
+#. (itstool) path: item/title
+#: C/knowhow-linfir.page:29
+msgid ""
+"<mml:math display=\"inline\"> <mml:msub><mml:mi>f</mml:mi><mml:mo>c</mml:"
+"mo></mml:msub> </mml:math>"
+msgstr ""
+"<mml:math display=\"inline\"> <mml:msub><mml:mi>f</mml:mi><mml:mo>c</mml:"
+"mo></mml:msub> </mml:math>"
+
+#. (itstool) path: item/p
+#: C/knowhow-linfir.page:34
+msgid "3dB cutoff frequency"
+msgstr "3dB Grenzfrequenz"
+
+#. (itstool) path: section/title
+#: C/knowhow-linfir.page:41
+msgid "Perfect (<em>Küpfmüller</em>) Low-pass"
+msgstr "Idealer (<em>Küpfmüller</em>) Tiefpaß"
+
+#. (itstool) path: section/title
+#: C/knowhow-linfir.page:81
+msgid "Cosine Low-pass"
+msgstr "Cosinus-Tiefpaß"
+
+#. (itstool) path: section/p
+#: C/knowhow-linfir.page:127
+msgid ""
+"with: <mml:math display=\"inline\"> <mml:mi>γ</mml:mi><mml:mo>=</mml:mo> "
+"<mml:mfrac><mml:mo>π</mml:mo><mml:mn>4</mml:mn></mml:mfrac> </mml:math>."
+msgstr ""
+"mit: <mml:math display=\"inline\"> <mml:mi>γ</mml:mi><mml:mo>=</mml:mo> <mml:"
+"mfrac><mml:mo>π</mml:mo><mml:mn>4</mml:mn></mml:mfrac> </mml:math>."
+
+#. (itstool) path: section/title
+#: C/knowhow-linfir.page:137
+msgid "Squared Cosine Low-pass"
+msgstr "Cosinus Quadrat-Tiefpaß"
+
+#. (itstool) path: section/p
+#: C/knowhow-linfir.page:197
+msgid ""
+"with: <mml:math display=\"inline\"> <mml:mi>γ</mml:mi><mml:mo>=</mml:mo> "
+"<mml:mo>arccos</mml:mo> <mml:mroot> <mml:mrow> <mml:mn>1</mml:mn><mml:mo>/</"
+"mml:mo><mml:mn>2</mml:mn> </mml:mrow> <mml:mn>4</mml:mn> </mml:mroot> <mml:"
+"mspace width=\"0.5em\"/> </mml:math>."
+msgstr ""
+"mit: <mml:math display=\"inline\"> <mml:mi>γ</mml:mi><mml:mo>=</mml:mo> <mml:"
+"mo>arccos</mml:mo> <mml:mroot> <mml:mrow><mml:mn>1</mml:mn><mml:mo>/</mml:"
+"mo><mml:mn>2</mml:mn></mml:mrow> <mml:mn>4</mml:mn> </mml:mroot> <mml:mspace "
+"width=\"0.5em\"/> </mml:math>."
+
+#. (itstool) path: section/title
+#: C/knowhow-linfir.page:214
+msgid "<em>Gaussian</em> Low-pass"
+msgstr "<em>Gauß</em>-Tiefpaß"
+
+#. (itstool) path: section/p
+#: C/knowhow-linfir.page:240
+msgid ""
+"with: <mml:math display=\"inline\"> <mml:mi>γ</mml:mi><mml:mo>=</mml:mo> "
+"<mml:mfrac> <mml:mrow><mml:mo>ln</mml:mo><mml:mn>2</mml:mn></mml:mrow> <mml:"
+"mn>2</mml:mn> </mml:mfrac> </mml:math>."
+msgstr ""
+"mit: <mml:math display=\"inline\"> <mml:mi>γ</mml:mi><mml:mo>=</mml:mo> <mml:"
+"mfrac><mml:mo>π</mml:mo><mml:mn>4</mml:mn></mml:mfrac> </mml:math>."
+
+#. (itstool) path: note/p
+#: C/knowhow-linfir.page:250 C/knowhow-linfir.page:294
+msgid ""
+"In addition to the truncation error (because of finite number of samples "
+"resp. finite order of the discrete-time system), this system is also subject "
+"to aliasing error due to the infinitely wide frequency spectrum."
+msgstr ""
+"Zusätzlich zum Abschneidefehler (aufgrund der endlichen Anzahl von "
+"Abtastwerten bzw. der endlichen Ordnung des zeitdiskreten Systems) kommt bei "
+"diesem Filter aufgrund des unendlich breiten Frequenzspektrums noch der "
+"Aliasing-Fehler hinzu."
+
+#. (itstool) path: section/title
+#: C/knowhow-linfir.page:260
+msgid "Squared First Order Low-pass"
+msgstr "Quadratischer Tiefpaß 1. Ordnung"
+
+#. (itstool) path: section/p
+#: C/knowhow-linfir.page:286
+msgid ""
+"with: <mml:math display=\"inline\"> <mml:mi>γ</mml:mi><mml:mo>=</mml:mo> "
+"<mml:msqrt><mml:mn>2</mml:mn></mml:msqrt> <mml:mo>-</mml:mo><mml:mn>1</mml:"
+"mn> </mml:math>."
+msgstr ""
+"mit: <mml:math display=\"inline\"> <mml:mi>γ</mml:mi><mml:mo>=</mml:mo> <mml:"
+"mfrac><mml:mo>π</mml:mo><mml:mn>4</mml:mn></mml:mfrac> </mml:math>."
+
+#. (itstool) path: page/title
+#: C/knowhow-stdiir.page:12
+msgid "Standard IIR Filter"
+msgstr "Standard IIR-Filter"
+
+#. (itstool) path: page/p
+#: C/knowhow-stdiir.page:14
+msgid ""
+"In <app>DFCGen</app> standard IIR filters are synthesized using bilinear "
+"transformation of well-known analog reference filters from <em>Laplace</em> "
+"domain transfer function H(s) into <em>z</em>-domain <link xref=\"knowhow-"
+"response#transfer\">transfer function T(z)</link>."
+msgstr ""
+"\"In <app>DFCGen</app> werden IIR-Filter durch Bilinear-Transformation der "
+"Übertragungsfunktion H(s) von bekannten Bezugsfiltern aus dem <em>Laplace</"
+"em>-Bereich in die <link xref=\"knowhow-"
+"response#transfer\">Übertragungsfunktion T(z)</link> des <em>z</em>-Bereichs "
+"überführt."
+
+#. (itstool) path: item/title
+#: C/knowhow-stdiir.page:23
+msgid "<em>ω</em>"
+msgstr "<em>ω</em>"
+
+#. (itstool) path: item/p
+#: C/knowhow-stdiir.page:24
+msgid "angular frequency (normalized, w/o unit)"
+msgstr "Kreisfrequenz (normiert, d.h. ohne Einheit)"
+
+#. (itstool) path: item/title
+#: C/knowhow-stdiir.page:27
+msgid "A"
+msgstr "A"
+
+#. (itstool) path: item/p
+#: C/knowhow-stdiir.page:28
+msgid "attenuation"
+msgstr "Dämpfung"
+
+#. (itstool) path: item/p
+#: C/knowhow-stdiir.page:38
+msgid "<em>n</em>-th order<em>Bessel</em> polynomial"
+msgstr "<em>Bessel</em>-Polynom <em>n</em>-ter Ordnung"
+
+#. (itstool) path: item/p
+#: C/knowhow-stdiir.page:48
+msgid "<em>n</em>-th order <em>Chebyshev</em> polynomial of first kind"
+msgstr "<em>Tschbyscheff</em>-Polynom erster Art der Ordnung <em>n</em>"
+
+#. (itstool) path: item/p
+#: C/knowhow-stdiir.page:59
+msgid ""
+"<em>n</em>-th order elliptic transformation function with module <em>k</em>, "
+"honoring <em>E. I. Zolotarev</em> (solution of his third approximation "
+"problem) and <em>W. Cauer</em> (for it's application to electrical "
+"engineering)"
+msgstr ""
+"Elliptische Haupttransformation der Ordnung <em>n</em> mit Modul <em>k</em>, "
+"zu Ehren von <em>E. I. Solotareff</em> (Lösung seines dritten "
+"Approximationsproblems) und <em>W. Cauer</em> (Arbeiten zur Elektrotechnik) "
+"so bezeichnet"
+
+#. (itstool) path: section/title
+#: C/knowhow-stdiir.page:69
+msgid "<em>Butterworth</em> Low-pass"
+msgstr "<em>Butterworth</em>-Tiefpaß"
+
+#. (itstool) path: section/p
+#: C/knowhow-stdiir.page:71
+msgid ""
+"The <em>Butterworth</em> low-pass filter has a monotonic and maximally flat "
+"<link xref=\"knowhow-response#magnitude\">magnitude response</link>. In "
+"contrast to a <link xref=\"knowhow-stdiir#cheby1\"><em>Chebyshev</em> low-"
+"pass</link> or <link xref=\"knowhow-stdiir#cauer1\"><em>Cauer</em> low-pass</"
+"link>, there are no ripples in the passband or attenuation minima in the "
+"stopband."
+msgstr ""
+"Der <em>Butterworth</em>-Tiefpaß hat einen monotonen und maximal flachen "
+"<link xref=\"knowhow-response#magnitude\">Amplitudengang</link>. Im "
+"Gegensatz zum <link xref=\"knowhow-stdiir#cheby1\"><em>Tschebyscheff</em>-"
+"Tiefpaß</link> oder zum <link xref=\"knowhow-stdiir#cauer1\"><em>Cauer</em>-"
+"Tiefpaß</link> hat er keine Welligkeit im Durchlassbereich oder "
+"Dämpfungsminima im Sperrbereich."
+
+#. (itstool) path: section/p
+#: C/knowhow-stdiir.page:78
+msgid "It's magnitude response is defined as follows:"
+msgstr "Sein Amplitudengang ist folgendermaßen definiert:"
+
+#. (itstool) path: section/p
+#: C/knowhow-stdiir.page:98 C/knowhow-stdiir.page:188 C/knowhow-stdiir.page:293
+#: C/knowhow-stdiir.page:519
+msgid "The image below illustrates this."
+msgstr "Das folgende Bild veranschaulicht dies."
+
+#. (itstool) path: figure/title
+#: C/knowhow-stdiir.page:100
+msgid "<em>Butterworth</em> Low-pass Magnitude Response"
+msgstr "<em>Butterworth</em>-Tiefpaß Amplitudengang"
+
+#. (itstool) path: figure/media
+#. This is a reference to an external file such as an image or video. When
+#. the file changes, the md5 hash will change to let you know you need to
+#. update your localized copy. The msgstr is not used at all. Set it to
+#. whatever you like once you have updated your copy of the file.
+#: C/knowhow-stdiir.page:101
+msgctxt "_"
+msgid "external ref='figures/butterworth_amplitude.png' md5='__failed__'"
+msgstr "OK"
+
+#. (itstool) path: section/p
+#: C/knowhow-stdiir.page:104 C/knowhow-stdiir.page:194
+#: C/knowhow-stdiir.page:299
+msgid ""
+"The <link xref=\"knowhow-response#chrfunc\">characteristic function</link> "
+"of this low-pass can be derived as follows:"
+msgstr ""
+"Die <link xref=\"knowhow-response#chrfunc\">Drosselung</link> dieses Tiefpaß "
+"kann so abgeleitet werden:"
+
+#. (itstool) path: section/p
+#: C/knowhow-stdiir.page:116
+msgid ""
+"With parameter <em>σ</em> the maximum attenuation in passband can be "
+"controlled (if we define end of passband at <mml:math display=\"inline\"> "
+"<mml:mi>ω</mml:mi><mml:mo>=</mml:mo><mml:mn>1</mml:mn> </mml:math>):"
+msgstr ""
+"Mit dem Parameter <em>σ</em> kann die maximale Dämpfung im Durchlassbereich "
+"gesteuert werden (wenn wir den Durchlassbereich bis <mml:math "
+"display=\"inline\"> <mml:mi>ω</mml:mi><mml:mo>=</mml:mo><mml:mn>1</mml:mn></"
+"mml:math> definieren):"
+
+#. (itstool) path: section/p
+#: C/knowhow-stdiir.page:134
+msgid ""
+"and thus, for a typical cutoff frequency of 3dB, the value is <mml:math "
+"display=\"inline\"> <mml:mi>σ</mml:mi><mml:mo>=</mml:mo><mml:mn>1</mml:mn> </"
+"mml:math>."
+msgstr ""
+"und deshalb, für eine typische 3dB-Grenzfrequenz, ist dieser Wert: <mml:math "
+"display=\"inline\"> <mml:mi>σ</mml:mi><mml:mo>=</mml:mo><mml:mn>1</mml:mn></"
+"mml:math>."
+
+#. (itstool) path: note/p
+#: C/knowhow-stdiir.page:140
+msgid ""
+"All poles of a <em>Butterworth</em> low-pass are located (in <em>Laplace</"
+"em> domain) on a circle with radius of <mml:math display=\"inline\"> <mml:"
+"msup> <mml:mi>σ</mml:mi> <mml:mrow><mml:mo>-</mml:mo><mml:mi>n</mml:mi></mml:"
+"mrow> </mml:msup> </mml:math>."
+msgstr ""
+"Alle Pole des <em>Butterworth</em>-Tiefpaß liegen (in der <em>Laplace</em>-"
+"Ebene auf einem Kreis mit dem Radius <mml:math display=\"inline\"> <mml:"
+"msup><mml:mi>σ</mml:mi><mml:mrow><mml:mo>-</mml:mo><mml:mi>n</mml:mi></mml:"
+"mrow></mml:msup> </mml:math>."
+
+#. (itstool) path: section/title
+#: C/knowhow-stdiir.page:154
+msgid "<em>Chebyshev</em> Low-pass"
+msgstr "<em>Tschebyscheff</em>-Tiefpaß"
+
+#. (itstool) path: section/p
+#: C/knowhow-stdiir.page:156
+msgid ""
+"Although a <em>Chebyshev</em> low-pass exhibits some ripple in the passband, "
+"it has sharper selectivity than, for example, <link xref=\"knowhow-"
+"stdiir#butterworth\"><em>Butterworth</em> low-pass</link> or <link "
+"xref=\"knowhow-stdiir#bessel\"><em>Bessel</em> low-pass</link>. The <link "
+"xref=\"knowhow-response#magnitude\">magnitude response</link> can be "
+"expressed using the following formula:"
+msgstr ""
+"Obwohl der <em>Tschebyscheff</em>-Tiefpaß im Durchlassbereich eine gewisse "
+"Welligkeit aufweist, hat er eine erheblich höhere Selektivität als "
+"beispielsweise der <link xref=\"knowhow-stdiir#butterworth\"> "
+"<em>Butterworth</em>-Tiefpaß</link> oder <link xref=\"knowhow-"
+"stdiir#bessel\"><em>Bessel</em>-Tiefpaß</link>. Der <link xref=\"knowhow-"
+"response#magnitude\">Amplitudengang</link> lässt sich mit Hilfe folgender "
+"Formel ausdrücken:"
+
+#. (itstool) path: section/p
+#: C/knowhow-stdiir.page:183 C/knowhow-stdiir.page:288
+msgid ""
+"with <mml:math display=\"inline\"> <mml:msub><mml:mo>T</mml:mo> <mml:mi>n</"
+"mml:mi></mml:msub></mml:math> the <em>n</em>-th order <em>Chebyshev</em> "
+"polynomial of first kind."
+msgstr ""
+"mit dem <em>Tschebyscheff</em>-Polynom erster Art <mml:math "
+"display=\"inline\"> <mml:msub><mml:mo>T</mml:mo><mml:mi>n</mml:mi></mml:"
+"msub></mml:math> der Ordnung <em>n</em>."
+
+#. (itstool) path: figure/title
+#: C/knowhow-stdiir.page:190
+msgid "<em>Cheybyshev</em> Low-pass Magnitude Response"
+msgstr "<em>Tschebyscheff</em>-Tiefpaß Amplitudengang"
+
+#. (itstool) path: figure/media
+#. This is a reference to an external file such as an image or video. When
+#. the file changes, the md5 hash will change to let you know you need to
+#. update your localized copy. The msgstr is not used at all. Set it to
+#. whatever you like once you have updated your copy of the file.
+#: C/knowhow-stdiir.page:191
+msgctxt "_"
+msgid "external ref='figures/cheby1_amplitude.png' md5='__failed__'"
+msgstr "OK"
+
+#. (itstool) path: note/p
+#: C/knowhow-stdiir.page:210
+msgid ""
+"The passband approximation using a <em>Chebyshev</em> polynomial of the "
+"first kind represents a so-called <em>minimax</em> approximation of the zero-"
+"line, means: the maximum absolute deviation to the target function is a "
+"minimum (<em>Chebyshev</em> equioscillation theorem)."
+msgstr ""
+"Die Approximation der Null-Linie im Durchlassbereich stellt eine sogenannte "
+"<em>Minimax</em>-Approximation dar, bei der die maximale absolute Abweichung "
+"von der Zielfunktion (nach <em>Tschebyscheff</em>'s Alternantensatz) "
+"minimiert wird."
+
+#. (itstool) path: section/p
+#: C/knowhow-stdiir.page:217
+msgid ""
+"With parameter <em>σ</em> the passband ripple <mml:math display=\"inline\"> "
+"<mml:msub><mml:mi>A</mml:mi><mml:mo>max</mml:mo></mml:msub></mml:math> can "
+"be controlled (if we define end of passband at <mml:math display=\"inline\"> "
+"<mml:mi>ω</mml:mi><mml:mo>=</mml:mo><mml:mn>1</mml:mn> </mml:math>):"
+msgstr ""
+"Mit dem Parameter <em>σ</em> kann die Welligkeit im Durchlassbereich <mml:"
+"math display=\"inline\"> <mml:msub><mml:mi>A</mml:mi><mml:mo>max</mml:mo></"
+"mml:msub></mml:math> gesteuert werden (wenn der Durchlassbereich bis <mml:"
+"math display=\"inline\"> <mml:mi>ω</mml:mi><mml:mo>=</mml:mo><mml:mn>1</mml:"
+"mn></mml:math> definiert sein soll):"
+
+#. (itstool) path: note/p
+#: C/knowhow-stdiir.page:238
+msgid ""
+"All poles of a <em>Chebyshev</em> low-pass are located (in <em>Laplace</em> "
+"domain) on an ellipse."
+msgstr ""
+"Alle Pole des <em>Tschebyscheff</em>-Tiefpaß liegen (in der <em>Laplace</"
+"em>) auf einer Ellipse."
+
+#. (itstool) path: section/title
+#: C/knowhow-stdiir.page:246
+msgid "<em>Chebyshev</em> Inverse Low-pass"
+msgstr "<em>Tschebyscheff</em> Invers-Tiefpaß"
+
+#. (itstool) path: section/p
+#: C/knowhow-stdiir.page:248
+msgid ""
+"A <em>Chebyshev</em> Inverse low-pass does not has any ripple in passband, "
+"but some \"ripple\" in stopband, with respect to <mml:math "
+"display=\"inline\"> <mml:msup> <mml:mrow> <mml:mo stretchy=\"false\">|</mml:"
+"mo><mml:mo>H</mml:mo> <mml:mo stretchy=\"false\">(</mml:mo><mml:mi>ω</mml:"
+"mi> <mml:mo stretchy=\"false\">)</mml:mo> <mml:mo stretchy=\"false\">|</mml:"
+"mo> </mml:mrow> <mml:mrow><mml:mo>-</mml:mo><mml:mn>1</mml:mn></mml:mrow> </"
+"mml:msup> </mml:math>. The <link xref=\"knowhow-"
+"response#magnitude\">magnitude response</link> can be expressed using the "
+"following formula:"
+msgstr ""
+"Ein <em>Tschebyscheff</em> Invers-Tiefpaß hat zwar keine Welligkeit im "
+"Durchlassbereich, dafür aber eine \"Welligkeit\" im Sperrbereich, allerdings "
+"bezogen auf <mml:math display=\"inline\"> <mml:msup> <mml:mrow> <mml:mo "
+"stretchy=\"false\">|</mml:mo><mml:mo>H</mml:mo> <mml:mo "
+"stretchy=\"false\">(</mml:mo><mml:mi>ω</mml:mi> <mml:mo "
+"stretchy=\"false\">)</mml:mo> <mml:mo stretchy=\"false\">|</mml:mo> </mml:"
+"mrow> <mml:mrow><mml:mo>-</mml:mo><mml:mn>1</mml:mn></mml:mrow> </mml:msup> "
+"</mml:math>. Der <link xref=\"knowhow-response#magnitude\">Amplitudengang</"
+"link> kann durch folgende Formel ausgedrückt werden:"
+
+#. (itstool) path: figure/title
+#: C/knowhow-stdiir.page:295
+msgid "<em>Chebyshev</em> Inverse Low-pass Magnitude Response"
+msgstr "<em>Tschebyscheff</em> Invers-Tiefpaß Amplitudengang"
+
+#. (itstool) path: figure/media
+#. This is a reference to an external file such as an image or video. When
+#. the file changes, the md5 hash will change to let you know you need to
+#. update your localized copy. The msgstr is not used at all. Set it to
+#. whatever you like once you have updated your copy of the file.
+#: C/knowhow-stdiir.page:296
+msgctxt "_"
+msgid "external ref='figures/cheby2_amplitude.png' md5='__failed__'"
+msgstr "OK"
+
+#. (itstool) path: section/p
+#: C/knowhow-stdiir.page:319
+msgid ""
+"With parameter <em>σ</em> the minimum stopband attenuation <mml:math "
+"display=\"inline\"> <mml:msub><mml:mi>A</mml:mi><mml:mo>min</mml:mo></mml:"
+"msub> </mml:math> can be controlled:"
+msgstr ""
+"Mit dem Parameter <em>σ</em> kann die minimale Sperrdämpfung <mml:math "
+"display=\"inline\"> <mml:msub><mml:mi>A</mml:mi><mml:mo>min</mml:mo></mml:"
+"msub> </mml:math> gesteuert werden:"
+
+#. (itstool) path: note/p
+#: C/knowhow-stdiir.page:338
+msgid ""
+"All poles of a <em>Chebyshev</em> Inverse low-pass are located (in "
+"<em>Laplace</em> domain) on an ellipse. In contrast all zeros are located on "
+"the imaginary ω-axis. Interestingly, for odd order <em>n</em> there is one "
+"zero at infinity, which is why filters of odd order would be preferable."
+msgstr ""
+"Alle Pole des <em>Tschebyscheff</em> Inverse-Tiefpaß liegen (in der "
+"<em>Laplace</em>-Ebene) auf einer Ellipse. Im Gegensatz dazu liegen die "
+"Nullstellen auf der imaginären ω-Achse. Interessanterweise liegt für "
+"ungerade Ordnung <em>n</em> genau eine Nullstelle im Unendlichen, d.h. "
+"Filter mit ungerader Ordnung sollten möglichst bevorzugt werden."
+
+#. (itstool) path: section/title
+#: C/knowhow-stdiir.page:349
+msgid "<em>Cauer</em> Case I Low-pass"
+msgstr "<em>Cauer</em>-Tiefpaß"
+
+#. (itstool) path: section/p
+#: C/knowhow-stdiir.page:351
+msgid ""
+"The <em>Cauer</em> low-pass combines passband ripple (like <link "
+"xref=\"knowhow-stdiir#cheby1\"><em>Chebyshev</em> low-pass</link>) with "
+"poles in stopband (as <link xref=\"knowhow-stdiir#cheby2\"> <em>Chebyshev</"
+"em> Inverse low-pass</link>), so providing sharpest selectivity of all."
+msgstr ""
+"Der <em>Cauer</em>-Tiefpaß vereint eine Welligkeit im Durchlassbereich (wie  "
+"ein <link xref=\"knowhow-stdiir#cheby1\"><em>Tschebscheff</em>-Tiefpaß</"
+"link>) mit Polen im Sperrbereich (wie der <link xref=\"knowhow-"
+"stdiir#cheby2\"> <em>Tschebyscheff</em> Invers-Tiefpaß</link>), und hat "
+"dadurch die höchste Selektivität von allen."
+
+#. (itstool) path: note/p
+#: C/knowhow-stdiir.page:358
+msgid ""
+"The characterstic function is a minimax approximation of the zero-line in "
+"passband and of infinity in stopband."
+msgstr ""
+"Die Drosselung ist eine Minimax-Approximation der Null-Linie im "
+"Durchlassbereich und von Unendlich im Sperrbereich."
+
+#. (itstool) path: section/p
+#: C/knowhow-stdiir.page:362
+msgid ""
+"The <link xref=\"knowhow-response#magnitude\">magnitude response</link> can "
+"be expressed using the following formula:"
+msgstr ""
+"Der <link xref=\"knowhow-response#magnitude\">Amplitudengang</link> kann mit "
+"Hilfe folgender Formel ausgedrückt werden:"
+
+#. (itstool) path: section/p
+#: C/knowhow-stdiir.page:386
+msgid ""
+"Function <mml:math display=\"inline\"> <mml:msub><mml:mo>C</mml:mo><mml:"
+"mi>n</mml:mi></mml:msub> <mml:mo stretchy=\"false\">(</mml:mo> <mml:mo>ω</"
+"mml:mo><mml:mo>;</mml:mo><mml:mi>k</mml:mi> <mml:mo stretchy=\"false\">)</"
+"mml:mo> </mml:math> can be traced back to an approximation problem solved by "
+"<em>E. I. Zolotarev</em> using <em>Jacobian</em> elliptic functions, later "
+"applied to electrical engineering by <em>W. Cauer</em>. It can be expressed "
+"as follows:"
+msgstr ""
+"Funktion <mml:math display=\"inline\"> <mml:msub><mml:mo>C</mml:mo><mml:"
+"mi>n</mml:mi></mml:msub> <mml:mo stretchy=\"false\">(</mml:mo> <mml:mo>ω</"
+"mml:mo><mml:mo>;</mml:mo><mml:mi>k</mml:mi> <mml:mo stretchy=\"false\">)</"
+"mml:mo> </mml:math> geht zurück auf ein Approximationsproblem, welches "
+"zuerst von <em>E. I. Solotareff</em> unter Verwendung von <em>Jacobi</em>-"
+"schen elliptischen Funktionen gelöst wurde und das später durch <em>W. "
+"Cauer</em> auf Probleme in der Elektrotechnik angewandt wurde. Sie kann mit "
+"Hilfe gebrochen rationaler Polynome folgendermaßen ausgedrückt werden."
+
+#. (itstool) path: section/p
+#: C/knowhow-stdiir.page:479
+msgid "with:"
+msgstr "mit:"
+
+#. (itstool) path: item/title
+#: C/knowhow-stdiir.page:483
+msgid "<em>k</em>"
+msgstr "<em>k</em>"
+
+#. (itstool) path: item/p
+#: C/knowhow-stdiir.page:484
+msgid ""
+"the module of <em>Jacobian</em> elliptic function, related to modular angle "
+"<em>Θ</em> as follows:"
+msgstr ""
+"das Modul der <em>Jacobi</em>-schen elliptischen Integrale und Funktionen, "
+"mit folgender Beziehung zum Modulwinkel <em>Θ</em>:"
+
+#. (itstool) path: item/p
+#: C/knowhow-stdiir.page:497
+msgid ""
+"determines root(s) of polynomial and is calculated by the help of "
+"<em>Jacobian</em> elliptic sine and complete elliptic integral:"
+msgstr ""
+"definiert die Nullstellen des Polynoms und wird mit Hilfe des <em>Jacobi</"
+"em>-schen elliptischen Sinus und dem vollständigen elliptischen Integral "
+"berechnet:"
+
+#. (itstool) path: figure/title
+#: C/knowhow-stdiir.page:521
+msgid "<em>Cauer</em> Low-pass Magnitude Response"
+msgstr "<em>Cauer</em>-Tiefpaß Amplitudengang"
+
+#. (itstool) path: figure/media
+#. This is a reference to an external file such as an image or video. When
+#. the file changes, the md5 hash will change to let you know you need to
+#. update your localized copy. The msgstr is not used at all. Set it to
+#. whatever you like once you have updated your copy of the file.
+#: C/knowhow-stdiir.page:522
+msgctxt "_"
+msgid "external ref='figures/cauer_odd_amplitude.png' md5='__failed__'"
+msgstr "OK"
+
+#. (itstool) path: note/p
+#: C/knowhow-stdiir.page:526
+msgid ""
+"All poles of a <em>Cauer</em> low-pass are located (in <em>Laplace</em> "
+"domain) on an ellipse. In contrast all zeros are located on the imaginary ω-"
+"axis."
+msgstr ""
+"Alle Pole des <em>Cauer</em>-Tiefpaß liegen (in der <em>Laplace</em>-Ebene) "
+"auf einer Ellipse.  Im Gegensatz dazu liegen alle Nullstellen auf der "
+"imaginären ω-Achse."
+
+#. (itstool) path: section/p
+#: C/knowhow-stdiir.page:531
+msgid ""
+"For the <em>Cauer</em> low-pass identified by <em>Case I</em> the maximum "
+"ripple in passband <mml:math display=\"inline\"> <mml:msub><mml:mi>A</mml:"
+"mi><mml:mo>max</mml:mo></mml:msub></mml:math> is one of the key design "
+"parameters. It's relation to <em>σ</em> is the same as for a <link "
+"xref=\"knowhow-stdiir#cheby1\"><em>Chebyshev</em> low-pass</link>."
+msgstr ""
+"Für den <em>Cauer</em>-Tiefpaß im Fall I ist die maximale Welligkeit im "
+"Durchlassbereich <mml:math display=\"inline\"> <mml:msub><mml:mi>A</mml:"
+"mi><mml:mo>max</mml:mo></mml:msub></mml:math> ein Schlüssel-Parameter beim "
+"Entwurf.  Seine Beziehung zu <em>σ</em> ist dieselbe wie beim <link "
+"xref=\"knowhow-stdiir#cheby1\"><em>Tschebyscheff</em>-Tiefpaß</link>."
+
+#. (itstool) path: section/title
+#: C/knowhow-stdiir.page:542
+msgid "<em>Cauer</em> Case II Low-pass"
+msgstr "<em>Cauer</em>Fall II-Tiefpaß"
+
+#. (itstool) path: section/p
+#: C/knowhow-stdiir.page:544
+msgid ""
+"For a <em>Cauer</em> Case II low-pass, the same conclusions apply as for "
+"<link xref=\"knowhow-stdiir#cauer1\"><em>Cauer</em> Case I</link>, except "
+"that the passband ripple isn't a key design parameter. Instead the minimum "
+"attenuation in stopband <mml:math display=\"inline\"> <mml:msub><mml:mi>A</"
+"mml:mi><mml:mo>min</mml:mo></mml:msub></mml:math> is a key design parameter, "
+"the same way as it's relation to <em>σ</em> for a <link xref=\"knowhow-"
+"stdiir#cheby1\"><em>Chebyshev</em> Inverse low-pass</link>."
+msgstr ""
+"Für einen <em>Cauer</em>-Tiefpaß im Fall II gelten die selben Aussagen wie "
+"für den <link xref=\"knowhow-stdiir#cauer1\"><em>Cauer</em> Fall I</link>, "
+"außer das die Welligkeit kein Schlüsselparameter des Entwurfs ist.  Statt "
+"dessen ist die minimale Sperrdämpung <mml:math display=\"inline\"> <mml:"
+"msub><mml:mi>A</mml:mi><mml:mo>min</mml:mo></mml:msub></mml:math> ein "
+"solcher Schlüsselparameter, genauso wie das für <em>σ</em> beim <link "
+"xref=\"knowhow-stdiir#cheby1\"><em>Tschebyscheff</em> Invers-Tiefpaß</link> "
+"gilt."
+
+#. (itstool) path: section/title
+#: C/knowhow-stdiir.page:557
+msgid "<em>Bessel</em> Low-pass"
+msgstr "<em>Bessel</em>-Tiefpaß"
+
+#. (itstool) path: section/p
+#: C/knowhow-stdiir.page:559
+msgid ""
+"The <em>Bessel</em> (also known as <em>Thomson</em>) low-pass is an "
+"approximation of the perfect <link xref=\"knowhow-response#impulse\">impulse "
+"response</link> of a (distortion-free) LTI system: <mml:math "
+"display=\"inline\"> <mml:mo>δ</mml:mo><mml:mo stretchy=\"false\">(</mml:mo> "
+"<mml:mi>t</mml:mi><mml:mo>-</mml:mo><mml:mi>τ</mml:mi> <mml:mo "
+"stretchy=\"false\">)</mml:mo> </mml:math>, respective it's linear <link "
+"xref=\"knowhow-response#phase\">phase response</link>:"
+msgstr ""
+"Der <em>Bessel</em>-Tiefpaß (auch bekannt als <em>Thomson</em>-Tiefpaß) "
+"stellt eine Approximation der idealen <link xref=\"knowhow-"
+"response#impulse\">Impulsantwort</link> eines LTI-Systems dar: <mml:math "
+"display=\"inline\"> <mml:mo>δ</mml:mo><mml:mo stretchy=\"false\">(</mml:mo> "
+"<mml:mi>t</mml:mi><mml:mo>-</mml:mo><mml:mi>τ</mml:mi><mml:mo "
+"stretchy=\"false\">)</mml:mo> </mml:math>, bzw. seines linearen <link "
+"xref=\"knowhow-response#phase\">Phasenganges</link>:"
+
+#. (itstool) path: note/p
+#: C/knowhow-stdiir.page:582
+msgid ""
+"So the <link xref=\"knowhow-response#grpdelay\">group delay</link> of such a "
+"filter is maximally flat and the <link xref=\"knowhow-response#phase\">phase "
+"response</link> (in passband) nearly linear."
+msgstr ""
+"Dadurch ist die <link xref=\"knowhow-response#grpdelay\">Gruppenlaufzeit</"
+"link> eines solchen Filters maximal flach und der <link xref=\"knowhow-"
+"response#phase\">Phasengang</link> (im Durchlassbereich) nahezu linear."
+
+#. (itstool) path: section/p
+#: C/knowhow-stdiir.page:588
+msgid ""
+"The exponential function can be expressed in terms of continued fractions of "
+"the hyperbolic Cotangens, which then leads to a transfer function in "
+"<em>Laplace</em> domain based on <em>Bessel</em> polynomials:"
+msgstr ""
+"Die Exponentialfunktion kann man auch als Kettenbruch des hyperbolischen "
+"Cotangens ausdrücken, welcher dann für die Übertragungsfunktion (in der "
+"\"<em>Laplace</em>-Ebene) zu den <em>Bessel</em>-Polynomen führt:"
+
+#. (itstool) path: section/p
+#: C/knowhow-stdiir.page:609
+msgid "with recursive definition:"
+msgstr "mit der rekursiven Definition:"
+
+#. (itstool) path: section/p
+#: C/knowhow-stdiir.page:629
+msgid "and"
+msgstr "und"
+
+#. (itstool) path: page/title
+#: C/knowhow-windowing.page:12
+msgid "Windowing Functions"
+msgstr "Fensterfunktionen"
+
+#. (itstool) path: item/title
+#: C/knowhow-windowing.page:18
+msgid ""
+"<mml:math display=\"inline\"> <mml:msub><mml:mi>f</mml:mi><mml:mo>s</mml:"
+"mo></mml:msub> </mml:math>"
+msgstr ""
+"<mml:math display=\"inline\"><mml:msub><mml:mi>f</mml:mi><mml:mo>s</mml:mo></"
+"mml:msub></mml:math>"
+
+#. (itstool) path: item/p
+#: C/knowhow-windowing.page:23
+msgid "sampling frequency"
+msgstr "Abtastfrequenz"
+
+#. (itstool) path: item/title
+#: C/knowhow-windowing.page:26
+msgid "<em>t</em>"
+msgstr "<em>t</em>"
+
+#. (itstool) path: item/p
+#: C/knowhow-windowing.page:27
+msgid ""
+"time (at discrete points <mml:math display=\"inline\"> <mml:mi>k</mml:"
+"mi><mml:mo>/</mml:mo> <mml:msub><mml:mi>f</mml:mi><mml:mo>s</mml:mo></mml:"
+"msub> </mml:math>, with: <mml:math display=\"inline\"> <mml:mn>0</mml:"
+"mn><mml:mo>≤</mml:mo><mml:mi>k</mml:mi> <mml:mo>≤</mml:mo><mml:mi>n</mml:mi> "
+"</mml:math>)"
+msgstr ""
+"Zeit (zu den diskreten Zeitpunkten <mml:math display=\"inline\"> <mml:mi>k</"
+"mml:mi><mml:mo>/</mml:mo><mml:msub><mml:mi>f</mml:mi> <mml:mo>s</mml:mo></"
+"mml:msub></mml:math>, mit: <mml:math display=\"inline\"><mml:mn>0</mml:"
+"mn><mml:mo>≤</mml:mo> <mml:mi>k</mml:mi><mml:mo>≤</mml:mo><mml:mi>n</mml:"
+"mi></mml:math>)"
+
+#. (itstool) path: item/title
+#: C/knowhow-windowing.page:38
+msgid "<em>n</em>"
+msgstr "<em>n</em>"
+
+#. (itstool) path: item/p
+#: C/knowhow-windowing.page:39
+msgid "number of samples - 1"
+msgstr "Anzahl der Abtastwerte - 1"
+
+#. (itstool) path: section/title
+#: C/knowhow-windowing.page:46
+msgid "<em>Hamming</em> Window"
+msgstr "<em>Hamming</em>-Fenster"
+
+#. (itstool) path: section/title
+#: C/knowhow-windowing.page:67
+msgid "<em>Van Hann</em> Window"
+msgstr "<em>Van Hann</em>-Fenster"
+
+#. (itstool) path: note/p
+#: C/knowhow-windowing.page:85
+msgid ""
+"For this window the first (<em>k</em> = 0) and last (<em>k</em> = <em>n</"
+"em>) sample are always zero. So a synthesized <link xref=\"dialog-"
+"linfir\">Linear FIR Filter</link> gets a reduced order."
+msgstr ""
+"Für diese Fensterfunktion sind sowohl der erste (<em>k</em> = 0) als auch "
+"der letzte (<em>k</em> = <em>n</em>) Abtastwert Null.  Dadurch reduziert "
+"sich die Ordnung des <link xref=\"dialog-linfir\">Linearen FIR-Filters</"
+"link> automatisch um mindestens 1."
+
+#. (itstool) path: section/title
+#: C/knowhow-windowing.page:94
+msgid "<em>Blackman</em> Window"
+msgstr "<em>Blackman</em>-Fenster"
+
+#. (itstool) path: note/p
+#: C/knowhow-windowing.page:122
+msgid ""
+"Like for <em>van Hann</em> window the associated <link xref=\"dialog-"
+"linfir\">Linear FIR Filter</link> gets a reduced order."
+msgstr ""
+"Wie für die <em>van Hann</em> Fensterfunktion wird auch hier die Ordnung des "
+"<link xref=\"dialog-linfir\">Linearen FIR Filters</link> automatisch "
+"reduziert."
+
+#. (itstool) path: section/title
+#: C/knowhow-windowing.page:130
+msgid "<em>Kaiser</em> Window"
+msgstr "<em>Kaiser</em>-Fenster"
+
+#. (itstool) path: section/p
+#: C/knowhow-windowing.page:169
+msgid ""
+"<mml:math display=\"inline\"> <mml:msub><mml:mo>J</mml:mo><mml:mn>0</mml:"
+"mn></mml:msub> </mml:math> is the <em>Bessel</em> function of first kind of "
+"order zero. Parameter α can be used to control the main lobe amplitude "
+"relative to the secondary lobes (in magnitude response), or the steepness of "
+"transition regions. Values in range from 2 to 10 are allowed (and make "
+"sense) for α."
+msgstr ""
+"<mml:math display=\"inline\">   <mml:msub><mml:mo>J</mml:mo><mml:mn>0</mml:"
+"mn></mml:msub> </mml:math> ist die <em>Bessel</em>-Funktion erster Art der "
+"Ordnung Null.  Mit dem Parameter α lässt sich die Amplitude der Hauptkeule "
+"im Verhältnis zu den Nebenkeulen (im Amplitudengang) bzw. die Steilheit der "
+"Übergangsbereiche steuern. Für α sind Werte im Bereich von 2 bis 10 zulässig "
+"(und sinnvoll)."
+
+#. (itstool) path: page/title
+#: C/knowhow-math.page:11
+msgid "Mathematical Functions"
+msgstr "Mathematische Funktionen"
+
+#~ msgid "Pole/Zero analysis;"
+#~ msgstr "Pol/Nullstellen Analyse;"
+
+#~ msgid "Save and load of the generated system;"
+#~ msgstr "Speichern und Laden von erzeugten Systemen;"
+
+#~ msgid "system transfer function coefficients;"
+#~ msgstr "Koeffizienten der Übertragungsfunktion;"
