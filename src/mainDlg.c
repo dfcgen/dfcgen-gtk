@@ -540,7 +540,8 @@ void coeffCellDataFunc (GtkTreeViewColumn *column, GtkCellRenderer *renderer,
     char buf[128];
 
     gtk_tree_model_get (model, iter, MAINDLG_LIST_COLUMN_COEFF, &coeff, -1);
-    g_snprintf (buf, sizeof (buf), "%.*G", cfgGetDesktopPrefs()->outprec, coeff);
+    g_snprintf (buf, sizeof (buf), "%.*G", cfgGetDesktopPrefs()->outprec,
+                coeff + 0.0);  /* avoids output of negative sign zero: "-0" */
     g_object_set (renderer, "text", buf, NULL);
 } /* coeffCellDataFunc() */
 

@@ -1,7 +1,7 @@
 /**
  * \file        linFirFilter.c
  * \brief       Linear FIR filter coefficients generator.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 
@@ -13,12 +13,6 @@
 #include "filterSupport.h"
 #include "filterResponse.h"
 
-
-
-/* GLOBAL CONSTANT DEFINITIONS ************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
 
 
 /* LOCAL TYPE DECLARATIONS ****************************************************/
@@ -61,12 +55,6 @@ typedef double (*LINFIR_FCORR_FUNC)(double x);
  ****************************************************************************/
 typedef double (*LINFIR_WINDOW_FUNC)(int step, int degree, double param);
 
-
-
-/* LOCAL CONSTANT DEFINITIONS *************************************************/
-
-
-/* LOCAL VARIABLE DEFINITIONS *************************************************/
 
 
 /* LOCAL MACRO DEFINITIONS ****************************************************/
@@ -706,6 +694,9 @@ int linFirFilterGen (LINFIR_DESIGN *pDesign, FLTCOEFF *pFilter)
     err = genFuncs[pDesign->type] (pDesign->cutoff / pFilter->f0, &pFilter->num);
     LINFIR_ERROR_RET (pFilter, err, "Linear FIR filter generation has failed");
 
+    DEBUG_LOG ("Target Z-domain low-pass: N=%d, fc=%G, Q=%G",
+               pFilter->num.degree, pDesign->cutoff, pDesign->ftr.bw);
+
     for (i = 0; i <= pFilter->num.degree; i++)     /* apply window function */
     {
         fnorm = winFuncs[pDesign->dspwin] (i, pFilter->num.degree, pDesign->winparm);
@@ -756,9 +747,3 @@ int linFirFilterGen (LINFIR_DESIGN *pDesign, FLTCOEFF *pFilter)
 
     return i;
 } /* linFirFilterGen() */
-
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/

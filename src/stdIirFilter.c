@@ -17,15 +17,6 @@
 
 
 
-/* GLOBAL CONSTANT DEFINITIONS ************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
-
-
-/* LOCAL TYPE DECLARATIONS ****************************************************/
-
-
 /* LOCAL CONSTANT DEFINITIONS *************************************************/
 
 /** Maximum number of iterations for finding \e Bessel lowpass cut-off
@@ -40,9 +31,6 @@
  */
 #define STDIIR_BESSEL_EPSREL    1.0E-9
 
-
-
-/* LOCAL VARIABLE DEFINITIONS *************************************************/
 
 
 /* LOCAL MACRO DEFINITIONS ****************************************************/
@@ -79,26 +67,6 @@ static double approxBessel (FLTCOEFF *pFilter);
 
 
 /* LOCAL FUNCTION DEFINITIONS *************************************************/
-
-
-#if 0
-
-/* FUNCTION *******************************************************************/
-/** Logs filter coefficients.
- *
- *  \param pFilter      Representation of system in \e Laplace domain.
- *
- ******************************************************************************/
-static void debugLogCoeffs (FLTCOEFF *pFilter)
-{
-    DEBUG_LOG ("L-domain numerator coefficients");
-    mathPolyDebugLog (&pFilter->num);
-    DEBUG_LOG ("L-domain denominator coefficients");
-    mathPolyDebugLog (&pFilter->den);
-} /* debugLogCoeffs() */
-
-#endif
-
 
 
 /* FUNCTION *******************************************************************/
@@ -867,9 +835,10 @@ int stdIirFilterGen (STDIIR_DESIGN *pDesign, FLTCOEFF *pFilter)
 {
     int i, degree;
     gsl_error_handler_t *oldHandler;
-    double fc;                   /* Real-world (design) 3dB cut-off frequency */
     double normOmega; /* Effective (normalized) 3dB cut-off angular frequency */
-    double bpQuality;                                        /* Q of BP or BS */
+
+    double fc = 0.0;             /* Real-world (design) 3dB cut-off frequency */
+    double bpQuality = 0.0;                                  /* Q of BP or BS */
 
     /* Memory allocation for coefficients and roots space in numerator and
      * denominator polynomial.
@@ -919,7 +888,7 @@ int stdIirFilterGen (STDIIR_DESIGN *pDesign, FLTCOEFF *pFilter)
                               "Bandwidth vs. cutoff frequency mismatch");
             f2 = bilinearInv (fc + 0.5 * pDesign->ftr.bw, pFilter->f0);
             fc = sqrt (f1 * f2);                /* geometric center frequency */
-            bpQuality = fc / (f1 - f2);                     /* quality = fc/B */
+            bpQuality = fc / (f2 - f1);                     /* quality = fc/B */
 
             break;
         } /* FTR_BANDPASS, FTR_BANDSTOP */
@@ -984,6 +953,9 @@ int stdIirFilterGen (STDIIR_DESIGN *pDesign, FLTCOEFF *pFilter)
 
     STDIIR_ERROR_RET (pFilter, (normOmega == 0.0) ? GSL_EFAILED : 0,
                       "Standard IIR filter approximation has failed");
+
+    DEBUG_LOG ("Target L-domain low-pass: N=%d, fc=%G, Q=%G",
+               pFilter->den.degree, fc, bpQuality);
 
     if (pFilter->factor != 0.0)            /* lowpass specification by roots? */
     {                                          /* transform into coefficients */
@@ -1068,9 +1040,3 @@ int stdIirFilterGen (STDIIR_DESIGN *pDesign, FLTCOEFF *pFilter)
 
     return i;
 } /* stdIirFilterGen() */
-
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/
