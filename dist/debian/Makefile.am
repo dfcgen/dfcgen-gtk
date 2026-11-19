@@ -1,6 +1,6 @@
 ## -*- mode: makefile-automake -*-
 ##
-## Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+## Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
 ##
 
 SUBDIRS = source
@@ -16,3 +16,6 @@ EXTRA_DIST = \
 	rules \
 	watch \
 	install
+
+metainfo_DATA = dfcgen-gtk.metainfo.xml
+metainfodir = $(datadir)/metainfo

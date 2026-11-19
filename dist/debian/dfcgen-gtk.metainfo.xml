@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (C) 2026 Ralf Hoppe <ralf.hoppe@dfcgen.de> -->
+<component type="desktop-application">
+ <id>dfcgen-gtk</id>
+ <metadata_license>GPL-3.0+ and GFDL-1.3+</metadata_license>
+ <name>DFCGen (GTK+)</name>
+ <summary>Digital Filter Coefficients Generator (GTK+)</summary>
+ <description>
+  <p>DFCGen assists the engineer in design of digital filters.</p>
+  <p>It supports in analysis/synthesis of linear time-invariant (LTI),
+  discrete-time systems from the theoretical point of view.  It performs
+  generation of system transfer function coefficients in the Z-domain,
+  based on the specific parameters of a chosen system class.</p>
+ </description>
+ <categories>
+   <category>Science</category>
+   <category>Education</category>
+   <category>Engineering</category>
+   <category>Electronics</category>
+ </categories>
+ <url type="homepage">https://www.dfcgen.de</url>
+ <launchable type="desktop-id">dfcgen-gtk.desktop</launchable>
+ <icon type="stock">dfcgen-gtk.png</icon>
+ <project_license>GPL-3.0+ and GFDL-1.3+</project_license>
+ <developer_name>Ralf Hoppe</developer_name>
+ <update_contact>dfcgen@gmail.com</update_contact>
+</component>

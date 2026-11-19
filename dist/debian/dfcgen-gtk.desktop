@@ -12,6 +12,6 @@ Comment[en]=Digital Filter Coefficients Generator
 Comment[de]=Digital Filter Coefficients Generator
 Icon=dfcgen-gtk.png
 Exec=dfcgen-gtk
-Categories=Education;Electronics;GTK;
+Categories=Science;Education;Engineering;Electronics;
 Keywords=dsp;signal;processing;fir;iir;
 StartupNotify=false
