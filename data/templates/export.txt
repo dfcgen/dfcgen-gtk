@@ -1,3 +1,9 @@
+#
+# Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
+#
+# DFCGen (GTK+) exported coefficients
+#
+
 Numerator (z^-0 - z^-$PRJ:FILTER:NUM:DEGREE$)
 --------------------------
 $PRJ:FILTER:NUM:COEFF$

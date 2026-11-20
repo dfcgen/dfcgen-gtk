@@ -1,5 +1,5 @@
 /********************************* -*- C -*- *********************************
- * Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  *
  * DFCGen (GTK+) exported coefficients
  *
