@@ -1,7 +1,7 @@
 /**
  * \file        filterPrint.h
  * \brief       Filter print functions.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 #ifndef FILTER_PRINT_H
@@ -19,18 +19,6 @@
 extern "C" {
 #endif
 
-
-
-/* GLOBAL TYPE DECLARATIONS ***************************************************/
-
-
-/* GLOBAL CONSTANT DECLARATIONS ***********************************************/
-
-
-/* GLOBAL VARIABLE DECLARATIONS ***********************************************/
-
-
-/* GLOBAL MACRO DEFINITIONS ***************************************************/
 
 
 /* EXPORTED FUNCTIONS *********************************************************/
@@ -71,9 +59,3 @@ extern "C" {
 
 
 #endif /* FILTER_PRINT_H */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/
-

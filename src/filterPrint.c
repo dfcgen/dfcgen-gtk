@@ -1,7 +1,7 @@
 /**
  * \file        filterPrint.c
  * \brief       Filter print functions.
- * \copyright   Copyright (C) 2011-2022 Ralf Hoppe <dfcgen@rho62.de> 
+ * \copyright   Copyright (C) 2011-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 
@@ -11,15 +11,10 @@
 #include "filterResponse.h"
 #include "dfcProject.h"
 #include "cfgSettings.h" /* cfgGetDesktopPrefs() */
+#include "dialogSupport.h" /* dlgError() */
 
 #include "filterPrint.h"
 
-
-
-/* GLOBAL CONSTANT DEFINITIONS ************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
 
 
 /* LOCAL TYPE DECLARATIONS ****************************************************/
@@ -54,9 +49,6 @@ typedef struct
 
 
 
-/* LOCAL CONSTANT DEFINITIONS ************************************************/
-
-
 /* LOCAL VARIABLE DEFINITIONS ************************************************/
 
 static FILTERPRINT_COEFF_CONTEXT filterPrintCoeffCtx;
@@ -79,6 +71,8 @@ static void filterPrintCoeffsInit (GtkPrintOperation *op, GtkPrintContext *ctx, 
 static void filterPrintCoeffsDo (GtkPrintOperation *op, GtkPrintContext *ctx, int pgno, gpointer ref);
 static void filterPrintResponseInit (GtkPrintOperation *op, GtkPrintContext *ctx, gpointer ref);
 static void filterPrintResponseDo (GtkPrintOperation *op, GtkPrintContext *ctx, int pgno, gpointer ref);
+static gboolean filterPrintPreview (GtkPrintOperation *op, GtkPrintOperationPreview *preview,
+                                    GtkPrintContext *ctx, GtkWindow *parent, gpointer ref);
 static void filterPrintDo (GtkWidget* topWidget, GtkPrintOperation* print);
 
 
@@ -138,7 +132,7 @@ static int filterPrintf (GtkPrintContext *ctx, BOOL doprint,
  *  \param[in] ctx      the \c GtkPrintContext for the current operation
  *  \param[in] doprint  really print the page, else only do a size
  *                      calculation (and return the vertical space used)
- *  \param[in] pgno     the number of the currently printed page 
+ *  \param[in] pgno     the number of the currently printed page
  *
  *  \return    vertical space used for output (height of printed area)
  *
@@ -241,12 +235,39 @@ static int filterPrintPageHeader (GtkPrintContext *ctx, BOOL doprint, int pgno)
 
 
 /* FUNCTION *******************************************************************/
+/**
+ * \brief Preview button handler in print dialog.
+ * \note  Preview isn't supported. So it only displays an error message.
+ *
+ * \param[in] op        \c GtkPrintOperation on which the signal was emitted.
+ * \param[in] preview   print preview operation.
+ * \param[in] ctx       \c GtkPrintContext for the current operation
+ * \param[in] parent    parent window.
+ * \param[in] ref       user data set when the signal handler was connected
+ *
+ * \return  \c TRUE if preview context has been established, \c FALSE if
+ *          preview printing is not supported (resp. failed by any reason).
+ *
+ ******************************************************************************/
+static gboolean filterPrintPreview (GtkPrintOperation *op,
+                                    GtkPrintOperationPreview *preview,
+                                    GtkPrintContext *ctx,
+                                    GtkWindow *parent, gpointer ref)
+{
+    dlgError (GTK_WIDGET (parent), _("Print preview is currently not supported (sorry)."));
+
+    return FALSE;
+} /* filterPrintPreview() */
+
+
+
+/* FUNCTION *******************************************************************/
 /** \brief Common part of print functions and wrapper of
  *         gtk_print_operation_run().
  *
  *  \param[in] topWidget Top widget associated with the \c GtkToolButton widget
  *                       which has caused the \e clicked event.
- *  \param[in] print     GTK print context.
+ *  \param[in] print     print operation.
  *
  ******************************************************************************/
 static void filterPrintDo (GtkWidget* topWidget, GtkPrintOperation* print)
@@ -259,6 +280,8 @@ static void filterPrintDo (GtkWidget* topWidget, GtkPrintOperation* print)
 
     gtk_print_operation_set_print_settings (print, settings);
     gtk_print_operation_set_default_page_setup (print, NULL);
+
+    g_signal_connect (print, "preview", G_CALLBACK (filterPrintPreview), NULL);
 
     result = gtk_print_operation_run (print,
                                       GTK_PRINT_OPERATION_ACTION_PRINT_DIALOG,
@@ -273,7 +296,7 @@ static void filterPrintDo (GtkWidget* topWidget, GtkPrintOperation* print)
                                              GTK_BUTTONS_CLOSE,
                                              _("Error printing: %s"),
                                              error->message);
-            g_signal_connect (widget, "response", 
+            g_signal_connect (widget, "response",
                               G_CALLBACK (gtk_widget_destroy), NULL);
             gtk_widget_show (widget);
             g_error_free (error);
@@ -307,8 +330,8 @@ static void filterPrintDo (GtkWidget* topWidget, GtkPrintOperation* print)
  *  with \c gtk_print_operation_set_n_pages().
  *
  *
- * \param[in] op        the GtkPrintOperation on which the signal was emitted
- * \param[in] ctx       the GtkPrintContext for the current operation
+ * \param[in] op        \c GtkPrintOperation on which the signal was emitted
+ * \param[in] ctx       \c GtkPrintContext for the current operation
  * \param[in] ref       user data set when the signal handler was connected
  *
  ******************************************************************************/
@@ -375,9 +398,9 @@ static void filterPrintCoeffsInit (GtkPrintOperation *op, GtkPrintContext *ctx, 
  *  This function (signal handler for \e draw-page) is called for every page
  *  that is printed. It renders the page onto the cairo context of page.
  *
- * \param[in] op        the GtkPrintOperation on which the signal was emitted
- * \param[in] ctx       the GtkPrintContext for the current operation
- * \param[in] pgno      the number of the currently printed page 
+ * \param[in] op        \c GtkPrintOperation on which the signal was emitted
+ * \param[in] ctx       \c GtkPrintContext for the current operation
+ * \param[in] pgno      the number of the currently printed page
  * \param[in] ref       user data set when the signal handler was connected
  *
  ******************************************************************************/
@@ -443,8 +466,8 @@ static void filterPrintCoeffsDo (GtkPrintOperation *op, GtkPrintContext *ctx, in
  *  with \c gtk_print_operation_set_n_pages().
  *
  *
- * \param[in] op        the GtkPrintOperation on which the signal was emitted
- * \param[in] ctx       the GtkPrintContext for the current operation
+ * \param[in] op        \c GtkPrintOperation on which the signal was emitted
+ * \param[in] ctx       \c GtkPrintContext for the current operation
  * \param[in] ref       user data set when the signal handler was connected
  *
  ******************************************************************************/
@@ -464,8 +487,8 @@ static void filterPrintResponseInit (GtkPrintOperation *op, GtkPrintContext *ctx
  *  This function (signal handler for \e draw-page) is called for every page
  *  that is printed. It renders the page onto the cairo context of page.
  *
- * \param[in] op        the GtkPrintOperation on which the signal was emitted
- * \param[in] ctx       the GtkPrintContext for the current operation
+ * \param[in] op        \c GtkPrintOperation on which the signal was emitted
+ * \param[in] ctx       \c GtkPrintContext for the current operation
  * \param[in] pgno      the number of the currently printed page 
  * \param[in] ref       reference pointer to response plot context
  *                      ::FILTERPRINT_RESPONSE_CONTEXT
@@ -518,7 +541,7 @@ void filterPrintResponse (GtkWidget* topWidget, const PLOT_DIAG* pDiag,
                       G_CALLBACK (filterPrintResponseInit), NULL);
     g_signal_connect (print, "draw-page",
                       G_CALLBACK (filterPrintResponseDo), &response);
- 
+
     filterPrintDo (topWidget, print);
     g_object_unref (print);
 
@@ -550,9 +573,3 @@ void filterPrintCoeffs (GtkWidget* srcWidget, gpointer user_data)
     g_object_unref (print);
 
 } /* filterPrintCoeffs() */
-
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/

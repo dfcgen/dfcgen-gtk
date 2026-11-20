@@ -1005,41 +1005,45 @@ msgstr "Re(z)"
 msgid "Im(z)"
 msgstr "Im(z)"
 
-#: src/filterPrint.c:151
+#: src/filterPrint.c:152
 #, c-format
 msgid "Page %d / %d"
 msgstr "Seite %d / %d"
 
-#: src/filterPrint.c:180
+#: src/filterPrint.c:181
 #, c-format
 msgid "<b>Title: </b>%s"
 msgstr "<b>Titel: </b>%s"
 
-#: src/filterPrint.c:190
+#: src/filterPrint.c:191
 #, c-format
 msgid "<b>Author: </b>%s"
 msgstr "<b>Autor: </b>%s"
 
-#: src/filterPrint.c:200
+#: src/filterPrint.c:201
 #, c-format
 msgid "<b>Description: </b>%s"
 msgstr "<b>Beschreibung: </b>%s"
 
-#: src/filterPrint.c:216
+#: src/filterPrint.c:217
 msgid "<b>Coefficients:</b>"
 msgstr "<b>Koeffizienten: </b>"
 
-#: src/filterPrint.c:221
+#: src/filterPrint.c:222
 #, c-format
 msgid "Numerator (%d)"
 msgstr "Zähler (%d)"
 
-#: src/filterPrint.c:226
+#: src/filterPrint.c:227
 #, c-format
 msgid "Denominator (%d)"
 msgstr "Nenner (%d)"
 
-#: src/filterPrint.c:274
+#: src/filterPrint.c:252
+msgid "Print preview is currently not supported (sorry)."
+msgstr "Druckvorschau wird leider nicht unterstützt."
+
+#: src/filterPrint.c:292
 #, c-format
 msgid "Error printing: %s"
 msgstr "Fehler beim Drucken: %s"
