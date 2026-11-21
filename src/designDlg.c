@@ -136,6 +136,52 @@ static void designDlgAdopt (GtkWidget *topWidget, FLTCLASS type)
 
 
 /* FUNCTION *******************************************************************/
+/** Determines error/success after filter synthesis and throws user
+ *  messages accordingly.
+ *
+ *  \param topWidget    Top level widget.
+ *  \param err          Error returned from filter/system synthesis.
+ *  \param msg          Default error message (if \p err does not indicate
+ *                      a specific failure).
+ *  \return             \c FALSE on critical errors, \c TRUE on success (or
+ *                      on tolerable errors, called warning in \ref flterr).
+ ******************************************************************************/
+BOOL designDlgIsSuccess (GtkWidget* topWidget, int err, const char* msg)
+{
+    switch (err)
+    {
+        case FLTERR_NONE:                                       /* no error */
+        case FLTERR_FAIL_DLGMSG:      /* dialog error message already shown */
+            break;
+
+        case FLTERR_WARN_COEFFS:
+            dlgWarn (topWidget, _("Filter generation has dropped some "
+                                  "(near zero) coefficients, but the "
+                                  "filter is still valid."));
+            break;
+
+        case FLTERR_FAIL_INVAL:
+            dlgError (topWidget, _("Filter generation failed, because there "
+                                   "are input parameters that simply don’t go "
+                                   "together.\nExamples are cutoff vs. sampling "
+                                   "frequency or the ripple/stop attenuation "
+                                   "vs. modular angle."));
+            break;
+
+        default:
+            if (FLTERR_FAILURE (err) && (msg != NULL))
+            {
+                dlgError (topWidget, msg);         /* default error message */
+            } /* if */
+
+            break;
+    } /* switch */
+
+    return FLTERR_TOLERABLE (err);
+} /* designDlgIsSuccess() */
+
+
+/* FUNCTION *******************************************************************/
 /** This function should be called, if the design dialog (box) is realized.
  *
  *
@@ -199,12 +245,12 @@ void designDlgOnFilterComboChanged (GtkComboBox* combobox, gpointer user_data)
 
 
 /* FUNCTION *******************************************************************/
-/** Initializes or updates the design dialog from (may be new) project data.
+/** Re-draws the filter design dialog from (may be new/del) project data.
  *
  *  \param topWidget    Top level widget.
  *
  ******************************************************************************/
-void designDlgUpdate (GtkWidget *topWidget)
+void designDlgRedraw (GtkWidget *topWidget)
 {
     DESIGNDLG design;
     FLTCLASS type = dfcPrjGetDesign (&design);
@@ -220,7 +266,7 @@ void designDlgUpdate (GtkWidget *topWidget)
         dlgDesc[type].preset (topWidget, &design, dfcPrjGetFilter (),
                               cfgGetDesktopPrefs ());
     } /* if */
-} /* designDlgUpdate() */
+} /* designDlgRedraw() */
 
 
 
@@ -237,40 +283,33 @@ void designDlgApply (GtkButton *button, gpointer data)
 {
     int err;
 
-    GtkWidget *widget, *topWidget = gtk_widget_get_toplevel (GTK_WIDGET (button));
+    GtkWidget *topWidget = gtk_widget_get_toplevel (GTK_WIDGET (button));
     GtkComboBox* combobox = GTK_COMBO_BOX (data);
-    FLTCLASS type = gtk_combo_box_get_active(combobox);
+    FLTCLASS type = gtk_combo_box_get_active (combobox);
 
     if (type >= 0)
     {
         gint ack = GTK_RESPONSE_YES;
 
-        if (dfcPrjGetFlags() & DFCPRJ_FLAG_SUPERSEDED)
+        if (dfcPrjGetFlags () & DFCPRJ_FLAG_SUPERSEDED)
         {
-            widget = gtk_message_dialog_new_with_markup (
-                GTK_WINDOW (topWidget), GTK_DIALOG_DESTROY_WITH_PARENT,
-                GTK_MESSAGE_WARNING, GTK_BUTTONS_YES_NO,
-                _("Somewhere along the way you made some direct changes at"
-                  " the coefficients of current filter. Would you really"
-                  " forget these changes and generate new filter coefficients?"));
-
-            ack = gtk_dialog_run (GTK_DIALOG (widget));
-            gtk_widget_destroy (widget);
+            ack = dlgAsk (topWidget,
+                          _("Somewhere along the way you made some direct "
+                            "changes at the coefficients of current filter.\n"
+                            "Would you really forget these changes and "
+                            "generate new filter coefficients?"));
         } /* if */
-
 
         if (ack == GTK_RESPONSE_YES)                         /* apply really? */
         {
             err = dlgDesc[type].apply (topWidget, cfgGetDesktopPrefs ());
 
-            if (!mainDlgUpdateFilter (err))
+            if (designDlgIsSuccess (
+                    topWidget, err,
+                    _("Cannot generate such a filter. Please check sample"
+                      " frequency, order and other design parameters.")))
             {
-                if (err != INT_MAX)
-                {
-                    dlgError (topWidget, _("Cannot generate such a filter."
-                                           " Please check sample frequency, order"
-                                           " and other design parameters."));
-                } /* if */
+                mainDlgUpdate ();          /* notify change of coefficients */
             } /* if */
         } /* if */
     } /* if */

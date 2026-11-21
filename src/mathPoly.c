@@ -63,7 +63,7 @@ static double chebyT(double degree, double x)
  *
  *  \param poly         Pointer to polynomial.
  *
- *  \return             Zero on success, else an error number.
+ *  \return             0 on success, \c GSL_ENOMEM on error.
  ******************************************************************************/
 int mathPolyMallocCoeffs (MATHPOLY *poly)
 {
@@ -71,7 +71,7 @@ int mathPolyMallocCoeffs (MATHPOLY *poly)
 
     if (poly->coeff == NULL)
     {
-        return ENOMEM;
+        return GSL_ENOMEM;
     } /* if */
 
     return 0;
@@ -83,7 +83,7 @@ int mathPolyMallocCoeffs (MATHPOLY *poly)
  *
  *  \param poly         Pointer to polynomial.
  *
- *  \return             Zero on success, else an error number.
+ *  \return             0 on success, \c GSL_ENOMEM on error.
  ******************************************************************************/
 int mathPolyMallocRoots (MATHPOLY *poly)
 {
@@ -91,7 +91,7 @@ int mathPolyMallocRoots (MATHPOLY *poly)
 
     if (poly->root == NULL)
     {
-        return ENOMEM;
+        return GSL_ENOMEM;
     } /* if */
 
     return 0;
@@ -103,7 +103,7 @@ int mathPolyMallocRoots (MATHPOLY *poly)
  *
  *  \param poly         Pointer to polynomial.
  *
- *  \return             Zero on success, else an error number.
+ *  \return             0 on success, \c GSL_ENOMEM on error.
  ******************************************************************************/
 int mathPolyMalloc (MATHPOLY *poly)
 {
@@ -134,7 +134,7 @@ int mathPolyMalloc (MATHPOLY *poly)
  *  \param poly         Pointer to polynomial.
  *
  ******************************************************************************/
-void mathPolyFree(MATHPOLY *poly)
+void mathPolyFree (MATHPOLY *poly)
 {
     if (poly->coeff != NULL)
     {
@@ -200,7 +200,7 @@ double mathPolyChebyInv (int degree, double x)
  *  \param degree       Degree of polynomial.
  *  \param coeff        Array to be used to fill-in the calculated coefficients.
  *
- *  \return             0 on success, else an error number.
+ *  \return             0 on success, else a GSL error number.
  ******************************************************************************/
 int mathPolyBessel (int degree, double coeff[])
 {
@@ -218,7 +218,7 @@ int mathPolyBessel (int degree, double coeff[])
 
     if (polyOld_2 == NULL)
     {
-        return ENOMEM;
+        return GSL_ENOMEM;
     } /* if */
 
     polyOld_2[0] = coeff[0];                                  /* B[n-2] (n=2) */
@@ -377,8 +377,7 @@ void mathPolyMulBinomial (MATHPOLY *poly, int degn, double a, double b)
  *  \param c            Transform parameter \f$\gamma\f$.
  *  \param d            Transform parameter \f$\delta\f$.
  *
- *  \return             Zero on success, else an error number (see errno.h or
- *                      gsl_errno.h for predefined codes).
+ *  \return             0 on success, else a GSL error number.
  ******************************************************************************/
 int mathPolyTransform (MATHPOLY *poly,
                        int degm, double a, double b,
@@ -393,14 +392,14 @@ int mathPolyTransform (MATHPOLY *poly,
     if (mathPolyMalloc (&vecu) != 0)
     {
         DEBUG_LOG ("Polynomial memory allocation");
-        return ENOMEM;
+        return GSL_ENOMEM;
     } /* if */
 
     if (mathPolyMalloc (&vecv) != 0)
     {
         mathPolyFree (&vecu);
         DEBUG_LOG ("Polynomial memory allocation");
-        return ENOMEM;
+        return GSL_ENOMEM;
     } /* if */
 
     vecu.degree = vecv.degree = 0;      /* start with a constant (degree = 0) */
@@ -442,8 +441,7 @@ int mathPolyTransform (MATHPOLY *poly,
  *                      roots representation to a polynomial polynomial the
  *                      coefficient \f$p_n\f$ must be multiplied as \p factor.
  *
- *  \return             Zero on success, else an error number (see errno.h or
- *                      gsl_errno.h for predefined codes).
+ *  \return             0 on success, else a GSL error number.
  ******************************************************************************/
 int mathPolyRoots2Coeffs(MATHPOLY *poly, double factor)
 {
@@ -455,7 +453,7 @@ int mathPolyRoots2Coeffs(MATHPOLY *poly, double factor)
     if (cplxPoly == NULL)
     {
         DEBUG_LOG ("Roots to coefficients conversion");
-        return ENOMEM;
+        return GSL_ENOMEM;
     } /* if */
 
 
@@ -482,7 +480,7 @@ int mathPolyRoots2Coeffs(MATHPOLY *poly, double factor)
         poly->coeff[i] = factor * GSL_REAL (cplxPoly[i]);
     } /* for */
 
-    free(cplxPoly);
+    free (cplxPoly);
 
     return 0;
 } /* mathPolyRoots2Coeffs() */
@@ -498,10 +496,7 @@ int mathPolyRoots2Coeffs(MATHPOLY *poly, double factor)
  *  \param poly         Pointer to polynomial that holds the coefficients in
  *                      \p poly->coeff and gets the roots in \p poly->roots.
  *
- *  \return             Zero on success, else an error number (see errno.h or
- *                      gsl_errno.h for predefined codes).
- *  \todo               Try to avoid mixing error codes from gsl_errno.h
- *                      and errno.h
+ *  \return             0 on success, else a GSL error number.
  ******************************************************************************/
 int mathPolyCoeffs2Roots (MATHPOLY *poly)
 {
@@ -514,7 +509,7 @@ int mathPolyCoeffs2Roots (MATHPOLY *poly)
 
         if (polyWsp == NULL)
         {
-            return GSL_ENOMEM;                           /* not enough memory */
+            return GSL_ENOMEM;                         /* not enough memory */
         } /* if */
 
 
@@ -524,7 +519,7 @@ int mathPolyCoeffs2Roots (MATHPOLY *poly)
     } /* if */
 
     return err;
-} /* mathPolyRoots2Coeffs() */
+} /* mathPolyCoeffs2Roots() */
 
 
 
@@ -547,11 +542,11 @@ void mathPolyDebugLog (MATHPOLY *poly)
 
     for (i = 0; i < poly->degree; i++)
     {
-        DEBUG_LOG (" root[%d] = %G +ⅈ %G", i,
-                   GSL_REAL (poly->root[i]), GSL_IMAG (poly->root[i]));
+        DEBUG_LOG (" root[%d] = %G + j %G (%G)", i,
+                   GSL_REAL (poly->root[i]), GSL_IMAG (poly->root[i]),
+                   gsl_complex_abs (poly->root[i]));
     } /* for */
 
-    DEBUG_LOG ("");
 } /* mathPolyDebugLog() */
 
 #endif /* DEBUG */

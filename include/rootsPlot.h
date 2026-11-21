@@ -44,13 +44,6 @@ extern "C" {
 
 
 
-/* FUNCTION *******************************************************************/
-/** Forces a asynchronous redraw of all transfer function roots.
- *
- ******************************************************************************/
-    void rootsPlotRedraw (void);
-
-
 #ifdef  __cplusplus
 }
 #endif

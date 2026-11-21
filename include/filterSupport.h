@@ -1,7 +1,7 @@
 /**
  * \file        filterSupport.h
  * \brief       Filter support functions.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 #ifndef FILTERSUPPORT_H
@@ -10,29 +10,42 @@
 
 /* INCLUDE FILES **************************************************************/
 
-#include "dfcgen.h"
+#include <errno.h>
 
+#include "dfcgen.h"
 
 #ifdef  __cplusplus
 extern "C" {
 #endif
 
 
-/* GLOBAL TYPE DECLARATIONS ***************************************************/
-
-
-/* GLOBAL CONSTANT DECLARATIONS ***********************************************/
-
-
-/* GLOBAL VARIABLE DECLARATIONS ***********************************************/
-
-
 /* GLOBAL MACRO DEFINITIONS ***************************************************/
 
 
-#define FLTERR_CRITICAL(err)    ((err) > 0)
+/** \addtogroup flterr  Filter Synthesis Error Numbers
+ *
+ *  @{
+ */
+#define FLTERR_FAILURE(err)     ((err) > 0)            /* typ. POSIX errors */
 #define FLTERR_WARNING(err)     ((err) < 0)
 #define FLTERR_SUCCESS(err)     ((err) == 0)
+#define FLTERR_TOLERABLE(err)   (!FLTERR_FAILURE(err))
+
+
+#define FLTERR_NONE             0        /**< success (no error) indication */
+#define FLTERR_FAIL_DIVIDE      EDOM         /**< failure: division by zero */
+#define FLTERR_FAIL_INVAL       EINVAL /**< user input (dependency) failure */
+#define FLTERR_FAIL_COEFFS      ERANGE  /**< something is wrong with coeffs */
+#define FLTERR_FAIL_GENERIC     EFAULT /**< generic filter synthesis failure */
+#define FLTERR_FAIL_NOMEM       ENOMEM           /**< out of memory failure */
+#define FLTERR_FAIL_DLGMSG      (INT_MAX-1) /**< error dialog (shown already) */
+
+
+#define FLTERR_WARN_COEFFS      -3   /**< warning: dropped coeffs near zero */
+#define FLTERR_WARN_UNSTABLE    -4      /**< warning: system \em not stable */
+
+/** @}
+ */
 
 
 /* EXPORTED FUNCTIONS *********************************************************/
@@ -47,7 +60,8 @@ extern "C" {
  *
  *  \param flt          Filter structure.
  *
- *  \return             0 on success, else an error code (typically ENOMEM).
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success,
+ *                      else failure \ref flterr::FLTERR_FAIL_NOMEM "FLTERR_FAIL_NOMEM"
  ******************************************************************************/
     int filterMalloc (FLTCOEFF *flt);
 
@@ -58,7 +72,7 @@ extern "C" {
  *  \param flt          Filter structure.
  *
  ******************************************************************************/
-    void filterFree(FLTCOEFF *flt);
+    void filterFree (FLTCOEFF *flt);
 
 
 /* FUNCTION *******************************************************************/
@@ -70,10 +84,10 @@ extern "C" {
  *  \param src          Source filter (input).
  *  \param dest         Destination filter (output).
  *
- *  \return             Zero on success, else an error code (typically ENOMEM).
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success,
+ *                      else a failure indication from \ref flterr.
  ******************************************************************************/
     int filterDuplicate (FLTCOEFF *dest, FLTCOEFF *src);
-
 
 
 
@@ -82,18 +96,40 @@ extern "C" {
  *
  *  \param pFilter      Pointer to filter coefficients/roots.
  *
- *  \return             - 0 (or GSL_SUCCESS) if okay and nothing has changed.
- *                      - a negative number (typically GSL_CONTINUE) if a
- *                        coefficient or the degree has changed, but the filter
- *                        is valid. You can use the FLTERR_WARNING macro from
- *                        filterSupport.h to check this condition.
- *                      - a positive error number (typically from from errno.h
- *                        or gsl_errno.h) that something is wrong and the
- *                        filter must be seen as invalid. You can use the
- *                        FLTERR_CRITICAL macro from filterSupport.h to check
- *                        this condition.
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success
+ *                      (filter unchanged), or a warning about tolerable
+ *                      errors (filter changed, but still valid), else
+ *                      a failure indication from \ref flterr.
  ******************************************************************************/
     int filterCheck (FLTCOEFF *pFilter);
+
+
+
+/* FUNCTION *******************************************************************/
+/** Calculates the numerator/denominator filter roots.
+ *
+ *  \param pFilter      Pointer to filter coefficients/roots.
+ *
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success,
+ *                      else a failure indication from \ref flterr.
+ ******************************************************************************/
+int calcFilterRoots (FLTCOEFF *pFilter);
+
+
+
+/* FUNCTION *******************************************************************/
+/** Checks (theoretical) stability of a filter.
+ *
+ *  \note  On demand (re-) calculates numerator/denominator roots.
+ *
+ *  \param pFilter      Pointer to filter coefficients.
+ *
+ *  \return             system stability indication, using values from \ref flterr
+ *  \retval FLTERR_NONE system is stable
+ *  \retval FLTERR_WARNING() system is \em not stable
+ *  \retval FLTERR_FAILURE() failed to determine stability
+ ******************************************************************************/
+int isFilterStable (FLTCOEFF *pFilter);
 
 
 
@@ -104,16 +140,10 @@ extern "C" {
  *
  *  \param pFilter      Pointer to filter.
  *
- *  \return             - 0 (or GSL_SUCCESS) if okay and nothing has changed.
- *                      - a negative number (typically GSL_CONTINUE) if a
- *                        coefficient or the degree has changed, but the filter
- *                        is valid. You can use the FLTERR_WARNING macro from
- *                        filterSupport.h to check this condition.
- *                      - a positive error number (typically from from errno.h
- *                        or gsl_errno.h) that something is wrong and the
- *                        filter must be seen as invalid. You can use the
- *                        FLTERR_CRITICAL macro from filterSupport.h to check
- *                        this condition.
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success
+ *                      (filter unchanged), or a warning about tolerable
+ *                      errors (filter changed, but still valid), else
+ *                      a failure indication from \ref flterr.
  ******************************************************************************/
     int normFilterCoeffs (FLTCOEFF *pFilter);
 
@@ -129,16 +159,10 @@ extern "C" {
  *  \param f            Frequency (normalization point).
  *  \param refgain      Reference transfer ratio \f$H(2\pi f)\f$.
  *
- *  \return             - 0 (or GSL_SUCCESS) if okay and nothing has changed.
- *                      - a negative number (typically GSL_CONTINUE) if a
- *                        coefficient or the degree has changed, but the filter
- *                        is valid. You can use the FLTERR_WARNING macro from
- *                        filterSupport.h to check this condition.
- *                      - a positive error number (typically from from errno.h
- *                        or gsl_errno.h) that something is wrong and the
- *                        filter must be seen as invalid. You can use the
- *                        FLTERR_CRITICAL macro from filterSupport.h to check
- *                        this condition.
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success
+ *                      (filter unchanged), or a warning about tolerable
+ *                      errors (filter changed, but still valid), else
+ *                      a failure indication from \ref flterr.
  ******************************************************************************/
     int normFilterMagnitude (FLTCOEFF *pFilter, double f, double refgain);
 
@@ -149,9 +173,3 @@ extern "C" {
 
 
 #endif /* FILTERSUPPORT_H */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/
-

@@ -52,7 +52,23 @@ typedef union dlg
 #define DESIGNDLG_COMBO_CLASS   "comboFilterClass" /**< Filter class combobox widget name */
 
 
+
 /* EXPORTED FUNCTIONS *********************************************************/
+
+
+/* FUNCTION *******************************************************************/
+/** Determines error/success after filter synthesis and throws user
+ *  messages accordingly.
+ *
+ *  \param topWidget    Top level widget.
+ *  \param err          Error returned from filter/system synthesis.
+ *  \param msg          Default error message (if \p err does not indicate
+ *                      a specific failure).
+ *  \return             \c FALSE on critical errors, \c TRUE on success (or
+ *                      on tolerable errors, called warning in \ref flterr).
+ ******************************************************************************/
+BOOL designDlgIsSuccess (GtkWidget* topWidget, int err, const char* msg);
+
 
 
 /* FUNCTION *******************************************************************/
@@ -80,12 +96,12 @@ typedef union dlg
 
 
 /* FUNCTION *******************************************************************/
-/** This function shall be called if the filter design dialog must be updated.
+/** Re-draws the filter design dialog from (may be new/del) project data.
  *
  *  \param topWidget    Top level widget.
  *
  ******************************************************************************/
-    void designDlgUpdate (GtkWidget *topWidget);
+    void designDlgRedraw (GtkWidget *topWidget);
 
 
 /* FUNCTION *******************************************************************/

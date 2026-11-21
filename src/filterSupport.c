@@ -1,7 +1,7 @@
 /**
  * \file        filterSupport.c
  * \brief       Filter support functions.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 
@@ -14,55 +14,81 @@
 #include <string.h> /* memcpy() */
 
 
-/* GLOBAL CONSTANT DEFINITIONS ************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
-
-
-/* LOCAL TYPE DECLARATIONS ****************************************************/
-
-
 /* LOCAL CONSTANT DEFINITIONS *************************************************/
 
 #define FILTER_APPROX_ZERO    (DBL_EPSILON / 32.0) /**< Assume zero if less than value */
 
 
-/* LOCAL VARIABLE DEFINITIONS *************************************************/
-
-
-/* LOCAL MACRO DEFINITIONS ****************************************************/
-
-
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
 
-static int checkPolyZ(MATHPOLY *poly);
+static int calcPolyRoots (MATHPOLY *poly);
+static int checkPolyZ (MATHPOLY *poly);
 
 
 /* LOCAL FUNCTION DEFINITIONS *************************************************/
 
 
 /* FUNCTION *******************************************************************/
+/** The function calculates the roots of a polynomial. The function assumes
+ *  that all coefficients \f$c_i\f$ in \p poly are based on the following
+ *  representation in \e Z domain:
+    \f[
+    p(z)=c_n z^{-n} + c_{n-1} z^{-(n-1)}+ \cdots + c_2 z^{-2} + c_1 z^{-1} + c_0
+    \f]
+ *  If we substitute \f$w=z^{-1}\f$ it gives
+    \f[
+    p(w)=c_n w^n + c_{n-1} w^{n-1}+ \cdots + c_2 w^2 + c_1 w + c_0
+    \f]
+ *  In that sense the function first calculates the roots \f$w_i\f$, then it
+ *  transforms all back into \f$z_i\f$. So the linear factor presentation of
+ *  \f$p(z)\f$ by the help of \f$z_i\f$ is equivalent to the polynomial
+ *  presentation in \e Z domain.
+ *
+ *  \param poly         Pointer to polynomial that holds the coefficients in
+ *                      \p poly->coeff and gets the roots in \p poly->roots.
+ *
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success,
+ *                      else a failure indication from \ref flterr.
+ ******************************************************************************/
+static int calcPolyRoots (MATHPOLY *poly)
+{
+    int i;
+
+    if (mathPolyCoeffs2Roots (poly) == 0)
+    {
+        for (i = 0; i < poly->degree; i++)
+        {
+            poly->root[i] = gsl_complex_inverse (poly->root[i]);
+        } /* for */
+
+        return FLTERR_NONE;
+    } /* if */
+
+    return FLTERR_FAIL_GENERIC;
+} /* calcPolyRoots() */
+
+
+
+/* FUNCTION *******************************************************************/
 /** Checks a polynomial wrt. size of coefficients. If any coefficient is less
- *  than FILTER_APPROX_ZERO, the it will be set to zero (and on leading
+ *  than FILTER_APPROX_ZERO, then it will be set to zero (and on leading
  *  coefficients the degree of polynomial adopted).
  *
  *  \param poly         Pointer to polynomial.
  *
- *  \return             - 0 if okay and nothing has changed
- *                      - a negative number if a coefficient or the degree has
- *                        changed, but the polynomial is valid
- *                      - a positive error number (from errno.h) that something
- *                        is wrong and the polynomial must be seen as invalid.
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success
+ *                      (polynomial unchanged), or a warning about tolerable
+ *                      errors (polynomial changed, but still valid), else
+ *                      a failure indication from \ref flterr.
  ******************************************************************************/
 static int checkPolyZ (MATHPOLY *poly)
 {
-    int i, k, ret = 0;
+    int i, k, ret = FLTERR_NONE;
     int degree = poly->degree;
 
     for (i = degree; i >= 0; i--)
     {
-        if (fabs(poly->coeff[i]) < FILTER_APPROX_ZERO)
+        if (fabs (poly->coeff[i]) < FILTER_APPROX_ZERO)
         {
             --degree;
         } /* if */
@@ -74,15 +100,15 @@ static int checkPolyZ (MATHPOLY *poly)
 
     if (degree < 0)
     {
-        DEBUG_LOG ("All coefficients of polynomial to small");
-        return ERANGE;
+        DEBUG_LOG ("All coefficients of polynomial too small");
+        return FLTERR_FAIL_COEFFS;
     } /* if */
 
 
     i = 0;
 
     while ((i <= degree) &&
-           (fabs(poly->coeff[i]) < FILTER_APPROX_ZERO))
+           (fabs (poly->coeff[i]) < FILTER_APPROX_ZERO))
     {                         /* search first valid coeff starting at index 0 */
         ++i;
     } /* while */
@@ -92,8 +118,8 @@ static int checkPolyZ (MATHPOLY *poly)
     {
         if (i > degree)                                    /* that's too much */
         {
-            DEBUG_LOG ("Coefficients check");
-            return ERANGE;
+            DEBUG_LOG ("Coefficients check failure");
+            return FLTERR_FAIL_COEFFS;
         } /* if */
 
         degree -= i;                                            /* shift down */
@@ -107,15 +133,15 @@ static int checkPolyZ (MATHPOLY *poly)
 
     if (degree != poly->degree)           /* realloc memory if degree changed */
     {
-        poly->coeff = realloc(poly->coeff, (1 + degree) * sizeof(poly->coeff[0]));
-        poly->root  = realloc(poly->root, GSL_MAX (1, degree) * sizeof(poly->root[0]));
-        ret = GSL_CONTINUE;
+        poly->coeff = realloc (poly->coeff, (1 + degree) * sizeof(poly->coeff[0]));
+        poly->root  = realloc (poly->root, GSL_MAX (1, degree) * sizeof(poly->root[0]));
+        ret = FLTERR_WARN_COEFFS;
     } /* if */
 
     if ((poly->root == NULL) || (poly->coeff == NULL))
     {
         DEBUG_LOG ("Polynomial memory re-allocation has failed");
-        return ENOMEM;
+        return FLTERR_FAIL_NOMEM;
     } /* if */
 
     poly->degree = degree;
@@ -136,28 +162,27 @@ static int checkPolyZ (MATHPOLY *poly)
  *
  *  \param flt          Filter structure.
  *
- *  \return             Zero on success, else an error code (typically ENOMEM).
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success,
+ *                      else failure \ref flterr::FLTERR_FAIL_NOMEM "FLTERR_FAIL_NOMEM"
  ******************************************************************************/
 int filterMalloc (FLTCOEFF *flt)
 {
-    int err = mathPolyMalloc (&flt->num);
-
-    if (err != 0)
+    if (mathPolyMalloc (&flt->num) != 0)
     {
-        DEBUG_LOG ("Filter memory allocation (numerator)");
-        return err;
+        DEBUG_LOG ("Filter memory allocation failed (numerator)");
+        return FLTERR_FAIL_NOMEM;
     } /* if */
 
-    err = mathPolyMalloc (&flt->den);
-
-    if (err != 0)
+    if (mathPolyMalloc (&flt->den) != 0)
     {
-        mathPolyFree(&flt->num);
-        DEBUG_LOG ("Filter memory allocation (denominator)");
-        return err;
+        mathPolyFree (&flt->num);
+        DEBUG_LOG ("Filter memory allocation failed (denominator)");
+
+        return FLTERR_FAIL_NOMEM;
     } /* if */
 
-    return 0;
+    flt->factor = 0.0;                      /* roots are not valid (so far) */
+    return FLTERR_NONE;
 } /* filterMalloc() */
 
 
@@ -171,7 +196,8 @@ int filterMalloc (FLTCOEFF *flt)
  *  \param src          Source filter (input).
  *  \param dest         Destination filter (output).
  *
- *  \return             Zero on success, else an error code (typically ENOMEM).
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success,
+ *                      else a failure indication from \ref flterr.
  ******************************************************************************/
 int filterDuplicate (FLTCOEFF *dest, FLTCOEFF *src)
 {
@@ -183,7 +209,7 @@ int filterDuplicate (FLTCOEFF *dest, FLTCOEFF *src)
 
     err = filterMalloc (dest);
 
-    if (err != 0)
+    if (err != FLTERR_NONE)
     {
         return err;
     } /* if */
@@ -197,7 +223,7 @@ int filterDuplicate (FLTCOEFF *dest, FLTCOEFF *src)
     memcpy (dest->den.root, src->den.root,
             src->den.degree * sizeof(src->den.root[0]));
 
-    return 0;
+    return FLTERR_NONE;
 } /* filterDuplicate() */
 
 
@@ -208,11 +234,11 @@ int filterDuplicate (FLTCOEFF *dest, FLTCOEFF *src)
  *
  *  \return             Nothing.
  ******************************************************************************/
-void filterFree(FLTCOEFF *flt)
+void filterFree (FLTCOEFF *flt)
 {
-    mathPolyFree(&flt->num);
-    mathPolyFree(&flt->den);
-} /* filterFree */
+    mathPolyFree (&flt->num);
+    mathPolyFree (&flt->den);
+} /* filterFree() */
 
 
 
@@ -221,23 +247,22 @@ void filterFree(FLTCOEFF *flt)
  *
  *  \param pFilter      Pointer to filter coefficients/roots.
  *
- *  \return             - 0 (or GSL_SUCCESS) if okay and nothing has changed.
- *                      - a negative number (typically GSL_CONTINUE) if a
- *                        coefficient or the degree has changed, but the filter
- *                        is valid. You can use the FLTERR_WARNING macro from
- *                        filterSupport.h to check this condition.
- *                      - a positive error number (typically from from errno.h
- *                        or gsl_errno.h) that something is wrong and the
- *                        filter must be seen as invalid. You can use the
- *                        FLTERR_CRITICAL macro from filterSupport.h to check
- *                        this condition.
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success
+ *                      (filter unchanged), or a warning about tolerable
+ *                      errors (filter changed, but still valid), else
+ *                      a failure indication from \ref flterr.
  ******************************************************************************/
 int filterCheck (FLTCOEFF *pFilter)
 {
     int err1 = checkPolyZ (&pFilter->num);
     int err2 = checkPolyZ (&pFilter->den);
 
-    if (FLTERR_CRITICAL (err1))  /* anything wrong with numerator polynomial? */
+    if (!(FLTERR_SUCCESS (err1) && FLTERR_SUCCESS (err2)))
+    {
+        pFilter->factor = 0.0;               /* roots are not valid anymore */
+    }
+
+    if (FLTERR_FAILURE (err1))  /* anything wrong with numerator polynomial? */
     {
         return err1;
     } /* if */
@@ -253,22 +278,98 @@ int filterCheck (FLTCOEFF *pFilter)
 
 
 /* FUNCTION *******************************************************************/
+/** Calculates the numerator/denominator filter roots.
+ *
+ *  \param pFilter      Pointer to filter coefficients/roots.
+ *
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success,
+ *                      else a failure indication from \ref flterr.
+ ******************************************************************************/
+int calcFilterRoots (FLTCOEFF *pFilter)
+{
+    int ret;
+
+    ASSERT (pFilter != NULL);
+    ret = calcPolyRoots (&pFilter->num);
+
+    if (ret == FLTERR_NONE)
+    {
+        ret = calcPolyRoots (&pFilter->den);
+
+        if (ret == FLTERR_NONE)
+        {
+            pFilter->factor = pFilter->num.coeff[0] / pFilter->den.coeff[0];
+        } /* if */
+        else
+        {
+            pFilter->factor = 0.0;
+        } /* else */
+    }
+    else
+    {
+        pFilter->factor = 0.0;
+    }
+
+    return ret;
+} /* calcFilterRoots() */
+
+
+
+/* FUNCTION *******************************************************************/
+/** Checks (theoretical) stability of a filter.
+ *
+ *  \note  On demand (re-) calculates numerator/denominator roots.
+ *
+ *  \param pFilter      Pointer to filter coefficients.
+ *
+ *  \return             system stability indication, using values from \ref flterr
+ *  \retval FLTERR_NONE             system is stable
+ *  \retval FLTERR_WARN_UNSTABLE    system is \em not stable
+ *  \retval FLTERR_FAILURE()        failed to determine stability
+ ******************************************************************************/
+int isFilterStable (FLTCOEFF *pFilter)
+{
+    int i, degree;
+    gsl_complex *pRoot;
+
+    ASSERT (pFilter != NULL);
+
+    if (pFilter->factor == 0.0)
+    {
+        int err = calcFilterRoots (pFilter);
+
+        if (err != FLTERR_NONE)
+        {
+            return err;
+        } /* if */
+    } /* if */
+
+    pRoot = pFilter->den.root;
+    degree = pFilter->den.degree;
+
+    for (i = 0; i < degree; ++i, ++pRoot)
+    {
+        if (gsl_complex_abs (*pRoot) > (1.0 + FILTER_APPROX_ZERO))
+        {
+            return FLTERR_WARN_UNSTABLE;
+        } /* if */
+    } /* for */
+
+    return FLTERR_NONE;
+} /* isFilterStable() */
+
+
+/* FUNCTION *******************************************************************/
 /** Normalizes the coefficients of a filter. To perform that, it
  *  first modifies the denominator coefficients such that \f$den_0=1\f$ is
  *  ensured. At the second step it re-calculates the numerator coefficients.
  *
  *  \param pFilter      Pointer to filter.
  *
- *  \return             - 0 (or GSL_SUCCESS) if okay and nothing has changed.
- *                      - a negative number (typically GSL_CONTINUE) if a
- *                        coefficient or the degree has changed, but the filter
- *                        is valid. You can use the FLTERR_WARNING macro from
- *                        filterSupport.h to check this condition.
- *                      - a positive error number (typically from from errno.h
- *                        or gsl_errno.h) that something is wrong and the
- *                        filter must be seen as invalid. You can use the
- *                        FLTERR_CRITICAL macro from filterSupport.h to check
- *                        this condition.
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success
+ *                      (filter unchanged), or a warning about tolerable
+ *                      errors (filter changed, but still valid), else
+ *                      a failure indication from \ref flterr.
  ******************************************************************************/
 int normFilterCoeffs (FLTCOEFF *pFilter)
 {
@@ -312,16 +413,10 @@ int normFilterCoeffs (FLTCOEFF *pFilter)
  *  \param f            Frequency (normalization point).
  *  \param refgain      Reference transfer ratio \f$H(2\pi f)\f$.
  *
- *  \return             - 0 (or GSL_SUCCESS) if okay and nothing has changed.
- *                      - a negative number (typically GSL_CONTINUE) if a
- *                        coefficient or the degree has changed, but the filter
- *                        is valid. You can use the FLTERR_WARNING macro from
- *                        filterSupport.h to check this condition.
- *                      - a positive error number (typically from from errno.h
- *                        or gsl_errno.h) that something is wrong and the
- *                        filter must be seen as invalid. You can use the
- *                        FLTERR_CRITICAL macro from filterSupport.h to check
- *                        this condition.
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success
+ *                      (filter unchanged), or a warning about tolerable
+ *                      errors (filter changed, but still valid), else
+ *                      a failure indication from \ref flterr.
  ******************************************************************************/
 int normFilterMagnitude (FLTCOEFF *pFilter, double f, double refgain)
 {
@@ -329,37 +424,30 @@ int normFilterMagnitude (FLTCOEFF *pFilter, double f, double refgain)
 
     int i, err = normFilterCoeffs (pFilter);
 
-    if (FLTERR_CRITICAL (err))
+    if (FLTERR_FAILURE (err))
     {
         return err;
     } /* if */
 
     magnitude = filterResponseMagnitude (f, pFilter);
 
-    if (gsl_isinf(magnitude))                       /* magnitude singularity? */
+    if (gsl_isinf (magnitude))                    /* magnitude singularity? */
     {
         return ERANGE;
     } /* if */
 
-    magnitude = mathTryDiv(refgain, magnitude);
+    magnitude = mathTryDiv (refgain, magnitude);
 
-    if (gsl_isinf(magnitude))
+    if (gsl_isinf (magnitude))
     {
         return (ERANGE);
     } /* if */
 
 
-    for (i = 0; i <= pFilter->num.degree; i++)  /* scale all numerator coeffs */
+    for (i = 0; i <= pFilter->num.degree; i++)    /* scale numerator coeffs */
     {
         pFilter->num.coeff[i] *= magnitude;
     } /* for */
 
-    return filterCheck(pFilter);
+    return filterCheck (pFilter);
 } /* normFilterMagnitude() */
-
-
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/

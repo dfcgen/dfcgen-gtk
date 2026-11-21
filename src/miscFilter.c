@@ -13,7 +13,6 @@
 
 #include <gsl/gsl_math.h>                              /* includes math.h too */
 #include <gsl/gsl_sf.h>                              /* all special functions */
-#include <gsl/gsl_errno.h>
 
 
 /* EXPORTED FUNCTION DEFINITIONS **********************************************/
@@ -35,24 +34,15 @@
  *                      Notice, that memory space for polynomials will be
  *                      allocated.
  *
- *  \return             - 0 (or GSL_SUCCESS) if okay and nothing has changed.
- *                      - a negative number (typically GSL_CONTINUE) if a
- *                        coefficient or the degree has changed, but the filter
- *                        is valid. You can use the FLTERR_WARNING macro from
- *                        filterSupport.h to check this condition.
- *                      - a positive error number (typically from from errno.h
- *                        or gsl_errno.h) that something is wrong and the
- *                        filter must be seen as invalid. You can use the
- *                        FLTERR_CRITICAL macro from filterSupport.h to check
- *                        this condition.
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success, or
+ *                      a warning about tolerable errors (but filter valid),
+ *                      else a failure indication from \ref flterr.
  ******************************************************************************/
 int miscFilterGen (const MISCFLT_DESIGN *pDesign, FLTCOEFF *pFilter)
 {
     int err;
     int i, ic;                                       /* index, centered index */
     double *vec;                                /* ptr to coefficients vector */
-
-    pFilter->factor = 0.0;                 /* roots are invalid (unused here) */
 
     /* First set default numerator an denominator polynomial degree for memory
      * allocation.
@@ -81,14 +71,13 @@ int miscFilterGen (const MISCFLT_DESIGN *pDesign, FLTCOEFF *pFilter)
     } /* switch */
 
 
-    err = filterMalloc(pFilter);
+    err = filterMalloc (pFilter);
 
-    if (err != 0)
+    if (err != FLTERR_NONE)
     {
         return err;
     } /* if */
 
-    pFilter->factor = 0;                                     /* roots unknown */
     pFilter->den.coeff[0] = pFilter->num.coeff[0] = 1.0; /* default a[0]=b[0]=1 */
     ic = pDesign->order / 2;                                  /* center index */
     vec = pFilter->num.coeff;                                     /* shortcut */
@@ -125,10 +114,9 @@ int miscFilterGen (const MISCFLT_DESIGN *pDesign, FLTCOEFF *pFilter)
 
             err = normFilterMagnitude (pFilter, 0.0, 1.0);
 
-            if (FLTERR_CRITICAL(err))
+            if (FLTERR_FAILURE (err))
             {
                 filterFree (pFilter);
-                DEBUG_LOG ("Generation of perfect integrator has failed");
 
                 return err;
             } /* if */
@@ -199,14 +187,11 @@ int miscFilterGen (const MISCFLT_DESIGN *pDesign, FLTCOEFF *pFilter)
     } /* switch */
 
 
-    err = filterCheck(pFilter);
+    err = filterCheck (pFilter);
 
-    if (FLTERR_CRITICAL(err))
+    if (FLTERR_FAILURE (err))
     {
         filterFree (pFilter);
-        DEBUG_LOG ("Implementation of filter impossible");
-
-        return GSL_EFAILED;
     } /* if */
 
     return err;

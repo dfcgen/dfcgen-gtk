@@ -1,7 +1,7 @@
 /**
  * \file        mainDlg.h
  * \brief       Main dialog management.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 #ifndef MAINDLG_H
@@ -16,18 +16,6 @@
 #ifdef  __cplusplus
 extern "C" {
 #endif
-
-
-/* GLOBAL TYPE DECLARATIONS ***************************************************/
-
-
-/* GLOBAL CONSTANT DECLARATIONS ***********************************************/
-
-
-/* GLOBAL VARIABLE DECLARATIONS ***********************************************/
-
-
-/* GLOBAL MACRO DEFINITIONS ***************************************************/
 
 
 /* EXPORTED FUNCTIONS *********************************************************/
@@ -46,37 +34,31 @@ extern "C" {
 
 
 /* FUNCTION *******************************************************************/
-/** Updates the project information in statusbar.
+/** Updates the statusbar (project info, system stability, etc).
  *
  ******************************************************************************/
-    void mainDlgUpdatePrjInfo (void);
+    void mainDlgUpdateStatusbar (void);
+
 
 
 /* FUNCTION *******************************************************************/
-/** Adjustment of main filter dialog from a new project (may be read from file
- *  before).
+/** Redraw coefficients, roots, statusbar and response windows in main widget,
+ *  but do not change the design dialog.
+ ******************************************************************************/
+    void mainDlgUpdate (void);
+
+
+
+/* FUNCTION *******************************************************************/
+/** Redraw of really all (design dialog, coefficients, roots, statusbar and
+ *  response windows), plus assigning a window title from project filename.
  *
  *  \param filename     Associated filename in filesystem coding, or NULL to
  *                      reset.
  *
  ******************************************************************************/
-    void mainDlgUpdateAll (const char* filename);
+    void mainDlgRedraw (const char* filename);
 
-
-
-/* FUNCTION *******************************************************************/
-/** Updates the filter dialog in main widget from current project.
- *
- ******************************************************************************/
-    BOOL mainDlgUpdateFilter (int err);
-
-
-/* FUNCTION *******************************************************************/
-/** Redraw of main filter dialog and all associated response plot (an case a
- *  project is defined, else does nothing).
- *
- ******************************************************************************/
-    void mainDlgRedrawAll (void);
 
 
 #ifdef  __cplusplus
@@ -85,9 +67,3 @@ extern "C" {
 
 
 #endif /* MAINDLG_H */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/
-

@@ -17,12 +17,6 @@
 #include "miscDesignDlg.h"
 
 
-/* GLOBAL CONSTANT DEFINITIONS ************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
-
-
 /* LOCAL TYPE DECLARATIONS ****************************************************/
 
 typedef struct
@@ -60,7 +54,7 @@ static MISCDLG_FILTER_DESC miscFilterList[MISCFLT_SIZE] =
 
     [MISCFLT_INT] =
     {                                          /* MISCFLT_INT (1): Integrator */
-        1, NULL, N_("Perfect Integrator (FIR)"),
+        1, NULL, N_("Perfect integrator (FIR)"),
         N_("A perfect integrator has the <i>Heaviside</i> unit step function "
            "as it&apos;s impulse response. The approximation is based on "
            "<i>Fourier</i> series expansion of the periodically continued "
@@ -69,7 +63,7 @@ static MISCDLG_FILTER_DESC miscFilterList[MISCFLT_SIZE] =
 
     [MISCFLT_DIFF] =
     {                                     /* MISCFLT_DIFF (2): Differentiator */
-        1, NULL, N_("Perfect Differentiator (FIR)"),
+        1, NULL, N_("Perfect differentiator (FIR)"),
         N_("A perfect differentiator has the <i>Dirac</i> impulse as "
            "it&apos;s impulse response.  The approximation is based on "
            "<i>Fourier</i> series expansion of the periodically continued "
@@ -113,9 +107,6 @@ static MISCDLG_FILTER_DESC miscFilterList[MISCFLT_SIZE] =
 
 
 static GArray* rawFilterList = NULL;
-
-
-/* LOCAL MACRO DEFINITIONS ****************************************************/
 
 
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
@@ -586,27 +577,16 @@ BOOL miscDesignDlgActive (GtkWidget *topWidget)
  *  \param topWidget    Toplevel widget.
  *  \param pPrefs       Pointer to desktop preferences.
  *
- *  \return             - 0 (or GSL_SUCCESS) if okay and no coefficients are
- *                        dropped.
- *                      - a negative number (typically GSL_CONTINUE) if a
- *                        coefficient or the degree has changed, but the filter
- *                        is valid. You can use the FLTERR_WARNING macro from
- *                        filterSupport.h to check this condition.
- *                      - a positive error number (typically from from errno.h
- *                        or gsl_errno.h) that something is wrong and the
- *                        filter can't be created. You can use the
- *                        FLTERR_CRITICAL macro from filterSupport.h to check
- *                        this condition. If the value is INT_MAX then an
- *                        error message box was displayed by function
- *                        miscDesignDlgApply(), means the caller should not
- *                        popup a (second) message box.
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success, or
+ *                      a warning about tolerable errors (but filter valid),
+ *                      else a failure indication from \ref flterr.
  ******************************************************************************/
 int miscDesignDlgApply (GtkWidget *topWidget, const CFG_DESKTOP* pPrefs)
 {
     int index;
     DFCPRJ_FILTER prj;                                      /* filter project */
 
-    int err = INT_MAX;
+    int err = FLTERR_FAIL_DLGMSG;
     GtkComboBox *combo = GTK_COMBO_BOX (lookup_widget (topWidget, MISCDLG_COMBO_TYPE));
 
     if (combo != NULL)                        /* normally combox should exist */
@@ -627,7 +607,7 @@ int miscDesignDlgApply (GtkWidget *topWidget, const CFG_DESKTOP* pPrefs)
                         prj.design.miscFlt.type = index;
                         err = miscFilterGen (&prj.design.miscFlt, &prj.filter);
 
-                        if (!FLTERR_CRITICAL (err))
+                        if (FLTERR_TOLERABLE (err))
                         {
                             dfcPrjSetFilter (FLTCLASS_MISC, &prj.filter, &prj.design);
                         } /* if */
@@ -647,7 +627,7 @@ int miscDesignDlgApply (GtkWidget *topWidget, const CFG_DESKTOP* pPrefs)
                         prj.filter.f0 = sample;         /* restore user input */
                         dfcPrjSetFilter (FLTCLASS_MISC, &prj.filter, &prj.design);
                         prjFileFree (&prj.info);      /* only free author,... */
-                        err = 0;
+                        err = FLTERR_NONE;
                     } /* if */
                     else
                     {

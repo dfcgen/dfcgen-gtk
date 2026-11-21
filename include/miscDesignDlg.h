@@ -2,7 +2,7 @@
  * \file        miscDesignDlg.h
  * \brief       Miscellaneous FIR/IIR design dialogs.
  * \note        Includes raw filters (filters without a design, except \f$f_{Sample}\f$).
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 #ifndef MISCFLT_DESIGNDLG_H
@@ -93,19 +93,9 @@ extern "C" {
  *
  *  \param topWidget    Toplevel widget.
  *
- *  \return             - 0 (or GSL_SUCCESS) if okay and nothing has changed.
- *                      - a negative number (typically GSL_CONTINUE) if a
- *                        coefficient or the degree has changed, but the filter
- *                        is valid. You can use the FLTERR_WARNING macro from
- *                        filterSupport.h to check this condition.
- *                      - a positive error number (typically from from errno.h
- *                        or gsl_errno.h) that something is wrong and the
- *                        filter can't be created. You can use the
- *                        FLTERR_CRITICAL macro from filterSupport.h to check
- *                        this condition. If the value is INT_MAX then an
- *                        error message box was displayed by function
- *                        miscDesignDlgApply(), means the caller should not
- *                        popup a (second) message box.
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success, or
+ *                      a warning about tolerable errors (but filter valid),
+ *                      else a failure indication from \ref flterr.
  ******************************************************************************/
     int miscDesignDlgApply (GtkWidget *topWidget, const CFG_DESKTOP* pPrefs);
 
@@ -116,9 +106,3 @@ extern "C" {
 
 
 #endif /* MISCFLT_DESIGNDLG_H */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/
-

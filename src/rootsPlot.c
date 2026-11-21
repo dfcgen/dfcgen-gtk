@@ -9,6 +9,7 @@
 
 #include <errno.h>
 
+#include "filterSupport.h"
 #include "dfcProject.h"
 #include "rootsPlot.h"
 #include "cairoPlot.h"
@@ -22,16 +23,13 @@ static int plotRootIndex;                     /**< Index of next root to plot */
 static GdkWindow *rootsPlotWindow = NULL; /**< window of roots plot \c GtkDrawingArea */
 
 
-/* LOCAL MACRO DEFINITIONS ****************************************************/
-
-
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
 
 static int rootsPlotInit (double start, double stop, void *pData);
+static void rootsPlotRedraw (void);
 static double plotRoot (double *px, void *pData);
 static double returnZeroRoot (double *px, void *pData);
 static void updateRootsMinMax (MATHPOLY *poly, gsl_complex *rmin, gsl_complex *rmax);
-static int calcRoots (MATHPOLY *poly);
 static gboolean rootsPlotDrawHandler (GtkWidget *widget, cairo_t *gc,
                                       gpointer user_data);
 static double plotUnitCircleBottom (double *px, void *pData);
@@ -69,6 +67,20 @@ static int rootsPlotInit (double start, double stop, void *pData)
 
     return poly->degree;
 } /* rootsPlotInit() */
+
+
+
+/* FUNCTION *******************************************************************/
+/** Forces a asynchronous redraw of all transfer function roots.
+ *
+ ******************************************************************************/
+static void rootsPlotRedraw ()
+{
+    if (rootsPlotWindow != NULL)
+    {
+        gdk_window_invalidate_rect (rootsPlotWindow, NULL, FALSE);
+    }
+} /* rootsPlotRedraw() */
 
 
 
@@ -222,46 +234,6 @@ static void updateRootsMinMax (MATHPOLY *poly, gsl_complex *rmin, gsl_complex *r
         } /* if */
     } /* for */
 } /* updateRootsMinMax() */
-
-
-
-/* FUNCTION *******************************************************************/
-/** The function calculates the roots of a polynomial. The function assumes
- *  that all coefficients \f$c_i\f$ in \p poly are based on the following
- *  representation in \e Z domain:
-    \f[
-    p(z)=c_n z^{-n} + c_{n-1} z^{-(n-1)}+ \cdots + c_2 z^{-2} + c_1 z^{-1} + c_0
-    \f]
- *  If we substitute \f$w=z^{-1}\f$ it gives
-    \f[
-    p(w)=c_n w^n + c_{n-1} w^{n-1}+ \cdots + c_2 w^2 + c_1 w + c_0
-    \f]
- *  In that sense the function first calculates the roots \f$w_i\f$, then it
- *  transforms all back into \f$z_i\f$. So the linear factor presentation of
- *  \f$p(z)\f$ by the help of \f$z_i\f$ is equivalent to the polynomial
- *  presentation in \e Z domain.
- *
- *  \param poly         Pointer to polynomial that holds the coefficients in
- *                      \p poly->coeff and gets the roots in \p poly->roots.
- *
- *  \return             0 on success, else an error number.
- ******************************************************************************/
-static int calcRoots (MATHPOLY *poly)
-{
-    int ret, i;
-
-    ret = mathPolyCoeffs2Roots (poly);
-
-    if (ret == 0)
-    {
-        for (i = 0; i < poly->degree; i++)
-        {
-            poly->root[i] = gsl_complex_inverse (poly->root[i]);
-        } /* for */
-    } /* if */
-
-    return ret;
-} /* calcRoots */
 
 
 
@@ -447,42 +419,21 @@ GtkWidget *rootsPlotCreate ()
 
 
 
-/* FUNCTION *******************************************************************/
-/** Re-calculates the roots of transfer \f$T(z)\f$ of a filter.
+/* FUNCTION *****************************************************************/
+/** Re-calculates and red-draws the roots of transfer function \f$T(z)\f$.
  *
  *  \param pFilter      Pointer to filter coefficients, for which the roots
  *                      shall be calculated. Set this to NULL, if the filter
  *                      (and therefore the roots too) is invalid.
  *
- ******************************************************************************/
+ ****************************************************************************/
 void rootsPlotUpdate (FLTCOEFF *pFilter)
 {
-    if (pFilter != NULL)
+    if ((pFilter != NULL) && (pFilter->factor == 0.0))  /* roots not valid? */
     {
-        if ((calcRoots (&pFilter->num) != 0) || (calcRoots (&pFilter->den) != 0))
-        {
-            pFilter->factor = 0.0;                       /* roots are invalid */
-        } /* if */
-        else
-        {
-            pFilter->factor = pFilter->num.coeff[0] / pFilter->den.coeff[0];
-        } /* else */
+        (void) calcFilterRoots (pFilter);                   /* ignore error */
     } /* if */
 
     rootsPlotRedraw ();
 
 } /* rootsPlotUpdate() */
-
-
-
-/* FUNCTION *******************************************************************/
-/** Forces a asynchronous redraw of all transfer function roots.
- *
- ******************************************************************************/
-void rootsPlotRedraw ()
-{
-    if (rootsPlotWindow != NULL)
-    {
-        gdk_window_invalidate_rect (rootsPlotWindow, NULL, FALSE);
-    }
-} /* rootsPlotRedraw() */

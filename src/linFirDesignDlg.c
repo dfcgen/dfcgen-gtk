@@ -596,23 +596,16 @@ BOOL linFirDesignDlgActive (GtkWidget *topWidget)
  *  \param topWidget    Toplevel widget.
  *  \param pPrefs       Pointer to desktop preferences.
  *
- *  \return             - 0 (or GSL_SUCCESS) if okay and nothing has changed.
- *                      - a negative number (typically GSL_CONTINUE) if a
- *                        coefficient or the degree has changed, but the filter
- *                        is valid. You can use the FLTERR_WARNING macro from
- *                        filterSupport.h to check this condition.
- *                      - a positive error number (typically from from errno.h
- *                        or gsl_errno.h) that something is wrong and the
- *                        filter must be seen as invalid. You can use the
- *                        FLTERR_CRITICAL macro from filterSupport.h to check
- *                        this condition.
-  ******************************************************************************/
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success, or
+ *                      a warning about tolerable errors (but filter valid),
+ *                      else a failure indication from \ref flterr.
+ ******************************************************************************/
 int linFirDesignDlgApply (GtkWidget *topWidget, const CFG_DESKTOP* pPrefs)
 {
     GtkWidget *combo;
     FLTCOEFF filter;
 
-    int err = INT_MAX;
+    int err = FLTERR_FAIL_DLGMSG;
     LINFIR_DESIGN design = {LINFIR_TYPE_SIZE - 1, 0};        /* preset design */
 
     while ((design.type > 0) &&  /* search active characteristic radio button */
@@ -652,9 +645,10 @@ int linFirDesignDlgApply (GtkWidget *topWidget, const CFG_DESKTOP* pPrefs)
 
         if (ftrEntry[design.ftr.type][4] && GSL_IS_ODD(design.order))
         {
-            dlgError(topWidget, _("Order must be even for frequency transformation."));
-            return INT_MAX;
-        }
+            dlgError (topWidget,
+                      _("Order must be even for frequency transformation."));
+            return FLTERR_FAIL_DLGMSG;
+        } /* if */
 
         if (ftrEntry[design.ftr.type][0]) /* lowpass cutoff frequency required? */
         {
@@ -662,7 +656,7 @@ int linFirDesignDlgApply (GtkWidget *topWidget, const CFG_DESKTOP* pPrefs)
                                FLT_SAMPLE_MIN / 2, FLT_SAMPLE_MAX / 2,
                                pPrefs->frequUnit.multiplier, &design.cutoff))
             {
-                return INT_MAX;
+                return FLTERR_FAIL_DLGMSG;
             } /* if */
         } /* if */
 
@@ -672,7 +666,7 @@ int linFirDesignDlgApply (GtkWidget *topWidget, const CFG_DESKTOP* pPrefs)
                                FLT_SAMPLE_MIN / 2, FLT_SAMPLE_MAX / 2,
                                pPrefs->frequUnit.multiplier, &design.ftr.fc))
             {
-                return INT_MAX;
+                return FLTERR_FAIL_DLGMSG;
             } /* if */
         } /* if */
 
@@ -682,7 +676,7 @@ int linFirDesignDlgApply (GtkWidget *topWidget, const CFG_DESKTOP* pPrefs)
                                FLT_SAMPLE_MIN / 2, FLT_SAMPLE_MAX / 2,
                                pPrefs->frequUnit.multiplier, &design.ftr.bw))
             {
-                return INT_MAX;
+                return FLTERR_FAIL_DLGMSG;
             } /* if */
         } /* if */
 
@@ -701,13 +695,13 @@ int linFirDesignDlgApply (GtkWidget *topWidget, const CFG_DESKTOP* pPrefs)
             if (!dlgGetDouble (topWidget, LINFIRDLG_ENTRY_KAISER,
                                2.0, 10.0, 1.0, &design.winparm))
             {
-                return INT_MAX;
+                return FLTERR_FAIL_DLGMSG;
             } /* if */
         } /* if */
 
         err = linFirFilterGen (&design, &filter);  /* generate the FIR filter */
 
-        if (!FLTERR_CRITICAL (err))
+        if (FLTERR_TOLERABLE (err))
         {
             if (!ftrEntry[design.ftr.type][0])
             {        /* show (derived) lowpass cutoff frequency on HP, BP, BS */

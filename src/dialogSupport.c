@@ -1,7 +1,7 @@
 /**
  * \file        dialogSupport.c
  * \brief       Dialog helper functions.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 
@@ -18,27 +18,13 @@
 #include <glib.h>
 
 
-/* GLOBAL CONSTANT DEFINITIONS ************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
-
-
-/* LOCAL TYPE DECLARATIONS ****************************************************/
-
-
-/* LOCAL CONSTANT DEFINITIONS *************************************************/
-
-
-/* LOCAL VARIABLE DEFINITIONS *************************************************/
-
-
-/* LOCAL MACRO DEFINITIONS ****************************************************/
-
-
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
 
 static void dlgEntryNumericError (GtkWidget* entry, double vmin, double vmax);
+static gint dlgAnyVaList (GtkWidget* topWidget, GtkMessageType type,
+                          GtkButtonsType buttons, const char* format,
+                          va_list args);
+
 
 
 /* LOCAL FUNCTION DEFINITIONS *************************************************/
@@ -70,12 +56,90 @@ static void dlgEntryNumericError (GtkWidget* entry, double vmin, double vmax)
               gtk_entry_get_text (GTK_ENTRY (entry)),
               gtk_label_get_label (GTK_LABEL (g_list_first (list)->data)),
               vmin, vmax);
-    g_list_free(list);
+    g_list_free (list);
 } /* dlgEntryNumericError() */
+
+
+/* FUNCTION *******************************************************************/
+/** Base ask/warn/error dialog.
+ *
+ *  \param topWidget    Toplevel widget.
+ *  \param type         GTK dialog type.
+ *  \param buttons      GTK buttons to show/regard.
+ *  \param format       Printf like format string.
+ *  \param ...          Arguments associated with format string.
+ *
+ *  \return             GTK response values from gtk_dialog_run(),
+ *                      for example \c GTK_RESPONSE_YES.
+ ******************************************************************************/
+static gint dlgAnyVaList (GtkWidget* topWidget, GtkMessageType type,
+                          GtkButtonsType buttons, const char* format,
+                          va_list args)
+{
+    int ack;
+    gchar *msg;
+    GtkWidget *dialog;
+
+    msg = g_strdup_vprintf (format, args);
+    dialog = gtk_message_dialog_new_with_markup (
+        GTK_WINDOW (topWidget), GTK_DIALOG_DESTROY_WITH_PARENT,
+        type, buttons, NULL);
+    gtk_message_dialog_set_markup (GTK_MESSAGE_DIALOG (dialog), msg);
+    ack = gtk_dialog_run (GTK_DIALOG (dialog));
+    gtk_widget_destroy (dialog);
+    g_free (msg);
+
+    return ack;
+} /* dlgAnyVaList() */
 
 
 
 /* EXPORTED FUNCTION DEFINITIONS **********************************************/
+
+
+/* FUNCTION *******************************************************************/
+/** Generic warning message dialog.
+ *
+ *  \param topWidget    Toplevel widget.
+ *  \param format       Printf like format string.
+ *  \param ...          Arguments associated with format string.
+ *
+ ******************************************************************************/
+void dlgWarn (GtkWidget* topWidget, const char* format, ...)
+{
+    va_list args;
+
+    va_start (args, format);
+    dlgAnyVaList (topWidget, GTK_MESSAGE_WARNING, GTK_BUTTONS_CLOSE, format,
+                  args);
+    va_end (args);
+} /* dlgWarn() */
+
+
+
+/* FUNCTION *******************************************************************/
+/** Yes/No question dialog.
+ *
+ *  \param topWidget    Toplevel widget.
+ *  \param format       Printf like format string.
+ *  \param ...          Arguments associated with format string.
+ *
+ *  \return             GTK response values from gtk_dialog_run(),
+ *                      for example \c GTK_RESPONSE_YES.
+ ******************************************************************************/
+gint dlgAsk (GtkWidget* topWidget, const char* format, ...)
+{
+    va_list args;
+    gint ack;
+
+    va_start (args, format);
+    ack = dlgAnyVaList (topWidget, GTK_MESSAGE_WARNING, GTK_BUTTONS_YES_NO,
+                        format, args);
+    va_end (args);
+
+    return ack;
+} /* dlgAsk() */
+
 
 
 /* FUNCTION *******************************************************************/
@@ -86,26 +150,15 @@ static void dlgEntryNumericError (GtkWidget* entry, double vmin, double vmax)
  *  \param ...          Arguments associated with format string.
  *
  ******************************************************************************/
-void dlgError (GtkWidget* topWidget, char* format, ...)
+void dlgError (GtkWidget* topWidget, const char* format, ...)
 {
     va_list args;
-    gchar *msg;
-    GtkWidget *dialog;
 
-    va_start(args, format);
-    msg = g_strdup_vprintf (format, args);
-    dialog = gtk_message_dialog_new_with_markup (GTK_WINDOW (topWidget),
-                                                 GTK_DIALOG_DESTROY_WITH_PARENT,
-                                                 GTK_MESSAGE_ERROR,
-                                                 GTK_BUTTONS_CLOSE,
-                                                 NULL);
-    gtk_message_dialog_set_markup (GTK_MESSAGE_DIALOG (dialog), msg);
-    gtk_dialog_run (GTK_DIALOG (dialog));
-    gtk_widget_destroy (dialog);
-    va_end(args);
-    g_free (msg);
+    va_start (args, format);
+    dlgAnyVaList (topWidget, GTK_MESSAGE_ERROR, GTK_BUTTONS_CLOSE, format,
+                  args);
+    va_end (args);
 } /* dlgError() */
-
 
 
 /* FUNCTION *******************************************************************/
@@ -130,12 +183,10 @@ void dlgErrorFile (GtkWidget* topWidget, char* format, char *filename, GError *e
         utf8name = g_strdup (_("<i>Unknown</i>"));
     } /* if */
 
+    dialog = gtk_message_dialog_new_with_markup (
+        GTK_WINDOW (topWidget), GTK_DIALOG_DESTROY_WITH_PARENT,
+        GTK_MESSAGE_ERROR, GTK_BUTTONS_CLOSE, format, utf8name);
 
-    dialog = gtk_message_dialog_new_with_markup (GTK_WINDOW (topWidget),
-                                                 GTK_DIALOG_DESTROY_WITH_PARENT,
-                                                 GTK_MESSAGE_ERROR,
-                                                 GTK_BUTTONS_CLOSE,
-                                                 format, filename);
     if (err != NULL)
     {
         gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
@@ -344,10 +395,3 @@ BOOL dlgPopupDouble (GtkWindow *topWindow, char *title, char *label,
 
     return ret;
 } /* dlgPopupDouble() */
-
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/
-

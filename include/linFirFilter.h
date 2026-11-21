@@ -2,7 +2,7 @@
 /**
  * \file     linFirFilter.h
  * \brief    Interface to Linear IIR Filter interpolation functions.
- * \author   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \author   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  *
  ******************************************************************************/
 
@@ -68,30 +68,26 @@ typedef struct
 
 
 
-
-/* GLOBAL CONSTANT DECLARATIONS ***********************************************/
-
-
-/* GLOBAL VARIABLE DECLARATIONS ***********************************************/
-
-
-/* GLOBAL MACRO DEFINITIONS ***************************************************/
-
-
 /* EXPORTED FUNCTIONS *********************************************************/
 
 
 /* FUNCTION *******************************************************************/
-/** Generates a linear FIR filter. The cutoff frequency always is assumed to be
- *  the 3dB point of magnitude response.
+/**
+ *  \brief Generates a linear FIR filter.
+ *
+ *  \attention          For frequency transformations (HP/BP/BS) the system
+ *                      order (degree) must be even.
+ *  \note               The cutoff frequency is assumed to be the 3dB point
+ *                      of magnitude response.
  *
  *  \param pDesign      Pointer to linear FIR filter design data.
  *  \param pFilter      Pointer to buffer which gets the generated filter.
- *                      Notice, that memory space for polynomials will be
- *                      allocated.
+ *                      Notice, that memory space for polynomials is allocated
+ *                      in the function linFirFilterGen().
  *
- *  \return             Zero on success, else an error number (see errno.h or
- *                      gsl_errno.h for predefined codes).
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success, or
+ *                      a warning about tolerable errors (but filter valid),
+ *                      else a failure indication from \ref flterr.
  ******************************************************************************/
 int linFirFilterGen (LINFIR_DESIGN *pDesign, FLTCOEFF *pFilter);
 
@@ -102,9 +98,3 @@ int linFirFilterGen (LINFIR_DESIGN *pDesign, FLTCOEFF *pFilter);
 
 
 #endif /* LINFIR_FILTER_H */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/
-

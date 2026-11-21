@@ -1,7 +1,7 @@
 /**
  * \file        dfcgen.h
  * \brief       Digital Filter Coefficients Generator common types.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <talf.hoppe@dfcgen.de>
  */
 
 #ifndef DFCGEN_H
@@ -80,12 +80,19 @@ typedef struct
  */
 typedef struct
 {
-    double f0;                                         /**< Sample frequency */
-    MATHPOLY num;            /**< Numerator polynomial coefficients \& roots */
-    MATHPOLY den;           /**< Denominator polynomial coefficients & roots */
-    double factor;      /**< Transfer function factor applied to roots product.
-                             If this member has value 0.0 then no valid roots
-                             representation is available. */
+    double f0;                                        /**< Sample frequency */
+    MATHPOLY num;           /**< Numerator polynomial coefficients \& roots */
+    MATHPOLY den;          /**< Denominator polynomial coefficients & roots */
+
+    /**
+     * \brief   Roots representation factor.
+     *
+     * This factor makes an evaluation of transfer function result the same
+     * value as by coefficients calculation.  If this member is 0.0 then no
+     * valid roots representation is available (and roots must be solved
+     * before use).
+     */
+    double factor;
 } FLTCOEFF;
 
 
@@ -110,24 +117,9 @@ typedef struct
 
 
 
-/* GLOBAL VARIABLE DECLARATIONS ***********************************************/
-
-
-/* GLOBAL MACRO DEFINITIONS ***************************************************/
-
-
-/* EXPORTED FUNCTIONS *********************************************************/
-
-
-
 #ifdef  __cplusplus
 }
 #endif
 
 
 #endif /* DFCGEN_H */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/

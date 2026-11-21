@@ -250,7 +250,7 @@ static GtkResponseType editDlgSettingsAccept (GtkWidget* dialog)
         settings.frequUnit = unitF[idxFrequ];
 
         cfgSetDesktopPrefs (&settings);               /* save new preferences */
-        mainDlgRedrawAll ();            /* redraw all plots and coefficients */
+        mainDlgRedraw (NULL);            /* redraw all plots and coefficients */
 
         return GTK_RESPONSE_OK;
     } /* if */
@@ -509,7 +509,7 @@ void editDlgInfoActivate (GtkWidget* widget, gpointer user_data)
                 info.desc = dupInfoStr (tmp);              /* set description */
                 g_free (tmp);
                 dfcPrjSetInfo (&info);                            /* save all */
-                mainDlgUpdatePrjInfo ();
+                mainDlgUpdateStatusbar ();
                 break;
 
             case GTK_RESPONSE_HELP:

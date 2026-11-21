@@ -1,7 +1,7 @@
 /**
  * \file        fileDlg.c
  * \brief       File menu dialogs.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 
@@ -18,25 +18,10 @@
 #include <errno.h>
 
 
-/* GLOBAL CONSTANT DEFINITIONS ************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
-
-
-/* LOCAL TYPE DECLARATIONS ****************************************************/
-
-
-/* LOCAL CONSTANT DEFINITIONS *************************************************/
-
-
 /* LOCAL VARIABLE DEFINITIONS *************************************************/
 
 static char* dfcPrjFileName = NULL;            /**< Current project filename */
 static char* dfcExportFileName = NULL;             /**< Last export filename */
-
-
-/* LOCAL MACRO DEFINITIONS ****************************************************/
 
 
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
@@ -182,7 +167,7 @@ void fileDlgNewActivate (GtkMenuItem* menuitem, gpointer user_data)
     } /* if */
 
     dfcPrjFree (NULL);
-    mainDlgUpdateAll (NULL);
+    mainDlgRedraw (NULL);
 } /* fileDlgNewActivate() */
 
 
@@ -222,7 +207,7 @@ void fileDlgOpenActivate (GtkWidget* srcWidget, gpointer user_data)
             } /* if */
 
             dfcPrjFileName = fname; /* store as current name (for next save) */
-            mainDlgUpdateAll (fname);
+            mainDlgRedraw (fname);
         } /* if */
         else
         {
@@ -436,10 +421,3 @@ void fileDlgExportActivate (GtkWidget* srcWidget, gpointer user_data)
     gtk_widget_destroy (dialog);
 
 } /* fileDlgExportActivate() */
-
-
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/

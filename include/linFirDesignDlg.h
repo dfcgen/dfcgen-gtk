@@ -1,7 +1,7 @@
 /**
  * \file        linFirDesignDlg.h
  * \brief       Linear FIR filter dialog functions.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 #ifndef LINFIRDESIGNDLG_H
@@ -17,18 +17,6 @@
 #ifdef  __cplusplus
 extern "C" {
 #endif
-
-
-/* GLOBAL TYPE DECLARATIONS ***************************************************/
-
-
-/* GLOBAL CONSTANT DECLARATIONS ***********************************************/
-
-
-/* GLOBAL VARIABLE DECLARATIONS ***********************************************/
-
-
-/* GLOBAL MACRO DEFINITIONS ***************************************************/
 
 
 /* EXPORTED FUNCTIONS *********************************************************/
@@ -84,16 +72,9 @@ extern "C" {
  *  \param topWidget    Toplevel widget.
  *  \param pPrefs       Pointer to desktop preferences.
  *
- *  \return             - 0 (or GSL_SUCCESS) if okay and nothing has changed.
- *                      - a negative number (typically GSL_CONTINUE) if a
- *                        coefficient or the degree has changed, but the filter
- *                        is valid. You can use the FLTERR_WARNING macro from
- *                        filterSupport.h to check this condition.
- *                      - a positive error number (typically from from errno.h
- *                        or gsl_errno.h) that something is wrong and the
- *                        filter must be seen as invalid. You can use the
- *                        FLTERR_CRITICAL macro from filterSupport.h to check
- *                        this condition.
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success, or
+ *                      a warning about tolerable errors (but filter valid),
+ *                      else a failure indication from \ref flterr.
  ******************************************************************************/
     int linFirDesignDlgApply (GtkWidget *topWidget, const CFG_DESKTOP* pPrefs);
 
@@ -116,8 +97,3 @@ extern "C" {
 
 
 #endif /* LINFIRDESIGNDLG_H */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/

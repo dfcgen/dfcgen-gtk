@@ -1,7 +1,7 @@
 /**
  * \file        mathPoly.h
  * \brief       Polynomial functions.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2022, 2026 Ralf Hoppe <dfcgen@rho62.de>
  */
 
 #ifndef MATHPOLY_H
@@ -13,6 +13,8 @@
 #include "base.h"               /* includes config.h (include before math.h)  */
 
 #include <math.h>
+
+#include <gsl/gsl_errno.h>
 #include <gsl/gsl_math.h>
 #include <gsl/gsl_poly.h>
 #include <gsl/gsl_complex_math.h>
@@ -54,7 +56,7 @@ typedef struct
  *
  *  \param poly         Pointer to polynomial.
  *
- *  \return             Zero on success, else an error number.
+ *  \return             0 on success, \c GSL_ENOMEM on error.
  ******************************************************************************/
     int mathPolyMallocCoeffs (MATHPOLY *poly);
 
@@ -64,7 +66,7 @@ typedef struct
  *
  *  \param poly         Pointer to polynomial.
  *
- *  \return             Zero on success, else an error number.
+ *  \return             0 on success, \c GSL_ENOMEM on error.
  ******************************************************************************/
     int mathPolyMallocRoots (MATHPOLY *poly);
 
@@ -74,7 +76,7 @@ typedef struct
  *
  *  \param poly         Pointer to polynomial.
  *
- *  \return             0 on success, else an error number.
+ *  \return             0 on success, \c GSL_ENOMEM on error.
  ******************************************************************************/
     int mathPolyMalloc (MATHPOLY *poly);
 
@@ -106,8 +108,7 @@ typedef struct
  *                      roots representation to a polynomial polynomial the
  *                      coefficient \f$p_n\f$ must be multiplied as \p factor.
  *
- *  \return             GSL_SUCCESS on success, else an error number (see
- *                      gsl_errno.h for predefined codes).
+ *  \return             0 on success, else a GSL error number.
  ******************************************************************************/
     int mathPolyRoots2Coeffs (MATHPOLY *poly, double factor);
 
@@ -121,10 +122,7 @@ typedef struct
  *  \param poly         Pointer to polynomial that holds the coefficients in
  *                      \p poly->coeff and gets the roots in \p poly->roots.
  *
- *  \return             Zero on success, else an error number (see errno.h or
- *                      gsl_errno.h for predefined codes).
- *  \todo               Try to avoid mixing error codes from gsl_errno.h
- *                      and errno.h
+ *  \return             0 on success, else a GSL error number.
  ******************************************************************************/
     int mathPolyCoeffs2Roots (MATHPOLY *poly);
 
@@ -212,8 +210,7 @@ typedef struct
  *  \param c            Transform parameter \f$\gamma\f$.
  *  \param d            Transform parameter \f$\delta\f$.
  *
- *  \return             Zero on success, else an error number (see errno.h or
- *                      gsl_errno.h for predefined codes).
+ *  \return             0 on success, else a GSL error number.
  ******************************************************************************/
     int mathPolyTransform (MATHPOLY *poly,
                            int degm, double a, double b,
@@ -232,7 +229,7 @@ typedef struct
  *  \param degree       Degree of polynomial.
  *  \param coeff        Array to be used to fill-in the calculated coefficients.
  *
- *  \return             0 on success, else an error number.
+ *  \return             0 on success, else a GSL error number.
  ******************************************************************************/
     int mathPolyBessel (int degree, double coeff[]);
 

@@ -5,7 +5,7 @@
  *              very closely related to the \e GLib XML support functions.
  *              Adoption to other platforms or to libxml is possible, but
  *              needs some rework.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 
@@ -17,21 +17,6 @@
 
 #include <errno.h>
 #include <string.h> /* memcpy(), memset() */
-
-
-/* GLOBAL CONSTANT DEFINITIONS ************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
-
-
-/* LOCAL TYPE DECLARATIONS ****************************************************/
-
-
-/* LOCAL CONSTANT DEFINITIONS *************************************************/
-
-
-/* LOCAL FUNCTION DECLARATIONS ************************************************/
 
 
 /* LOCAL VARIABLE DEFINITIONS *************************************************/
@@ -60,12 +45,6 @@ static DFCPRJ_FILTER project =
     },
     0                                                                /* flags */
 };
-
-
-/* LOCAL MACRO DEFINITIONS ****************************************************/
-
-
-/* LOCAL FUNCTION DEFINITIONS *************************************************/
 
 
 /* EXPORTED FUNCTION DEFINITIONS **********************************************/
@@ -146,7 +125,7 @@ int dfcPrjExport (char *filename)
         {
             if (!g_str_has_suffix (filename, ".c"))
             {
-                return EINVAL; /* unsupported export format (ENOTSUP not available on WIN32) */
+                return ENOTSUP;                /* unsupported export format */
             } /* if */
 
             type = PRJFILE_EXPORT_CLANG;
@@ -247,7 +226,7 @@ void dfcPrjFree (DFCPRJ_FILTER *pProject)
  ******************************************************************************/
 void dfcPrjSetFilter (FLTCLASS type, FLTCOEFF* pFilter, DESIGNDLG *pDesign)
 {
-    filterFree (&project.filter);
+    filterFree (&project.filter);       /* free coefficients + roots memory */
 
     if (pDesign != NULL)
     {
@@ -310,8 +289,3 @@ unsigned dfcPrjSetFlags (unsigned andMask, unsigned orMask)
 
     return oldFlags;
 } /* dfcPrjSetFlags() */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/

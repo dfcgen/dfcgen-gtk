@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dfcgen-gtk 0.7\n"
 "Report-Msgid-Bugs-To: dfcgen@gmail.com\n"
-"POT-Creation-Date: 2026-11-10 22:33+0100\n"
-"PO-Revision-Date: 2026-11-10 22:34+0100\n"
+"POT-Creation-Date: 2026-11-21 18:03+0100\n"
+"PO-Revision-Date: 2026-11-21 18:06+0100\n"
 "Last-Translator: Ralf Hoppe <ralf.hoppe@dfcgen.de>\n"
 "Language-Team: German <ralf.hoppe@dfcgen.de>\n"
 "Language: de\n"
@@ -29,7 +29,7 @@ msgstr "Handbuch"
 msgid "Save _As"
 msgstr "Speichern _unter"
 
-#: include/gui.h:107 src/mainDlg.c:275
+#: include/gui.h:107 src/mainDlg.c:270
 msgid "_New"
 msgstr "_Neu"
 
@@ -73,17 +73,34 @@ msgstr "Linear FIR"
 msgid "Standard IIR"
 msgstr "Standard IIR"
 
-#: src/designDlg.c:253
+#: src/designDlg.c:158
+msgid ""
+"Filter generation has dropped some (near zero) coefficients, but the filter "
+"is still valid."
+msgstr ""
+"Bei der Filtersynthese hat sich herausgestellt, dass ein oder mehrere "
+"Koeffizienten nahezu Null sind. Diese wurden auf Null gesetzt, wobei sich "
+"der Grad des Filters möglicherweise verringert hat."
+
+#: src/designDlg.c:164
+msgid ""
+"Filter generation failed, because there are input parameters that simply "
+"don’t go together.\n"
+"Examples are cutoff vs. sampling frequency or the ripple/stop attenuation "
+"vs. modular angle."
+msgstr "Bei der Filtersynthese trat ein Fehler auf.  Sehr wahrscheinlich passen Eingabeparameter einfach nicht zusammen. Beispiele dafür sind Grenz- und Abtastfrequenz oder Modulwinkel und Dämpfungswerte."
+
+#: src/designDlg.c:297
 msgid ""
 "Somewhere along the way you made some direct changes at the coefficients of "
-"current filter. Would you really forget these changes and generate new "
-"filter coefficients?"
+"current filter.\n"
+"Would you really forget these changes and generate new filter coefficients?"
 msgstr ""
-"Irgendwann haben Sie einmal Filterkoeffizienten händisch geändert. Wollen "
-"Sie diese Änderungen wirklich verwerfen und alle Filterkoeffizienten jetzt "
-"neu generieren?"
+"Irgendwann haben Sie einmal Filterkoeffizienten händisch geändert.\n"
+"Wollen Sie diese Änderungen wirklich verwerfen und alle Filterkoeffizienten "
+"jetzt neu generieren?"
 
-#: src/designDlg.c:270
+#: src/designDlg.c:309
 msgid ""
 "Cannot generate such a filter. Please check sample frequency, order and "
 "other design parameters."
@@ -92,37 +109,39 @@ msgstr ""
 "erzeugen. Bitte prüfen Sie die Werte für die Ordnung, die Abtastfrequenz "
 "sowie alle weiteren Parameter."
 
-#: src/mainDlg.c:106
+#: src/mainDlg.c:105
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: src/mainDlg.c:108
+#: src/mainDlg.c:107
 msgid "Edit a single coefficient"
 msgstr "Einen einzelnen Koeffizienten ändern"
 
-#: src/mainDlg.c:112
+#: src/mainDlg.c:111
 msgid "Multiply"
 msgstr "Multiplizieren"
 
-#: src/mainDlg.c:114
-msgid "Multiply all coefficients with a constant"
-msgstr "Alle Koeffizienten mit einer Konstante multiplizieren"
+#: src/mainDlg.c:113
+msgid "Multiply all coefficients with a factor"
+msgstr "Alle Koeffizienten mit einem Faktor multiplizieren"
 
-#: src/mainDlg.c:118
+#: src/mainDlg.c:117
 msgid "Round"
 msgstr "Runden"
 
-#: src/mainDlg.c:120
+#: src/mainDlg.c:119
 msgid "Round all coefficients"
 msgstr "Alle Koeffizienten runden"
 
-#: src/mainDlg.c:170
-msgid "The current filter/system has not been saved. Are you sure to quit now?"
+#: src/mainDlg.c:159
+msgid ""
+"The current filter/system has not been saved.\n"
+"Are you sure to quit now?"
 msgstr ""
-"Das aktuelle Filter/System wurde noch nicht gespeichert. Wollen Sie trotzdem "
-"beenden?"
+"Das aktuelle Filter/System wurde noch nicht gespeichert.\n"
+"Wollen Sie trotzdem beenden?"
 
-#: src/mainDlg.c:270
+#: src/mainDlg.c:265
 #, c-format
 msgid ""
 "Changes coefficient of tap z<sup>-%d</sup> in the selected list to a new "
@@ -131,39 +150,40 @@ msgstr ""
 "Ändert den Koeffizient von Abzweig z<sup>-%d</sup> in der ausgewählten Liste"
 
 # Tooltip
-#: src/mainDlg.c:274
+#: src/mainDlg.c:269
 msgid "Edit coefficient"
 msgstr "Koeffizient bearbeiten"
 
 # Tooltip
-#: src/mainDlg.c:302
+#: src/mainDlg.c:297
 msgid "Multiply coefficients"
 msgstr "Koeffizienten multiplizieren"
 
-#: src/mainDlg.c:303
+#: src/mainDlg.c:298
 msgid "_Factor"
 msgstr "_Faktor"
 
-#: src/mainDlg.c:304
+#: src/mainDlg.c:299
 msgid "Multiplies all coefficients in the selected list with the given factor."
 msgstr ""
 "Multipliziert alle Koeffizienten in der ausgewählten Liste mit dem "
 "eingegebenen Faktor."
 
-#: src/mainDlg.c:342
+#: src/mainDlg.c:337
 msgid "Do you really want to round all coefficients in the selected list?"
 msgstr ""
 "Wollen Sie wirklich alle Koeffizienten in der ausgewählten Liste runden?"
 
-#: src/mainDlg.c:395
+#: src/mainDlg.c:390
 msgid ""
-"Cannot implement such a filter. Maybe the result of such an operation leads "
-"to vanishing coefficients at all."
+"Cannot implement such a filter.\n"
+"Maybe the result of such an operation leads to vanishing coefficients at all."
 msgstr ""
-"Kann ein solches Filter nicht erzeugen. Möglicherweise führt die Operation "
-"zu einem Ergebnis, in dem alle Koeffizienten annähernd Null sind."
+"Kann ein solches Filter nicht erzeugen.\n"
+"Möglicherweise führt die Operation zu einem Ergebnis, in dem alle "
+"Koeffizienten annähernd Null sind."
 
-#: src/mainDlg.c:409
+#: src/mainDlg.c:406
 msgid ""
 "Cannot perform the desired operation. It seems that all the memory is "
 "exhausted."
@@ -171,116 +191,115 @@ msgstr ""
 "Kann die gewünschte Operation nicht ausführen. Es scheint, als ob Ihr "
 "Hauptspeicher nicht ausreicht."
 
-#: src/mainDlg.c:572
+#: src/mainDlg.c:569
 msgid "Tap"
 msgstr "Abzw."
 
-#: src/mainDlg.c:583
+#: src/mainDlg.c:580
 msgid "Coefficient"
 msgstr "Koeffizient"
 
-#: src/mainDlg.c:707
+#: src/mainDlg.c:708
 msgid "_File"
 msgstr "_Datei"
 
-#: src/mainDlg.c:773
+#: src/mainDlg.c:774
 msgid "_Edit"
 msgstr "_Bearbeiten"
 
-#: src/mainDlg.c:785
+#: src/mainDlg.c:786
 msgid "Coefficient(s)"
 msgstr "Koeffizient(en)"
 
-#: src/mainDlg.c:812
+#: src/mainDlg.c:813
 msgid "_View"
 msgstr "_Ansicht"
 
-#: src/mainDlg.c:818
+#: src/mainDlg.c:819
 msgid "_Magnitude Response"
 msgstr "_Amplitudengang"
 
-#: src/mainDlg.c:824
+#: src/mainDlg.c:825
 msgid "_Attenuation Curve"
 msgstr "_Dämpfungsverlauf"
 
-#: src/mainDlg.c:830
+#: src/mainDlg.c:831
 msgid "_Characteristic Function"
 msgstr "D_rosselung"
 
-#: src/mainDlg.c:836
+#: src/mainDlg.c:837
 msgid "_Phase Response"
 msgstr "_Phasengang"
 
-#: src/mainDlg.c:842
+#: src/mainDlg.c:843
 msgid "Phase _Delay"
 msgstr "Phasen_laufzeit"
 
-#: src/mainDlg.c:848
+#: src/mainDlg.c:849
 msgid "_Group Delay"
 msgstr "_Gruppenlaufzeit"
 
-#: src/mainDlg.c:854
+#: src/mainDlg.c:855
 msgid "_Impulse Response"
 msgstr "_Impulsantwort"
 
-#: src/mainDlg.c:860
+#: src/mainDlg.c:861
 msgid "_Step Response"
 msgstr "_Sprungantwort"
 
 # Label for filter class combobox
-#: src/mainDlg.c:959
+#: src/mainDlg.c:960
 msgid "<b>_Class</b>"
 msgstr "<b>_Klasse</b>"
 
 # Tooltip
-#: src/mainDlg.c:965
+#: src/mainDlg.c:966
 msgid "Class of filter (or system)"
 msgstr "Filterklasse"
 
 # Tooltip for help button
-#: src/mainDlg.c:980
+#: src/mainDlg.c:981
 msgid "Help"
 msgstr "Hilfe"
 
 # Tooltip
-#: src/mainDlg.c:990
+#: src/mainDlg.c:991
 msgid "Apply input data"
 msgstr "Eingabe anwenden"
 
-#: src/mainDlg.c:1007
+#: src/mainDlg.c:1008
 msgid "<b>Roots</b>"
 msgstr "<b>Wurzeln</b>"
 
 # Tooltip
-#: src/mainDlg.c:1028
+#: src/mainDlg.c:1029
 msgid "Denominator coefficients"
 msgstr "Nennerkoeffizienten"
 
 # Tooltip
-#: src/mainDlg.c:1041
+#: src/mainDlg.c:1042
 msgid "Numerator coefficients"
 msgstr "Zählerkoeffizienten"
 
-#: src/mainDlg.c:1043
+#: src/mainDlg.c:1044
 msgid "<b>Numerator</b>"
 msgstr "<b>Zähler</b>"
 
-#: src/mainDlg.c:1049
+#: src/mainDlg.c:1050
 msgid "<b>Denominator</b>"
 msgstr "<b>Nenner</b>"
 
-#: src/mainDlg.c:1191
-msgid ""
-"Filter generation has dropped some (near zero) coefficients, but the filter "
-"is still valid."
-msgstr ""
-"Bei der Berechnung der Filterkoeffizienten hat sich herausgestellt, dass ein "
-"oder mehrere nahezu Null sind. Diese wurden auf Null gesetzt, wobei sich der "
-"Grad des Filters möglicherweise verringert hat."
+#: src/mainDlg.c:1141
+msgid "system stability good"
+msgstr "System ist stabil"
+
+#: src/mainDlg.c:1145
+msgid "system NOT stable"
+msgstr "System ist NICHT stabil"
 
 # Displayed if title, author or filename (may be a conversion error from filesystem
 # into UTF-8 coding) are unknown.
-#: src/mainDlg.c:1272 src/fileDlg.c:85 src/fileDlg.c:90 src/dialogSupport.c:130
+#: src/mainDlg.c:1229 src/fileDlg.c:85 src/fileDlg.c:90 src/dialogSupport.c:183
 msgid "<i>Unknown</i>"
 msgstr "<i>Unbekannt</i>"
 
@@ -774,7 +793,7 @@ msgstr "Modulwinkel in Grad"
 msgid "Angle"
 msgstr "Modul"
 
-#: src/stdIirDesignDlg.c:698
+#: src/stdIirDesignDlg.c:691
 msgid "Order must be even for band-pass/band-stop."
 msgstr "Für eine(n) Bandsperre/Bandpaß muß die Ordnung gerade sein."
 
@@ -797,7 +816,7 @@ msgstr ""
 "H(f)=-ⅈ sgn(f)."
 
 #: src/miscDesignDlg.c:63
-msgid "Perfect Integrator (FIR)"
+msgid "Perfect integrator (FIR)"
 msgstr "Idealer Integrator (FIR)"
 
 #: src/miscDesignDlg.c:64
@@ -813,7 +832,7 @@ msgstr ""
 "H(f)=½δ(f) - <sup>ⅈ</sup>/<sub>2πf</sub>."
 
 #: src/miscDesignDlg.c:72
-msgid "Perfect Differentiator (FIR)"
+msgid "Perfect differentiator (FIR)"
 msgstr "Idealer Differenzierer (FIR)"
 
 #: src/miscDesignDlg.c:73
@@ -910,37 +929,37 @@ msgstr ""
 "<i>Beschreibung</i> nicht aktualisiert (natürlich aber die angezeigten "
 "Koeffizienten)."
 
-#: src/miscDesignDlg.c:655
+#: src/miscDesignDlg.c:644
 #, c-format
 msgid "Could not load predefined filter from '%s'"
 msgstr "Konnte das vor definierte Filter nicht von '%s' laden"
 
-#: src/projectFile.c:697
+#: src/projectFile.c:688
 #, c-format
 msgid "Unexpected tag '%s'"
 msgstr "Unerwartetes Tag '%s'."
 
-#: src/projectFile.c:764
+#: src/projectFile.c:755
 #, c-format
 msgid "Syntax error at line %d"
 msgstr "Syntaxfehler in Zeile %d."
 
-#: src/projectFile.c:1142
+#: src/projectFile.c:1133
 #, c-format
 msgid "Mandatory tag '%s' missing"
 msgstr "Pflicht-Tag '%s' nicht gefunden."
 
-#: src/projectFile.c:1168
+#: src/projectFile.c:1159
 #, c-format
 msgid "Unknown frequency transform type %d"
 msgstr "Unbekannte Frequenztransformation %d"
 
-#: src/projectFile.c:1541
+#: src/projectFile.c:1532
 #, c-format
 msgid "Something seems wrong with the project in '%s'"
 msgstr "Irgendetwas scheint mit dem Projekt in '%s' nicht in Ordnung."
 
-#: src/dialogSupport.c:69
+#: src/dialogSupport.c:55
 #, c-format
 msgid "Input \"<b>%s</b>\" is invalid for <b>%s</b> (min. %G, max. %G)."
 msgstr "Eingabe \"<b>%s</b>\" für <b>%s</b> ist ungültig (Min. %G, Max. %G)."
@@ -993,15 +1012,15 @@ msgstr "Parameter des Kaiser-Fensters"
 msgid "α="
 msgstr "α="
 
-#: src/linFirDesignDlg.c:655
+#: src/linFirDesignDlg.c:649
 msgid "Order must be even for frequency transformation."
 msgstr "Für eine Frequenztransformation muß die Ordnung gerade sein."
 
-#: src/rootsPlot.c:243
+#: src/rootsPlot.c:258
 msgid "Re(z)"
 msgstr "Re(z)"
 
-#: src/rootsPlot.c:244
+#: src/rootsPlot.c:259
 msgid "Im(z)"
 msgstr "Im(z)"
 
@@ -1039,11 +1058,11 @@ msgstr "Zähler (%d)"
 msgid "Denominator (%d)"
 msgstr "Nenner (%d)"
 
-#: src/filterPrint.c:252
+#: src/filterPrint.c:257
 msgid "Print preview is currently not supported (sorry)."
 msgstr "Druckvorschau wird leider nicht unterstützt."
 
-#: src/filterPrint.c:292
+#: src/filterPrint.c:297
 #, c-format
 msgid "Error printing: %s"
 msgstr "Fehler beim Drucken: %s"

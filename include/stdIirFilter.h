@@ -1,7 +1,7 @@
 /**
  * \file        stdIirFilter.h
  * \brief       Interface to Standard IIR Filter approximation functions.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 #ifndef STDIIR_FILTER_H
@@ -85,26 +85,25 @@ typedef struct
 #define STDIIR_ANGLE_MAX        (89.999) /**< Maximum modular angle of elliptic filters */
 
 
-/* GLOBAL VARIABLE DECLARATIONS ***********************************************/
-
-
-/* GLOBAL MACRO DEFINITIONS ***************************************************/
-
-
 /* EXPORTED FUNCTIONS *********************************************************/
 
 
 /* FUNCTION *******************************************************************/
-/** Generates an IIR filter from standard approximations. The cutoff frequency
- *  always is assumed to be the 3dB point of magnitude response.
+/** Generates an IIR filter from standard approximations.
+ *
+ *  \attention          For bandpass/bandstop frequency transformation the
+ *                      system order (degree) must be even.
+ *  \note               The cutoff frequency is assumed to be the 3dB point
+ *                      of magnitude response.
  *
  *  \param pDesign      Pointer to standard IIR design data.
  *  \param pFilter      Pointer to buffer which gets the generated filter.
  *                      Notice, that memory space for polynomials will be
  *                      allocated.
  *
- *  \return             Zero on success, else an error number (see errno.h or
- *                      gsl_errno.h for predefined codes).
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success, or
+ *                      a warning about tolerable errors (but filter valid),
+ *                      else a failure indication from \ref flterr.
  ******************************************************************************/
 int stdIirFilterGen (STDIIR_DESIGN *pDesign, FLTCOEFF *pFilter);
 
@@ -116,9 +115,3 @@ int stdIirFilterGen (STDIIR_DESIGN *pDesign, FLTCOEFF *pFilter);
 
 
 #endif /* STDIIR_FILTER_H */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/
-

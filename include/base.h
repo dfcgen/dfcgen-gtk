@@ -1,7 +1,7 @@
 /**
  * \file        base.h
  * \brief       Basic types, constants and macros.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 #ifndef BASE_H
@@ -29,12 +29,6 @@ typedef int BOOL;          /**< Boolean data type (TRUE, FALSE are from gLib) */
 
 
 
-/* GLOBAL CONSTANT DECLARATIONS ***********************************************/
-
-
-/* GLOBAL VARIABLE DECLARATIONS ***********************************************/
-
-
 /* GLOBAL MACRO DEFINITIONS ***************************************************/
 
 
@@ -59,8 +53,8 @@ typedef int BOOL;          /**< Boolean data type (TRUE, FALSE are from gLib) */
 
 /* MACRO **********************************************************************/
 /** Error code check and conditional return. The macro checks for an error code
- *  unequal to GSL_SUCCESS in \p cond. On that condition it executes the code
- *  in \p post, then returns.
+ *  unequal to 0 in \p cond. On that condition it executes the code in \p post,
+ *  then returns.
  *
  *  \param cond         Condition to be checked (e.g. may be a function call).
  *  \param string       Text (string), which describes the error/cause.
@@ -89,8 +83,3 @@ typedef int BOOL;          /**< Boolean data type (TRUE, FALSE are from gLib) */
 
 
 #endif /* BASE_H */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/

@@ -1,7 +1,7 @@
 /**
  * \file        dialogSupport.h
  * \brief       Dialog helper functions.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 #ifndef DLGSUPPORT_H
@@ -18,30 +18,43 @@ extern "C" {
 #endif
 
 
-/* GLOBAL TYPE DECLARATIONS ***************************************************/
-
-
-/* GLOBAL CONSTANT DECLARATIONS ***********************************************/
-
-
-/* GLOBAL VARIABLE DECLARATIONS ***********************************************/
-
-
-/* GLOBAL MACRO DEFINITIONS ***************************************************/
-
-
 /* EXPORTED FUNCTIONS *********************************************************/
 
 
 /* FUNCTION *******************************************************************/
-/** Error message dialog.
+/** Yes/No question dialog.
+ *
+ *  \param topWidget    Toplevel widget.
+ *  \param format       Printf like format string.
+ *  \param ...          Arguments associated with format string.
+ *
+ *  \return             GTK response values from gtk_dialog_run(),
+ *                      for example \c GTK_RESPONSE_YES.
+ ******************************************************************************/
+gint dlgAsk (GtkWidget* topWidget, const char* format, ...);
+
+
+
+/* FUNCTION *******************************************************************/
+/** Generic warning message dialog.
  *
  *  \param topWidget    Toplevel widget.
  *  \param format       Printf like format string.
  *  \param ...          Arguments associated with format string.
  *
  ******************************************************************************/
-    void dlgError (GtkWidget* topWidget, char* format, ...);
+    void dlgWarn (GtkWidget* topWidget, const char* format, ...);
+
+
+/* FUNCTION *******************************************************************/
+/** Generic error message dialog.
+ *
+ *  \param topWidget    Toplevel widget.
+ *  \param format       Printf like format string.
+ *  \param ...          Arguments associated with format string.
+ *
+ ******************************************************************************/
+    void dlgError (GtkWidget* topWidget, const char* format, ...);
 
 
 /* FUNCTION *******************************************************************/
@@ -131,9 +144,3 @@ extern "C" {
 
 
 #endif /* DLGSUPPORT_H */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/
-

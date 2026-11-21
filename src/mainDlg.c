@@ -73,13 +73,12 @@ static void allowCoeffActions (BOOL active);
 static int getSelectedCoeff (GtkTreeSelection *selection);
 static void treeSelectionCallback (GtkTreeSelection *treeselection, gpointer user_data);
 
-static GtkTreeView* coeffCreateListTreeView (GtkTreeView **pOther);
+static GtkTreeView* coeffCreateListView (GtkTreeView **pOther);
 static void indexCellDataFunc (GtkTreeViewColumn *column, GtkCellRenderer *renderer,
                                GtkTreeModel *model, GtkTreeIter *iter, gpointer data);
 static void coeffCellDataFunc (GtkTreeViewColumn *column, GtkCellRenderer *renderer,
                                GtkTreeModel *model, GtkTreeIter *iter, gpointer data);
-static void coeffFillListTreeView (GtkTreeView *tree,  GtkListStore *store,
-                                   MATHPOLY *poly);
+static void coeffFillListView (GtkTreeView *tree,  GtkListStore *store, MATHPOLY *poly);
 static MATHPOLY *getSelectedPoly (FLTCOEFF* pFilter, int *pIndex);
 
 
@@ -111,7 +110,7 @@ static MAINDLG_COEFF_ACTION mainDlgCoeffBtn[] =
         .btn = NULL, .menu = NULL, .op = mainDlgCoeffsFactor,
         .label = N_("Multiply"),
         .stock = GUI_BUTTON_IMAGE_COEFF_MULTIPLY,
-        .tooltip = N_("Multiply all coefficients with a constant")
+        .tooltip = N_("Multiply all coefficients with a factor")
     },
     {
         .btn = NULL, .menu = NULL, .op = mainDlgCoeffsRound,
@@ -153,16 +152,12 @@ static void mainDlgQuit (GtkWidget* widget, gpointer user_data)
     gint ack = GTK_RESPONSE_YES;
     ASSERT (topWidget != NULL);
 
-    if ((dfcPrjGetFilter() != NULL) && !(dfcPrjGetFlags() & DFCPRJ_FLAG_SAVED))
+    if ((dfcPrjGetFilter () != NULL) &&
+        !(dfcPrjGetFlags () & DFCPRJ_FLAG_SAVED))
     {
-        GtkWidget *warn = gtk_message_dialog_new_with_markup (
-            GTK_WINDOW (topWidget), GTK_DIALOG_DESTROY_WITH_PARENT,
-            GTK_MESSAGE_WARNING, GTK_BUTTONS_YES_NO,
-            _("The current filter/system has not been saved. Are you sure to"
-              " quit now?"));
-
-        ack = gtk_dialog_run (GTK_DIALOG (warn));
-        gtk_widget_destroy (warn);
+        ack = dlgAsk (topWidget,
+                      _("The current filter/system has not been saved.\n"
+                        "Are you sure to quit now?"));
     } /* if */
 
     if (ack == GTK_RESPONSE_YES)
@@ -372,7 +367,7 @@ static BOOL mainDlgCoeffsRound (FLTCOEFF *pFilter, MATHPOLY *poly, int index)
  ******************************************************************************/
 static void mainDlgCoeffAction (GtkWidget *widget, gpointer user_data)
 {
-    int index, result;
+    int index, err;
     FLTCOEFF tmp;
 
     MAINDLG_COEFF_ACTION *pAction = user_data;
@@ -382,30 +377,32 @@ static void mainDlgCoeffAction (GtkWidget *widget, gpointer user_data)
 
     if ((pFilter != NULL) && (poly != NULL))               /* sanity checks */
     {
+        topWidget = gtk_widget_get_toplevel (widget);
+
         if (filterDuplicate (&tmp, pFilter) == 0)      /* make temp. filter */
         {
             if (pAction->op (&tmp, poly, index))              /* performed? */
             {
-                result = filterCheck (&tmp);           /* check realization */
+                err = filterCheck (&tmp);              /* check realization */
 
-                if (FLTERR_CRITICAL (result))
-                {
-                    filterFree(&tmp);
-                    dlgError (widget,
-                              _("Cannot implement such a filter."
-                                " Maybe the result of such an operation"
-                                " leads to vanishing coefficients at all."));
-                } /* if */
-                else                 /* seems okay (do not free any memory) */
+                if (designDlgIsSuccess (
+                        topWidget, err,
+                        _("Cannot implement such a filter.\n"
+                          "Maybe the result of such an operation leads to "
+                          "vanishing coefficients at all.")))
                 {
                     dfcPrjSetFilter (FLTCLASS_NOTDEF, &tmp, NULL);
-                    mainDlgUpdateFilter (result);
+                    mainDlgUpdate ();
+                } /* if */
+                else  /* FLTERR_FAILURE() */
+                {
+                    filterFree (&tmp);
                 } /* else */
             } /* if */
         } /* if */
         else
         {
-            dlgError (widget,
+            dlgError (topWidget,
                       _("Cannot perform the desired operation."
                         " It seems that all the memory is exhausted."));
         } /* else */
@@ -549,7 +546,7 @@ void coeffCellDataFunc (GtkTreeViewColumn *column, GtkCellRenderer *renderer,
  *  \return         GtkTreeView widget associated with the coefficients list.
  *
  ******************************************************************************/
-static GtkTreeView* coeffCreateListTreeView (GtkTreeView **pOther)
+static GtkTreeView* coeffCreateListView (GtkTreeView **pOther)
 {
     GtkCellRenderer *renderer;
     GtkTreeViewColumn *column;
@@ -604,7 +601,7 @@ static GtkTreeView* coeffCreateListTreeView (GtkTreeView **pOther)
                      G_CALLBACK (treeDblClickedCallback), &mainDlgCoeffBtn[0]);
 
     return tree;
-} /* coeffCreateListTreeView() */
+} /* coeffCreateListView() */
 
 
 
@@ -616,8 +613,7 @@ static GtkTreeView* coeffCreateListTreeView (GtkTreeView **pOther)
  *  \param poly         Pointer to polynomial coefficients to be filled in.
  *
  ******************************************************************************/
-static void coeffFillListTreeView (GtkTreeView *tree, GtkListStore *store,
-                                   MATHPOLY *poly)
+static void coeffFillListView (GtkTreeView *tree, GtkListStore *store, MATHPOLY *poly)
 {
     int i;
     GtkTreeIter iter;                                       /* store iterator */
@@ -628,27 +624,31 @@ static void coeffFillListTreeView (GtkTreeView *tree, GtkListStore *store,
         gtk_list_store_set (store, &iter, MAINDLG_LIST_COLUMN_INDEX, i,
                             MAINDLG_LIST_COLUMN_COEFF, poly->coeff[i], -1);
     } /* for */
-} /* coeffFillListTreeView() */
+} /* coeffFillListView() */
 
 
 
-
-static void coeffRedrawListTreeViews ()
+/* FUNCTION *******************************************************************/
+/** Force re-drawing the coefficients lists.
+ *
+ *  \param pFilter      Pointer to filter which is currently displayed in the
+ *                      GtkTreeView coefficients list.
+ ******************************************************************************/
+static void coeffRedrawListViews (FLTCOEFF *pFilter)
 {
     GtkListStore *storeNum = GTK_LIST_STORE (gtk_tree_view_get_model (treeNumerator));
     GtkListStore *storeDen = GTK_LIST_STORE (gtk_tree_view_get_model (treeDenominator));
-    FLTCOEFF* pFilter = dfcPrjGetFilter();
 
     gtk_list_store_clear (storeNum);
     gtk_list_store_clear (storeDen);
 
     if (pFilter != NULL)
     {
-        coeffFillListTreeView (treeNumerator, storeNum, &pFilter->num);
-        coeffFillListTreeView (treeDenominator, storeDen, &pFilter->den);
+        coeffFillListView (treeNumerator, storeNum, &pFilter->num);
+        coeffFillListView (treeDenominator, storeDen, &pFilter->den);
     } /* if */
 
-} /* coeffRedrawListTreeViews() */
+} /* coeffRedrawListViews() */
 
 
 
@@ -1024,7 +1024,7 @@ GtkWidget* mainDlgCreate (void)
     gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (widget), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
     gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (widget), GTK_SHADOW_IN);
 
-    treeDenominator = coeffCreateListTreeView (&treeNumerator);
+    treeDenominator = coeffCreateListView (&treeNumerator);
     gtk_container_add (GTK_CONTAINER (widget), GTK_WIDGET (treeDenominator));
     gtk_widget_set_tooltip_text (GTK_WIDGET (treeDenominator), _("Denominator coefficients"));
 
@@ -1037,7 +1037,7 @@ GtkWidget* mainDlgCreate (void)
     gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (widget), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
     gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (widget), GTK_SHADOW_IN);
 
-    treeNumerator = coeffCreateListTreeView (&treeDenominator);
+    treeNumerator = coeffCreateListView (&treeDenominator);
     gtk_container_add (GTK_CONTAINER (widget), GTK_WIDGET (treeNumerator));
     gtk_widget_set_tooltip_text (GTK_WIDGET (treeNumerator), _("Numerator coefficients"));
 
@@ -1093,7 +1093,7 @@ GtkWidget* mainDlgCreate (void)
     gtk_widget_show_all (topWidget);
     gtk_widget_grab_focus (comboFilterClass);
 
-    mainDlgUpdateAll (NULL);                             /* set initial state */
+    mainDlgRedraw (NULL);                              /* set initial state */
 
     gtk_widget_get_preferred_size (boxDesignDlg, NULL, &size);
     gtk_paned_set_position (GTK_PANED (vpaneFilter), size.height / 2);
@@ -1104,15 +1104,17 @@ GtkWidget* mainDlgCreate (void)
 
 
 /* FUNCTION *******************************************************************/
-/** Updates the project information in statusbar.
+/** Updates the statusbar (project info, system stability, etc).
  *
  ******************************************************************************/
-void mainDlgUpdatePrjInfo ()
+void mainDlgUpdateStatusbar ()
 {
     static guint prjInfoMsgId, prjInfoContextId;
     static BOOL firstCall = TRUE;
 
-    char *msg;
+    FLTCOEFF* pFilter;
+    char *msg, *status = NULL;
+
     const DFCPRJ_INFO *pInfo = dfcPrjGetInfo ();
 
     if (firstCall)
@@ -1129,116 +1131,91 @@ void mainDlgUpdatePrjInfo ()
     } /* else */
 
 
-    if (pInfo->title == NULL)                              /* no title given? */
+    pFilter = dfcPrjGetFilter ();
+
+    if (pFilter != NULL)
     {
-        if (pInfo->author == NULL)
+        switch (isFilterStable (pFilter))
         {
-            msg = g_strdup ("");      /* prepare unconditional g_free() later */
-        } /* if */
+            case FLTERR_NONE:
+                status = N_ ("system stability good");
+                break;
+
+            case FLTERR_WARN_UNSTABLE:
+                status = N_ ("system NOT stable");
+                break;
+
+            default:
+                break;
+        } /* switch */
+    } /* if */
+
+    if (status == NULL)
+    {
+        if (pInfo->title == NULL)                   /* no title, no status? */
+        {
+            msg = g_strdup ("");
+        }
         else
         {
-            msg = g_strdup (pInfo->author);               /* only show author */
-        } /* else */
-    } /* if */
-    else                                                  /* there is a title */
-    {
-        if (pInfo->author == NULL)                           /* but no author */
-        {
             msg = g_strdup (pInfo->title);
-        } /* if */
-        else                                                /* both specified */
+        }
+    } /* if */
+    else                                      /* we have a stability status */
+    {
+        if (pInfo->title == NULL)                  /* no title, but status? */
         {
-            msg = g_strdup_printf ("%s (%s)", pInfo->title, pInfo->author);
-        } /* else */
+            msg = g_strdup_printf ("[%s]", gettext (status));
+        }
+        else                                  /* title and status available */
+        {
+            msg = g_strdup_printf ("[%s]   %s", gettext (status), pInfo->title);
+        }
     } /* else */
 
     prjInfoMsgId = gtk_statusbar_push (GTK_STATUSBAR (statusbar),
                                        prjInfoContextId, msg);
     g_free (msg);
-} /* mainDlgUpdatePrjInfo() */
-
+} /* mainDlgUpdateStatusbar() */
 
 
 
 /* FUNCTION *******************************************************************/
-/** Updates the main filter dialog from current project (if there is no error
- *  passed in via \p err). If there is an critical error (coded as from function
- *  filterCheck(), then it displays an error box. If \c FLTERR_WARNING(err)
- *  indicates loss of coefficients then a warning will be shown.
- *
- *  \param err      Error indicator with coding as from filterCheck().
- *
- *  \return         Returns TRUE if the error is not FLTERR_CRITICAL(err),
- *                  else FALSE.
+/** Redraw coefficients, roots, statusbar and response windows in main widget,
+ *  but do not change the design dialog.
  ******************************************************************************/
-BOOL mainDlgUpdateFilter (int err)
+void mainDlgUpdate ()
 {
     FLTCOEFF* pFilter = dfcPrjGetFilter ();
-    BOOL valid = pFilter != NULL;
+    BOOL valid = (pFilter != NULL);
 
-    if (!FLTERR_CRITICAL (err))
-    {
-        if (FLTERR_WARNING (err))
-        {
-            GtkWidget *dialog =
-                gtk_message_dialog_new (GTK_WINDOW (topWidget),
-                                        GTK_DIALOG_DESTROY_WITH_PARENT,
-                                        GTK_MESSAGE_WARNING,
-                                        GTK_BUTTONS_CLOSE,
-                                        _("Filter generation has dropped some"
-                                          " (near zero) coefficients, but the"
-                                          " filter is still valid."));
-            gtk_dialog_run (GTK_DIALOG (dialog));
-            gtk_widget_destroy (dialog);
-        } /* if */
+    gtk_widget_set_sensitive (lookup_widget (topWidget, "toolBtnSave"), valid);
+    gtk_widget_set_sensitive (lookup_widget (topWidget, "menuItemFileSave"), valid);
+    gtk_widget_set_sensitive (lookup_widget (topWidget, "menuItemFileSaveAs"), valid);
+    gtk_widget_set_sensitive (lookup_widget (topWidget, "menuItemFileExport"), valid);
+    gtk_widget_set_sensitive (lookup_widget (topWidget, "menuItemFilePrint"), valid);
 
+    coeffRedrawListViews (pFilter);
+    rootsPlotUpdate (pFilter);
+    mainDlgUpdateStatusbar ();
+    responseWinRedraw (RESPONSE_TYPE_SIZE);
 
-        gtk_widget_set_sensitive (lookup_widget (topWidget, "toolBtnSave"), valid);
-        gtk_widget_set_sensitive (lookup_widget (topWidget, "menuItemFileSave"), valid);
-        gtk_widget_set_sensitive (lookup_widget (topWidget, "menuItemFileSaveAs"), valid);
-        gtk_widget_set_sensitive (lookup_widget (topWidget, "menuItemFileExport"), valid);
-        gtk_widget_set_sensitive (lookup_widget (topWidget, "menuItemFilePrint"), valid);
-
-        coeffRedrawListTreeViews ();
-        responseWinRedraw (RESPONSE_TYPE_SIZE);
-        rootsPlotUpdate (pFilter);
-
-        return TRUE;
-    } /* if */
-
-    return FALSE;
-} /* mainDlgUpdateFilter() */
+} /* mainDlgUpdate() */
 
 
 
-/* FUNCTION *******************************************************************/
-/** Redraw of main filter dialog and all associated response plot (an case a
- *  project is defined, else does nothing).
- *
- ******************************************************************************/
-void mainDlgRedrawAll ()
-{
-    responseWinRedraw (RESPONSE_TYPE_SIZE);     /* redraw all response plots */
-    designDlgUpdate (topWidget);                     /* redraw design dialog */
-    rootsPlotRedraw ();                /* redraw roots window in main dialog */
-    coeffRedrawListTreeViews (); /* redraw coefficients lists in main dialog */
-}
-
-
-
-/* FUNCTION *******************************************************************/
-/** Adjustment of main filter dialog from a new project (may be read from file
- *  before).
+/* FUNCTION *****************************************************************/
+/** Redraw of really all (design dialog, coefficients, roots, statusbar and
+ *  response windows), plus assigning a window title from project filename.
  *
  *  \param filename     Associated filename in filesystem coding, or NULL to
  *                      reset.
  *
- ******************************************************************************/
-void mainDlgUpdateAll (const char* filename)
+ ****************************************************************************/
+void mainDlgRedraw (const char* filename)
 {
-    designDlgUpdate (topWidget);        /* update design from current project */
-    mainDlgUpdateFilter (0);         /* update coefficients and roots display */
-    mainDlgUpdatePrjInfo ();
+    designDlgRedraw (topWidget); /* update design view from current project */
+    mainDlgUpdate ();              /* force update of other dialog elements */
 
     gtk_widget_grab_default (lookup_widget (topWidget, MAINDLG_BTN_APPLY));
 
@@ -1260,4 +1237,4 @@ void mainDlgUpdateAll (const char* filename)
     } /* if */
 
     gtk_window_set_title (GTK_WINDOW (topWidget), PACKAGE);
-} /* mainDlgUpdateAll() */
+} /* mainDlgRedraw() */

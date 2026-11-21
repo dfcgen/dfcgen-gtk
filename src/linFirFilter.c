@@ -24,8 +24,7 @@
  *  \param x            Argument \f$x\f$, typically the ratio \f$f_c/f_0\f$.
  *  \param poly         The polynomial for which the coefficients shall be set.
  *
- *  \return             Zero on success, else an error code (from errno.h or
- *                      gsl_errno.h).
+ *  \return             FLTERR_NONE on success, else an error number.
  ******************************************************************************/
 typedef int (*LINFIR_SYSGEN_FUNC)(double x, MATHPOLY *poly);
 
@@ -113,29 +112,26 @@ static double ftrBandpass (FLTCOEFF *pFilter, double fc, double bw, BOOL geometr
  *  \param poly         The numerator polynomial of the linear FIR system (in
  *                      \e Z domain), where the coefficients shall be set.
  *
- *  \return             Zero on success, else an error code (from errno.h or
- *                      gsl_errno.h).
+ *  \return             FLTERR_NONE on success, else a filter error number.
  ******************************************************************************/
 static int genRectangularSystem (double x, MATHPOLY *poly)
 {
-    int i, err;
+    int i;
     gsl_sf_result result;
 
     double deg2 = poly->degree / 2.0;
 
     for (i = 0; i <= poly->degree; i++)
     {
-        err = gsl_sf_sinc_e (2.0 * x * (i - deg2), &result);
-
-        if (err != GSL_SUCCESS)
+        if (gsl_sf_sinc_e (2.0 * x * (i - deg2), &result) != GSL_SUCCESS)
         {
-            return err;
+            return FLTERR_FAIL_GENERIC;
         } /* if */
 
         poly->coeff[i] = result.val;
     } /* for */
 
-    return GSL_SUCCESS;
+    return FLTERR_NONE;
 } /* genRectangularSystem() */
 
 
@@ -152,8 +148,7 @@ static int genRectangularSystem (double x, MATHPOLY *poly)
  *  \param poly         The numerator polynomial of the linear FIR system (in
  *                      \e Z domain), where the coefficients shall be set.
  *
- *  \return             Zero on success, else an error code (from errno.h or
- *                      gsl_errno.h).
+ *  \return             FLTERR_NONE on success, else a filter error number.
  ******************************************************************************/
 static int genCosineSystem (double x, MATHPOLY *poly)
 {
@@ -169,11 +164,11 @@ static int genCosineSystem (double x, MATHPOLY *poly)
                                      1.0 - 64 * tmp * tmp);
         if (gsl_isinf (poly->coeff[i]))
         {
-            return GSL_EDOM;
+            return FLTERR_FAIL_DIVIDE;
         } /* if */
     } /* for */
 
-    return GSL_SUCCESS;
+    return FLTERR_NONE;
 } /* genCosineSystem() */
 
 
@@ -192,12 +187,11 @@ static int genCosineSystem (double x, MATHPOLY *poly)
  *  \param poly         The numerator polynomial of the linear FIR system (in
  *                      \e Z domain), where the coefficients shall be set.
  *
- *  \return             Zero on success, else an error code (from errno.h or
- *                      gsl_errno.h).
+ *  \return             FLTERR_NONE on success, else a filter error number.
  ******************************************************************************/
 static int genCosine2System (double x, MATHPOLY *poly)
 {
-    int i, err;
+    int i;
     double tmp;
     gsl_sf_result result;
 
@@ -207,11 +201,10 @@ static int genCosine2System (double x, MATHPOLY *poly)
     for (i = 0; i <= poly->degree; i++)
     {
         tmp = constant * x * (i - deg2);
-        err = gsl_sf_sinc_e (tmp, &result);
 
-        if (err != GSL_SUCCESS)
+        if (gsl_sf_sinc_e (tmp, &result) != GSL_SUCCESS)
         {
-            return err;
+            return FLTERR_FAIL_GENERIC;
         } /* if */
 
 
@@ -219,11 +212,11 @@ static int genCosine2System (double x, MATHPOLY *poly)
 
         if (gsl_isinf (poly->coeff[i]))
         {
-            return GSL_EDOM;
+            return FLTERR_FAIL_DIVIDE;
         } /* if */
     } /* for */
 
-    return GSL_SUCCESS;
+    return FLTERR_NONE;
 } /* genCosine2System() */
 
 
@@ -240,12 +233,11 @@ static int genCosine2System (double x, MATHPOLY *poly)
  *  \param poly         The numerator polynomial of the linear FIR system (in
  *                      \e Z domain), where the coefficients shall be set.
  *
- *  \return             Zero on success, else an error code (from errno.h or
- *                      gsl_errno.h).
+ *  \return             FLTERR_NONE on success, else an error number.
  ******************************************************************************/
 static int genSquaredSystem (double x, MATHPOLY *poly)
 {
-    int i, err;
+    int i;
     gsl_sf_result result;
 
     double deg2 = poly->degree / 2.0;
@@ -253,17 +245,15 @@ static int genSquaredSystem (double x, MATHPOLY *poly)
 
     for (i = 0; i <= poly->degree; i++)
     {
-        err = gsl_sf_exp_e (constant * x * fabs (deg2 - i), &result);
-
-        if (err != GSL_SUCCESS)
+        if (gsl_sf_exp_e (constant * x * fabs (deg2 - i), &result) != GSL_SUCCESS)
         {
-            return err;
+            return FLTERR_FAIL_GENERIC;
         } /* if */
 
         poly->coeff[i] = result.val;
     } /* for */
 
-    return GSL_SUCCESS;
+    return FLTERR_NONE;
 } /* genSquaredSystem() */
 
 
@@ -280,12 +270,11 @@ static int genSquaredSystem (double x, MATHPOLY *poly)
  *  \param poly         The numerator polynomial of the linear FIR system (in
  *                      \e Z domain), where the coefficients shall be set.
  *
- *  \return             Zero on success, else an error code (from errno.h or
- *                      gsl_errno.h).
+ *  \return             FLTERR_NONE on success, else a filter error number.
  ******************************************************************************/
 static int genGaussianSystem (double x, MATHPOLY *poly)
 {
-    int i, err;
+    int i;
     double tmp;
     gsl_sf_result result;
 
@@ -294,17 +283,16 @@ static int genGaussianSystem (double x, MATHPOLY *poly)
     for (i = 0; i <= poly->degree; i++)               /* set all coefficients */
     {
         tmp = x * (i - deg2) * M_PI;
-        err = gsl_sf_exp_e (-2.0 * tmp * tmp / M_LN2, &result);
 
-        if (err != GSL_SUCCESS)
+        if (gsl_sf_exp_e (-2.0 * tmp * tmp / M_LN2, &result) != GSL_SUCCESS)
         {
-            return err;
+            return FLTERR_FAIL_GENERIC;
         } /* if */
 
         poly->coeff[i] = result.val;
     } /* for */
 
-    return GSL_SUCCESS;
+    return FLTERR_NONE;
 } /* genGaussianSystem() */
 
 
@@ -611,8 +599,9 @@ static double ftrBandstop (FLTCOEFF *pFilter, double fc, double bw, BOOL geometr
  *                      Notice, that memory space for polynomials is allocated
  *                      in the function linFirFilterGen().
  *
- *  \return             Zero on success, else an error number (see errno.h or
- *                      gsl_errno.h for predefined codes).
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success, or
+ *                      a warning about tolerable errors (but filter valid),
+ *                      else a failure indication from \ref flterr.
  ******************************************************************************/
 int linFirFilterGen (LINFIR_DESIGN *pDesign, FLTCOEFF *pFilter)
 {
@@ -651,14 +640,12 @@ int linFirFilterGen (LINFIR_DESIGN *pDesign, FLTCOEFF *pFilter)
     ASSERT(GSL_IS_EVEN(pDesign->order) ||
            (pDesign->ftr.type == FTR_NON));
 
-    pFilter->factor = 0.0;                 /* roots are invalid (unused here) */
-
     /* Memory allocation for coefficients and roots space in numerator and
      * denominator polynomial.
      */
     pFilter->den.degree = 0;                           /* this is a FIR filter*/
     pFilter->num.degree = pDesign->order;
-    ERROR_RET_IF (filterMalloc(pFilter),
+    ERROR_RET_IF (filterMalloc (pFilter),
                   "Linear FIR filter memory allocation");
     pFilter->den.coeff[0] = 1.0;
 
@@ -667,7 +654,6 @@ int linFirFilterGen (LINFIR_DESIGN *pDesign, FLTCOEFF *pFilter)
      */
     oldHandler = gsl_set_error_handler_off ();
 
-    pFilter->factor = 0.0;            /* no valid roots representation so far */
     ASSERT (pDesign->type < LINFIR_TYPE_SIZE);
 
     switch (pDesign->ftr.type)                  /* frequency transformation */
@@ -736,14 +722,14 @@ int linFirFilterGen (LINFIR_DESIGN *pDesign, FLTCOEFF *pFilter)
     } /* switch */
 
 
-    i = normFilterMagnitude (pFilter, fnorm, 1.0);
+    err = normFilterMagnitude (pFilter, fnorm, 1.0);
 
-    if (FLTERR_CRITICAL (i))
+    if (FLTERR_FAILURE (err))
     {
         filterFree (pFilter);
     } /* if */
 
     gsl_set_error_handler (oldHandler);
 
-    return i;
+    return err;
 } /* linFirFilterGen() */

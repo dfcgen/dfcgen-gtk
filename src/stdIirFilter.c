@@ -54,16 +54,17 @@
 
 static double bilinearInv (double fz, double f0);
 static double drosselung(double att);
-static int ftrHighpass(FLTCOEFF *pFilter, double omega);
-static int ftrBandpass(FLTCOEFF *pFilter, double omega, double quality);
-static double evalPolyAbsLaplace(double omega, MATHPOLY *poly);
-static double magnitudeLaplace(double omega, FLTCOEFF *pFilter);
-static double cutoffMagnitude(double omega, void *pFilter);
-static double approxButterworth (FLTCOEFF *pFilter);
-static double approxChebyPassband (double maxAtt, FLTCOEFF *pFilter);
-static double approxChebyStopband (double minAtt, FLTCOEFF *pFilter);
-static double approxCauer (STDIIR_TYPE type, double angle, double dr, FLTCOEFF *pFilter);
-static double approxBessel (FLTCOEFF *pFilter);
+static int ftrHighpass (FLTCOEFF *pFilter, double omega);
+static int ftrBandpass (FLTCOEFF *pFilter, double omega, double quality);
+static double evalPolyAbsLaplace (double omega, MATHPOLY *poly);
+static double magnitudeLaplace (double omega, FLTCOEFF *pFilter);
+static double cutoffMagnitude (double omega, void *pFilter);
+static void approxButterworth (FLTCOEFF *pFilter, double *pOmega);
+static void approxChebyPassband (double maxAtt, FLTCOEFF *pFilter, double *pOmega);
+static void approxChebyStopband (double minAtt, FLTCOEFF *pFilter, double *pOmega);
+static int approxCauer (STDIIR_TYPE type, double angle, double dr,
+                        FLTCOEFF *pFilter, double *pOmega);
+static int approxBessel (FLTCOEFF *pFilter, double *pOmega);
 
 
 /* LOCAL FUNCTION DEFINITIONS *************************************************/
@@ -124,8 +125,7 @@ static double drosselung(double att)
  *  \param omega        Angular frequency of mirror point \f$\omega_c\f$,
  *                      the denormalized lowpass cut-off frequency.
  *
- *  \return             Zero on success, else an error number (see errno.h or
- *                      gsl_errno.h for predefined codes).
+ *  \return             FLTERR_NONE on success, else an error number.
  ******************************************************************************/
 static int ftrHighpass (FLTCOEFF *pFilter, double omega)
 {
@@ -162,8 +162,7 @@ static int ftrHighpass (FLTCOEFF *pFilter, double omega)
  *  \param omega        Denormalized angular center (mid) frequency \f$\omega_m\f$.
  *  \param quality      Bandpass quality \f$Q\f$.
 
- *  \return             Zero on success, else an error number (see errno.h or
- *                      gsl_errno.h for predefined codes).
+ *  \return             FLTERR_NONE on success, else an error number.
  ******************************************************************************/
 static int ftrBandpass (FLTCOEFF *pFilter, double omega, double quality)
 {
@@ -218,7 +217,7 @@ static double evalPolyAbsLaplace(double omega, MATHPOLY *poly)
         --i; --pCoeff;
     } /* for */
 
-    return gsl_complex_abs(result);
+    return gsl_complex_abs (result);
 } /* evalPolyAbsLaplace() */
 
 
@@ -280,12 +279,9 @@ static double cutoffMagnitude (double omega, void *pFilter)
  *
  *  \param pFilter      Pointer to L-domain filter coefficients/roots. Notice
  *                      that \p pFilter->den.degree defines the filter degree.
- *
- *  \return             Normalized angular cut-off frequency \f$\omega_c\f$.
- *                      In case of an error the value 0.0 will be returned (and
- *                      \a errno set).
+ *  \param[out] pOmega  Normalized 3dB angular cut-off frequency \f$\omega_c\f$.
  ******************************************************************************/
-static double approxButterworth (FLTCOEFF *pFilter)
+static void approxButterworth (FLTCOEFF *pFilter, double *pOmega)
 {
     int i;
     gsl_complex *pRoots;                                     /* roots pointer */
@@ -302,7 +298,7 @@ static double approxButterworth (FLTCOEFF *pFilter)
                          -cos((2 * i + 1) * deltaPi));
     } /* for */
 
-    return 1.0;
+    *pOmega = 1.0;
 } /* approxButterworth() */
 
 
@@ -319,12 +315,10 @@ static double approxButterworth (FLTCOEFF *pFilter)
  *  \param maxAtt       Maximum passband (ripple) attenuation in dB.
  *  \param pFilter      Pointer to L-domain filter coefficients. Notice that 
  *                      pFilter->den.degree defines the filter degree.
- *
- *  \return             Normalized 3dB angular cut-off frequency
+ *  \param[out] pOmega  Normalized 3dB angular cut-off frequency
  *                      \f$\omega_c=\cos(n^{-1}\arccos \sigma^{-1})\f$.
- *                      In case of an error the value 0.0 will be returned.
  ******************************************************************************/
-static double approxChebyPassband (double maxAtt, FLTCOEFF *pFilter)
+static void approxChebyPassband (double maxAtt, FLTCOEFF *pFilter, double *pOmega)
 {
     int i;
     gsl_complex *pRoots;                                     /* roots pointer */
@@ -352,7 +346,7 @@ static double approxChebyPassband (double maxAtt, FLTCOEFF *pFilter)
         pFilter->factor *= 0.5;
     } /* for */
 
-    return mathPolyChebyInv (degree, sigmaInv);      /* 3dB cut-off frequency */
+    *pOmega = mathPolyChebyInv (degree, sigmaInv); /* 3dB cut-off frequency */
 } /* approxChebyPassband() */
 
 
@@ -377,12 +371,10 @@ static double approxChebyPassband (double maxAtt, FLTCOEFF *pFilter)
  *  \param minAtt       Minimum stopband attenuation in dB.
  *  \param pFilter      Pointer to L-domain filter coefficients. Notice that 
  *                      pFilter->den.degree defines the filter degree.
- *
- *  \return             Normalized 3dB angular cut-off frequency \f$\omega_c\f$,
- *                      which is 1 for this lowpass type. In case of an error
- *                      the value 0.0 will be returned.
+ *  \param[out] pOmega  Normalized 3dB angular cut-off frequency \f$\omega_c\f$,
+ *                      which is 1 for this lowpass type.
  ******************************************************************************/
-static double approxChebyStopband (double minAtt, FLTCOEFF *pFilter)
+static void approxChebyStopband (double minAtt, FLTCOEFF *pFilter, double *pOmega)
 {
     gsl_complex *pRoot, omega_s;
     double arg;
@@ -429,8 +421,7 @@ static double approxChebyStopband (double minAtt, FLTCOEFF *pFilter)
     } /* for */
 
     pFilter->num.degree = degree;
-
-    return 1.0;
+    *pOmega = 1.0;
 } /* approxChebyStopband() */
 
 
@@ -479,8 +470,8 @@ static double approxChebyStopband (double minAtt, FLTCOEFF *pFilter)
  *                      be returned in \p pFilter->num.root, \p pFilter->den.root
  *                      and \p pFilter->factor.
  *
- *  \return             Normalized angular cut-off frequency, for which the
- *                      equation \f$H(\omega)=1/\sqrt{2}\f$ holds.
+ *  \param[out] pOmega  Normalized 3dB angular cut-off frequency, for
+ *                      which the  equation \f$H(\omega)=1/\sqrt{2}\f$ holds.
  *                      This type of approximation is described by:
                         \f{eqnarray*}
                             H(\omega) &=& \frac{1}{\sqrt{1+\sigma^2 \jsn^2(u/M;\lambda)}}\\
@@ -498,10 +489,13 @@ static double approxChebyStopband (double minAtt, FLTCOEFF *pFilter)
                         \f[
                             \jsn(u/M;\lambda') = \frac{1-\sigma^2}{1-\lambda^2}
                         \f]
- *                      In case of an error the value 0.0 will be returned.
  *
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success, or
+ *                      a warning about tolerable errors (but filter valid),
+ *                      else a failure indication from \ref flterr.
  ******************************************************************************/
-static double approxCauer (STDIIR_TYPE type, double angle, double dr, FLTCOEFF *pFilter)
+static int approxCauer (STDIIR_TYPE type, double angle, double dr,
+                        FLTCOEFF *pFilter, double *pOmega)
 {
     int i;
     gsl_sf_result result;    /* special GSL result structure (etmporary used) */
@@ -530,9 +524,9 @@ static double approxCauer (STDIIR_TYPE type, double angle, double dr, FLTCOEFF *
      */
     denPoly2.degree = degree;
 
-    if (mathPolyMalloc(&denPoly2) != 0)
+    if (mathPolyMalloc (&denPoly2) != 0)
     {
-        return 0.0;                                    /* out of memory space */
+        return FLTERR_FAIL_NOMEM;
     } /* if */
 
 
@@ -553,12 +547,13 @@ static double approxCauer (STDIIR_TYPE type, double angle, double dr, FLTCOEFF *
 
     for (i = 0; i < denPoly2.degree; i += 2)
     {
-        if ((gsl_sf_elljac_e ((i + 1) * deltaK, kappa, &snOdd, &cn, &dn) != 0)
-            || (gsl_sf_elljac_e ((i + 2) * deltaK, kappa, &snEven, &cn, &dn) != 0))
-        {                                                             /* EDOM */
+        if ((gsl_sf_elljac_e ((i + 1) * deltaK, kappa, &snOdd, &cn, &dn) != 0) ||
+            (gsl_sf_elljac_e ((i + 2) * deltaK, kappa, &snEven, &cn, &dn) != 0))
+        {
             DEBUG_LOG ("Jacobian elliptic function calculation has failed");
-            mathPolyFree(&denPoly2);
-            return 0.0;
+            mathPolyFree (&denPoly2);
+
+            return FLTERR_FAIL_GENERIC;
         } /* if */
 
 
@@ -620,7 +615,7 @@ static double approxCauer (STDIIR_TYPE type, double angle, double dr, FLTCOEFF *
                 DEBUG_LOG ("Resulting stopband attenuation is less than 3dB");
                 mathPolyFree (&denPoly2);
 
-                return 0.0;        /* min. stopband attenuation less than 3dB */
+                return FLTERR_FAIL_INVAL; /* min. stopband attenuation less than 3dB */
             } /* if */
 
             break;
@@ -637,9 +632,9 @@ static double approxCauer (STDIIR_TYPE type, double angle, double dr, FLTCOEFF *
             if (sigma > drosselung (STDIIR_RIPPLE_MAX))
             {
                 DEBUG_LOG ("Resulting passband ripple is greater than 3dB");
-                mathPolyFree(&denPoly2);
+                mathPolyFree (&denPoly2);
 
-                return 0.0;                        /* ripple greater than 3dB */
+                return FLTERR_FAIL_INVAL;        /* ripple greater than 3dB */
             } /* if */
 
             break;
@@ -660,29 +655,29 @@ static double approxCauer (STDIIR_TYPE type, double angle, double dr, FLTCOEFF *
     factor *= fabs (factor); /* square \sigma wrt. calculations of H(s)H(-s), */
                            /* but preserves the negative sign in the odd case */
 
-    if ((mathPolyRoots2Coeffs (&pFilter->den, factor) != 0) /* coeffs of \sigma^2 P(x)^2 */
-        || (mathPolyRoots2Coeffs (&denPoly2, 1.0) != 0))  /* coeffs of Q(x)^2 */
+    if ((mathPolyRoots2Coeffs (&pFilter->den, factor) != 0) || /* coeffs of \sigma^2 P(x)^2 */
+        (mathPolyRoots2Coeffs (&denPoly2, 1.0) != 0))   /* coeffs of Q(x)^2 */
     {
         DEBUG_LOG ("Denominator polynomial coefficients calculation of squared"
                    " transfer function failed for Cauer filter");
         mathPolyFree (&denPoly2);
-        return 0.0;
+        return FLTERR_FAIL_GENERIC;
     } /* if */
 
 
     /* Calculate Q(s)Q(-s) + \sigma^2 P(s)P(-s) for x=s^2.
      */
     mathPolyAdd (&pFilter->den, &denPoly2, 1.0);
-    mathPolyFree(&denPoly2);                              /* no longer needed */
+    mathPolyFree (&denPoly2);                           /* no longer needed */
 
 
     /* Now calculate the denominator roots (poles) of transfer function in x
      * domain.
      */
-    if (mathPolyCoeffs2Roots (&pFilter->den) != GSL_SUCCESS)
+    if (mathPolyCoeffs2Roots (&pFilter->den) != 0)
     {
         DEBUG_LOG ("Roots finding for Cauer filter has failed");
-        return 0.0;
+        return FLTERR_FAIL_GENERIC;
     } /* if */
 
 
@@ -711,7 +706,7 @@ static double approxCauer (STDIIR_TYPE type, double angle, double dr, FLTCOEFF *
     {
         if (gsl_sf_ellint_F_e (sigma, lambda, GSL_PREC_DOUBLE, &result) != GSL_SUCCESS)
         {                               /* may give EDOM if \lambda is near 1 */
-            return 0.0;
+            return FLTERR_FAIL_GENERIC;
         } /* if */
     } /* else */
 
@@ -719,17 +714,18 @@ static double approxCauer (STDIIR_TYPE type, double angle, double dr, FLTCOEFF *
     if ((gsl_sf_elljac_e (multiplier * result.val, 1.0 - kappa,
                           &snOdd, &cn, &dn) != GSL_SUCCESS))
     {
-        return 0.0;
+        return FLTERR_FAIL_GENERIC;
     } /* if */
 
     dn = mathTryDiv (1.0, dn);                                   /* nd = 1/dn */
 
     if (gsl_isinf (dn))
     {
-        return 0.0;
+        return FLTERR_FAIL_GENERIC;
     } /* if */
 
-    return dn;
+    *pOmega = dn;
+    return FLTERR_NONE;
 } /* approxCauer() */
 
 
@@ -748,12 +744,13 @@ static double approxCauer (STDIIR_TYPE type, double angle, double dr, FLTCOEFF *
  *                      that \p pFilter->den.degree defines the filter degree.
  *                      The function returns only the polynomial (not roots)
  *                      representation of the \e Bessel lowpass.
+ *  \param[out] pOmega  Normalized 3dB angular cut-off frequency \f$\omega_c\f$.
  *
- *  \return             Normalized 3dB angular cut-off frequency \f$\omega_c\f$.
- *                      This value is calculated using \e Brent's algorithm.
- *                      In case of an error the value 0.0 will be returned.
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success, or
+ *                      a warning about tolerable errors (but filter valid),
+ *                      else a failure indication from \ref flterr.
  ******************************************************************************/
-static double approxBessel (FLTCOEFF *pFilter)
+static int approxBessel (FLTCOEFF *pFilter, double *pOmega)
 {
     int status;
     gsl_function cutoffFunc;
@@ -762,7 +759,6 @@ static double approxBessel (FLTCOEFF *pFilter)
     const gsl_root_fsolver_type *solverAlgo = gsl_root_fsolver_brent;
     int iter = 0;                                        /* iteration counter */
 
-    double omega = 0.0;                                  /* cut-off frequency */
     double omega1 = 0.0;           /* initial and current range value (lower) */
     double omega2 = 10.0 * pFilter->den.degree;          /* upper range value */
 
@@ -787,7 +783,7 @@ static double approxBessel (FLTCOEFF *pFilter)
 
                 if (status == GSL_SUCCESS)       /* next iteration succesful? */
                 {
-                    omega = gsl_root_fsolver_root (pSolverSpace);
+                    *pOmega = gsl_root_fsolver_root (pSolverSpace);
                     omega1 = gsl_root_fsolver_x_lower (pSolverSpace);
                     omega2 = gsl_root_fsolver_x_upper (pSolverSpace);
                     status = gsl_root_test_interval (omega1, omega2,
@@ -800,13 +796,14 @@ static double approxBessel (FLTCOEFF *pFilter)
 
             if ((status == GSL_SUCCESS) && (iter < STDIIR_BESSEL_MAXITER))
             {
-                DEBUG_LOG ("Bessel cut-off finding finished (%d iterations), omega = %G", iter, omega);
-                return omega;                      /* cut-off frequency found */
+                DEBUG_LOG ("Bessel cutoff frequency finding finished "
+                           "(%d iterations), omega = %G", iter, *pOmega);
+                return FLTERR_NONE;
             } /* if */
         } /* if */
     } /* if */
 
-    return 0.0;
+    return FLTERR_FAIL_GENERIC;
 } /* approxBessel() */
 
 
@@ -828,8 +825,9 @@ static double approxBessel (FLTCOEFF *pFilter)
  *                      Notice, that memory space for polynomials will be
  *                      allocated.
  *
- *  \return             Zero on success, else an error number (see errno.h or
- *                      gsl_errno.h for predefined codes).
+ *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success, or
+ *                      a warning about tolerable errors (but filter valid),
+ *                      else a failure indication from \ref flterr.
  ******************************************************************************/
 int stdIirFilterGen (STDIIR_DESIGN *pDesign, FLTCOEFF *pFilter)
 {
@@ -837,6 +835,7 @@ int stdIirFilterGen (STDIIR_DESIGN *pDesign, FLTCOEFF *pFilter)
     gsl_error_handler_t *oldHandler;
     double normOmega; /* Effective (normalized) 3dB cut-off angular frequency */
 
+    int err = FLTERR_NONE;
     double fc = 0.0;             /* Real-world (design) 3dB cut-off frequency */
     double bpQuality = 0.0;                                  /* Q of BP or BS */
 
@@ -844,10 +843,10 @@ int stdIirFilterGen (STDIIR_DESIGN *pDesign, FLTCOEFF *pFilter)
      * denominator polynomial.
      */
     pFilter->num.degree = pFilter->den.degree = pDesign->order;
-    ERROR_RET_IF (filterMalloc(pFilter),
+    ERROR_RET_IF (filterMalloc (pFilter),
                   "Standard IIR filter memory allocation");
 
-    /* All GSL errors are handled by the caller (starting from here), therefore
+    /* All errors are handled by the caller (starting from here), therefore
      * disable the abort behaviour of the GSL library.
      */
     oldHandler = gsl_set_error_handler_off ();
@@ -884,7 +883,7 @@ int stdIirFilterGen (STDIIR_DESIGN *pDesign, FLTCOEFF *pFilter)
             pDesign->cutoff = fc;            /* lowpass cutoff (return value) */
 
             f1 = bilinearInv (fc - 0.5 * pDesign->ftr.bw, pFilter->f0);
-            STDIIR_ERROR_RET (pFilter, (f1 <= FLT_SAMPLE_MIN / 2) ? GSL_EFAILED : 0,
+            STDIIR_ERROR_RET (pFilter, (f1 <= FLT_SAMPLE_MIN / 2) ? FLTERR_FAIL_INVAL : 0,
                               "Bandwidth vs. cutoff frequency mismatch");
             f2 = bilinearInv (fc + 0.5 * pDesign->ftr.bw, pFilter->f0);
             fc = sqrt (f1 * f2);                /* geometric center frequency */
@@ -916,34 +915,36 @@ int stdIirFilterGen (STDIIR_DESIGN *pDesign, FLTCOEFF *pFilter)
     switch (pDesign->type)                          /* which type of lowpass? */
     {
         case STDIIR_TYPE_BUTTERWORTH:      /* flat magnitude response filters */
-            normOmega = approxButterworth (pFilter);
+            approxButterworth (pFilter, &normOmega);
             break;
 
 
         case STDIIR_TYPE_CHEBY: /* best approximation (in passband) ripple filter */
-            normOmega = approxChebyPassband (pDesign->ripple, pFilter);
+            approxChebyPassband (pDesign->ripple, pFilter, &normOmega);
             break;
 
 
         case STDIIR_TYPE_CHEBYINV:
-            normOmega = approxChebyStopband (pDesign->minatt, pFilter);
+            approxChebyStopband (pDesign->minatt, pFilter, &normOmega);
             break;
 
 
         case STDIIR_TYPE_CAUER1: /* input is max. ripple att. and module angle */
-            normOmega = approxCauer (STDIIR_TYPE_CAUER1, pDesign->angle,
-                                     drosselung(pDesign->ripple), pFilter);
+            err = approxCauer (STDIIR_TYPE_CAUER1, pDesign->angle,
+                               drosselung(pDesign->ripple), pFilter,
+                               &normOmega);
             break;
 
 
         case STDIIR_TYPE_CAUER2: /* input is min. stopband att. and module angle */
-            normOmega = approxCauer (STDIIR_TYPE_CAUER2, pDesign->angle,
-                                     drosselung(pDesign->minatt), pFilter);
+            err = approxCauer (STDIIR_TYPE_CAUER2, pDesign->angle,
+                               drosselung(pDesign->minatt), pFilter,
+                               &normOmega);
             break;
 
 
-        case STDIIR_TYPE_BESSEL :
-            normOmega = approxBessel (pFilter);
+        case STDIIR_TYPE_BESSEL:
+            err = approxBessel (pFilter, &normOmega);
             break;
 
         default:
@@ -951,7 +952,7 @@ int stdIirFilterGen (STDIIR_DESIGN *pDesign, FLTCOEFF *pFilter)
     } /* switch */
 
 
-    STDIIR_ERROR_RET (pFilter, (normOmega == 0.0) ? GSL_EFAILED : 0,
+    STDIIR_ERROR_RET (pFilter, err,
                       "Standard IIR filter approximation has failed");
 
     DEBUG_LOG ("Target L-domain low-pass: N=%d, fc=%G, Q=%G",
@@ -966,7 +967,7 @@ int stdIirFilterGen (STDIIR_DESIGN *pDesign, FLTCOEFF *pFilter)
     } /* if */
 
 
-    pFilter->factor = 0.0;                /* roots are valid only in L-domain */
+    pFilter->factor = 0.0;          /* roots are valid only in Laplace domain */
 
     switch (pDesign->ftr.type)
     {
@@ -1029,14 +1030,14 @@ int stdIirFilterGen (STDIIR_DESIGN *pDesign, FLTCOEFF *pFilter)
     } /* for */
 
 
-    i = normFilterCoeffs (pFilter);
+    err = normFilterCoeffs (pFilter);
 
-    if (FLTERR_CRITICAL (i))
+    if (FLTERR_FAILURE (err))
     {
         filterFree (pFilter);
     } /* if */
 
     gsl_set_error_handler (oldHandler);
 
-    return i;
+    return err;
 } /* stdIirFilterGen() */

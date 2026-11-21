@@ -74,7 +74,7 @@ static double timeResponseProcNext (FLTRESP_TIME_WORKSPACE *pWorkspace);
  *  \param omega        Angular frequency in rad/s.
  *  \param poly         Pointer to polynomial coefficients in \e Z domain.
  *
- *  \return
+ *  \return             Evaluated complex magnitude.
  ******************************************************************************/
 static gsl_complex evalPolyZ(double omega, const MATHPOLY *poly)
 {
