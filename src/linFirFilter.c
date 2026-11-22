@@ -123,8 +123,11 @@ static int genRectangularSystem (double x, MATHPOLY *poly)
 
     for (i = 0; i <= poly->degree; i++)
     {
-        if (gsl_sf_sinc_e (2.0 * x * (i - deg2), &result) != GSL_SUCCESS)
+        int err = gsl_sf_sinc_e (2.0 * x * (i - deg2), &result);
+
+        if (err != GSL_SUCCESS)
         {
+            DEBUG_LOG ("Math. function sinc(x) failed with error %d", err);
             return FLTERR_FAIL_GENERIC;
         } /* if */
 
@@ -192,7 +195,6 @@ static int genCosineSystem (double x, MATHPOLY *poly)
 static int genCosine2System (double x, MATHPOLY *poly)
 {
     int i;
-    double tmp;
     gsl_sf_result result;
 
     double deg2 = poly->degree / 2.0;
@@ -200,10 +202,12 @@ static int genCosine2System (double x, MATHPOLY *poly)
 
     for (i = 0; i <= poly->degree; i++)
     {
-        tmp = constant * x * (i - deg2);
+        double tmp = constant * x * (i - deg2);
+        int err = gsl_sf_sinc_e (tmp, &result);
 
-        if (gsl_sf_sinc_e (tmp, &result) != GSL_SUCCESS)
+        if (err != GSL_SUCCESS)
         {
+            DEBUG_LOG ("Math. function sinc(x) failed with error %d", err);
             return FLTERR_FAIL_GENERIC;
         } /* if */
 
@@ -245,8 +249,11 @@ static int genSquaredSystem (double x, MATHPOLY *poly)
 
     for (i = 0; i <= poly->degree; i++)
     {
-        if (gsl_sf_exp_e (constant * x * fabs (deg2 - i), &result) != GSL_SUCCESS)
+        int err = gsl_sf_exp_e (constant * x * fabs (deg2 - i), &result);
+
+        if (err != GSL_SUCCESS)
         {
+            DEBUG_LOG ("Math. function exp(x) failed with error %d", err);
             return FLTERR_FAIL_GENERIC;
         } /* if */
 
@@ -275,17 +282,18 @@ static int genSquaredSystem (double x, MATHPOLY *poly)
 static int genGaussianSystem (double x, MATHPOLY *poly)
 {
     int i;
-    double tmp;
     gsl_sf_result result;
 
     double deg2 = poly->degree / 2.0;
 
     for (i = 0; i <= poly->degree; i++)               /* set all coefficients */
     {
-        tmp = x * (i - deg2) * M_PI;
+        double tmp = x * (i - deg2) * M_PI;
+        int err = gsl_sf_exp_e (-2.0 * tmp * tmp / M_LN2, &result);
 
-        if (gsl_sf_exp_e (-2.0 * tmp * tmp / M_LN2, &result) != GSL_SUCCESS)
+        if (err != GSL_SUCCESS)
         {
+            DEBUG_LOG ("Math. function exp(x) failed with error %d", err);
             return FLTERR_FAIL_GENERIC;
         } /* if */
 

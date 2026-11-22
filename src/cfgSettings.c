@@ -3,7 +3,7 @@
  * \brief       DFCGen configuration settings.
  * \note        All double values written to the configuration file are
  *              formatted in the "C" locale for \c LC_NUMERIC.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 
@@ -19,12 +19,6 @@
 
 #include <gsl/gsl_const.h>
 
-
-
-/* GLOBAL CONSTANT DEFINITIONS ************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
 
 
 /* LOCAL TYPE DECLARATIONS ****************************************************/
@@ -176,9 +170,6 @@ static CFG_RESPONSE_SETTINGS respSet[RESPONSE_TYPE_SIZE] =
     }
 };
 
-
-
-/* LOCAL MACRO DEFINITIONS ****************************************************/
 
 
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
@@ -475,12 +466,12 @@ int cfgFlushSettings ()
     const char* colorStr[PLOT_COLOR_SIZE];        /* array of string pointers */
 
     GKeyFile* keyFile = g_key_file_new ();
-    char *data = g_build_filename (g_get_user_config_dir (), CFG_FILE_NAME, NULL);
-    FILE *f = fopen(data, "w");
+    char *str = g_build_filename (g_get_user_config_dir (), CFG_FILE_NAME, NULL);
+    FILE *f = fopen (str, "w");
 
     if (f == NULL)
     {
-        DEBUG_LOG("Cannot open configuration file");
+        DEBUG_LOG("Cannot open configuration file '%s'", str);
         return errno;
     } /* if */
 
@@ -551,8 +542,8 @@ int cfgFlushSettings ()
 
     } /* for */
 
-    data = g_key_file_to_data (keyFile, &size, NULL);
-    fwrite (data, size, 1, f);
+    str = g_key_file_to_data (keyFile, &size, NULL);
+    fwrite (str, size, 1, f);
     g_key_file_free (keyFile);
 
     if (fclose (f) != 0)
@@ -660,9 +651,3 @@ const CFG_DESKTOP* cfgGetDesktopPrefs ()
 {
     return &deskPrefs;
 } /* cfgGetDesktopPrefs() */
-
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/

@@ -497,7 +497,7 @@ static void approxChebyStopband (double minAtt, FLTCOEFF *pFilter, double *pOmeg
 static int approxCauer (STDIIR_TYPE type, double angle, double dr,
                         FLTCOEFF *pFilter, double *pOmega)
 {
-    int i;
+    int err, i;
     gsl_sf_result result;    /* special GSL result structure (etmporary used) */
     gsl_complex *pRootNumD;         /* pointer to P(x) resp. P(s), with x=s^2 */
     gsl_complex *pRootDenD;         /* pointer to Q(x) resp. Q(s), with x=s^2 */
@@ -547,10 +547,12 @@ static int approxCauer (STDIIR_TYPE type, double angle, double dr,
 
     for (i = 0; i < denPoly2.degree; i += 2)
     {
-        if ((gsl_sf_elljac_e ((i + 1) * deltaK, kappa, &snOdd, &cn, &dn) != 0) ||
-            (gsl_sf_elljac_e ((i + 2) * deltaK, kappa, &snEven, &cn, &dn) != 0))
+        err = gsl_sf_elljac_e ((i + 1) * deltaK, kappa, &snOdd, &cn, &dn) |
+              gsl_sf_elljac_e ((i + 2) * deltaK, kappa, &snEven, &cn, &dn);
+
+        if (err != GSL_SUCCESS)
         {
-            DEBUG_LOG ("Jacobian elliptic function calculation has failed");
+            DEBUG_LOG ("Math. function sn(x;k) failed with error %d", err);
             mathPolyFree (&denPoly2);
 
             return FLTERR_FAIL_GENERIC;
@@ -704,16 +706,20 @@ static int approxCauer (STDIIR_TYPE type, double angle, double dr,
     } /* if */
     else
     {
-        if (gsl_sf_ellint_F_e (sigma, lambda, GSL_PREC_DOUBLE, &result) != GSL_SUCCESS)
+        err = gsl_sf_ellint_F_e (sigma, lambda, GSL_PREC_DOUBLE, &result);
+
+        if (err != GSL_SUCCESS)
         {                               /* may give EDOM if \lambda is near 1 */
+            DEBUG_LOG ("Math. function F(x;k) failed with error %d", err);
             return FLTERR_FAIL_GENERIC;
         } /* if */
     } /* else */
 
+    err = gsl_sf_elljac_e (multiplier * result.val, 1.0 - kappa, &snOdd, &cn, &dn);
 
-    if ((gsl_sf_elljac_e (multiplier * result.val, 1.0 - kappa,
-                          &snOdd, &cn, &dn) != GSL_SUCCESS))
+    if (err != GSL_SUCCESS)
     {
+        DEBUG_LOG ("Math. function dn(x;k) failed with error %d", err);
         return FLTERR_FAIL_GENERIC;
     } /* if */
 
@@ -796,7 +802,7 @@ static int approxBessel (FLTCOEFF *pFilter, double *pOmega)
 
             if ((status == GSL_SUCCESS) && (iter < STDIIR_BESSEL_MAXITER))
             {
-                DEBUG_LOG ("Bessel cutoff frequency finding finished "
+                DEBUG_LOG ("Bessel filter cutoff frequency finding finished "
                            "(%d iterations), omega = %G", iter, *pOmega);
                 return FLTERR_NONE;
             } /* if */

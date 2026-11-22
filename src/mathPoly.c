@@ -391,14 +391,14 @@ int mathPolyTransform (MATHPOLY *poly,
 
     if (mathPolyMalloc (&vecu) != 0)
     {
-        DEBUG_LOG ("Polynomial memory allocation");
+        DEBUG_LOG ("Polynomial memory allocation failure");
         return GSL_ENOMEM;
     } /* if */
 
     if (mathPolyMalloc (&vecv) != 0)
     {
         mathPolyFree (&vecu);
-        DEBUG_LOG ("Polynomial memory allocation");
+        DEBUG_LOG ("Polynomial memory allocation failure");
         return GSL_ENOMEM;
     } /* if */
 
@@ -452,7 +452,7 @@ int mathPolyRoots2Coeffs(MATHPOLY *poly, double factor)
 
     if (cplxPoly == NULL)
     {
-        DEBUG_LOG ("Roots to coefficients conversion");
+        DEBUG_LOG ("Roots to coefficients conversion memory allocation failed");
         return GSL_ENOMEM;
     } /* if */
 

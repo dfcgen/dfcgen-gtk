@@ -2,7 +2,7 @@
 /**
  * \file        mathFuncs.c
  * \brief       Mathematical functions.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 
@@ -10,30 +10,6 @@
 
 #include "mathFuncs.h"
 #include "mathMisc.h"
-
-
-/* GLOBAL CONSTANT DEFINITIONS ************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
-
-
-/* LOCAL TYPE DECLARATIONS ****************************************************/
-
-
-/* LOCAL CONSTANT DEFINITIONS *************************************************/
-
-
-/* LOCAL VARIABLE DEFINITIONS *************************************************/
-
-
-/* LOCAL MACRO DEFINITIONS ****************************************************/
-
-
-/* LOCAL FUNCTION DECLARATIONS ************************************************/
-
-
-/* LOCAL FUNCTION DEFINITIONS *************************************************/
 
 
 /* EXPORTED FUNCTION DEFINITIONS **********************************************/
@@ -186,25 +162,21 @@ double mathFuncKaiser (double x, double alpha)
 {
     gsl_sf_result result;
     double tmp;
+    int err;
 
     if ((x < 0) || (x > 1))
     {
-        return 0;
+        return 0.0;
     } /* if */
 
     tmp = 1.0 - 2.0 * x;
+    err = gsl_sf_bessel_I0_e (alpha * sqrt(1.0 - tmp * tmp), &result);
 
-    if (gsl_sf_bessel_I0_e (alpha * sqrt(1.0 - tmp * tmp), &result) != GSL_SUCCESS)
+    if (err != GSL_SUCCESS)
     {
+        DEBUG_LOG ("Math. function J0(x) failed with error %d (return +INF)", err);
         return GSL_POSINF;
     } /* if */
 
     return mathTryDiv (result.val, gsl_sf_bessel_I0 (alpha));
 } /* mathFuncKaiser() */
-
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/
-
