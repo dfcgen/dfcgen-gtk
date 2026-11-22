@@ -46,18 +46,17 @@ static GtkWidget* createFileDialog (const gchar *title, GtkWindow *parent,
  ******************************************************************************/
 static void previewUpdate (GtkFileChooser *chooser, gpointer labelWidget)
 {
-    GError *err;
     gchar* buf;
     char *author, *title;
     DFCPRJ_INFO info;
 
+    GError *err = NULL;
     char* fname = gtk_file_chooser_get_preview_filename (chooser);
 
     if (fname != NULL)
     {
         if (g_str_has_suffix (fname, PRJFILE_NAME_SUFFIX))
         {
-            err = NULL;
             prjFileScan (fname, &info, &err);
 
             if (err == NULL)
@@ -85,6 +84,8 @@ static void previewUpdate (GtkFileChooser *chooser, gpointer labelWidget)
 
                 return;
             } /* if */
+
+            g_free (err);
         } /* if */
 
         g_free (fname);

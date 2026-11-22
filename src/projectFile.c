@@ -7,7 +7,7 @@
  *              needs some rework.
  * \note        All double values written to a DFCGen project file are
  *              formatted in the \e C locale for \c LC_NUMERIC.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <dfcgen@rho62.de>
  */
 
 
@@ -22,12 +22,6 @@
 #include <errno.h>
 #include <string.h> /* memset() */
 #include <locale.h> /* setlocale() */
-
-
-/* GLOBAL CONSTANT DEFINITIONS ************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
 
 
 /* LOCAL TYPE DECLARATIONS ****************************************************/
@@ -290,9 +284,6 @@ static PRJF_TAG_DESC prjTagsDesc[PRJF_IDTAG_SIZE] =
      PRJF_TAGFLAG_LINFIR,  &tmpPrj.design.linFir.dspwin, attrKaiserHandler, tagIntHandler}
 };
 
-
-
-/* LOCAL MACRO DEFINITIONS ****************************************************/
 
 
 /* LOCAL FUNCTION DEFINITIONS *************************************************/
@@ -1530,7 +1521,7 @@ void prjFileRead (const char *filename, DFCPRJ_FILTER *pProject, GError **err)
 
         if ((mathPolyMallocRoots (&tmpPrj.filter.num) == 0) &&
             (mathPolyMallocRoots (&tmpPrj.filter.den) == 0) &&
-            FLTERR_SUCCESS (filterCheck(&tmpPrj.filter)))
+            FLTERR_SUCCESS (filterCheck (&tmpPrj.filter)))
         {
             *pProject = tmpPrj;
         } /* if */
@@ -1600,9 +1591,3 @@ void prjFileFree (DFCPRJ_INFO *pInfo)
         pInfo->desc = NULL;
     } /* if */
 } /* prjFileFree() */
-
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/
