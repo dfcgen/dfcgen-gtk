@@ -7,10 +7,10 @@
     <include href="legal.xml" xmlns="http://www.w3.org/2001/XInclude"/>
   </info>
 
-  <title><gui>Response Settings</gui> Dialog</title>
+  <title><gui>Response Plot Settings</gui> Dialog</title>
 
-  <p>The <gui>Response Settings</gui> dialog allows to adjust the current
-  response plot.</p>
+  <p>The <gui>Response Plot Settings</gui> dialog allows to adjust the
+  current response plot.</p>
 
   <p>The dialog container <gui>Style</gui> (at the bottom of dialog), which is
   initially collapsed, provides some cosmetic settings, regarding curve style

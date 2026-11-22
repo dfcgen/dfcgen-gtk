@@ -347,10 +347,11 @@ static void responseWinCreate (RESPONSE_WIN *pDesc)
     gtk_widget_set_can_default (pDesc->btnPrint, TRUE);
     gtk_widget_set_tooltip_text (pDesc->btnPrint, _("Print this response plot"));
 
-    btnSettings = createImageButton (GUI_BUTTON_LABEL_PREFS, GUI_BUTTON_IMAGE_PREFS);
+    btnSettings = createImageButton (GUI_BUTTON_LABEL_SETTINGS,
+                                     GUI_BUTTON_IMAGE_PREFS);
     gtk_box_pack_end (GTK_BOX (hbox), btnSettings, FALSE, FALSE, 6);
     gtk_widget_set_can_default (btnSettings, TRUE);
-    gtk_widget_set_tooltip_text (btnSettings, _("Set response plot preferences"));
+    gtk_widget_set_tooltip_text (btnSettings, _("Adjust response plot settings"));
 
     gtk_widget_add_events (pDesc->topWidget, GDK_KEY_PRESS_MASK);
 

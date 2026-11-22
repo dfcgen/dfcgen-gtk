@@ -95,7 +95,7 @@ extern "C" {
 #define GUI_BUTTON_LABEL_APPLY          G_("_Apply")
 #define GUI_BUTTON_LABEL_HELP           G_("_Help")
 #define GUI_BUTTON_LABEL_PRINT          G_("_Print")
-#define GUI_BUTTON_LABEL_PREFS          _("_Preferences")
+#define GUI_BUTTON_LABEL_SETTINGS       _("Settings")
 
 #define GUI_MENU_LABEL_HELP             G_("_Help")
 #define GUI_MENU_LABEL_MANUAL           _("Manual")
@@ -106,7 +106,7 @@ extern "C" {
 #define GUI_MENU_LABEL_SAVE_AS          _("Save _As")
 #define GUI_MENU_LABEL_NEW              _("_New")
 #define GUI_MENU_LABEL_EXPORT           _("_Export")
-#define GUI_MENU_LABEL_PREFS            GUI_BUTTON_LABEL_PREFS
+#define GUI_MENU_LABEL_SETTINGS         GUI_BUTTON_LABEL_SETTINGS
 #define GUI_MENU_LABEL_INFO             _("Project Info")
 #define GUI_MENU_LABEL_QUIT             _("_Quit")
 

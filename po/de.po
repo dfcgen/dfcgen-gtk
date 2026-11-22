@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dfcgen-gtk 0.7\n"
 "Report-Msgid-Bugs-To: dfcgen@gmail.com\n"
-"POT-Creation-Date: 2026-11-21 18:03+0100\n"
-"PO-Revision-Date: 2026-11-21 18:06+0100\n"
+"POT-Creation-Date: 2026-11-22 14:43+0100\n"
+"PO-Revision-Date: 2026-11-22 14:47+0100\n"
 "Last-Translator: Ralf Hoppe <ralf.hoppe@dfcgen.de>\n"
 "Language-Team: German <ralf.hoppe@dfcgen.de>\n"
 "Language: de\n"
@@ -18,8 +18,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: include/gui.h:98
-msgid "_Preferences"
-msgstr "_Einstellungen"
+msgid "Settings"
+msgstr "Einstellungen"
 
 #: include/gui.h:101
 msgid "Manual"
@@ -88,7 +88,10 @@ msgid ""
 "don’t go together.\n"
 "Examples are cutoff vs. sampling frequency or the ripple/stop attenuation "
 "vs. modular angle."
-msgstr "Bei der Filtersynthese trat ein Fehler auf.  Sehr wahrscheinlich passen Eingabeparameter einfach nicht zusammen. Beispiele dafür sind Grenz- und Abtastfrequenz oder Modulwinkel und Dämpfungswerte."
+msgstr ""
+"Bei der Filtersynthese trat ein Fehler auf.  Sehr wahrscheinlich passen "
+"Eingabeparameter einfach nicht zusammen. Beispiele dafür sind Grenz- und "
+"Abtastfrequenz oder Modulwinkel und Dämpfungswerte."
 
 #: src/designDlg.c:297
 msgid ""
@@ -299,7 +302,7 @@ msgstr "System ist NICHT stabil"
 
 # Displayed if title, author or filename (may be a conversion error from filesystem
 # into UTF-8 coding) are unknown.
-#: src/mainDlg.c:1229 src/fileDlg.c:85 src/fileDlg.c:90 src/dialogSupport.c:183
+#: src/mainDlg.c:1228 src/fileDlg.c:69 src/fileDlg.c:74 src/dialogSupport.c:183
 msgid "<i>Unknown</i>"
 msgstr "<i>Unbekannt</i>"
 
@@ -368,11 +371,11 @@ msgid "Print this response plot"
 msgstr "Diagramm drucken"
 
 # Tooltip
-#: src/responseWin.c:353
-msgid "Set response plot preferences"
-msgstr "Plot Einstellungen"
+#: src/responseWin.c:354
+msgid "Adjust response plot settings"
+msgstr "Einstellungen für das Diagramm ändern"
 
-#: src/responseWin.c:454
+#: src/responseWin.c:455
 #, c-format
 msgid "%d Points"
 msgstr "%d Stützwerte"
@@ -392,7 +395,7 @@ msgstr ""
 "werden. Ändern Sie das Anzeigeintervall der Ordinate um das Problem zu "
 "beheben.</small>"
 
-#: src/fileDlg.c:93
+#: src/fileDlg.c:77
 #, c-format
 msgid ""
 "<b>Title</b>: %s\n"
@@ -401,43 +404,43 @@ msgstr ""
 "<b>Titel</b>: %s\n"
 "<b>Autor</b>: %s"
 
-#: src/fileDlg.c:142
+#: src/fileDlg.c:128
 #, c-format
 msgid "Project files (*%s)"
 msgstr "Projektdateien (*%s)"
 
-#: src/fileDlg.c:149 src/fileDlg.c:373
+#: src/fileDlg.c:135 src/fileDlg.c:359
 msgid "All files (*)"
 msgstr "Alle Dateien (*)"
 
-#: src/fileDlg.c:205
+#: src/fileDlg.c:191
 msgid "Load project file"
 msgstr "Projektdatei laden"
 
-#: src/fileDlg.c:229
+#: src/fileDlg.c:215
 #, c-format
 msgid "Error loading project file '%s'."
 msgstr "Fehler beim Laden der Projektdatei '%s'."
 
-#: src/fileDlg.c:260 src/fileDlg.c:327
+#: src/fileDlg.c:246 src/fileDlg.c:313
 #, c-format
 msgid "Error saving project file '%s'."
 msgstr "Fehler beim Speichern der Projektdatei '%s'."
 
-#: src/fileDlg.c:286
+#: src/fileDlg.c:272
 msgid "Save project file"
 msgstr "Projektdatei speichern"
 
-#: src/fileDlg.c:293
+#: src/fileDlg.c:279
 msgid "untitled"
 msgstr "unbenannt"
 
 # Tooltip
-#: src/fileDlg.c:356
+#: src/fileDlg.c:342
 msgid "Export coefficients"
 msgstr "Koeffizienten exportieren"
 
-#: src/fileDlg.c:364
+#: src/fileDlg.c:350
 msgid ""
 "<b>Choose the file extension according to your preferred format:</b>\n"
 "\n"
@@ -451,23 +454,23 @@ msgstr ""
 "<tt>\t*.c\t\t->\t</tt>Programmiersprache \"C\"\n"
 "<tt>\t*.m\t\t->\t</tt>MATLAB Script"
 
-#: src/fileDlg.c:378
+#: src/fileDlg.c:364
 msgid "Plain (*.txt)"
 msgstr "Text (*.txt)"
 
-#: src/fileDlg.c:383
+#: src/fileDlg.c:369
 msgid "MATLAB (*.m)"
 msgstr "MATLAB (*.m)"
 
-#: src/fileDlg.c:388
+#: src/fileDlg.c:374
 msgid "C (*.c)"
 msgstr "C (*.c)"
 
-#: src/fileDlg.c:395
+#: src/fileDlg.c:381
 msgid "untitled.txt"
 msgstr "unbenannt.txt"
 
-#: src/fileDlg.c:430
+#: src/fileDlg.c:416
 #, c-format
 msgid "Error exporting to file '%s'."
 msgstr "Fehler beim Exportieren in die Datei '%s'."
@@ -486,7 +489,7 @@ msgid "Grid Lines"
 msgstr "Rasterlinien"
 
 #: src/responseDlg.c:295
-msgid "Response Settings"
+msgid "Response Plot Settings"
 msgstr "Diagramm-Einstellungen"
 
 #: src/responseDlg.c:312 src/responseDlg.c:409
@@ -700,7 +703,7 @@ msgstr "<b>Transformation</b>"
 msgid "Type of frequency transformation"
 msgstr "Art der Frequenztransformation"
 
-#: src/stdIirDesignDlg.c:272 src/miscDesignDlg.c:172 src/linFirDesignDlg.c:279
+#: src/stdIirDesignDlg.c:272 src/miscDesignDlg.c:163 src/linFirDesignDlg.c:279
 msgid "_Type"
 msgstr "_Typ"
 
@@ -753,11 +756,11 @@ msgstr "<b>Tiefpaß</b>"
 msgid "Cutoff frequency"
 msgstr "Grenzfrequenz"
 
-#: src/stdIirDesignDlg.c:370 src/miscDesignDlg.c:185 src/linFirDesignDlg.c:377
+#: src/stdIirDesignDlg.c:370 src/miscDesignDlg.c:176 src/linFirDesignDlg.c:377
 msgid "Sample frequency"
 msgstr "Abtastfrequenz"
 
-#: src/stdIirDesignDlg.c:375 src/miscDesignDlg.c:177 src/linFirDesignDlg.c:382
+#: src/stdIirDesignDlg.c:375 src/miscDesignDlg.c:168 src/linFirDesignDlg.c:382
 msgid "f<sub>_Sample</sub>"
 msgstr "Abtastfr."
 
@@ -765,7 +768,7 @@ msgstr "Abtastfr."
 msgid "Order of filter"
 msgstr "Ordnung des Filters"
 
-#: src/stdIirDesignDlg.c:395 src/miscDesignDlg.c:195 src/linFirDesignDlg.c:402
+#: src/stdIirDesignDlg.c:395 src/miscDesignDlg.c:186 src/linFirDesignDlg.c:402
 msgid "_Order"
 msgstr "_Ordnung"
 
@@ -797,11 +800,11 @@ msgstr "Modul"
 msgid "Order must be even for band-pass/band-stop."
 msgstr "Für eine(n) Bandsperre/Bandpaß muß die Ordnung gerade sein."
 
-#: src/miscDesignDlg.c:54
+#: src/miscDesignDlg.c:48
 msgid "Hilbert transformer (FIR)"
 msgstr "Hilbert Transformator (FIR)"
 
-#: src/miscDesignDlg.c:55
+#: src/miscDesignDlg.c:49
 msgid ""
 "A <i>Hilbert</i> transformer is a 90° phase shifter with the impulse "
 "response h(t)=<sup>1</sup>/<sub>ωt</sub>. The approximation is based on "
@@ -815,11 +818,11 @@ msgstr ""
 "Amplitudenganges:\n"
 "H(f)=-ⅈ sgn(f)."
 
-#: src/miscDesignDlg.c:63
+#: src/miscDesignDlg.c:57
 msgid "Perfect integrator (FIR)"
 msgstr "Idealer Integrator (FIR)"
 
-#: src/miscDesignDlg.c:64
+#: src/miscDesignDlg.c:58
 msgid ""
 "A perfect integrator has the <i>Heaviside</i> unit step function as it&apos;"
 "s impulse response. The approximation is based on <i>Fourier</i> series "
@@ -831,11 +834,11 @@ msgstr ""
 "Reihenentwicklung des (periodisch fortgesetzten) Amplitudenganges:\n"
 "H(f)=½δ(f) - <sup>ⅈ</sup>/<sub>2πf</sub>."
 
-#: src/miscDesignDlg.c:72
+#: src/miscDesignDlg.c:66
 msgid "Perfect differentiator (FIR)"
 msgstr "Idealer Differenzierer (FIR)"
 
-#: src/miscDesignDlg.c:73
+#: src/miscDesignDlg.c:67
 msgid ""
 "A perfect differentiator has the <i>Dirac</i> impulse as it&apos;s impulse "
 "response.  The approximation is based on <i>Fourier</i> series expansion of "
@@ -847,11 +850,11 @@ msgstr ""
 "fortgesetzten) Amplitudenganges:\n"
 "H(f)=ⅈ 2πf."
 
-#: src/miscDesignDlg.c:81
+#: src/miscDesignDlg.c:75
 msgid "Comb filter (FIR)"
 msgstr "Kammfilter (FIR)"
 
-#: src/miscDesignDlg.c:82
+#: src/miscDesignDlg.c:76
 msgid ""
 "The comb filter is a computational physical model of a single discrete echo. "
 "It has the transfer function:\n"
@@ -863,11 +866,11 @@ msgstr ""
 "T(z)=(1-z<sup>-n</sup>)/2\n"
 "und deshalb eine lineare Phase."
 
-#: src/miscDesignDlg.c:89
+#: src/miscDesignDlg.c:83
 msgid "Moving average (FIR)"
 msgstr "Spalttiefpaß (FIR)"
 
-#: src/miscDesignDlg.c:90
+#: src/miscDesignDlg.c:84
 msgid ""
 "The moving average filter is an approximation of the impulse response of the "
 "perfect low-pass. As a FIR implementation it&apos;s transfer function is:\n"
@@ -877,11 +880,11 @@ msgstr ""
 "Tiefpaß. Als FIR-Realisierung hat es die Übertragungsfunktion:\n"
 "T(z)=(1+z<sup>-1</sup>+z<sup>-2</sup>+...+z<sup>-n</sup>)/(n+1)."
 
-#: src/miscDesignDlg.c:98
+#: src/miscDesignDlg.c:92
 msgid "Moving average (IIR)"
 msgstr "Spalttiefpaß (IIR)"
 
-#: src/miscDesignDlg.c:99
+#: src/miscDesignDlg.c:93
 msgid ""
 "The moving average filter is an approximation of the impulse response of the "
 "perfect low-pass. As an IIR implementation it&apos;s transfer function is:\n"
@@ -891,11 +894,11 @@ msgstr ""
 "Tiefpaß. Als IIR-Realisierung hat es die Übertragungsfunktion:\n"
 "T(z)=(1-z<sup>-n</sup>)/(1-z<sup>-1</sup>)/n."
 
-#: src/miscDesignDlg.c:107
+#: src/miscDesignDlg.c:101
 msgid "Exponential average (IIR)"
 msgstr "Exponentielles Mittelwertfilter (IIR)"
 
-#: src/miscDesignDlg.c:108
+#: src/miscDesignDlg.c:102
 msgid ""
 "The exponential moving average filter approximates a first order analog low-"
 "pass. The transfer function is:\n"
@@ -905,20 +908,20 @@ msgstr ""
 "erster Ordnung. Die Übertragungsfunktion lautet:\n"
 "T(z)=1/[n-(n-1)z<sup>-1</sup>]."
 
-#: src/miscDesignDlg.c:203
+#: src/miscDesignDlg.c:194
 msgid "Order of system"
 msgstr "Ordnung des Systems"
 
-#: src/miscDesignDlg.c:216
+#: src/miscDesignDlg.c:207
 msgid "<i>Description</i>:"
 msgstr "<i>Beschreibung</i>:"
 
-#: src/miscDesignDlg.c:449
+#: src/miscDesignDlg.c:440
 #, c-format
 msgid "Could not load predefined filter(s) from '%s'"
 msgstr "Konnte das vordefinierte Filter von '%s' nicht laden"
 
-#: src/miscDesignDlg.c:509
+#: src/miscDesignDlg.c:500
 msgid ""
 "For this digital system only a limited set of design data is available. Thus "
 "the <i>Type</i> box and <i>Description</i> field will not reflect the "
@@ -929,7 +932,7 @@ msgstr ""
 "<i>Beschreibung</i> nicht aktualisiert (natürlich aber die angezeigten "
 "Koeffizienten)."
 
-#: src/miscDesignDlg.c:644
+#: src/miscDesignDlg.c:635
 #, c-format
 msgid "Could not load predefined filter from '%s'"
 msgstr "Konnte das vor definierte Filter nicht von '%s' laden"
@@ -1016,11 +1019,11 @@ msgstr "α="
 msgid "Order must be even for frequency transformation."
 msgstr "Für eine Frequenztransformation muß die Ordnung gerade sein."
 
-#: src/rootsPlot.c:258
+#: src/rootsPlot.c:255
 msgid "Re(z)"
 msgstr "Re(z)"
 
-#: src/rootsPlot.c:259
+#: src/rootsPlot.c:256
 msgid "Im(z)"
 msgstr "Im(z)"
 

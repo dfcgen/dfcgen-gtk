@@ -48,12 +48,12 @@
   </section>
 
 
-  <section id="edit-prefs">
-    <title><guiseq><gui>Edit</gui> <gui>Preferences</gui></guiseq></title>
+  <section id="edit-settings">
+    <title><guiseq><gui>Edit</gui> <gui>Settings</gui></guiseq></title>
 
-    <p>The <gui>Preferences</gui> menu item opens the <link
-    xref="dialog-settings"><gui>Preferences</gui> dialog box</link>
-    where you can configure general <app>DFCGen</app> settings.</p>
+    <p>The <gui>Settings</gui> menu item opens the <link
+    xref="dialog-settings"><gui>Settings</gui> dialog box</link>
+    where you can configure general <app>DFCGen</app> preferences.</p>
 
   </section>
 

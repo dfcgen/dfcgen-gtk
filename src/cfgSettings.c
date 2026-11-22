@@ -322,7 +322,7 @@ static void cfgReadFlag (GKeyFile *keyFile, const gchar *group, const gchar *key
         } /* if */
         else
         {
-            *pFlags &= ~mask;
+             *pFlags &= ~mask;
         } /* else */
     } /* if */
     else
@@ -354,7 +354,7 @@ void cfgCacheSettings (GtkWidget *widget)
     int colorIdx;
 
     GKeyFile* keyFile = g_key_file_new ();
-    char *name = g_build_filename (g_get_user_config_dir (), CFG_FILE_NAME, NULL);
+    char *fname = g_build_filename (g_get_user_config_dir (), CFG_FILE_NAME, NULL);
     GtkStyleContext* ctx = gtk_widget_get_style_context (widget);
 
     /* First set default colors
@@ -375,14 +375,17 @@ void cfgCacheSettings (GtkWidget *widget)
     } /* for */
 
 
-    if (g_key_file_load_from_file (keyFile, name, G_KEY_FILE_NONE, NULL))
+    if (g_key_file_load_from_file (keyFile, fname, G_KEY_FILE_NONE, NULL))
     {
 
         /* Read desktop group
          */
-        cfgReadUnit (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_UNIT_T, &deskPrefs.timeUnit);
-        cfgReadUnit (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_UNIT_F, &deskPrefs.frequUnit);
-        cfgReadInteger (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_PRECISION, &deskPrefs.outprec);
+        cfgReadUnit (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_UNIT_T,
+                     &deskPrefs.timeUnit);
+        cfgReadUnit (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_UNIT_F,
+                     &deskPrefs.frequUnit);
+        cfgReadInteger (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_PRECISION,
+                        &deskPrefs.outprec);
 
 
         /* Read window group
@@ -442,8 +445,10 @@ void cfgCacheSettings (GtkWidget *widget)
 
     } /* if */
 
+    DEBUG_LOG("Read configuration file '%s' successfully", fname);
+
     g_key_file_free (keyFile);
-    g_free (name);
+    g_free (fname);
 
 } /* cfgCacheSettings() */
 
@@ -461,18 +466,22 @@ int cfgFlushSettings ()
 {
     CFG_RESPONSE_SETTINGS* pSet;
     RESPONSE_TYPE i;
-    int colorIdx;
+    int colorIdx, err;
     gsize size;
     const char* colorStr[PLOT_COLOR_SIZE];        /* array of string pointers */
+    char *data;
 
     GKeyFile* keyFile = g_key_file_new ();
-    char *str = g_build_filename (g_get_user_config_dir (), CFG_FILE_NAME, NULL);
-    FILE *f = fopen (str, "w");
+    char *fname = g_build_filename (g_get_user_config_dir (), CFG_FILE_NAME, NULL);
+    FILE *f = fopen (fname, "w");
 
     if (f == NULL)
     {
-        DEBUG_LOG("Cannot open configuration file '%s'", str);
-        return errno;
+        err = errno;
+        DEBUG_LOG("Cannot open configuration file '%s' (error %d)", fname, err);
+        g_free(fname);
+
+        return err;
     } /* if */
 
 
@@ -542,14 +551,22 @@ int cfgFlushSettings ()
 
     } /* for */
 
-    str = g_key_file_to_data (keyFile, &size, NULL);
-    fwrite (str, size, 1, f);
+    data = g_key_file_to_data (keyFile, &size, NULL);
+    fwrite (data, size, 1, f);
+    g_free (data);
     g_key_file_free (keyFile);
 
     if (fclose (f) != 0)
     {
-        return ENOENT;
+        err = errno;
+        DEBUG_LOG("Cannot close configuration file '%s' (error %d)", fname, err);
+        g_free(fname);
+
+        return err;
     } /* if */
+
+    DEBUG_LOG("Wrote configuration file '%s' successfully", fname);
+    g_free(fname);
 
     return 0;
 } /* cfgFlushSettings() */

@@ -3,7 +3,7 @@
  * \brief       DFCGen configuration settings.
  * \note        All double values written to the configuration file are
  *              formatted in the "C" locale for \c LC_NUMERIC.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 #ifndef CFGSETTINGS_H
@@ -24,7 +24,7 @@ extern "C" {
 
 /* GLOBAL TYPE DECLARATIONS ***************************************************/
 
-/** Desktop preferences.
+/** Desktop configuration settings (preferences).
  */
 typedef struct
 {
@@ -32,15 +32,6 @@ typedef struct
     PLOT_UNIT frequUnit;        /**< Frequency unit to be used for in-/output */
     int outprec;                              /**< Output precision in printf */
 } CFG_DESKTOP;
-
-
-/* GLOBAL CONSTANT DECLARATIONS ***********************************************/
-
-
-/* GLOBAL VARIABLE DECLARATIONS ***********************************************/
-
-
-/* GLOBAL MACRO DEFINITIONS ***************************************************/
 
 
 /* EXPORTED FUNCTIONS *********************************************************/
@@ -119,8 +110,3 @@ typedef struct
 
 
 #endif /* CFGSETTINGS_H */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/

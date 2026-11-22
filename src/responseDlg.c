@@ -292,7 +292,7 @@ GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag)
 
     /* Some generic and global layout settings first
      */
-    gtk_window_set_title (GTK_WINDOW (responseDlg), _("Response Settings"));
+    gtk_window_set_title (GTK_WINDOW (responseDlg), _("Response Plot Settings"));
     gtk_window_set_resizable (GTK_WINDOW (responseDlg), FALSE);
     gtk_window_set_icon_name (GTK_WINDOW (responseDlg), GUI_ICON_IMAGE_PREFS);
     gtk_window_set_type_hint (GTK_WINDOW (responseDlg), GDK_WINDOW_TYPE_HINT_DIALOG);

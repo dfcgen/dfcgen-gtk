@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: dfcgen-gtk 0.7\n"
-"POT-Creation-Date: 2026-11-18 19:33+0100\n"
-"PO-Revision-Date: 2026-11-18 19:38+0100\n"
+"POT-Creation-Date: 2026-11-22 14:54+0100\n"
+"PO-Revision-Date: 2026-11-22 15:05+0100\n"
 "Last-Translator: Ralf Hoppe <ralf.hoppe@dfcgen.de>\n"
 "Language-Team: German <ralf.hoppe@dfcgen.de>\n"
 "Language: de\n"
@@ -465,8 +465,8 @@ msgstr ""
 
 #. (itstool) path: note/p
 #: C/menu-file.page:65
-msgid "The <app>DFCGen</app> default settings remain unchanged."
-msgstr "Die Einstellungen von <app>DFCGen</app> bleiben unverändert."
+msgid "The <app>DFCGen</app> default settings (preferences) remain unchanged."
+msgstr "Die <app>DFCGen</app>-Einstellungen bleiben dabei unverändert."
 
 #. (itstool) path: section/title
 #: C/menu-file.page:72
@@ -685,19 +685,19 @@ msgstr "Runden aller Koeffizienten in der (ggw. selektierten) Liste."
 
 #. (itstool) path: section/title
 #: C/menu-edit.page:52
-msgid "<guiseq><gui>Edit</gui> <gui>Preferences</gui></guiseq>"
+msgid "<guiseq><gui>Edit</gui> <gui>Settings</gui></guiseq>"
 msgstr "<guiseq><gui>Bearbeiten</gui> <gui>Einstellungen</gui></guiseq>"
 
 #. (itstool) path: section/p
 #: C/menu-edit.page:54
 msgid ""
-"The <gui>Preferences</gui> menu item opens the <link xref=\"dialog-"
-"settings\"><gui>Preferences</gui> dialog box</link> where you can configure "
-"general <app>DFCGen</app> settings."
+"The <gui>Settings</gui> menu item opens the <link xref=\"dialog-"
+"settings\"><gui>Settings</gui> dialog box</link> where you can configure "
+"general <app>DFCGen</app> preferences."
 msgstr ""
 "Der Menüpunkt <gui>Einstellungen</gui> öffnet den <link xref=\"dialog-"
 "settings\"><gui>Einstellungen</gui> Dialog</link>, in welchem man generelle "
-"Einstellungen an <app>DFCGen</app> vornehmen kann."
+"Voreinstellungen an <app>DFCGen</app> vornehmen kann."
 
 #. (itstool) path: info/title
 #: C/menu-view.page:6 C/dialog-linfir.page:7
@@ -815,9 +815,9 @@ msgstr "<app>DFCGen</app> <gui>Einstellungen</gui> Dialog"
 #. (itstool) path: page/p
 #: C/dialog-settings.page:12
 msgid ""
-"The <gui>Settings</gui> dialog allows to configure some general settings:"
+"The <gui>Settings</gui> dialog allows to configure some general preferences:"
 msgstr ""
-"Im Dialog <gui>Einstellungen</gui> können allgemeine Einstellungen "
+"Im Dialog <gui>Einstellungen</gui> können generelle Einstellungen "
 "vorgenommen werden:"
 
 #. (itstool) path: item/title
@@ -1048,13 +1048,13 @@ msgstr ""
 
 #. (itstool) path: page/title
 #: C/dialog-plot.page:10
-msgid "<gui>Response Settings</gui> Dialog"
+msgid "<gui>Response Plot Settings</gui> Dialog"
 msgstr "<gui>Diagramm-Einstellungen</gui> Dialog"
 
 #. (itstool) path: page/p
 #: C/dialog-plot.page:12
 msgid ""
-"The <gui>Response Settings</gui> dialog allows to adjust the current "
+"The <gui>Response Plot Settings</gui> dialog allows to adjust the current "
 "response plot."
 msgstr ""
 "Der <gui>Diagramm-Einstellungen</gui> Dialog ermöglicht Einstellungen am "
@@ -1067,7 +1067,7 @@ msgid ""
 "initially collapsed, provides some cosmetic settings, regarding curve style "
 "and colors."
 msgstr ""
-"Der Dialog-Container <gui>Style</gui> (am unteren Rand des Dialogs), welcher "
+"Das Dialogfeld <gui>Stil</gui> (am unteren Rand des Dialogs), welches "
 "zunächst ausgeblendet ist, bietet optische Einstellungsmöglichkeiten in "
 "Bezug auf Kurvenstil und Farben."
 
@@ -2742,7 +2742,9 @@ msgstr "<em>Butterworth</em>-Tiefpaß Amplitudengang"
 #. whatever you like once you have updated your copy of the file.
 #: C/knowhow-stdiir.page:101
 msgctxt "_"
-msgid "external ref='figures/butterworth_amplitude.png' md5='__failed__'"
+msgid ""
+"external ref='figures/butterworth_amplitude.png' "
+"md5='1e656d8350edcbebe81f53a4949a1f8a'"
 msgstr "OK"
 
 #. (itstool) path: section/p
@@ -2837,7 +2839,9 @@ msgstr "<em>Tschebyscheff</em>-Tiefpaß Amplitudengang"
 #. whatever you like once you have updated your copy of the file.
 #: C/knowhow-stdiir.page:191
 msgctxt "_"
-msgid "external ref='figures/cheby1_amplitude.png' md5='__failed__'"
+msgid ""
+"external ref='figures/cheby1_amplitude.png' "
+"md5='40af1fc30c22c44dcc969f6acedc5275'"
 msgstr "OK"
 
 #. (itstool) path: note/p
@@ -2916,7 +2920,9 @@ msgstr "<em>Tschebyscheff</em> Invers-Tiefpaß Amplitudengang"
 #. whatever you like once you have updated your copy of the file.
 #: C/knowhow-stdiir.page:296
 msgctxt "_"
-msgid "external ref='figures/cheby2_amplitude.png' md5='__failed__'"
+msgid ""
+"external ref='figures/cheby2_amplitude.png' "
+"md5='b62658fcc2578858d618c2c3d003ae61'"
 msgstr "OK"
 
 #. (itstool) path: section/p
@@ -3042,7 +3048,9 @@ msgstr "<em>Cauer</em>-Tiefpaß Amplitudengang"
 #. whatever you like once you have updated your copy of the file.
 #: C/knowhow-stdiir.page:522
 msgctxt "_"
-msgid "external ref='figures/cauer_odd_amplitude.png' md5='__failed__'"
+msgid ""
+"external ref='figures/cauer_odd_amplitude.png' "
+"md5='9fcf109ea5a2ae68732e8e50547bcf0f'"
 msgstr "OK"
 
 #. (itstool) path: note/p

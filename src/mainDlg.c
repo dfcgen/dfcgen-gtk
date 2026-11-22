@@ -804,7 +804,7 @@ GtkWidget* mainDlgCreate (void)
     gtk_container_add (GTK_CONTAINER (menuContainer), widget);
     gtk_widget_set_sensitive (widget, FALSE);
 
-    menuItem = createImageMenuItem (GUI_MENU_LABEL_PREFS, GUI_MENU_IMAGE_PREFS,
+    menuItem = createImageMenuItem (GUI_MENU_LABEL_SETTINGS, GUI_MENU_IMAGE_PREFS,
                                     accel_group, GDK_KEY_VoidSymbol);
     gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
     g_signal_connect ((gpointer) menuItem, "activate",
@@ -928,7 +928,7 @@ GtkWidget* mainDlgCreate (void)
     button = (GtkWidget*) gtk_tool_button_new (
         gtk_image_new_from_icon_name (GUI_MENU_IMAGE_PREFS,
                                       GTK_ICON_SIZE_LARGE_TOOLBAR),
-        GUI_MENU_LABEL_PREFS);
+        GUI_MENU_LABEL_SETTINGS);
     gtk_tool_button_set_use_underline (GTK_TOOL_BUTTON (button), TRUE);
     gtk_container_add (GTK_CONTAINER (toolbarMain), button);
     g_signal_connect ((gpointer) button, "clicked",
