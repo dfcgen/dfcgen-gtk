@@ -38,8 +38,8 @@ typedef struct
     GtkCheckMenuItem *menuref;            /**< (Backward) menu item reference */
     GtkWidget* btnPrint;                  /**< Print button widget reference */
     GtkWidget* topWidget; /**< response plot top-level widget (NULL if not exists) */
-    GtkWidget* draw;                            /**< \e GtkDrawingArea widget */
-    GtkWidget* label;             /**< Label which shows the number of points */
+    GtkWidget* draw;                            /**< \c GtkDrawingArea widget */
+    GtkWidget* labelStatus;                 /**< Label which shows the status */
 } RESPONSE_WIN;
 
 
@@ -54,20 +54,22 @@ typedef struct
 
 static void plotToSurface (RESPONSE_WIN *pDesc, GtkWidget *widget);
 static void drawZoomRect (RESPONSE_WIN *pDesc, cairo_t* gc);
+static BOOL isCoordinateInsideDiag (RESPONSE_WIN* pDesc, int x, int y);
+static double worldCoordinate (PLOT_AXIS *pAxis, int start, int stop, int coordinate);
+static BOOL responseWinStatusShow (RESPONSE_WIN* pDesc, int x, int y);
 static void cancelZoomMode (RESPONSE_WIN *pDesc);
 static void responseWinCreate (RESPONSE_WIN *pDesc);
 static gboolean responseWinDrawHandler (GtkWidget *widget, cairo_t *gc, gpointer user_data);
 static void responseWinExpose (RESPONSE_WIN* pDesc);
 static void responseWinMapped (GtkWidget* widget, gpointer user_data);
 static void responseWinDestroyed (GtkWidget* object, gpointer user_data);
-static void responseWinBtnPropActivate (GtkButton *button, gpointer user_data);
-static void responseWinBtnPrintActivate (GtkWidget* srcWidget, gpointer user_data);
-static gboolean responseWinKeyPress (GtkWidget *widget, GdkEventKey *event,
-                                     gpointer user_data);
-static gboolean responseWinButtonPress (GtkWidget* widget, GdkEventButton* event, gpointer user_data);
-static gboolean responseWinButtonRelease (GtkWidget* widget, GdkEventButton* event, gpointer user_data);
-static gboolean responseWinMotionNotify (GtkWidget *widget, GdkEventMotion *event,
-                                         gpointer user_data);
+static void onSettingsBtnClicked (GtkButton *button, gpointer user_data);
+static void onPrintBtnClicked (GtkWidget* srcWidget, gpointer user_data);
+static gboolean onLeaveWindowEvent (GtkWidget *widget, GdkEventCrossing *event, gpointer user_data);
+static gboolean onKeyPressEvent (GtkWidget *widget, GdkEventKey *event, gpointer user_data);
+static gboolean onButtonPressEvent (GtkWidget* widget, GdkEventButton* event, gpointer user_data);
+static gboolean onButtonReleaseEvent (GtkWidget* widget, GdkEventButton* event, gpointer user_data);
+static gboolean onMotionNotifyEvent (GtkWidget *widget, GdkEventMotion *event, gpointer user_data);
 
 
 /* LOCAL VARIABLE DEFINITIONS *************************************************/
@@ -208,6 +210,102 @@ static void plotToSurface (RESPONSE_WIN *pDesc, GtkWidget *widget)
 }
 
 
+
+/**
+ * \brief   Checks whether an event coordinate is located in diag area of
+ *          a response window or not.
+ *
+ * \param   pDesc       Pointer to response window description.
+ * \param   x           x-coordinate of event.
+ * \param   y           y-coordinate of event.
+ *
+ * \return  \c TRUE if coordinate is inside, else \c FALSE.
+ */
+static BOOL isCoordinateInsideDiag (RESPONSE_WIN* pDesc, int x, int y)
+{
+    return ((pDesc->points > 0) &&               /* else drawing area isn't valid */
+            (x >= pDesc->diag.area.x) &&         /* inside plot/graph box? */
+            (x < (pDesc->diag.area.x + pDesc->diag.area.width)) &&
+            (y >= pDesc->diag.area.y) &&
+            (y < (pDesc->diag.area.y + pDesc->diag.area.height)));
+
+} /* isCoordinateInsideDiag() */
+
+
+
+/* FUNCTION *******************************************************************/
+/** Returns a world-coordinate associated with a GDK coordinate,
+*   regarding the current unit multiplier.
+ *
+ *  \param pAxis        Pointer to axis description.
+ *  \param start        Start point of plot graph (box) in GDK coordinates.
+ *  \param stop         Stop point of plot graph (box) in GDK coordinates.
+ *  \param coordinate   The GDK coordinate to be transformed into world.
+ *
+ *  \see                cairoPlotCoordinate()
+ *
+ *  \return             World-coordinate within this axis, regarding unit multiplier.
+ ******************************************************************************/
+static double worldCoordinate (PLOT_AXIS *pAxis, int start, int stop, int coordinate)
+{
+    double divider = 1.0;
+
+    if (pAxis->pUnit != NULL)
+    {
+        divider = pAxis->pUnit->multiplier;
+    } /* if */
+
+    return cairoPlotCoordinate (pAxis, start, stop, coordinate) / divider;
+} /* worldCoordinate() */
+
+
+
+/**
+ * \brief   Shows/Updates the response window status, regarding current mouse
+ *          point position.
+ *
+ * \param   pDesc       Pointer to response window description.
+ * \param   x           x-coordinate of (mouse) event.
+ * \param   y           y-coordinate of (mouse) event.
+ *
+ * \return  \c TRUE if coordinate is inside diag drawing area,
+ *          else returns\c FALSE.
+ */
+static BOOL responseWinStatusShow (RESPONSE_WIN* pDesc, int x, int y)
+{
+    char status[128] = {'\0'};
+    int posxy = 0;                /* position of x/y-coordinate in status[] */
+
+    BOOL ret = isCoordinateInsideDiag (pDesc, x, y);   /* inside diag area? */
+
+    if (pDesc->points >= 0)
+    {
+        posxy = g_snprintf (status, sizeof (status), _("[%d points]  "),
+                            pDesc->points);
+    } /* if */
+
+    if (ret && (posxy < sizeof (status)))
+    {
+        double wx = worldCoordinate (&pDesc->diag.x, pDesc->diag.area.x,
+                                     pDesc->diag.area.x + pDesc->diag.area.width,
+                                     x);
+        double wy = worldCoordinate (&pDesc->diag.y,
+                                     pDesc->diag.area.y + pDesc->diag.area.height,
+                                     pDesc->diag.area.y, y);
+
+        posxy = g_snprintf (status + posxy, sizeof (status) - posxy,
+                            "%.*G | %.*G", pDesc->diag.x.prec, wx,
+                            pDesc->diag.y.prec, wy);
+    } /* if */
+
+    ASSERT (posxy < sizeof (status));
+    gtk_label_set_text (GTK_LABEL (pDesc->labelStatus), status);
+
+    return ret;
+} /* responseWinStatusShow() */
+
+
+
 /**
  * \brief   Draw zoom rubberband into graphics context.
  *
@@ -273,13 +371,13 @@ static void cancelZoomMode (RESPONSE_WIN *pDesc)
  * \param   user_data   Pointer to response description (::RESPONSE_WIN) as
  *                      supplied to function g_signal_connect().
  */
-static void responseWinBtnPrintActivate (GtkWidget* srcWidget, gpointer user_data)
+static void onPrintBtnClicked (GtkWidget* srcWidget, gpointer user_data)
 {
     RESPONSE_WIN* pDesc = (RESPONSE_WIN*)user_data;
 
     filterPrintResponse (gtk_widget_get_toplevel (srcWidget), &pDesc->diag, pDesc->type);
 
-} /* responseWinBtnPrintActivate() */
+} /* onPrintBtnClicked() */
 
 
 
@@ -290,8 +388,6 @@ static void responseWinBtnPrintActivate (GtkWidget* srcWidget, gpointer user_dat
  *          - step response etc.
  *
  * \param   pDesc       Pointer to response window/widget description.
- *
- * \todo    Restore size of drawing area from last session.
  */
 static void responseWinCreate (RESPONSE_WIN *pDesc)
 {
@@ -324,7 +420,10 @@ static void responseWinCreate (RESPONSE_WIN *pDesc)
 
     pDesc->draw = gtk_drawing_area_new ();
     gtk_widget_set_size_request (pDesc->draw, 350, 240);
-    gtk_widget_add_events (pDesc->draw, GDK_EXPOSURE_MASK | GDK_BUTTON_MOTION_MASK |
+    gtk_widget_add_events (pDesc->draw,
+                           GDK_EXPOSURE_MASK | GDK_LEAVE_NOTIFY_MASK |
+                           GDK_POINTER_MOTION_MASK | GDK_BUTTON_MOTION_MASK |
+                           GDK_KEY_PRESS_MASK |
                            GDK_BUTTON_PRESS_MASK | GDK_BUTTON_RELEASE_MASK);
     gtk_box_pack_start (GTK_BOX (vbox), pDesc->draw, TRUE, TRUE, 6);
 
@@ -334,16 +433,12 @@ static void responseWinCreate (RESPONSE_WIN *pDesc)
     hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
     gtk_box_pack_start (GTK_BOX (vbox), hbox, FALSE, FALSE, 6);
 
-    pDesc->label = gtk_label_new ("");
-    gtk_box_pack_start (GTK_BOX (hbox), pDesc->label, FALSE, FALSE, 6);
-    gtk_label_set_single_line_mode (GTK_LABEL (pDesc->label), TRUE);
+    pDesc->labelStatus = gtk_label_new ("");
+    gtk_box_pack_start (GTK_BOX (hbox), pDesc->labelStatus, FALSE, FALSE, 6);
+    gtk_label_set_single_line_mode (GTK_LABEL (pDesc->labelStatus), TRUE);
 
     pDesc->btnPrint = createImageButton (GUI_BUTTON_LABEL_PRINT, GUI_BUTTON_IMAGE_PRINT);
     gtk_box_pack_end (GTK_BOX (hbox), pDesc->btnPrint, FALSE, FALSE, 6);
-    g_signal_connect ((gpointer) pDesc->btnPrint, "clicked",
-                      G_CALLBACK (responseWinBtnPrintActivate),
-                      pDesc);
-
     gtk_widget_set_can_default (pDesc->btnPrint, TRUE);
     gtk_widget_set_tooltip_text (pDesc->btnPrint, _("Print this response plot"));
 
@@ -353,32 +448,28 @@ static void responseWinCreate (RESPONSE_WIN *pDesc)
     gtk_widget_set_can_default (btnSettings, TRUE);
     gtk_widget_set_tooltip_text (btnSettings, _("Adjust response plot settings"));
 
-    gtk_widget_add_events (pDesc->topWidget, GDK_KEY_PRESS_MASK);
-
     g_signal_connect ((gpointer) pDesc->draw, "button_press_event",
-                      G_CALLBACK (responseWinButtonPress),
-                      pDesc);
+                      G_CALLBACK (onButtonPressEvent), pDesc);
     g_signal_connect ((gpointer) pDesc->draw, "button_release_event",
-                      G_CALLBACK (responseWinButtonRelease),
-                      pDesc);
+                      G_CALLBACK (onButtonReleaseEvent), pDesc);
     g_signal_connect ((gpointer) pDesc->draw, "motion_notify_event",
-                      G_CALLBACK (responseWinMotionNotify),
-                      pDesc);
+                      G_CALLBACK (onMotionNotifyEvent), pDesc);
     g_signal_connect ((gpointer) pDesc->topWidget, "key_press_event",
-                      G_CALLBACK (responseWinKeyPress),
-                      pDesc);
-    g_signal_connect ((gpointer) pDesc->draw, "draw",
-                      G_CALLBACK (responseWinDrawHandler),
-                      pDesc);
-    g_signal_connect ((gpointer) pDesc->draw, "destroy",
-                      G_CALLBACK (responseWinDestroyed),
-                      pDesc);
-    g_signal_connect ((gpointer) pDesc->draw, "map",
-                      G_CALLBACK (responseWinMapped),
-                      pDesc);
+                      G_CALLBACK (onKeyPressEvent), pDesc);
+    g_signal_connect ((gpointer) pDesc->topWidget, "leave-notify-event",
+                      G_CALLBACK (onLeaveWindowEvent), pDesc);
+
     g_signal_connect ((gpointer) btnSettings, "clicked",
-                      G_CALLBACK (responseWinBtnPropActivate),
-                      pDesc);
+                      G_CALLBACK (onSettingsBtnClicked), pDesc);
+    g_signal_connect ((gpointer) pDesc->btnPrint, "clicked",
+                      G_CALLBACK (onPrintBtnClicked), pDesc);
+
+    g_signal_connect ((gpointer) pDesc->draw, "draw",
+                      G_CALLBACK (responseWinDrawHandler), pDesc);
+    g_signal_connect ((gpointer) pDesc->draw, "destroy",
+                      G_CALLBACK (responseWinDestroyed), pDesc);
+    g_signal_connect ((gpointer) pDesc->draw, "map",
+                      G_CALLBACK (responseWinMapped), pDesc);
 
 
     gtk_widget_show_all (pDesc->topWidget);
@@ -421,8 +512,6 @@ static void responseWinExpose (RESPONSE_WIN* pDesc)
 static gboolean responseWinDrawHandler (GtkWidget *widget, cairo_t *gc,
                                         gpointer user_data)
 {
-    char labelString[128];
-
     RESPONSE_WIN* pDesc = user_data;
     GdkWindow* topWindow = gtk_widget_get_window (pDesc->topWidget);
 
@@ -450,16 +539,7 @@ static gboolean responseWinDrawHandler (GtkWidget *widget, cairo_t *gc,
         cairo_set_source_surface (gc, pDesc->surface, 0, 0);
         cairo_paint (gc);                 /* copy surface into drawing area */
 
-        if (pDesc->points >= 0)
-        {
-            g_snprintf (labelString, sizeof (labelString), _("%d Points"), pDesc->points);
-            gtk_label_set_text (GTK_LABEL (pDesc->label), labelString);
-        } /* if */
-        else
-        {
-            gtk_label_set_text (GTK_LABEL (pDesc->label), "");
-        } /* else */
-
+        (void) responseWinStatusShow (pDesc, 0, 0);
         gdk_window_set_cursor (topWindow, NULL);   /* restore parent cursor */
     }
 
@@ -469,8 +549,8 @@ static gboolean responseWinDrawHandler (GtkWidget *widget, cairo_t *gc,
 
 
 /**
- * \brief   This function is called when a response widget (GtkDrawingArea) is
- *          destroyed.
+ * \brief   This function is called when a response widget (\c GtkDrawingArea)
+ *          is destroyed.
  *
  * \note    The function isn't called if the window is destroyed because of
  *          main application exit (e.g. by pressing Ctrl-Q).
@@ -521,7 +601,7 @@ static void responseWinMapped (GtkWidget* widget, gpointer user_data)
  * \param   user_data   Pointer to response description (of type RESPONSE_WIN)
  *                      as supplied to function g_signal_connect().
  */
-static void responseWinBtnPropActivate (GtkButton *button, gpointer user_data)
+static void onSettingsBtnClicked (GtkButton *button, gpointer user_data)
 {
     gint result;
 
@@ -563,7 +643,7 @@ static void responseWinBtnPropActivate (GtkButton *button, gpointer user_data)
 
     gtk_widget_destroy (dialog);
 
-} /* responseWinBtnPropActivate */
+} /* onSettingsBtnClicked() */
 
 
 
@@ -657,15 +737,38 @@ void responseWinRedraw (RESPONSE_TYPE type)
  * \return  \c TRUE if the signal shall be propagated to the GDK default handler,
  *          else \c FALSE.
  */
-static gboolean responseWinKeyPress (GtkWidget *widget, GdkEventKey *event,
-                                     gpointer user_data)
+static gboolean onKeyPressEvent (
+    GtkWidget *widget, GdkEventKey *event, gpointer user_data)
 {
     RESPONSE_WIN* pDesc = user_data;
 
     cancelZoomMode (pDesc);
 
     return FALSE;                    /* propagate signal to default handler */
-} /* responseWinKeyPress() */
+} /* onKeyPressEvent() */
+
+
+/**
+ * \brief   Top widget callback function for \e leave-notify-event.
+ * \note    This function is used to detect zoom mode cancel.
+ *
+ * \param   widget      Response plot widget handle (top-level).
+ * \param   event       GDK event structure associated with \e leave-notify-event.
+ * \param   user_data   Pointer to response window type (RESPONSE_WIN_TYPE).
+ *
+ * \return  \c TRUE if the signal shall be propagated to the GDK default handler,
+ *          else \c FALSE.
+ */
+static gboolean onLeaveWindowEvent (
+    GtkWidget *widget, GdkEventCrossing *event, gpointer user_data)
+{
+    RESPONSE_WIN* pDesc = user_data;
+
+    cancelZoomMode (pDesc);
+    (void) responseWinStatusShow (pDesc, 0, 0);
+
+    return FALSE;                    /* propagate signal to default handler */
+} /* onLeaveWindowEvent() */
 
 
 /**
@@ -680,22 +783,20 @@ static gboolean responseWinKeyPress (GtkWidget *widget, GdkEventKey *event,
  * \return  \c TRUE if the event shall be propagated to the GDK default handler,
  *          else \c FALSE.
  */
-static gboolean responseWinButtonPress (GtkWidget* widget, GdkEventButton* event,
-                                        gpointer user_data)
+static gboolean onButtonPressEvent (
+    GtkWidget* widget, GdkEventButton* event, gpointer user_data)
 {
     GdkCursor* cursor;
 
     RESPONSE_WIN* pDesc = user_data;
     GdkDisplay* display = gtk_widget_get_display (pDesc->draw);
+    int x = event->x;
+    int y = event->y;
 
     cancelZoomMode (pDesc);
 
-    if ((event->button == 1) &&                         /* left mouse button? */
-        (pDesc->points > 0) &&               /* else drawing area isn't valid */
-        (event->x >= pDesc->diag.area.x) &&         /* inside plot/graph box? */
-        (event->x < pDesc->diag.area.x + pDesc->diag.area.width) &&
-        (event->y >= pDesc->diag.area.y) &&
-        (event->y < pDesc->diag.area.y + pDesc->diag.area.height))
+    if ((event->button == 1) &&                       /* left mouse button? */
+        isCoordinateInsideDiag (pDesc, x, y))          /* inside diag area? */
     {
 #if GTK_CHECK_VERSION(3, 20, 0)
         GdkSeat* mouse = gdk_display_get_default_seat (display);
@@ -705,12 +806,12 @@ static gboolean responseWinButtonPress (GtkWidget* widget, GdkEventButton* event
 #endif
 
         DEBUG_LOG ("Mouse button 1 pressed in plot box (x = %G, y = %G)",
-                   cairoPlotCoordinate (&pDesc->diag.x, pDesc->diag.area.x,
-                                        pDesc->diag.area.x + pDesc->diag.area.width,
-                                        event->x),
-                   cairoPlotCoordinate (&pDesc->diag.y,
-                                        pDesc->diag.area.y + pDesc->diag.area.height,
-                                        pDesc->diag.area.y, event->y));
+                   worldCoordinate (&pDesc->diag.x, pDesc->diag.area.x,
+                                    pDesc->diag.area.x + pDesc->diag.area.width,
+                                    x),
+                   worldCoordinate (&pDesc->diag.y,
+                                    pDesc->diag.area.y + pDesc->diag.area.height,
+                                    pDesc->diag.area.y, y));
 
         cursor = gdk_cursor_new_from_name (display, GUI_CURSOR_IMAGE_CROSS);
 
@@ -736,7 +837,7 @@ static gboolean responseWinButtonPress (GtkWidget* widget, GdkEventButton* event
 #endif
         {
             pDesc->grab = mouse;
-            pDesc->zoom.x = event->x;
+            pDesc->zoom.x = x;
 
             if (pDesc->diag.y.flags & PLOT_AXIS_FLAG_AUTO)
             {
@@ -744,7 +845,7 @@ static gboolean responseWinButtonPress (GtkWidget* widget, GdkEventButton* event
             } /* if */
             else
             {
-                pDesc->zoom.y = event->y;
+                pDesc->zoom.y = y;
             } /* else */
 
             pDesc->zoom.width = pDesc->zoom.height = 0;
@@ -754,7 +855,7 @@ static gboolean responseWinButtonPress (GtkWidget* widget, GdkEventButton* event
     } /* if */
 
     return FALSE;                    /* propagate signal to default handler */
-} /* responseWinButtonPress() */
+} /* onButtonPressEvent() */
 
 
 
@@ -769,73 +870,67 @@ static gboolean responseWinButtonPress (GtkWidget* widget, GdkEventButton* event
  * \return  \c TRUE if the event shall be propagated to the GDK default handler,
  *          else \c FALSE.
  */
-static gboolean responseWinButtonRelease (GtkWidget* widget, GdkEventButton* event,
-                                          gpointer user_data)
+static gboolean onButtonReleaseEvent (
+    GtkWidget* widget, GdkEventButton* event, gpointer user_data)
 {
-    int x, y;
-    double tmpx, tmpy;
-
     RESPONSE_WIN *pDesc = user_data;
 
     if (pDesc->grab != NULL)
     {
         cancelZoomMode (pDesc);
 
-        if (event->button == 1)                         /* left mouse button? */
+        if (event->button == 1)                       /* left mouse button? */
         {
-            x = event->x;
-            y = event->y;
-
-            if (x < pDesc->zoom.x)
-            {
-                MATH_SWAP_INT (x, pDesc->zoom.x);
-            } /* if */
-
-            if (y < pDesc->zoom.y)
-            {
-                MATH_SWAP_INT (y, pDesc->zoom.y);
-            } /* if */
-
             DEBUG_LOG ("Mouse button 1 released while zooming (x = %G, y = %G)",
-                       cairoPlotCoordinate (&pDesc->diag.x, pDesc->diag.area.x,
-                                            pDesc->diag.area.x + pDesc->diag.area.width,
-                                            x),
-                       cairoPlotCoordinate (&pDesc->diag.y,
-                                            pDesc->diag.area.y + pDesc->diag.area.height,
-                                            pDesc->diag.area.y, y));
+                       worldCoordinate (
+                           &pDesc->diag.x, pDesc->diag.area.x,
+                           pDesc->diag.area.x + pDesc->diag.area.width, event->x),
+                       worldCoordinate (
+                           &pDesc->diag.y, pDesc->diag.area.y +
+                           pDesc->diag.area.height, pDesc->diag.area.y, event->y));
 
-            if ((x > pDesc->zoom.x) && (y > pDesc->zoom.y) && /* not too small? */
-                (pDesc->zoom.x >= pDesc->diag.area.x) && /* in graph area (box)? */
-                (x < pDesc->diag.area.x + pDesc->diag.area.width) &&
-                (pDesc->zoom.y >= pDesc->diag.area.y) &&
-                (y < pDesc->diag.area.y + pDesc->diag.area.height))
+            if (pDesc->zoom.width < 0)
             {
-                tmpx = cairoPlotCoordinate (
+                pDesc->zoom.x += pDesc->zoom.width;
+                pDesc->zoom.width = -pDesc->zoom.width;
+            } /* if */
+
+            if (pDesc->zoom.height < 0)
+            {
+                pDesc->zoom.y += pDesc->zoom.height;
+                pDesc->zoom.height = -pDesc->zoom.height;
+            } /* if */
+
+
+            if ((pDesc->zoom.width > 0) && (pDesc->zoom.height > 0))
+            {
+                double tmp = cairoPlotCoordinate (                    /* x1 */
                     &pDesc->diag.x, pDesc->diag.area.x,
                     pDesc->diag.area.x + pDesc->diag.area.width, pDesc->zoom.x);
 
-                pDesc->diag.x.stop = cairoPlotCoordinate (
+                pDesc->diag.x.stop = cairoPlotCoordinate (            /* x2 */
                     &pDesc->diag.x, pDesc->diag.area.x,
-                    pDesc->diag.area.x + pDesc->diag.area.width, x);
+                    pDesc->diag.area.x + pDesc->diag.area.width,
+                    pDesc->zoom.x + pDesc->zoom.width);
 
-                pDesc->diag.x.start = tmpx;
+                pDesc->diag.x.start = tmp;
 
                 if (!(pDesc->diag.y.flags & PLOT_AXIS_FLAG_AUTO))
                 {
-                    tmpy = cairoPlotCoordinate (
+                    tmp = cairoPlotCoordinate (                       /* y1 */
                         &pDesc->diag.y,
                         pDesc->diag.area.y + pDesc->diag.area.height,
                         pDesc->diag.area.y, pDesc->zoom.y);
 
-                    pDesc->diag.y.start = cairoPlotCoordinate (
+                    pDesc->diag.y.start = cairoPlotCoordinate (       /* y2 */
                         &pDesc->diag.y,
                         pDesc->diag.area.y + pDesc->diag.area.height,
-                        pDesc->diag.area.y, y);
+                        pDesc->diag.area.y, pDesc->zoom.y + pDesc->zoom.height);
 
-                    pDesc->diag.y.stop = tmpy;
+                    pDesc->diag.y.stop = tmp;
                 } /* if */
 
-                responseWinExpose (pDesc);          /* redraw with new ranges */
+                responseWinExpose (pDesc);        /* redraw with new ranges */
 
             } /* if */
         } /* if */
@@ -844,7 +939,7 @@ static gboolean responseWinButtonRelease (GtkWidget* widget, GdkEventButton* eve
 
     return FALSE;                      /* propagate signal to default handler */
 
-} /* responseWinButtonRelease() */
+} /* onButtonReleaseEvent() */
 
 
 
@@ -860,26 +955,31 @@ static gboolean responseWinButtonRelease (GtkWidget* widget, GdkEventButton* eve
  * \return  \c TRUE if the event shall be propagated to the GDK default handler,
  *          else \c FALSE.
  */
-static gboolean responseWinMotionNotify (GtkWidget *widget, GdkEventMotion *event,
-                                         gpointer user_data)
+static gboolean onMotionNotifyEvent (
+    GtkWidget *widget, GdkEventMotion *event, gpointer user_data)
 {
     RESPONSE_WIN* pDesc = user_data;
+    int x = event->x;
+    int y = event->y;
 
-    if (pDesc->grab != NULL)                                 /* in zoom mode? */
+    if (responseWinStatusShow (pDesc, x, y))           /* inside diag area? */
     {
-        pDesc->zoom.width = event->x - pDesc->zoom.x;
-
-        if (pDesc->diag.y.flags & PLOT_AXIS_FLAG_AUTO)
+        if (pDesc->grab != NULL)                           /* in zoom mode? */
         {
-            pDesc->zoom.height = pDesc->diag.area.height;
-        } /* if */
-        else
-        {                                       /* height may become negative */
-            pDesc->zoom.height = event->y - pDesc->zoom.y;
-        } /* else */
+            pDesc->zoom.width = x - pDesc->zoom.x;
 
-        responseWinExpose (pDesc);                          /* draw rectangle */
+            if (pDesc->diag.y.flags & PLOT_AXIS_FLAG_AUTO)
+            {
+                pDesc->zoom.height = pDesc->diag.area.height;
+            } /* if */
+            else
+            {                                 /* height may become negative */
+                pDesc->zoom.height = y - pDesc->zoom.y;
+            } /* else */
+
+            responseWinExpose (pDesc);                    /* draw rectangle */
+        } /* if */
     } /* if */
 
-    return FALSE;                      /* propagate signal to default handler */
-} /* responseWinMotionNotify() */
+    return FALSE;                    /* propagate signal to default handler */
+} /* onMotionNotifyEvent() */
