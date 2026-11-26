@@ -117,6 +117,8 @@ BOOL designDlgIsSuccess (GtkWidget* topWidget, int err, const char* msg);
 void designDlgApply (GtkButton *button, gpointer data);
 
 
+#if PACKAGE_HELP_ENABLE
+
 /* FUNCTION *******************************************************************/
 /** This function should be called if the \e Help button emits the \e clicked
  *  signal.
@@ -128,6 +130,8 @@ void designDlgApply (GtkButton *button, gpointer data);
  *
  ******************************************************************************/
 void designDlgHelp (GtkButton *button, gpointer data);
+
+#endif /* PACKAGE_HELP_ENABLE */
 
 
 #ifdef  __cplusplus

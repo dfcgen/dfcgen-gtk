@@ -628,12 +628,14 @@ static void onSettingsBtnClicked (GtkButton *button, gpointer user_data)
 
                 break;
 
+#if PACKAGE_HELP_ENABLE
             case GTK_RESPONSE_HELP:
                 gtk_show_uri_on_window (GTK_WINDOW (dialog),
                                         GUI_HELP_URI_PLOT_SETTINGS,
                                         GDK_CURRENT_TIME,
                                         NULL);
                 break;
+#endif /* PACKAGE_HELP_ENABLE */
 
             default:
                 break;

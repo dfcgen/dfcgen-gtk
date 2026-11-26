@@ -317,6 +317,9 @@ void designDlgApply (GtkButton *button, gpointer data)
 } /* designDlgApply() */
 
 
+
+#if PACKAGE_HELP_ENABLE
+
 /* FUNCTION *******************************************************************/
 /** This function is called if the \e Help button emits the \e clicked signal.
  *
@@ -345,4 +348,6 @@ void designDlgHelp (GtkButton *button, gpointer data)
 
     gtk_show_uri_on_window (GTK_WINDOW (topWidget),
                             uri, GDK_CURRENT_TIME, NULL);
-} /* designDlgApply() */
+} /* designDlgHelp() */
+
+#endif /* PACKAGE_HELP_ENABLE */

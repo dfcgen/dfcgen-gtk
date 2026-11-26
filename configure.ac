@@ -125,6 +125,27 @@ AC_USE_SYSTEM_EXTENSIONS
 dnl Help (see https://wiki.gnome.org/Apps/Yelp/Tools/yelp.m4)
 YELP_HELP_INIT([no-lc-media-links])
 
+AC_MSG_CHECKING(whether to enable help)
+AC_ARG_ENABLE([help],
+              [AS_HELP_STRING([--disable-help], [disable help (default=no)])],
+              [
+                  if test "x$enable_help" = "xyes"; then
+                     AC_DEFINE([PACKAGE_HELP_ENABLE], [1],
+                               [Defined 1 if '--enable-help' was passed to configure.])
+                  else
+                     AC_DEFINE([PACKAGE_HELP_ENABLE], [0],
+                               [Defined 0 if '--disable-help' was passed to configure.])
+                  fi
+
+                  AC_MSG_RESULT($enable_help)
+              ],
+              [
+                  AC_DEFINE([PACKAGE_HELP_ENABLE], [1],
+                            [Defined 1 if '--disable-help' was not passed to configure.])
+                  AC_MSG_RESULT(yes)
+              ])
+
+
 
 dnl GNU gettext
 dnl

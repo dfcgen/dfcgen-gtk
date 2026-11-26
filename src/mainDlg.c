@@ -871,12 +871,13 @@ void mainDlgCreate (GtkWidget *root)
 
     menuItem = createImageMenuItem (
         GUI_MENU_LABEL_MANUAL, GUI_MENU_IMAGE_HELP, accelGroup, GDK_KEY_h);
-    gtk_widget_set_sensitive (menuItem, GUI_HELP_ENABLE);
+    gtk_widget_set_sensitive (menuItem, PACKAGE_HELP_ENABLE);
     gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
+#if PACKAGE_HELP_ENABLE
     g_signal_connect ((gpointer) menuItem, "activate",
                       G_CALLBACK (helpDlgMenuManualActivate),
                       NULL);
-
+#endif /* PACKAGE_HELP_ENABLE */
     menuItem = createImageMenuItem (
         GUI_MENU_LABEL_ABOUT, GUI_MENU_IMAGE_ABOUT, accelGroup, GDK_KEY_VoidSymbol);
     gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
@@ -978,10 +979,11 @@ void mainDlgCreate (GtkWidget *root)
     button = createImageButton (GUI_BUTTON_LABEL_HELP, GUI_BUTTON_IMAGE_HELP);
     gtk_container_add (GTK_CONTAINER (widget), button);
     gtk_widget_set_tooltip_text (button, _("Help"));
-    gtk_widget_set_sensitive (button, GUI_HELP_ENABLE);
+    gtk_widget_set_sensitive (button, PACKAGE_HELP_ENABLE);
+#if PACKAGE_HELP_ENABLE
     g_signal_connect ((gpointer) button, "clicked",
                       G_CALLBACK (designDlgHelp), comboFilterClass);
-
+#endif /* PACKAGE_HELP_ENABLE */
     button = createImageButton (GUI_BUTTON_LABEL_APPLY, GUI_BUTTON_IMAGE_APPLY);
     gtk_container_add (GTK_CONTAINER (widget), button);
     gtk_widget_set_can_default (button, TRUE);

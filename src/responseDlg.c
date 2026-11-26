@@ -561,7 +561,7 @@ GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag)
      */
     widget = createImageButton (GUI_BUTTON_LABEL_HELP, GUI_BUTTON_IMAGE_HELP);
     gtk_dialog_add_action_widget (GTK_DIALOG (responseDlg), widget, GTK_RESPONSE_HELP);
-    gtk_widget_set_sensitive (widget, FALSE);
+    gtk_widget_set_sensitive (widget, PACKAGE_HELP_ENABLE);
 
     widget = createImageButton (GUI_BUTTON_LABEL_CANCEL, GUI_BUTTON_IMAGE_CANCEL);
     gtk_dialog_add_action_widget (GTK_DIALOG (responseDlg), widget, GTK_RESPONSE_CANCEL);
@@ -584,13 +584,12 @@ GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag)
 
 
 /* FUNCTION *******************************************************************/
-/** Sets a double value into a GtkEntry dialog widget.
+/** Applies values in response plot settings dialog.
  *
  *  \param dialog       Dialog (top-level) widget.
  *  \param pDiag        Pointer to plot settings to be updated.
  *
- *  \return             Zero on success, else an error number (see errno.h or
- *                      gsl_errno.h for predefined codes).
+ *  \return             0 on success, else an error number from errno.h
  ******************************************************************************/
 int responseDlgApply (GtkWidget *dialog, PLOT_DIAG *pDiag)
 {

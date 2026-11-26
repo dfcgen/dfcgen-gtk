@@ -33,6 +33,8 @@ extern "C" {
     void helpDlgMenuAboutActivate (GtkMenuItem* menuitem, gpointer user_data);
 
 
+#if PACKAGE_HELP_ENABLE
+
 /* FUNCTION *******************************************************************/
 /** \e Manual request (activated from menu item \e Help \e Manual).
  *
@@ -43,6 +45,7 @@ extern "C" {
  ******************************************************************************/
     void helpDlgMenuManualActivate (GtkMenuItem* menuitem, gpointer user_data);
 
+#endif /* PACKAGE_HELP_ENABLE */
 
 
 #ifdef  __cplusplus
