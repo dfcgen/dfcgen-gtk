@@ -50,7 +50,7 @@ typedef union dlg
 /* GLOBAL CONSTANT DECLARATIONS ***********************************************/
 
 #define DESIGNDLG_COMBO_CLASS   "comboFilterClass" /**< Filter class combobox widget name */
-
+#define DESIGNDLG_DRAW_ROOTS    "rootsDrawArea" /**< \c GtkDrawingArea for roots */
 
 
 /* EXPORTED FUNCTIONS *********************************************************/

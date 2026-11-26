@@ -290,6 +290,8 @@ int calcFilterRoots (FLTCOEFF *pFilter)
     int ret;
 
     ASSERT (pFilter != NULL);
+    DEBUG_LOG ("Performing numerator/denominator roots calculation");
+
     ret = calcPolyRoots (&pFilter->num);
 
     if (ret == FLTERR_NONE)
@@ -349,7 +351,7 @@ int isFilterStable (FLTCOEFF *pFilter)
 
     for (i = 0; i < degree; ++i, ++pRoot)
     {
-        if (gsl_complex_abs (*pRoot) > (1.0 + FILTER_APPROX_ZERO))
+        if (gsl_complex_abs (*pRoot) > 1.0)
         {
             return FLTERR_WARN_UNSTABLE;
         } /* if */

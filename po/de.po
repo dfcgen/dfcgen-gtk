@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dfcgen-gtk 0.7\n"
 "Report-Msgid-Bugs-To: dfcgen@gmail.com\n"
-"POT-Creation-Date: 2026-11-22 14:43+0100\n"
-"PO-Revision-Date: 2026-11-22 14:47+0100\n"
+"POT-Creation-Date: 2026-11-26 17:12+0100\n"
+"PO-Revision-Date: 2026-11-26 17:47+0100\n"
 "Last-Translator: Ralf Hoppe <ralf.hoppe@dfcgen.de>\n"
 "Language-Team: German <ralf.hoppe@dfcgen.de>\n"
 "Language: de\n"
@@ -37,7 +37,7 @@ msgstr "_Neu"
 msgid "_Export"
 msgstr "_Export"
 
-#: include/gui.h:110 src/editDlg.c:281
+#: include/gui.h:110 src/editDlg.c:314
 msgid "Project Info"
 msgstr "Projektinfo"
 
@@ -45,18 +45,18 @@ msgstr "Projektinfo"
 msgid "_Quit"
 msgstr "_Beenden"
 
-#: src/support.c:118
+#: src/support.c:109
 #, c-format
 msgid "Couldn't locate package sub-directory no. %d"
 msgstr ""
 "Konnte Unterverzeichnis der Installation mit der Nummer %d nicht finden."
 
-#: src/support.c:149
+#: src/support.c:140
 #, c-format
 msgid "Couldn't find pixmap file '%s'"
 msgstr "Konnte Bilddatei '%s' nicht finden"
 
-#: src/support.c:158
+#: src/support.c:149
 #, c-format
 msgid "Failed to create pixbuf from file '%s': %s"
 msgstr "Konnte Bild nicht aus Datei '%s' erzeugen: %s"
@@ -270,39 +270,39 @@ msgstr "Hilfe"
 msgid "Apply input data"
 msgstr "Eingabe anwenden"
 
-#: src/mainDlg.c:1008
+#: src/mainDlg.c:1021
 msgid "<b>Roots</b>"
 msgstr "<b>Wurzeln</b>"
 
 # Tooltip
-#: src/mainDlg.c:1029
+#: src/mainDlg.c:1043
 msgid "Denominator coefficients"
 msgstr "Nennerkoeffizienten"
 
 # Tooltip
-#: src/mainDlg.c:1042
+#: src/mainDlg.c:1056
 msgid "Numerator coefficients"
 msgstr "Zählerkoeffizienten"
 
-#: src/mainDlg.c:1044
+#: src/mainDlg.c:1058
 msgid "<b>Numerator</b>"
 msgstr "<b>Zähler</b>"
 
-#: src/mainDlg.c:1050
+#: src/mainDlg.c:1064
 msgid "<b>Denominator</b>"
 msgstr "<b>Nenner</b>"
 
-#: src/mainDlg.c:1141
+#: src/mainDlg.c:1158
 msgid "system stability good"
 msgstr "System ist stabil"
 
-#: src/mainDlg.c:1145
+#: src/mainDlg.c:1162
 msgid "system NOT stable"
 msgstr "System ist NICHT stabil"
 
 # Displayed if title, author or filename (may be a conversion error from filesystem
 # into UTF-8 coding) are unknown.
-#: src/mainDlg.c:1228 src/fileDlg.c:69 src/fileDlg.c:74 src/dialogSupport.c:183
+#: src/mainDlg.c:1245 src/fileDlg.c:69 src/fileDlg.c:74 src/dialogSupport.c:183
 msgid "<i>Unknown</i>"
 msgstr "<i>Unbekannt</i>"
 
@@ -316,69 +316,69 @@ msgid "translator-credits"
 msgstr "Ralf Hoppe"
 
 # f means the physical unit Frequency
-#: src/responseWin.c:88 src/responseWin.c:99 src/responseWin.c:110
-#: src/responseWin.c:121 src/responseWin.c:132 src/responseWin.c:143
+#: src/responseWin.c:90 src/responseWin.c:101 src/responseWin.c:112
+#: src/responseWin.c:123 src/responseWin.c:134 src/responseWin.c:145
 msgid "<b>f</b>"
 msgstr "<b>f</b>"
 
 # magnitude response H(f)
-#: src/responseWin.c:89
+#: src/responseWin.c:91
 msgid "<b>H(f)</b>"
 msgstr "<b>H(f)</b>"
 
 # attenuation
-#: src/responseWin.c:100
+#: src/responseWin.c:102
 msgid "<b>A(f)</b>"
 msgstr "<b>A(f)</b>"
 
 # characteristic function
-#: src/responseWin.c:111
+#: src/responseWin.c:113
 msgid "<b>D(f)</b>"
 msgstr "<b>D(f)</b>"
 
 # phase response
-#: src/responseWin.c:122
+#: src/responseWin.c:124
 msgid "<b>B(f)</b>"
 msgstr "<b>B(f)</b>"
 
 # phase delay
-#: src/responseWin.c:133
+#: src/responseWin.c:135
 msgid "<b>T<sub>p</sub>(f)</b>"
 msgstr "<b>T<sub>p</sub>(f)</b>"
 
 # group delay
-#: src/responseWin.c:144
+#: src/responseWin.c:146
 msgid "<b>T<sub>g</sub>(f)</b>"
 msgstr "<b>T<sub>g</sub>(f)</b>"
 
 # t means the physical unit Time
-#: src/responseWin.c:154 src/responseWin.c:165
+#: src/responseWin.c:156 src/responseWin.c:167
 msgid "<b>t</b>"
 msgstr "<b>t</b>"
 
 # step response
-#: src/responseWin.c:155
+#: src/responseWin.c:157
 msgid "<b>h(t)</b>"
 msgstr "<b>h(t)</b>"
 
 # step response
-#: src/responseWin.c:166
+#: src/responseWin.c:168
 msgid "<b>v(t)</b>"
 msgstr "<b>v(t)</b>"
 
-#: src/responseWin.c:348
+#: src/responseWin.c:283
+#, c-format
+msgid "[%d points]  "
+msgstr "[%d Punkte]"
+
+#: src/responseWin.c:442
 msgid "Print this response plot"
 msgstr "Diagramm drucken"
 
 # Tooltip
-#: src/responseWin.c:354
+#: src/responseWin.c:448
 msgid "Adjust response plot settings"
 msgstr "Einstellungen für das Diagramm ändern"
-
-#: src/responseWin.c:455
-#, c-format
-msgid "%d Points"
-msgstr "%d Stützwerte"
 
 #: src/cairoPlot.c:178
 msgid ""
@@ -414,8 +414,8 @@ msgid "All files (*)"
 msgstr "Alle Dateien (*)"
 
 #: src/fileDlg.c:191
-msgid "Load project file"
-msgstr "Projektdatei laden"
+msgid "Load Project File"
+msgstr "Projektdatei Laden"
 
 #: src/fileDlg.c:215
 #, c-format
@@ -428,8 +428,8 @@ msgid "Error saving project file '%s'."
 msgstr "Fehler beim Speichern der Projektdatei '%s'."
 
 #: src/fileDlg.c:272
-msgid "Save project file"
-msgstr "Projektdatei speichern"
+msgid "Save Project File"
+msgstr "Projektdatei Speichern"
 
 #: src/fileDlg.c:279
 msgid "untitled"
@@ -437,8 +437,8 @@ msgstr "unbenannt"
 
 # Tooltip
 #: src/fileDlg.c:342
-msgid "Export coefficients"
-msgstr "Koeffizienten exportieren"
+msgid "Export Coefficients"
+msgstr "Koeffizienten Exportieren"
 
 #: src/fileDlg.c:350
 msgid ""
@@ -594,67 +594,85 @@ msgstr "Rahmen"
 msgid "Units"
 msgstr "Einheiten"
 
-#: src/editDlg.c:92
+#: src/editDlg.c:94
 msgid " Settings"
 msgstr "Einstellungen"
 
-#: src/editDlg.c:113
+#: src/editDlg.c:116
 msgid ""
 "Max. number of significant digits when output floating point decimal numbers"
 msgstr ""
 "Max. Anzahl von signifikanten Stellen bei der Ausgabe von Gleitkomma-"
 "Dezimalzahlen"
 
-#: src/editDlg.c:118
-msgid "Output _Precision"
+#: src/editDlg.c:121
+msgid "Output _precision"
 msgstr "Ausgabe_genauigkeit"
 
-#: src/editDlg.c:125
+#: src/editDlg.c:128
 msgid "Frequency unit to be used for input/output"
 msgstr "Einheit für Frequenz-Werte bei der Ein-/Ausgabe"
 
-#: src/editDlg.c:139
-msgid "_Frequency Unit"
+#: src/editDlg.c:142
+msgid "_Frequency unit"
 msgstr "Einheit der _Frequenz"
 
-#: src/editDlg.c:146
+#: src/editDlg.c:149
 msgid "Time unit to be used for input/output"
 msgstr "Einheit für Zeit-Werte bei der Ein-/Ausgabe"
 
-#: src/editDlg.c:161
-msgid "_Time Unit"
+#: src/editDlg.c:164
+msgid "_Time unit"
 msgstr "Einheit der _Zeit"
 
-#: src/editDlg.c:166
+#: src/editDlg.c:169
 msgid "_In-/Output"
 msgstr "_Ein-/Ausgabe"
 
-#: src/editDlg.c:174
-msgid "RFU"
-msgstr "RFU"
+#: src/editDlg.c:178
+msgid "Synthesis"
+msgstr "Synthese"
+
+#: src/editDlg.c:188
+msgid "_No roots calculation"
+msgstr "Pole/Nullstellen _nicht berechnen"
+
+#: src/editDlg.c:191
+msgid ""
+"Suppress roots calculation and do not display them (for stability "
+"analysis).\n"
+"You will need to restart the application for this setting to take effect!"
+msgstr ""
+"Keine Berechnung und Anzeige von Polen/Nullstellen der Übertragungsfunktion "
+"(zur Stabilitätsanalyse) gewünscht.\n"
+"Sie müssen die Anwendung neu starten, damit diese Einstellung wirksam wird!"
+
+#: src/editDlg.c:200
+msgid "Analysis"
+msgstr "Analyse"
 
 # Tooltip
-#: src/editDlg.c:304
+#: src/editDlg.c:337
 msgid "Author of filter/system"
 msgstr "Autor des Filters/Systems"
 
-#: src/editDlg.c:313
+#: src/editDlg.c:346
 msgid "_Author"
 msgstr "_Autor"
 
-#: src/editDlg.c:330
+#: src/editDlg.c:363
 msgid "Project title"
 msgstr "Projekttitel"
 
-#: src/editDlg.c:333
+#: src/editDlg.c:366
 msgid "_Title"
 msgstr "_Titel"
 
-#: src/editDlg.c:350
+#: src/editDlg.c:383
 msgid "Project description"
 msgstr "Projektbeschreibung"
 
-#: src/editDlg.c:360
+#: src/editDlg.c:393
 msgid "_Description"
 msgstr "_Beschreibung"
 
@@ -1019,11 +1037,11 @@ msgstr "α="
 msgid "Order must be even for frequency transformation."
 msgstr "Für eine Frequenztransformation muß die Ordnung gerade sein."
 
-#: src/rootsPlot.c:255
+#: src/rootsPlot.c:252
 msgid "Re(z)"
 msgstr "Re(z)"
 
-#: src/rootsPlot.c:256
+#: src/rootsPlot.c:253
 msgid "Im(z)"
 msgstr "Im(z)"
 

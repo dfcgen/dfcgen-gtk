@@ -25,7 +25,7 @@
  ******************************************************************************/
 GtkWidget* lookup_widget (GtkWidget* widget, const gchar* name)
 {
-    GtkWidget *parent, *found_widget;
+    GtkWidget *parent;
 
     for (;;)
     {
@@ -51,16 +51,7 @@ GtkWidget* lookup_widget (GtkWidget* widget, const gchar* name)
         widget = parent;
     } /* for */
 
-    found_widget = (GtkWidget*) g_object_get_data (G_OBJECT (widget), name);
-
-#ifdef DEBUG
-  if (found_widget == NULL)
-  {
-      g_warning ("Widget '%s' not found", name);
-  } /* if */
-#endif
-
-  return found_widget;
+    return (GtkWidget*) g_object_get_data (G_OBJECT (widget), name);
 } /* lookup_widget() */
 
 

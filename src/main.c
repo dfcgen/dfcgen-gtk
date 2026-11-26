@@ -36,14 +36,9 @@ int main (int argc, char *argv[])
 #endif
 
   gtk_init (&argc, &argv);
-
-  /*
-   * The following code was added by Glade to create one of each component
-   * (except popup menus), just so that you see something after building
-   * the project. Delete any components that you don't want shown initially.
-   */
-  topWidget = mainDlgCreate ();
+  topWidget = gtk_window_new (GTK_WINDOW_TOPLEVEL);
   cfgCacheSettings (topWidget);   /* get all settings from configuration file */
+  mainDlgCreate (topWidget);
   gtk_widget_show (topWidget);
   designDlgRedraw (topWidget);           /* adopt layout to restored settings */
   gtk_main ();

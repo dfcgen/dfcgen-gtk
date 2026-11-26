@@ -78,6 +78,7 @@ typedef struct
 #define CFG_KEY_UNIT_F          "Frequency"               /**< frequency unit */
 #define CFG_KEY_UNIT_T          "Time"                         /**< Time unit */
 #define CFG_KEY_PRECISION       "Precision"    /**< Output precision (digits) */
+#define CFG_KEY_ANLYS_NOROOTS   "NoRootsAnlys" /**< Do not perform roots calc. */
 #define CFG_GROUP_WINDOW        "Window-"  /**< (Partial) group key for plots */
 #define CFG_KEY_POINTS          "Points"   /**< Number of points used in plot */
 #define CFG_KEY_STYLE           "Style"                       /**< Plot style */
@@ -103,7 +104,8 @@ static CFG_DESKTOP deskPrefs =
 {
     {"µs", GSL_CONST_NUM_MICRO},                                  /* timeUnit */
     {"kHz", GSL_CONST_NUM_KILO},                                 /* frequUnit */
-    6                                             /* default output precision */
+    6,                                            /* default output precision */
+    0u                                                               /* flags */
 };
 
 
@@ -174,6 +176,7 @@ static CFG_RESPONSE_SETTINGS respSet[RESPONSE_TYPE_SIZE] =
 
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
 
+static void cfgHandleReadError (const gchar *group, const gchar *key, GError *error);
 static void cfgReadFlag (GKeyFile *keyFile, const gchar *group, const gchar *key,
                          unsigned mask, unsigned *pFlags);
 static void cfgReadInteger (GKeyFile *keyFile, const gchar *group, const gchar *key,
@@ -186,6 +189,23 @@ static void cfgReadUnit (GKeyFile *keyFile, const gchar *group, const gchar *key
 
 
 /* LOCAL FUNCTION DEFINITIONS *************************************************/
+
+
+/* FUNCTION *******************************************************************/
+/** Common error handler for a config item read error.
+ *
+ *  \param group        The group name.
+ *  \param key          Key inside \a group which is searched.
+ *  \param error        Pointer to error (free'd before return).
+ *
+ ******************************************************************************/
+static void cfgHandleReadError (const gchar *group, const gchar *key, GError *error)
+{
+    ASSERT (error != NULL);
+    DEBUG_LOG ("Could not read/find config item \"%s:%s\"", group, key);
+
+    g_error_free (error);
+} /* cfgHandleReadError() */
 
 
 /* FUNCTION *******************************************************************/
@@ -260,7 +280,7 @@ static void cfgReadInteger (GKeyFile *keyFile, const gchar *group, const gchar *
     } /* if */
     else
     {
-        g_error_free (error);
+        cfgHandleReadError (group, key, error);
     } /* else */
 
 } /* cfgReadInteger() */
@@ -288,7 +308,7 @@ static void cfgReadDouble (GKeyFile *keyFile, const gchar *group, const gchar *k
     } /* if */
     else
     {
-        g_error_free(error);
+        cfgHandleReadError (group, key, error);
     } /* else */
 
 } /* cfgReadDouble() */
@@ -327,7 +347,7 @@ static void cfgReadFlag (GKeyFile *keyFile, const gchar *group, const gchar *key
     } /* if */
     else
     {
-        g_error_free(error);
+        cfgHandleReadError (group, key, error);
     } /* else */
 
 } /* cfgReadFlag() */
@@ -386,7 +406,8 @@ void cfgCacheSettings (GtkWidget *widget)
                      &deskPrefs.frequUnit);
         cfgReadInteger (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_PRECISION,
                         &deskPrefs.outprec);
-
+        cfgReadFlag (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_ANLYS_NOROOTS,
+                     CFG_FLAG_ANLYS_NOROOTS, &deskPrefs.flags);
 
         /* Read window group
          */
@@ -501,6 +522,9 @@ int cfgFlushSettings ()
     g_key_file_set_string (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_UNIT_T, deskPrefs.timeUnit.name);
     g_key_file_set_string (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_UNIT_F, deskPrefs.frequUnit.name);
     g_key_file_set_integer (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_PRECISION, deskPrefs.outprec);
+    g_key_file_set_boolean (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_ANLYS_NOROOTS,
+                            deskPrefs.flags & CFG_FLAG_ANLYS_NOROOTS);
+
     g_key_file_set_comment (keyFile, CFG_GROUP_DESKTOP, NULL, "", NULL);
 
 

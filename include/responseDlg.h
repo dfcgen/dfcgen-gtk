@@ -1,7 +1,7 @@
 /**
  * \file        responseDlg.h
  * \brief       Response settings/properties dialog.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 #ifndef RESPONSE_DLG_H
@@ -19,18 +19,6 @@ extern "C" {
 #endif
 
 
-/* GLOBAL TYPE DECLARATIONS ***************************************************/
-
-
-/* GLOBAL CONSTANT DECLARATIONS ***********************************************/
-
-
-/* GLOBAL VARIABLE DECLARATIONS ***********************************************/
-
-
-/* GLOBAL MACRO DEFINITIONS ***************************************************/
-
-
 /* EXPORTED FUNCTIONS *********************************************************/
 
 
@@ -46,13 +34,12 @@ extern "C" {
 
 
 /* FUNCTION *******************************************************************/
-/** Sets a double value into a GtkEntry dialog widget.
+/** Applies values in response plot settings dialog.
  *
  *  \param dialog       Dialog (top-level) widget.
  *  \param pDiag        Pointer to plot settings to be updated.
  *
- *  \return             Zero on success, else an error number (see errno.h or
- *                      gsl_errno.h for predefined codes).
+ *  \return             0 on success, else an error number from errno.h
  ******************************************************************************/
     int responseDlgApply (GtkWidget *dialog, PLOT_DIAG *pDiag);
 
@@ -63,9 +50,3 @@ extern "C" {
 
 
 #endif /* RESPONSE_DLG_H */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/
-

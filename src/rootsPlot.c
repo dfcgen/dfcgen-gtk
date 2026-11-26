@@ -76,10 +76,7 @@ static int rootsPlotInit (double start, double stop, void *pData)
  ******************************************************************************/
 static void rootsPlotRedraw ()
 {
-    if (rootsPlotWindow != NULL)
-    {
-        gdk_window_invalidate_rect (rootsPlotWindow, NULL, FALSE);
-    }
+    gdk_window_invalidate_rect (rootsPlotWindow, NULL, FALSE);
 } /* rootsPlotRedraw() */
 
 
@@ -402,7 +399,7 @@ static gboolean rootsPlotDrawHandler (GtkWidget *widget, cairo_t *gc,
 
 
 /* FUNCTION *******************************************************************/
-/** Creates a \e GtkDrawingArea used for roots display.
+/** Creates a \c GtkDrawingArea used for roots display.
  *
  *  \return             Pointer to \c GtkDrawingArea widget, which is used in
  *                      function rootsPlotUpdate() to draw polynomial roots.
@@ -429,11 +426,15 @@ GtkWidget *rootsPlotCreate ()
  ****************************************************************************/
 void rootsPlotUpdate (FLTCOEFF *pFilter)
 {
-    if ((pFilter != NULL) && (pFilter->factor == 0.0))  /* roots not valid? */
+    if (rootsPlotWindow != NULL)    /* roots display not required/permitted */
     {
-        (void) calcFilterRoots (pFilter);                   /* ignore error */
-    } /* if */
+        if ((pFilter != NULL) &&                         /* filter invalid? */
+            (pFilter->factor == 0.0))                     /* roots invalid? */
+        {
+            (void) calcFilterRoots (pFilter);               /* ignore error */
+        } /* if */
 
-    rootsPlotRedraw ();
+        rootsPlotRedraw ();
+    } /* if */
 
 } /* rootsPlotUpdate() */

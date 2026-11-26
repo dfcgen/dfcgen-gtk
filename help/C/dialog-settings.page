@@ -10,23 +10,60 @@
   <title><app>DFCGen</app> <gui>Settings</gui> Dialog</title>
 
   <p>The <gui>Settings</gui> dialog allows to configure some general
-  preferences:</p>
+  preferences. These preferences are divided into several notebook tabs.</p>
 
-  <terms>
-    <item>
-      <title><gui>Output Precision</gui></title>
-      <p>Defines the maximum number of significant digits when output decimal
-      numbers in (double) floating-point format.</p>
-    </item>
-    <item>
-      <title><gui>Frequency Unit</gui></title>
-      <p>Unit to be used when input/output frequency values.</p>
-    </item>
-    <item>
-      <title><gui>Time Unit</gui></title>
-      <p>Unit to be used when input/output time values.</p>
-    </item>
-  </terms>
+  <section id="inout">
+    <title><gui>In-/Output</gui> Settings</title>
+
+    <terms>
+      <item>
+        <title><gui>Output precision</gui></title>
+        <p>Defines the maximum number of significant digits when output
+        decimal numbers in (double) floating-point format.</p>
+
+        <note style="important">
+          <p>This value also determines the precision with which the
+          coefficients are output when using the menu function <link
+          xref="menu-file#file-export"><guiseq><gui>File</gui>
+          <gui>Export</gui></guiseq></link>.</p>
+        </note>
+      </item>
+      <item>
+        <title><gui>Frequency unit</gui></title>
+        <p>Unit to be used when input/output frequency values.</p>
+      </item>
+      <item>
+        <title><gui>Time unit</gui></title>
+        <p>Unit to be used when input/output time values.</p>
+      </item>
+    </terms>
+
+  </section>
+
+
+  <section id="synthesis">
+    <title><gui>Synthesis</gui> Settings</title>
+    <p>There are currently no settings in this notebook tab.</p>
+  </section>
+
+
+  <section id="analysis">
+    <title><gui>Analysis</gui> Settings</title>
+
+    <terms>
+      <item>
+        <title><gui>No roots calculation</gui></title>
+        <p>Suppress roots calculation and do not display them (for
+        stability analysis).</p>
+
+        <note style="important">
+          <p>You will need to restart the application for this setting to
+          take effect.</p>
+        </note>
+      </item>
+    </terms>
+
+  </section>
 
 
 </page>

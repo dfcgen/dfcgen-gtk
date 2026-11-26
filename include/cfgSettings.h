@@ -31,6 +31,15 @@ typedef struct
     PLOT_UNIT timeUnit;              /**< Time unit to be used for in-/output */
     PLOT_UNIT frequUnit;        /**< Frequency unit to be used for in-/output */
     int outprec;                              /**< Output precision in printf */
+
+    unsigned flags;                                                /**< Flags */
+
+    /**
+     * Define used within CFG_DESKTOP::flags, indicating "Suppress roots
+     * calculation for stability analysis".
+     */
+#define CFG_FLAG_ANLYS_NOROOTS  1
+
 } CFG_DESKTOP;
 
 

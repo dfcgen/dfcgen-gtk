@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: dfcgen-gtk 0.7\n"
-"POT-Creation-Date: 2026-11-22 14:54+0100\n"
-"PO-Revision-Date: 2026-11-22 15:05+0100\n"
+"POT-Creation-Date: 2026-11-26 17:34+0100\n"
+"PO-Revision-Date: 2026-11-26 17:36+0100\n"
 "Last-Translator: Ralf Hoppe <ralf.hoppe@dfcgen.de>\n"
 "Language-Team: German <ralf.hoppe@dfcgen.de>\n"
 "Language: de\n"
@@ -815,18 +815,25 @@ msgstr "<app>DFCGen</app> <gui>Einstellungen</gui> Dialog"
 #. (itstool) path: page/p
 #: C/dialog-settings.page:12
 msgid ""
-"The <gui>Settings</gui> dialog allows to configure some general preferences:"
+"The <gui>Settings</gui> dialog allows to configure some general preferences. "
+"These preferences are divided into several notebook tabs."
 msgstr ""
 "Im Dialog <gui>Einstellungen</gui> können generelle Einstellungen "
-"vorgenommen werden:"
+"vorgenommen werden. Die einzelnen Voreinstellungen sind auf verschiedene "
+"Registerkarten verteilt."
+
+#. (itstool) path: section/title
+#: C/dialog-settings.page:16
+msgid "<gui>In-/Output</gui> Settings"
+msgstr "<gui>Ein-/Ausgabe</gui>-Einstellungen"
 
 #. (itstool) path: item/title
-#: C/dialog-settings.page:17
-msgid "<gui>Output Precision</gui>"
+#: C/dialog-settings.page:20
+msgid "<gui>Output precision</gui>"
 msgstr "<gui>Ausgabegenauigkeit</gui>"
 
 #. (itstool) path: item/p
-#: C/dialog-settings.page:18
+#: C/dialog-settings.page:21
 msgid ""
 "Defines the maximum number of significant digits when output decimal numbers "
 "in (double) floating-point format."
@@ -834,25 +841,71 @@ msgstr ""
 "Die maximale Anzahl der signifikanten Stellen wenn Dezimalzahlen im (doppelt-"
 "langen) Gleitkommaformat ausgegeben werden."
 
+#. (itstool) path: note/p
+#: C/dialog-settings.page:25
+msgid ""
+"This value also determines the precision with which the coefficients are "
+"output when using the menu function <link xref=\"menu-file#file-"
+"export\"><guiseq><gui>File</gui> <gui>Export</gui></guiseq></link>."
+msgstr ""
+"Dieser Wert bestimmt auch die Ausgabegenauigkeit der Koeffizienten bei <link "
+"xref=\"menu-file#file-export\"><guiseq><gui>Datei</gui> <gui>Export</gui></"
+"guiseq></link>."
+
 #. (itstool) path: item/title
-#: C/dialog-settings.page:22
-msgid "<gui>Frequency Unit</gui>"
-msgstr "<gui>Einheit Frequenz</gui>"
+#: C/dialog-settings.page:32
+msgid "<gui>Frequency unit</gui>"
+msgstr "<gui>Einheit der Frequenz</gui>"
 
 #. (itstool) path: item/p
-#: C/dialog-settings.page:23
+#: C/dialog-settings.page:33
 msgid "Unit to be used when input/output frequency values."
 msgstr "Einheit für Frequenz-Werte bei der Ein-/Ausgabe."
 
 #. (itstool) path: item/title
-#: C/dialog-settings.page:26
-msgid "<gui>Time Unit</gui>"
-msgstr "<gui>Einheit Zeit</gui>"
+#: C/dialog-settings.page:36
+msgid "<gui>Time unit</gui>"
+msgstr "<gui>Einheit der Zeit</gui>"
 
 #. (itstool) path: item/p
-#: C/dialog-settings.page:27
+#: C/dialog-settings.page:37
 msgid "Unit to be used when input/output time values."
 msgstr "Einheit für Zeit-Werte bei der Ein-/Ausgabe"
+
+#. (itstool) path: section/title
+#: C/dialog-settings.page:45
+msgid "<gui>Synthesis</gui> Settings"
+msgstr "<gui>Synthese</gui>-Einstellungen"
+
+#. (itstool) path: section/p
+#: C/dialog-settings.page:46
+msgid "There are currently no settings in this notebook tab."
+msgstr "Gegenwärtig existieren keine Einstellungen in dieser Registerkarte."
+
+#. (itstool) path: section/title
+#: C/dialog-settings.page:51
+msgid "<gui>Analysis</gui> Settings"
+msgstr "<gui>Analyse</gui>-Einstellungen"
+
+#. (itstool) path: item/title
+#: C/dialog-settings.page:55
+msgid "<gui>No roots calculation</gui>"
+msgstr "<gui>Pole/Nullstellen nicht berechnen</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-settings.page:56
+msgid ""
+"Suppress roots calculation and do not display them (for stability analysis)."
+msgstr ""
+"Keine Berechnung und Anzeige von Polen/Nullstellen der Übertragungsfunktion "
+"(zur Stabilitätsanalyse) gewünscht."
+
+#. (itstool) path: note/p
+#: C/dialog-settings.page:60
+msgid ""
+"You will need to restart the application for this setting to take effect."
+msgstr ""
+"Sie müssen die Anwendung neu starten, damit diese Einstellung wirksam wird."
 
 #. (itstool) path: page/title
 #: C/dialog-file.page:10

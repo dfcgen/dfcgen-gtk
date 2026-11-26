@@ -24,6 +24,8 @@
 #define EDITSETDLG_COMBO_UNIT_FREQU    "comboUnitFrequ"
 #define EDITSETDLG_COMBO_UNIT_TIME     "comboUnitTime"
 #define EDITSETDLG_SPIN_PREC           "spinOutputPrec"
+#define EDITSETDLG_CHECK_ANLYS_NOROOTS "checkAnlysNoRoots"
+
 #define EDITINFODLG_ENTRY_AUTHOR       "entryAuthor"
 #define EDITINFODLG_ENTRY_TITLE        "entryTitle"
 #define EDITINFODLG_TEXTVIEW_DESC      "textviewDesc"
@@ -98,6 +100,7 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget, const CFG_DESKTOP* pP
     notebook = gtk_notebook_new ();
     gtk_box_pack_start (GTK_BOX (box), notebook, TRUE, TRUE, 0);
 
+    /* start of 1st notebook tab */
     box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
     gtk_container_add (GTK_CONTAINER (notebook), box);
 
@@ -115,7 +118,7 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget, const CFG_DESKTOP* pP
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     GLADE_HOOKUP_OBJECT (dialog, widget, EDITSETDLG_SPIN_PREC);
 
-    label = gtk_label_new_with_mnemonic (_("Output _Precision"));
+    label = gtk_label_new_with_mnemonic (_("Output _precision"));
     gtk_grid_attach (GTK_GRID (table), label, 0, 0, 1, 1);
     gtk_widget_set_halign (label, GTK_ALIGN_END);
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
@@ -136,7 +139,7 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget, const CFG_DESKTOP* pP
     gtk_combo_box_set_active (GTK_COMBO_BOX (widget),
                               searchUnit (unitF, N_ELEMENTS (unitF),
                                           pPrefs->frequUnit.name));
-    label = gtk_label_new_with_mnemonic (_("_Frequency Unit"));
+    label = gtk_label_new_with_mnemonic (_("_Frequency unit"));
     gtk_grid_attach (GTK_GRID (table), label, 0, 1, 1, 1);
     gtk_widget_set_halign (label, GTK_ALIGN_END);
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
@@ -158,7 +161,7 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget, const CFG_DESKTOP* pP
                               searchUnit (unitT, N_ELEMENTS (unitT),
                                           pPrefs->timeUnit.name));
 
-    label = gtk_label_new_with_mnemonic (_("_Time Unit"));
+    label = gtk_label_new_with_mnemonic (_("_Time unit"));
     gtk_grid_attach (GTK_GRID (table), label, 0, 2, 1, 1);
     gtk_widget_set_halign (label, GTK_ALIGN_END);
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
@@ -168,15 +171,38 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget, const CFG_DESKTOP* pP
                                 gtk_notebook_get_nth_page (
                                     GTK_NOTEBOOK (notebook), 0), label);
 
-#if 0                                      /* R(eserved) for F(uture) U(se) */
+    /* start of 2nd notebook tab */
     box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
     gtk_container_add (GTK_CONTAINER (notebook), box);
-    label = gtk_label_new (_("RFU"));
+    gtk_container_set_border_width (GTK_CONTAINER (box), 6);
+    label = gtk_label_new (_("Synthesis"));
     gtk_notebook_set_tab_label (GTK_NOTEBOOK (notebook),
                                 gtk_notebook_get_nth_page (
                                     GTK_NOTEBOOK (notebook), 1), label);
-#endif
 
+    /* start of 3rd notebook tab */
+    box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+    gtk_container_add (GTK_CONTAINER (notebook), box);
+    gtk_container_set_border_width (GTK_CONTAINER (box), 6);
+
+    widget = gtk_check_button_new_with_mnemonic (_("_No roots calculation"));
+    gtk_container_add (GTK_CONTAINER (box), widget);
+    gtk_widget_set_tooltip_text (widget,
+                                 _("Suppress roots calculation and do not "
+                                   "display them (for stability analysis).\n"
+                                   "You will need to restart the application "
+                                   "for this setting to take effect!"));
+    gtk_toggle_button_set_active (
+        GTK_TOGGLE_BUTTON (widget), pPrefs->flags & CFG_FLAG_ANLYS_NOROOTS);
+
+    GLADE_HOOKUP_OBJECT (dialog, widget, EDITSETDLG_CHECK_ANLYS_NOROOTS);
+
+    label = gtk_label_new (_("Analysis"));
+    gtk_notebook_set_tab_label (GTK_NOTEBOOK (notebook),
+                                gtk_notebook_get_nth_page (
+                                    GTK_NOTEBOOK (notebook), 2), label);
+
+    /* start of buttons area */
     widget = createImageButton (GUI_BUTTON_LABEL_HELP, GUI_BUTTON_IMAGE_HELP);
     gtk_widget_show (widget);
     gtk_dialog_add_action_widget (GTK_DIALOG (dialog), widget,
@@ -248,16 +274,23 @@ static GtkResponseType editDlgSettingsAccept (GtkWidget* dialog)
     {
         settings.timeUnit = unitT[idxTime];
         settings.frequUnit = unitF[idxFrequ];
+        settings.flags = 0u;
 
-        cfgSetDesktopPrefs (&settings);               /* save new preferences */
-        mainDlgRedraw (NULL);            /* redraw all plots and coefficients */
+        if (gtk_toggle_button_get_active (
+                GTK_TOGGLE_BUTTON (
+                    lookup_widget (dialog, EDITSETDLG_CHECK_ANLYS_NOROOTS))))
+        {
+            settings.flags |= CFG_FLAG_ANLYS_NOROOTS;
+        } /* if */
+
+        cfgSetDesktopPrefs (&settings);             /* save new preferences */
+        mainDlgRedraw (NULL);          /* redraw all plots and coefficients */
 
         return GTK_RESPONSE_OK;
     } /* if */
 
     return GTK_RESPONSE_REJECT;
 } /* editDlgSettingsAccept() */
-
 
 
 
@@ -414,12 +447,11 @@ static char *dupInfoStr (const char* info)
 /* EXPORTED FUNCTION DEFINITIONS **********************************************/
 
 
-
 /* FUNCTION *******************************************************************/
 /** \e Activate event callback emitted when the \e Settings menuitem is selected
  *  from \e Edit menu.
  *
- *  \param widget       \e Edit \e Settings widget (GtkMenuItem on event
+ *  \param widget       \e Edit \e Settings widget (\c GtkMenuItem on event
  *                      \e activate or GtkToolButton on event \e clicked),
  *                      which causes this call.
  *  \param user_data    User data set when the signal handler was connected (unused).
