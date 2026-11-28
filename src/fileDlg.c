@@ -188,7 +188,7 @@ void fileDlgOpenActivate (GtkWidget* srcWidget, gpointer user_data)
     GError *err = NULL;
     GtkWidget *topWidget = gtk_widget_get_toplevel (srcWidget);
     GtkWidget* dialog =
-        createFileDialog (_("Load project file"),
+        createFileDialog (_("Load Project File"),
                           GTK_WINDOW (topWidget), GTK_FILE_CHOOSER_ACTION_OPEN,
                           GUI_BUTTON_IMAGE_CANCEL, GTK_RESPONSE_CANCEL,
                           GUI_BUTTON_IMAGE_OPEN, GTK_RESPONSE_ACCEPT);
@@ -269,7 +269,7 @@ void fileDlgSaveAsActivate (GtkWidget* srcWidget, gpointer user_data)
 
     GtkWidget *topWidget = gtk_widget_get_toplevel (srcWidget);
     GtkWidget* dialog =
-        createFileDialog (_("Save project file"),
+        createFileDialog (_("Save Project File"),
                           GTK_WINDOW (topWidget), GTK_FILE_CHOOSER_ACTION_SAVE,
                           GUI_BUTTON_IMAGE_CANCEL, GTK_RESPONSE_CANCEL,
                           GUI_BUTTON_IMAGE_SAVE, GTK_RESPONSE_ACCEPT);
@@ -339,7 +339,7 @@ void fileDlgExportActivate (GtkWidget* srcWidget, gpointer user_data)
     GtkFileFilter* filter;
 
     GtkWidget* dialog =
-        gtk_file_chooser_dialog_new (_("Export coefficients"),
+        gtk_file_chooser_dialog_new (_("Export Coefficients"),
                                      GTK_WINDOW (gtk_widget_get_toplevel (srcWidget)),
                                      GTK_FILE_CHOOSER_ACTION_SAVE,
                                      GUI_BUTTON_IMAGE_CANCEL, GTK_RESPONSE_CANCEL,

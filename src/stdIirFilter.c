@@ -498,7 +498,7 @@ static int approxCauer (STDIIR_TYPE type, double angle, double dr,
                         FLTCOEFF *pFilter, double *pOmega)
 {
     int err, i;
-    gsl_sf_result result;    /* special GSL result structure (etmporary used) */
+    gsl_sf_result result;    /* special GSL result structure (temporary used) */
     gsl_complex *pRootNumD;         /* pointer to P(x) resp. P(s), with x=s^2 */
     gsl_complex *pRootDenD;         /* pointer to Q(x) resp. Q(s), with x=s^2 */
     gsl_complex *pRootNumH;             /* Pointer to numerator roots of H(s) */
