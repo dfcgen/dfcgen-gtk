@@ -114,7 +114,7 @@ static GArray* rawFilterList = NULL;
 static gboolean miscDlgComboSeparator(GtkTreeModel *model, GtkTreeIter *iter, gpointer data);
 static void miscDlgOnTypeComboChanged (GtkComboBox *combo, gpointer user_data);
 static GtkWidget* createDialog (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
-                                const CFG_DESKTOP* pPrefs);
+                                const CFG_GENERAL_SETTINGS* pPrefs);
 static void updateLayout (GtkWidget *topWidget, GtkWidget *combo, int index);
 
 
@@ -126,12 +126,12 @@ static void updateLayout (GtkWidget *topWidget, GtkWidget *combo, int index);
  *
  *  \param topWidget    Toplevel widget.
  *  \param boxDesignDlg The box widget to be used for the filter dialog.
- *  \param pPrefs       Pointer to desktop preferences.
+ *  \param pPrefs       Pointer to general preferences.
  *
  *  \return             The filter type combobox widget.
  ******************************************************************************/
 static GtkWidget* createDialog (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
-                                const CFG_DESKTOP* pPrefs)
+                                const CFG_GENERAL_SETTINGS* pPrefs)
 {
     GtkWidget *miscDesignDlgMain, *miscDesignDlgTable;
     GtkWidget *label, *combo, *frame, *widget;
@@ -174,7 +174,7 @@ static GtkWidget* createDialog (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     gtk_grid_attach (GTK_GRID (miscDesignDlgTable), widget, 1, 2, 1, 1);
     gtk_widget_set_tooltip_text (widget, _("Sample frequency"));
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_WIDTH_CHARS);
+    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
     GLADE_HOOKUP_OBJECT (topWidget, widget, MISCDLG_ENTRY_SAMPLE);
 
@@ -212,7 +212,7 @@ static GtkWidget* createDialog (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
     gtk_label_set_line_wrap (GTK_LABEL (label), TRUE);
     gtk_label_set_selectable (GTK_LABEL (label), TRUE);
-    gtk_label_set_max_width_chars (GTK_LABEL (label), GUI_LABEL_WRAP_CHARS);
+    gtk_label_set_max_width_chars (GTK_LABEL (label), 40);
     gtk_widget_set_margin_start (label, GUI_INDENT_CHILD_PIXEL);
     gtk_widget_set_margin_top (label, 6);
     gtk_container_add (GTK_CONTAINER (frame), label);
@@ -335,11 +335,11 @@ static gboolean miscDlgComboSeparator(GtkTreeModel *model, GtkTreeIter *iter, gp
  *
  *  \param topWidget    Toplevel widget.
  *  \param boxDesignDlg The box widget to be used for the filter dialog.
- *  \param pPrefs       Pointer to desktop preferences.
+ *  \param pPrefs       Pointer to general preferences.
  *
  ******************************************************************************/
 void miscDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
-                          const CFG_DESKTOP* pPrefs)
+                          const CFG_GENERAL_SETTINGS* pPrefs)
 {
     const gchar* filename;
     gchar* path;                            /* path to filters sub-directory */
@@ -466,11 +466,12 @@ void miscDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
  *  \param topWidget    Toplevel widget.
  *  \param pDesign      Pointer to standard IIR design data.
  *  \param pFilter      Pointer to filter coefficients (only member \a f0 used).
- *  \param pPrefs       Pointer to desktop preferences.
+ *  \param pPrefs       Pointer to general preferences.
  *
  ******************************************************************************/
 void miscDesignDlgPreset (GtkWidget *topWidget, const MISCFLT_DESIGN *pDesign,
-                          const FLTCOEFF *pFilter, const CFG_DESKTOP* pPrefs)
+                          const FLTCOEFF *pFilter,
+                          const CFG_GENERAL_SETTINGS* pPrefs)
 {
     GtkWidget *widget = lookup_widget (topWidget, MISCDLG_SPIN_DEGREE);
     gtk_label_set_text (GTK_LABEL (lookup_widget (topWidget, MISCDLG_UNIT_SAMPLE)),
@@ -575,13 +576,14 @@ BOOL miscDesignDlgActive (GtkWidget *topWidget)
 /** Miscellaneous FIR/IIR filter design dialog \e Apply function.
  *
  *  \param topWidget    Toplevel widget.
- *  \param pPrefs       Pointer to desktop preferences.
+ *  \param pPrefs       Pointer to general preferences.
  *
  *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success, or
  *                      a warning about tolerable errors (but filter valid),
  *                      else a failure indication from \ref flterr.
  ******************************************************************************/
-int miscDesignDlgApply (GtkWidget *topWidget, const CFG_DESKTOP* pPrefs)
+int miscDesignDlgApply (GtkWidget *topWidget,
+                        const CFG_GENERAL_SETTINGS* pPrefs)
 {
     int index;
     DFCPRJ_FILTER prj;                                      /* filter project */

@@ -22,14 +22,14 @@
 
 typedef void (*DESIGNDLG_CREATE_FUNC)(GtkWidget *topWidget,
                                       GtkWidget *boxWidget,
-                                      const CFG_DESKTOP* pPrefs);
+                                      const CFG_GENERAL_SETTINGS* pPrefs);
 typedef void (*DESIGNDLG_PRESET_FUNC)(GtkWidget *topWidget,
                                       const DESIGNDLG *pDesign,
                                       const FLTCOEFF *pFilter,
-                                      const CFG_DESKTOP* pPrefs);
+                                      const CFG_GENERAL_SETTINGS* pPrefs);
 typedef void (*DESIGNDLG_DESTROY_FUNC)(GtkWidget *topWidget);
 typedef int (*DESIGNDLG_APPLY_FUNC)(GtkWidget *topWidget,
-                                    const CFG_DESKTOP* pPrefs);
+                                    const CFG_GENERAL_SETTINGS* pPrefs);
 typedef BOOL (*DESIGNDLG_ACTIVE_FUNC)(GtkWidget *topWidget);
 
 
@@ -123,7 +123,7 @@ static void designDlgAdopt (GtkWidget *topWidget, FLTCLASS type)
         } /* if */
 
 
-        dlgDesc[type].create (topWidget, boxWidget, cfgGetDesktopPrefs ());
+        dlgDesc[type].create (topWidget, boxWidget, cfgGetGeneralPrefs ());
         gtk_window_resize (GTK_WINDOW (topWidget), 1, 1); /* resize to minimum */
         currentDlgType = type;
     } /* if */
@@ -264,7 +264,7 @@ void designDlgRedraw (GtkWidget *topWidget)
                 lookup_widget (topWidget, DESIGNDLG_COMBO_CLASS)), type);
 
         dlgDesc[type].preset (topWidget, &design, dfcPrjGetFilter (),
-                              cfgGetDesktopPrefs ());
+                              cfgGetGeneralPrefs ());
     } /* if */
 } /* designDlgRedraw() */
 
@@ -302,7 +302,7 @@ void designDlgApply (GtkButton *button, gpointer data)
 
         if (ack == GTK_RESPONSE_YES)                         /* apply really? */
         {
-            err = dlgDesc[type].apply (topWidget, cfgGetDesktopPrefs ());
+            err = dlgDesc[type].apply (topWidget, cfgGetGeneralPrefs ());
 
             if (designDlgIsSuccess (
                     topWidget, err,

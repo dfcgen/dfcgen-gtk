@@ -304,7 +304,7 @@ static gboolean rootsPlotDrawHandler (GtkWidget *widget, cairo_t *gc,
 
         int points = 0;
         int numPlots = N_ELEMENTS (rplots);
-        const CFG_DESKTOP* pPrefs = cfgGetDesktopPrefs ();
+        int outprec = cfgGetGeneralPrefs ()->outPrec;
         GtkWidget* topWidget = gtk_widget_get_toplevel (widget);
         GdkWindow* topWindow = gtk_widget_get_window (topWidget);
 
@@ -373,7 +373,7 @@ static gboolean rootsPlotDrawHandler (GtkWidget *widget, cairo_t *gc,
             rplots[i].area.x = rplots[i].area.y = 0;
             rplots[i].area.width = gtk_widget_get_allocated_width (widget);
             rplots[i].area.height = gtk_widget_get_allocated_height (widget);
-            rplots[i].x.prec = rplots[i].y.prec = pPrefs->outprec;
+            rplots[i].x.prec = rplots[i].y.prec = outprec;
             rplots[i].x.start = GSL_REAL (rmin);
             rplots[i].x.stop = GSL_REAL (rmax);
             rplots[i].y.start = GSL_IMAG (rmin);

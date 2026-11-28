@@ -18,7 +18,6 @@
 
 /* LOCAL CONSTANT DEFINITIONS *************************************************/
 
-#define RESPONSE_DLG_WIDTH_CHARS        12         /**< Width of entry fields */
 #define RESPONSE_DLG_SPIN_MAX           16384 /**< Maximum number of samples */
 
 #define RESPONSE_DLG_ENTRY_STARTX       "entryStartX" /**< Widget name x-start */
@@ -331,7 +330,7 @@ GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag)
     gtk_grid_attach (GTK_GRID (table), widget, 1, 0, 1, 1);
     gtk_widget_set_tooltip_text (widget, _("Start of x-axis interval"));
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), RESPONSE_DLG_WIDTH_CHARS);
+    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
     GLADE_HOOKUP_OBJECT (responseDlg, widget, RESPONSE_DLG_ENTRY_STARTX);
     responseDlgSetEntry (responseDlg, RESPONSE_DLG_ENTRY_STARTX,
                          pDiag->x.pUnit, pDiag->x.start);
@@ -347,7 +346,7 @@ GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag)
     gtk_grid_attach (GTK_GRID (table), widget, 1, 1, 1, 1);
     gtk_widget_set_tooltip_text (widget, _("End of x-axis interval"));
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), RESPONSE_DLG_WIDTH_CHARS);
+    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
     GLADE_HOOKUP_OBJECT (responseDlg, widget, RESPONSE_DLG_ENTRY_STOPX);
     responseDlgSetEntry (responseDlg, RESPONSE_DLG_ENTRY_STOPX,
                          pDiag->x.pUnit, pDiag->x.stop);
@@ -429,7 +428,7 @@ GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag)
     gtk_widget_set_tooltip_text (widget, _("Start of y-axis interval"));
     gtk_widget_set_sensitive (widget, FALSE);
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), RESPONSE_DLG_WIDTH_CHARS);
+    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
     GLADE_HOOKUP_OBJECT (responseDlg, widget, RESPONSE_DLG_ENTRY_STARTY);
     responseDlgSetEntry (responseDlg, RESPONSE_DLG_ENTRY_STARTY,
                          pDiag->y.pUnit, pDiag->y.start);
@@ -445,7 +444,7 @@ GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag)
     gtk_widget_set_tooltip_text (widget, _("End of y-axis interval"));
     gtk_widget_set_sensitive (widget, FALSE);
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), RESPONSE_DLG_WIDTH_CHARS);
+    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
     GLADE_HOOKUP_OBJECT (responseDlg, widget, RESPONSE_DLG_ENTRY_STOPY);
     responseDlgSetEntry (responseDlg, RESPONSE_DLG_ENTRY_STOPY,
                          pDiag->y.pUnit, pDiag->y.stop);

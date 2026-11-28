@@ -74,11 +74,14 @@ typedef struct
 #define CFG_GROUP_APPLICATION   "Application" /**< Group key for \e Application */
 #define CFG_KEY_APPNAME         "AppName"           /**< Application name key */
 #define CFG_KEY_APPVERSION      "Version"        /**< Application version key */
+
 #define CFG_GROUP_DESKTOP       "Desktop"       /**< Group key for \e Desktop */
 #define CFG_KEY_UNIT_F          "Frequency"               /**< frequency unit */
 #define CFG_KEY_UNIT_T          "Time"                         /**< Time unit */
 #define CFG_KEY_PRECISION       "Precision"    /**< Output precision (digits) */
-#define CFG_KEY_ANLYS_NOROOTS   "NoRootsAnlys" /**< Do not perform roots calc. */
+#define CFG_KEY_ZERO_COEFF      "ZeroCoeff"   /**< Zero coefficient threshold */
+#define CFG_KEY_ANLYS_NOROOTS   "NoRootsAnlys" /**< Do not perform roots calc */
+
 #define CFG_GROUP_WINDOW        "Window-"  /**< (Partial) group key for plots */
 #define CFG_KEY_POINTS          "Points"   /**< Number of points used in plot */
 #define CFG_KEY_STYLE           "Style"                       /**< Plot style */
@@ -98,14 +101,15 @@ typedef struct
 /* LOCAL VARIABLE DEFINITIONS *************************************************/
 
 
-/** Desktop configuration settings (initialized with defaults).
+/** General configuration settings (initialized with defaults).
  */
-static CFG_DESKTOP deskPrefs =
+static CFG_GENERAL_SETTINGS deskPrefs =
 {
-    {"µs", GSL_CONST_NUM_MICRO},                                  /* timeUnit */
-    {"kHz", GSL_CONST_NUM_KILO},                                 /* frequUnit */
-    6,                                            /* default output precision */
-    0u                                                               /* flags */
+    .timeUnit = {"µs", GSL_CONST_NUM_MICRO},                    /* timeUnit */
+    .frequUnit = {"kHz", GSL_CONST_NUM_KILO},                  /* frequUnit */
+    .outPrec = 6,                               /* default output precision */
+    .zeroCoeff = 1E-16,    /* zero coefficient threshold (near DBL_EPSILON) */
+    .flags = 0u                                                    /* flags */
 };
 
 
@@ -202,7 +206,8 @@ static void cfgReadUnit (GKeyFile *keyFile, const gchar *group, const gchar *key
 static void cfgHandleReadError (const gchar *group, const gchar *key, GError *error)
 {
     ASSERT (error != NULL);
-    DEBUG_LOG ("Could not read/find config item \"%s:%s\"", group, key);
+    DEBUG_LOG ("Could not find config item \"%s:%s\" (use default)",
+               group, key);
 
     g_error_free (error);
 } /* cfgHandleReadError() */
@@ -364,8 +369,9 @@ static void cfgReadFlag (GKeyFile *keyFile, const gchar *group, const gchar *key
  *
  *  \param widget       Top level widget used for default colors assignment.
  *
+ *  \return    Pointer to current general settings.
  ******************************************************************************/
-void cfgCacheSettings (GtkWidget *widget)
+const CFG_GENERAL_SETTINGS* cfgCacheSettings (GtkWidget *widget)
 {
     CFG_RESPONSE_SETTINGS* pSet;
     RESPONSE_TYPE i;
@@ -405,9 +411,11 @@ void cfgCacheSettings (GtkWidget *widget)
         cfgReadUnit (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_UNIT_F,
                      &deskPrefs.frequUnit);
         cfgReadInteger (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_PRECISION,
-                        &deskPrefs.outprec);
+                        &deskPrefs.outPrec);
+        cfgReadDouble (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_ZERO_COEFF,
+                       &deskPrefs.zeroCoeff);
         cfgReadFlag (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_ANLYS_NOROOTS,
-                     CFG_FLAG_ANLYS_NOROOTS, &deskPrefs.flags);
+                     CFG_PREFS_FLAG_ANLYS_NOROOTS, &deskPrefs.flags);
 
         /* Read window group
          */
@@ -471,6 +479,7 @@ void cfgCacheSettings (GtkWidget *widget)
     g_key_file_free (keyFile);
     g_free (fname);
 
+    return cfgGetGeneralPrefs ();
 } /* cfgCacheSettings() */
 
 
@@ -510,7 +519,7 @@ int cfgFlushSettings ()
      */
     g_key_file_set_comment (keyFile, NULL, NULL,
                             " -*- mode: conf; coding: utf-8 -*-\n"
-                            " " PACKAGE " " VERSION " session settings (UTF-8 coded)",
+                            " " PACKAGE " v" VERSION " session settings (UTF-8 coded)",
                             NULL);
 
     g_key_file_set_string (keyFile, CFG_GROUP_APPLICATION, CFG_KEY_APPNAME, PACKAGE);
@@ -519,11 +528,16 @@ int cfgFlushSettings ()
 
     /* Write desktop group
      */
-    g_key_file_set_string (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_UNIT_T, deskPrefs.timeUnit.name);
-    g_key_file_set_string (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_UNIT_F, deskPrefs.frequUnit.name);
-    g_key_file_set_integer (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_PRECISION, deskPrefs.outprec);
+    g_key_file_set_string (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_UNIT_T,
+                           deskPrefs.timeUnit.name);
+    g_key_file_set_string (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_UNIT_F,
+                           deskPrefs.frequUnit.name);
+    g_key_file_set_integer (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_PRECISION,
+                            deskPrefs.outPrec);
+    g_key_file_set_double (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_ZERO_COEFF,
+                           deskPrefs.zeroCoeff);
     g_key_file_set_boolean (keyFile, CFG_GROUP_DESKTOP, CFG_KEY_ANLYS_NOROOTS,
-                            deskPrefs.flags & CFG_FLAG_ANLYS_NOROOTS);
+                            deskPrefs.flags & CFG_PREFS_FLAG_ANLYS_NOROOTS);
 
     g_key_file_set_comment (keyFile, CFG_GROUP_DESKTOP, NULL, "", NULL);
 
@@ -584,7 +598,7 @@ int cfgFlushSettings ()
     {
         err = errno;
         DEBUG_LOG("Cannot close configuration file '%s' (error %d)", fname, err);
-        g_free(fname);
+        g_free (fname);
 
         return err;
     } /* if */
@@ -672,23 +686,24 @@ BOOL cfgRestoreResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag)
 
 
 /* FUNCTION *******************************************************************/
-/** Sets new desktop configuration settings (preferences).
+/** Sets new general configuration settings (preferences).
  *
  *  \param newPrefs     Pointer to new preferences.
  *
  ******************************************************************************/
-void cfgSetDesktopPrefs (CFG_DESKTOP* newPrefs)
+void cfgSetGeneralPrefs (CFG_GENERAL_SETTINGS* newPrefs)
 {
     memcpy (&deskPrefs, newPrefs, sizeof (deskPrefs));
-} /* cfgSetDesktopPrefs() */
+} /* cfgSetGeneralPrefs() */
+
 
 
 /* FUNCTION *******************************************************************/
-/** Gets the current desktop configuration settings (preferences).
+/** Gets the general configuration settings (preferences).
  *
- *  \return    Pointer to current preferences.
+ *  \return    Pointer to general preferences.
  ******************************************************************************/
-const CFG_DESKTOP* cfgGetDesktopPrefs ()
+const CFG_GENERAL_SETTINGS* cfgGetGeneralPrefs ()
 {
     return &deskPrefs;
-} /* cfgGetDesktopPrefs() */
+} /* cfgGetGeneralPrefs() */

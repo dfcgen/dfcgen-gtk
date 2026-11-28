@@ -24,23 +24,28 @@ extern "C" {
 
 /* GLOBAL TYPE DECLARATIONS ***************************************************/
 
-/** Desktop configuration settings (preferences).
+/** General configuration settings (preferences).
  */
 typedef struct
 {
-    PLOT_UNIT timeUnit;              /**< Time unit to be used for in-/output */
-    PLOT_UNIT frequUnit;        /**< Frequency unit to be used for in-/output */
-    int outprec;                              /**< Output precision in printf */
+    /* in-/output (GUI) settings */
+    PLOT_UNIT timeUnit;            /**< Time unit to be used for in-/output */
+    PLOT_UNIT frequUnit;      /**< Frequency unit to be used for in-/output */
+    int outPrec;                      /**< Output precision (see \c printf) */
 
-    unsigned flags;                                                /**< Flags */
+    /* synthesis settings */
+    double zeroCoeff;            /**< Treat coeff zero if below this value */
+
+    /* analysis settings */
+    unsigned flags;                                             /**< Flags */
 
     /**
-     * Define used within CFG_DESKTOP::flags, indicating "Suppress roots
-     * calculation for stability analysis".
+     * This define is used within CFG_GENERAL_SETTINGS::flags, indicating
+     * "Suppress roots calculation for stability analysis".
      */
-#define CFG_FLAG_ANLYS_NOROOTS  1
+#define CFG_PREFS_FLAG_ANLYS_NOROOTS    1
 
-} CFG_DESKTOP;
+} CFG_GENERAL_SETTINGS;
 
 
 /* EXPORTED FUNCTIONS *********************************************************/
@@ -52,8 +57,9 @@ typedef struct
  *
  *  \param widget       Top level widget used for default colors assignment.
  *
+ *  \return    Pointer to current general settings.
  ******************************************************************************/
-    void cfgCacheSettings (GtkWidget *widget);
+    const CFG_GENERAL_SETTINGS* cfgCacheSettings (GtkWidget *widget);
 
 
 /* FUNCTION *******************************************************************/
@@ -67,20 +73,20 @@ typedef struct
 
 
 /* FUNCTION *******************************************************************/
-/** Gets the current desktop configuration settings (preferences).
+/** Gets the general configuration settings (preferences).
  *
- *  \return    Pointer to current preferences.
+ *  \return    Pointer to general preferences.
  ******************************************************************************/
-    const CFG_DESKTOP* cfgGetDesktopPrefs (void);
+    const CFG_GENERAL_SETTINGS* cfgGetGeneralPrefs (void);
 
 
 /* FUNCTION *******************************************************************/
-/** Sets new desktop configuration settings (preferences).
+/** Sets new general configuration settings (preferences).
  *
  *  \param newPrefs     Pointer to new preferences.
  *
  ******************************************************************************/
-    void cfgSetDesktopPrefs (CFG_DESKTOP* newPrefs);
+    void cfgSetGeneralPrefs (CFG_GENERAL_SETTINGS* newPrefs);
 
 
 /* FUNCTION *******************************************************************/
@@ -91,7 +97,7 @@ typedef struct
  *  \param pDiag        Pointer to plot which holds the current settings.
  *
  ******************************************************************************/
-    void cfgSaveResponseSettings(RESPONSE_TYPE type, PLOT_DIAG* pDiag);
+    void cfgSaveResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag);
 
 
 
@@ -109,7 +115,7 @@ typedef struct
  *                      FALSE if not (off).
  *
  ******************************************************************************/
-    BOOL cfgRestoreResponseSettings(RESPONSE_TYPE type, PLOT_DIAG* pDiag);
+    BOOL cfgRestoreResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag);
 
 
 

@@ -43,11 +43,11 @@ extern "C" {
  *
  *  \param topWidget    Toplevel widget.
  *  \param boxDesignDlg The box widget to be used for the filter dialog.
- *  \param pPrefs       Pointer to desktop preferences.
+ *  \param pPrefs       Pointer to general preferences.
  *
  ******************************************************************************/
     void miscDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
-                              const CFG_DESKTOP* pPrefs);
+                              const CFG_GENERAL_SETTINGS* pPrefs);
 
 
 /* FUNCTION *******************************************************************/
@@ -57,13 +57,13 @@ extern "C" {
  *  \param topWidget    Toplevel widget.
  *  \param pDesign      Pointer to misc filter design data.
  *  \param pFilter      Pointer to filter coefficients (only member \a f0 used).
- *  \param pPrefs       Pointer to desktop preferences.
+ *  \param pPrefs       Pointer to general preferences.
  *
  ******************************************************************************/
     void miscDesignDlgPreset (GtkWidget *topWidget,
                               const MISCFLT_DESIGN *pDesign,
                               const FLTCOEFF *pFilter,
-                              const CFG_DESKTOP* pPrefs);
+                              const CFG_GENERAL_SETTINGS* pPrefs);
 
 
 /* FUNCTION *******************************************************************/
@@ -97,7 +97,8 @@ extern "C" {
  *                      a warning about tolerable errors (but filter valid),
  *                      else a failure indication from \ref flterr.
  ******************************************************************************/
-    int miscDesignDlgApply (GtkWidget *topWidget, const CFG_DESKTOP* pPrefs);
+    int miscDesignDlgApply (GtkWidget *topWidget,
+                            const CFG_GENERAL_SETTINGS* pPrefs);
 
 
 #ifdef  __cplusplus

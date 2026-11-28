@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: dfcgen-gtk 0.7\n"
-"POT-Creation-Date: 2026-11-26 17:34+0100\n"
-"PO-Revision-Date: 2026-11-26 17:36+0100\n"
+"POT-Creation-Date: 2026-11-28 16:44+0100\n"
+"PO-Revision-Date: 2026-11-28 18:45+0100\n"
 "Last-Translator: Ralf Hoppe <ralf.hoppe@dfcgen.de>\n"
 "Language-Team: German <ralf.hoppe@dfcgen.de>\n"
 "Language: de\n"
@@ -877,23 +877,38 @@ msgstr "Einheit für Zeit-Werte bei der Ein-/Ausgabe"
 msgid "<gui>Synthesis</gui> Settings"
 msgstr "<gui>Synthese</gui>-Einstellungen"
 
-#. (itstool) path: section/p
-#: C/dialog-settings.page:46
-msgid "There are currently no settings in this notebook tab."
-msgstr "Gegenwärtig existieren keine Einstellungen in dieser Registerkarte."
+#. (itstool) path: item/title
+#: C/dialog-settings.page:49
+msgid "<gui>Coefficient(s) zero threshold</gui>"
+msgstr "<gui>Null-Schwelle für Koeffizient(en)</gui>"
+
+#. (itstool) path: item/p
+#: C/dialog-settings.page:50
+msgid ""
+"Coefficients below this value are treated as zero. Allowed values must be in "
+"the range from 0 (which turns this feature off) to 0.5 (maximum)."
+msgstr ""
+"Koeffizienten kleiner als diese Schwelle werden zu Null gesetzt.  Zulässige "
+"Werte müssen im Bereich von 0 (wodurch diese Funktion deaktiviert wird) bis "
+"0,5 (Maximalwert) liegen."
+
+#. (itstool) path: note/p
+#: C/dialog-settings.page:55
+msgid "Changes to this value will only take effect during the next synthesis."
+msgstr "Änderungen an diesem Wert werden erst bei der nächsten Synthese wirksam."
 
 #. (itstool) path: section/title
-#: C/dialog-settings.page:51
+#: C/dialog-settings.page:65
 msgid "<gui>Analysis</gui> Settings"
 msgstr "<gui>Analyse</gui>-Einstellungen"
 
 #. (itstool) path: item/title
-#: C/dialog-settings.page:55
+#: C/dialog-settings.page:69
 msgid "<gui>No roots calculation</gui>"
 msgstr "<gui>Pole/Nullstellen nicht berechnen</gui>"
 
 #. (itstool) path: item/p
-#: C/dialog-settings.page:56
+#: C/dialog-settings.page:70
 msgid ""
 "Suppress roots calculation and do not display them (for stability analysis)."
 msgstr ""
@@ -901,7 +916,7 @@ msgstr ""
 "(zur Stabilitätsanalyse) gewünscht."
 
 #. (itstool) path: note/p
-#: C/dialog-settings.page:60
+#: C/dialog-settings.page:74
 msgid ""
 "You will need to restart the application for this setting to take effect."
 msgstr ""
@@ -3325,12 +3340,3 @@ msgstr ""
 #: C/knowhow-math.page:11
 msgid "Mathematical Functions"
 msgstr "Mathematische Funktionen"
-
-#~ msgid "Pole/Zero analysis;"
-#~ msgstr "Pol/Nullstellen Analyse;"
-
-#~ msgid "Save and load of the generated system;"
-#~ msgstr "Speichern und Laden von erzeugten Systemen;"
-
-#~ msgid "system transfer function coefficients;"
-#~ msgstr "Koeffizienten der Übertragungsfunktion;"

@@ -26,6 +26,10 @@ static gint dlgAnyVaList (GtkWidget* topWidget, GtkMessageType type,
                           va_list args);
 
 
+/* LOCAL VARIABLE DEFINITIONS *************************************************/
+
+static int sOutPrec = 6;        /* "cached" output precision (with default) */
+
 
 /* LOCAL FUNCTION DEFINITIONS *************************************************/
 
@@ -306,8 +310,7 @@ void dlgSetDouble (GtkWidget* topWidget, const char *name,
 {
     char text[128];
 
-    g_snprintf (text, sizeof(text), "%.*G", cfgGetDesktopPrefs()->outprec,
-                value / multiplier);
+    g_snprintf (text, sizeof(text), "%.*G", sOutPrec, value / multiplier);
     gtk_entry_set_text (GTK_ENTRY (lookup_widget (topWidget, name)), text);
 } /* dlgSetDouble() */
 
@@ -345,22 +348,22 @@ BOOL dlgPopupDouble (GtkWindow *topWindow, char *title, char *label,
     if (comment != NULL)
     {
         widget = gtk_label_new (comment);
-        gtk_label_set_max_width_chars (GTK_LABEL (widget), GUI_LABEL_WRAP_CHARS);
+        gtk_label_set_max_width_chars (GTK_LABEL (widget), 32);
         gtk_label_set_line_wrap (GTK_LABEL (widget), TRUE);
         gtk_label_set_use_markup (GTK_LABEL (widget), TRUE);
         gtk_box_pack_start (GTK_BOX (vbox), widget, FALSE, FALSE, 6);
     } /* if */
 
     hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
-    gtk_box_pack_start (GTK_BOX (vbox), hbox, TRUE, TRUE, 6);
+    gtk_box_pack_start (GTK_BOX (vbox), hbox, FALSE, FALSE, 6);
     widget = gtk_label_new_with_mnemonic (label);
     gtk_box_pack_start (GTK_BOX (hbox), widget, FALSE, FALSE, 0);
 
     entry = gtk_entry_new ();
     gtk_box_pack_start (GTK_BOX (hbox), entry, FALSE, FALSE, 0);
-    gtk_entry_set_width_chars (GTK_ENTRY (entry), DBL_DIG);
+    gtk_entry_set_width_chars (GTK_ENTRY (entry), GUI_ENTRY_FLOAT_WIDTH);
     gtk_entry_set_activates_default (GTK_ENTRY (entry), TRUE);
-    g_snprintf (text, sizeof(text), "%.*G", cfgGetDesktopPrefs()->outprec, *pResult);
+    g_snprintf (text, sizeof(text), "%.*G", sOutPrec, *pResult);
     gtk_entry_set_text (GTK_ENTRY (entry), text);
     GLADE_HOOKUP_OBJECT (dialog, entry, "entry");
     gtk_label_set_mnemonic_widget (GTK_LABEL (widget), entry);
@@ -395,3 +398,16 @@ BOOL dlgPopupDouble (GtkWindow *topWindow, char *title, char *label,
 
     return ret;
 } /* dlgPopupDouble() */
+
+
+
+/* FUNCTION *******************************************************************/
+/** Set general configuration option(s) for \em dialogSupport software module.
+ *
+ *  \param outPrec      output precision for double values (a'la \c printf)
+ *
+ ******************************************************************************/
+void dlgSupportSetOptions (int outPrec)
+{
+    sOutPrec = outPrec;
+} /* dlgSupportSetOptions() */

@@ -31,11 +31,11 @@ extern "C" {
  *  \param topWidget    Toplevel widget.
  *  \param boxDesignDlg GtkVBox widget, which is the container for the dialog.
  *                      The dialog must be mapped to row 1 of it.
- *  \param pPrefs       Pointer to desktop preferences.
+ *  \param pPrefs       Pointer to general preferences.
  *
  ******************************************************************************/
     void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
-                                const CFG_DESKTOP* pPrefs);
+                                const CFG_GENERAL_SETTINGS* pPrefs);
 
 
 /* FUNCTION *******************************************************************/
@@ -45,11 +45,12 @@ extern "C" {
  *  \param topWidget    Toplevel widget.
  *  \param pDesign      Pointer to standard IIR design data.
  *  \param pFilter      Pointer to filter coefficients (only member \a f0 used).
- *  \param pPrefs       Pointer to desktop preferences.
+ *  \param pPrefs       Pointer to general preferences.
  *
  ******************************************************************************/
 void stdIirDesignDlgPreset (GtkWidget *topWidget, const STDIIR_DESIGN *pDesign,
-                            const FLTCOEFF *pFilter, const CFG_DESKTOP* pPrefs);
+                            const FLTCOEFF *pFilter,
+                            const CFG_GENERAL_SETTINGS* pPrefs);
 
 
 /* FUNCTION *******************************************************************/
@@ -78,13 +79,14 @@ void stdIirDesignDlgPreset (GtkWidget *topWidget, const STDIIR_DESIGN *pDesign,
 /** Standard IIR filter design dialog ready/apply function.
  *
  *  \param topWidget    Toplevel widget.
- *  \param pPrefs       Pointer to desktop preferences.
+ *  \param pPrefs       Pointer to general preferences.
  *
  *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success, or
  *                      a warning about tolerable errors (but filter valid),
  *                      else a failure indication from \ref flterr.
  ******************************************************************************/
-    int stdIirDesignDlgApply (GtkWidget *topWidget, const CFG_DESKTOP* pPrefs);
+    int stdIirDesignDlgApply (GtkWidget *topWidget,
+                              const CFG_GENERAL_SETTINGS* pPrefs);
 
 
 #ifdef  __cplusplus

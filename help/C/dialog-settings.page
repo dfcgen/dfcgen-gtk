@@ -43,7 +43,21 @@
 
   <section id="synthesis">
     <title><gui>Synthesis</gui> Settings</title>
-    <p>There are currently no settings in this notebook tab.</p>
+
+    <terms>
+      <item>
+        <title><gui>Coefficient(s) zero threshold</gui></title>
+        <p>Coefficients below this value are treated as zero.  Allowed
+        values must be in the range from 0 (which turns this feature off)
+        to 0.5 (maximum).</p>
+
+        <note style="important">
+          <p>Changes to this value will only take effect during the next
+          synthesis.</p>
+        </note>
+      </item>
+    </terms>
+
   </section>
 
 

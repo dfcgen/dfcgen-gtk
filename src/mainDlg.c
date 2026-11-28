@@ -383,7 +383,7 @@ static void mainDlgCoeffAction (GtkWidget *widget, gpointer user_data)
         {
             if (pAction->op (&tmp, poly, index))              /* performed? */
             {
-                err = filterCheck (&tmp);              /* check realization */
+                err = filterCheck (&tmp);
 
                 if (designDlgIsSuccess (
                         topWidget, err,
@@ -518,17 +518,17 @@ static void indexCellDataFunc (GtkTreeViewColumn *column, GtkCellRenderer *rende
  *  \param renderer     The GtkCellRenderer that is being rendered by \p column
  *  \param model        The GtkTreeModel being rendered
  *  \param iter         A GtkTreeIter of the current row rendered
- *  \param data         User data
- *
+ *  \param data         User data (unused)
  ******************************************************************************/
-void coeffCellDataFunc (GtkTreeViewColumn *column, GtkCellRenderer *renderer,
-                        GtkTreeModel *model, GtkTreeIter *iter, gpointer data)
+static void coeffCellDataFunc (
+    GtkTreeViewColumn *column, GtkCellRenderer *renderer, GtkTreeModel *model,
+    GtkTreeIter *iter, gpointer data)
 {
     double coeff;
     char buf[128];
 
     gtk_tree_model_get (model, iter, MAINDLG_LIST_COLUMN_COEFF, &coeff, -1);
-    g_snprintf (buf, sizeof (buf), "%.*G", cfgGetDesktopPrefs()->outprec,
+    g_snprintf (buf, sizeof (buf), "%.*G", cfgGetGeneralPrefs ()->outPrec,
                 coeff + 0.0);  /* avoids output of negative sign zero: "-0" */
     g_object_set (renderer, "text", buf, NULL);
 } /* coeffCellDataFunc() */
@@ -660,9 +660,10 @@ static void coeffRedrawListViews (FLTCOEFF *pFilter)
  *
  *
  *  \param root         Top level widget.
+ *  \param pPrefs       Pointer to general preferences.
  *
  ******************************************************************************/
-void mainDlgCreate (GtkWidget *root)
+void mainDlgCreate (GtkWidget *root, const CFG_GENERAL_SETTINGS *pPrefs)
 {
     int i;
     BOOL noRootsAnlys; /* don't do roots calculation (for stability analysis) */
@@ -999,7 +1000,7 @@ void mainDlgCreate (GtkWidget *root)
 
 
     table = gtk_grid_new ();  /* coefficients: gtk_table_new (2, 2, FALSE); */
-    noRootsAnlys = cfgGetDesktopPrefs()->flags & CFG_FLAG_ANLYS_NOROOTS;
+    noRootsAnlys = pPrefs->flags & CFG_PREFS_FLAG_ANLYS_NOROOTS;
 
     if (noRootsAnlys)  /* NO roots calculation? */
     {

@@ -1,7 +1,7 @@
 /**
  * \file        responsePlot.c
  * \brief       Digital filter response plotter.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de.de>
  */
 
 
@@ -14,12 +14,6 @@
 #include "cfgSettings.h"
 
 #include <stdlib.h>
-
-
-/* LOCAL CONSTANT DEFINITIONS *************************************************/
-
-
-/* GLOBAL VARIABLE DEFINITIONS ************************************************/
 
 
 /* LOCAL TYPE DECLARATIONS ****************************************************/
@@ -36,9 +30,6 @@ typedef struct
     FLTCOEFF *pFilter;                    /**< Pointer to filter coefficients */
     FLTRESP_TIME_WORKSPACE *pWorkspace;  /**< Time response workspace pointer */
 } RESPONSE_PLOT;
-
-
-/* LOCAL CONSTANT DEFINITIONS *************************************************/
 
 
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
@@ -108,9 +99,6 @@ static RESPONSE_PLOT responsePlot[RESPONSE_TYPE_SIZE] =
     }
 }; /* responsePlot[] */
 
-
-
-/* LOCAL MACRO DEFINITIONS ****************************************************/
 
 
 /* LOCAL FUNCTION DEFINITIONS *************************************************/
@@ -382,7 +370,7 @@ int responsePlotDraw (cairo_t* cr, RESPONSE_TYPE type, PLOT_DIAG *pDiag)
 {
     int points = 0;
     RESPONSE_PLOT *pResponse = &responsePlot[type];
-    const CFG_DESKTOP* pPrefs = cfgGetDesktopPrefs ();
+    const CFG_GENERAL_SETTINGS* pPrefs = cfgGetGeneralPrefs ();
 
     ASSERT (type < RESPONSE_TYPE_SIZE);
     pResponse->pFilter = dfcPrjGetFilter ();
@@ -419,7 +407,7 @@ int responsePlotDraw (cairo_t* cr, RESPONSE_TYPE type, PLOT_DIAG *pDiag)
         pDiag->sampleFunc = pResponse->sampleFunc;
         pDiag->endFunc = pResponse->endFunc;
 
-        pDiag->x.prec = pDiag->y.prec = pPrefs->outprec;
+        pDiag->x.prec = pDiag->y.prec = pPrefs->outPrec;
         points = cairoPlot2d (cr, pDiag);
         pDiag->pData = pResponse->pData;     /* restore original data pointer */
 
@@ -427,9 +415,3 @@ int responsePlotDraw (cairo_t* cr, RESPONSE_TYPE type, PLOT_DIAG *pDiag)
 
     return points;
 } /* responsePlotDraw() */
-
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/

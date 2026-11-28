@@ -14,15 +14,15 @@
 #include <string.h> /* memcpy() */
 
 
-/* LOCAL CONSTANT DEFINITIONS *************************************************/
-
-#define FILTER_APPROX_ZERO    (DBL_EPSILON / 32.0) /**< Assume zero if less than value */
-
-
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
 
 static int calcPolyRoots (MATHPOLY *poly);
-static int checkPolyZ (MATHPOLY *poly);
+static int checkPolyZ (MATHPOLY *poly, double zero);
+
+
+/* LOCAL VARIABLE DEFINITIONS *************************************************/
+
+static double sZeroCoeff = 1E-16;           /**< Zero coefficient threshold */
 
 
 /* LOCAL FUNCTION DEFINITIONS *************************************************/
@@ -71,24 +71,25 @@ static int calcPolyRoots (MATHPOLY *poly)
 
 /* FUNCTION *******************************************************************/
 /** Checks a polynomial wrt. size of coefficients. If any coefficient is less
- *  than FILTER_APPROX_ZERO, then it will be set to zero (and on leading
- *  coefficients the degree of polynomial adopted).
+ *  than \p zero, then it will be set to 0.0 (and on leading coefficients the
+ *  degree of polynomial adopted).
  *
  *  \param poly         Pointer to polynomial.
+ *  \param zero         Maximum value a coefficients shall be treated as zero.
  *
  *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success
  *                      (polynomial unchanged), or a warning about tolerable
  *                      errors (polynomial changed, but still valid), else
  *                      a failure indication from \ref flterr.
  ******************************************************************************/
-static int checkPolyZ (MATHPOLY *poly)
+static int checkPolyZ (MATHPOLY *poly, double zero)
 {
     int i, k, ret = FLTERR_NONE;
     int degree = poly->degree;
 
     for (i = degree; i >= 0; i--)
     {
-        if (fabs (poly->coeff[i]) < FILTER_APPROX_ZERO)
+        if (fabs (poly->coeff[i]) < zero)
         {
             --degree;
         } /* if */
@@ -107,8 +108,7 @@ static int checkPolyZ (MATHPOLY *poly)
 
     i = 0;
 
-    while ((i <= degree) &&
-           (fabs (poly->coeff[i]) < FILTER_APPROX_ZERO))
+    while ((i <= degree) && (fabs (poly->coeff[i]) < zero))
     {                         /* search first valid coeff starting at index 0 */
         ++i;
     } /* while */
@@ -254,8 +254,8 @@ void filterFree (FLTCOEFF *flt)
  ******************************************************************************/
 int filterCheck (FLTCOEFF *pFilter)
 {
-    int err1 = checkPolyZ (&pFilter->num);
-    int err2 = checkPolyZ (&pFilter->den);
+    int err1 = checkPolyZ (&pFilter->num, sZeroCoeff);
+    int err2 = checkPolyZ (&pFilter->den, sZeroCoeff);
 
     if (!(FLTERR_SUCCESS (err1) && FLTERR_SUCCESS (err2)))
     {
@@ -405,7 +405,7 @@ int normFilterCoeffs (FLTCOEFF *pFilter)
 
 
 /* FUNCTION *******************************************************************/
-/** Normalizes the magnitude of a filter. The function trys to normalize the
+/** Normalizes the magnitude of a filter. The function tries to normalize the
  *  transfer ratio (filter magnitude) at a given frequency. To perform that, it
  *  first modifies the denominator coefficients such that \f$den_0=1\f$ is
  *  ensured. At the second step it re-calculates the numerator coefficients in
@@ -453,3 +453,16 @@ int normFilterMagnitude (FLTCOEFF *pFilter, double f, double refgain)
 
     return filterCheck (pFilter);
 } /* normFilterMagnitude() */
+
+
+
+/* FUNCTION *******************************************************************/
+/** Set general configuration option(s) for \em filterSupport software module.
+ *
+ *  \param zeroCoeff    zero coefficient(s) threshold
+ *
+ ******************************************************************************/
+void filterSupportSetOptions (double zeroCoeff)
+{
+    sZeroCoeff = zeroCoeff;
+} /* filterSupportSetOptions() */

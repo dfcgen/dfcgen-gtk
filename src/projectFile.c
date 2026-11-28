@@ -16,7 +16,6 @@
 #include "dfcProject.h"
 #include "filterSupport.h"
 #include "projectFile.h"
-#include "cfgSettings.h" /* cfgGetDesktopPrefs() */
 
 #include <stdio.h>
 #include <errno.h>

@@ -197,11 +197,11 @@ static void transformTypeChanged (GtkComboBox *combobox, gpointer user_data)
  *  \param topWidget    Toplevel widget.
  *  \param boxDesignDlg GtkVBox widget, which is the container for the dialog.
  *                      The dialog must be mapped to row 1 of it.
- *  \param pPrefs       Pointer to desktop preferences.
+ *  \param pPrefs       Pointer to general preferences.
  *
  ******************************************************************************/
 void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
-                            const CFG_DESKTOP* pPrefs)
+                            const CFG_GENERAL_SETTINGS* pPrefs)
 {
     STDIIR_TYPE type;
 
@@ -287,7 +287,7 @@ void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, 1, 2, 1, 1);
     gtk_widget_set_tooltip_text (widget, _("Bandwidth"));
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_WIDTH_CHARS);
+    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
     GLADE_HOOKUP_OBJECT (topWidget, widget, STDIIRDLG_ENTRY_BANDW);
 
     label = gtk_label_new (NULL);
@@ -306,7 +306,7 @@ void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     gtk_grid_attach (GTK_GRID (table), widget, 1, 1, 1, 1);
     gtk_widget_set_tooltip_text (widget, _("Cutoff frequency (high-pass) or center"
                                            " frequency (band-pass, band-stop)"));
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_WIDTH_CHARS);
+    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
     GLADE_HOOKUP_OBJECT (topWidget, widget, STDIIRDLG_ENTRY_CENTER);
 
     label = gtk_label_new (NULL);
@@ -349,7 +349,7 @@ void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     widget = gtk_entry_new ();                            /* cutoff frequency */
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, 1, 2, 1, 1);
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_WIDTH_CHARS);
+    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
     gtk_widget_set_tooltip_text (widget, _("Cutoff frequency"));
     GLADE_HOOKUP_OBJECT (topWidget, widget, STDIIRDLG_ENTRY_CUTOFF);
 
@@ -368,7 +368,7 @@ void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, 1, 1, 1, 1);
     gtk_widget_set_tooltip_text (widget, _("Sample frequency"));
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_WIDTH_CHARS);
+    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
     GLADE_HOOKUP_OBJECT (topWidget, widget, STDIIRDLG_ENTRY_SAMPLE);
 
     label = gtk_label_new (NULL);
@@ -430,7 +430,7 @@ void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, 1, 0, 1, 1);
     gtk_widget_set_tooltip_text (widget, _("Passband ripple in dB"));
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_WIDTH_CHARS);
+    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
     gtk_widget_set_sensitive (widget, FALSE);
     GLADE_HOOKUP_OBJECT (topWidget, widget, STDIIRDLG_ENTRY_RIPPLE);
 
@@ -443,7 +443,7 @@ void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, 1, 1, 1, 1);
     gtk_widget_set_tooltip_text (widget, _("Stopband attenuation in dB"));
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_WIDTH_CHARS);
+    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
     gtk_widget_set_sensitive (widget, FALSE);
     GLADE_HOOKUP_OBJECT (topWidget, widget, STDIIRDLG_ENTRY_MINATT);
 
@@ -485,11 +485,12 @@ void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
  *  \param topWidget    Toplevel widget.
  *  \param pDesign      Pointer to standard IIR design data.
  *  \param pFilter      Pointer to filter coefficients (only member \a f0 used).
- *  \param pPrefs       Pointer to desktop preferences.
+ *  \param pPrefs       Pointer to general preferences.
  *
  ******************************************************************************/
 void stdIirDesignDlgPreset (GtkWidget *topWidget, const STDIIR_DESIGN *pDesign,
-                            const FLTCOEFF *pFilter, const CFG_DESKTOP* pPrefs)
+                            const FLTCOEFF *pFilter,
+                            const CFG_GENERAL_SETTINGS* pPrefs)
 {
     gtk_label_set_text (GTK_LABEL (lookup_widget (topWidget, STDIIRDLG_UNIT_SAMPLE)),
                         pPrefs->frequUnit.name);                 /* set units */
@@ -613,13 +614,14 @@ BOOL stdIirDesignDlgActive (GtkWidget *topWidget)
 /** Standard IIR filter design dialog ready/apply function.
  *
  *  \param topWidget    Toplevel widget.
- *  \param pPrefs       Pointer to desktop preferences.
+ *  \param pPrefs       Pointer to general preferences.
  *
  *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success, or
  *                      a warning about tolerable errors (but filter valid),
  *                      else a failure indication from \ref flterr.
  ******************************************************************************/
-int stdIirDesignDlgApply (GtkWidget *topWidget, const CFG_DESKTOP* pPrefs)
+int stdIirDesignDlgApply (GtkWidget *topWidget,
+                          const CFG_GENERAL_SETTINGS* pPrefs)
 {
     GtkWidget *combo;
     FLTCOEFF filter;

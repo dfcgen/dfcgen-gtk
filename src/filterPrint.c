@@ -10,7 +10,7 @@
 #include "gui.h"
 #include "filterResponse.h"
 #include "dfcProject.h"
-#include "cfgSettings.h" /* cfgGetDesktopPrefs() */
+#include "cfgSettings.h" /* cfgGetGeneralPrefs() */
 #include "dialogSupport.h" /* dlgError() */
 
 #include "filterPrint.h"
@@ -416,6 +416,7 @@ static void filterPrintCoeffsDo (GtkPrintOperation *op, GtkPrintContext *ctx, in
     {
         int i;
 
+        int outprec = cfgGetGeneralPrefs ()->outPrec;
         int maxwidth2 = filterPrintCoeffCtx.maxwidth / 2;
         int pglines = (pgno == 0) ? filterPrintCoeffCtx.lines1 : filterPrintCoeffCtx.lines2;
 
@@ -430,8 +431,7 @@ static void filterPrintCoeffsDo (GtkPrintOperation *op, GtkPrintContext *ctx, in
                 cairo_move_to (cr, filterPrintCoeffCtx.lmargin, yoffset);
                 dy = filterPrintf (ctx, TRUE, maxwidth2,
                                    "z<sup>-%d</sup>  -&gt;  %.*G",
-                                   filterPrintCoeffCtx.icoeff,
-                                   cfgGetDesktopPrefs ()->outprec,
+                                   filterPrintCoeffCtx.icoeff, outprec,
                                    pFilter->num.coeff[filterPrintCoeffCtx.icoeff]);
             } /* if */
 
@@ -440,8 +440,7 @@ static void filterPrintCoeffsDo (GtkPrintOperation *op, GtkPrintContext *ctx, in
                 cairo_move_to (cr, (filterPrintCoeffCtx.lmargin + filterPrintCoeffCtx.pgwidth) / 2, yoffset);
                 dy = MAX(dy, filterPrintf (ctx, TRUE, maxwidth2,
                                            "z<sup>-%d</sup>  -&gt;  %.*G",
-                                           filterPrintCoeffCtx.icoeff,
-                                           cfgGetDesktopPrefs ()->outprec,
+                                           filterPrintCoeffCtx.icoeff, outprec,
                                            pFilter->den.coeff[filterPrintCoeffCtx.icoeff]));
             } /* if */
 

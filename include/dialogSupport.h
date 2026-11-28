@@ -120,7 +120,6 @@ gint dlgAsk (GtkWidget* topWidget, const char* format, ...);
                        double multiplier, double value);
 
 
-
 /* FUNCTION *******************************************************************/
 /** A little popup dialog, where the user shall enter a double value.
  *
@@ -136,6 +135,16 @@ gint dlgAsk (GtkWidget* topWidget, const char* format, ...);
  ******************************************************************************/
     BOOL dlgPopupDouble (GtkWindow *topWindow, char *title, char *label,
                          char *comment, double *pResult);
+
+
+/* FUNCTION *******************************************************************/
+/** Set general configuration option(s) for \em dialogSupport software module.
+ *
+ *  \param outPrec      output precision for double values (a'la \c printf)
+ *
+ ******************************************************************************/
+    void dlgSupportSetOptions (int outPrec);
+
 
 
 #ifdef  __cplusplus

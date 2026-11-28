@@ -14,6 +14,7 @@
 
 #include "dfcgen.h"
 
+
 #ifdef  __cplusplus
 extern "C" {
 #endif
@@ -165,6 +166,15 @@ int isFilterStable (FLTCOEFF *pFilter);
  *                      a failure indication from \ref flterr.
  ******************************************************************************/
     int normFilterMagnitude (FLTCOEFF *pFilter, double f, double refgain);
+
+
+/* FUNCTION *******************************************************************/
+/** Set general configuration option(s) for \em filterSupport software module.
+ *
+ *  \param zeroCoeff    zero coefficient(s) threshold
+ *
+ ******************************************************************************/
+    void filterSupportSetOptions (double zeroCoeff);
 
 
 #ifdef  __cplusplus

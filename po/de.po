@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dfcgen-gtk 0.7\n"
 "Report-Msgid-Bugs-To: dfcgen@gmail.com\n"
-"POT-Creation-Date: 2026-11-26 17:12+0100\n"
-"PO-Revision-Date: 2026-11-26 17:47+0100\n"
+"POT-Creation-Date: 2026-11-28 16:25+0100\n"
+"PO-Revision-Date: 2026-11-28 16:27+0100\n"
 "Last-Translator: Ralf Hoppe <ralf.hoppe@dfcgen.de>\n"
 "Language-Team: German <ralf.hoppe@dfcgen.de>\n"
 "Language: de\n"
@@ -37,7 +37,7 @@ msgstr "_Neu"
 msgid "_Export"
 msgstr "_Export"
 
-#: include/gui.h:110 src/editDlg.c:314
+#: include/gui.h:110 src/editDlg.c:347
 msgid "Project Info"
 msgstr "Projektinfo"
 
@@ -202,107 +202,107 @@ msgstr "Abzw."
 msgid "Coefficient"
 msgstr "Koeffizient"
 
-#: src/mainDlg.c:708
+#: src/mainDlg.c:709
 msgid "_File"
 msgstr "_Datei"
 
-#: src/mainDlg.c:774
+#: src/mainDlg.c:775
 msgid "_Edit"
 msgstr "_Bearbeiten"
 
-#: src/mainDlg.c:786
+#: src/mainDlg.c:787
 msgid "Coefficient(s)"
 msgstr "Koeffizient(en)"
 
-#: src/mainDlg.c:813
+#: src/mainDlg.c:814
 msgid "_View"
 msgstr "_Ansicht"
 
-#: src/mainDlg.c:819
+#: src/mainDlg.c:820
 msgid "_Magnitude Response"
 msgstr "_Amplitudengang"
 
-#: src/mainDlg.c:825
+#: src/mainDlg.c:826
 msgid "_Attenuation Curve"
 msgstr "_Dämpfungsverlauf"
 
-#: src/mainDlg.c:831
+#: src/mainDlg.c:832
 msgid "_Characteristic Function"
 msgstr "D_rosselung"
 
-#: src/mainDlg.c:837
+#: src/mainDlg.c:838
 msgid "_Phase Response"
 msgstr "_Phasengang"
 
-#: src/mainDlg.c:843
+#: src/mainDlg.c:844
 msgid "Phase _Delay"
 msgstr "Phasen_laufzeit"
 
-#: src/mainDlg.c:849
+#: src/mainDlg.c:850
 msgid "_Group Delay"
 msgstr "_Gruppenlaufzeit"
 
-#: src/mainDlg.c:855
+#: src/mainDlg.c:856
 msgid "_Impulse Response"
 msgstr "_Impulsantwort"
 
-#: src/mainDlg.c:861
+#: src/mainDlg.c:862
 msgid "_Step Response"
 msgstr "_Sprungantwort"
 
 # Label for filter class combobox
-#: src/mainDlg.c:960
+#: src/mainDlg.c:962
 msgid "<b>_Class</b>"
 msgstr "<b>_Klasse</b>"
 
 # Tooltip
-#: src/mainDlg.c:966
+#: src/mainDlg.c:968
 msgid "Class of filter (or system)"
 msgstr "Filterklasse"
 
 # Tooltip for help button
-#: src/mainDlg.c:981
+#: src/mainDlg.c:983
 msgid "Help"
 msgstr "Hilfe"
 
 # Tooltip
-#: src/mainDlg.c:991
+#: src/mainDlg.c:994
 msgid "Apply input data"
 msgstr "Eingabe anwenden"
 
-#: src/mainDlg.c:1021
+#: src/mainDlg.c:1024
 msgid "<b>Roots</b>"
 msgstr "<b>Wurzeln</b>"
 
 # Tooltip
-#: src/mainDlg.c:1043
+#: src/mainDlg.c:1046
 msgid "Denominator coefficients"
 msgstr "Nennerkoeffizienten"
 
 # Tooltip
-#: src/mainDlg.c:1056
+#: src/mainDlg.c:1059
 msgid "Numerator coefficients"
 msgstr "Zählerkoeffizienten"
 
-#: src/mainDlg.c:1058
+#: src/mainDlg.c:1061
 msgid "<b>Numerator</b>"
 msgstr "<b>Zähler</b>"
 
-#: src/mainDlg.c:1064
+#: src/mainDlg.c:1067
 msgid "<b>Denominator</b>"
 msgstr "<b>Nenner</b>"
 
-#: src/mainDlg.c:1158
+#: src/mainDlg.c:1161
 msgid "system stability good"
 msgstr "System ist stabil"
 
-#: src/mainDlg.c:1162
+#: src/mainDlg.c:1165
 msgid "system NOT stable"
 msgstr "System ist NICHT stabil"
 
 # Displayed if title, author or filename (may be a conversion error from filesystem
 # into UTF-8 coding) are unknown.
-#: src/mainDlg.c:1245 src/fileDlg.c:69 src/fileDlg.c:74 src/dialogSupport.c:183
+#: src/mainDlg.c:1248 src/fileDlg.c:69 src/fileDlg.c:74 src/dialogSupport.c:187
 msgid "<i>Unknown</i>"
 msgstr "<i>Unbekannt</i>"
 
@@ -371,12 +371,12 @@ msgstr "<b>v(t)</b>"
 msgid "[%d points]  "
 msgstr "[%d Punkte]"
 
-#: src/responseWin.c:442
+#: src/responseWin.c:443
 msgid "Print this response plot"
 msgstr "Diagramm drucken"
 
 # Tooltip
-#: src/responseWin.c:448
+#: src/responseWin.c:449
 msgid "Adjust response plot settings"
 msgstr "Einstellungen für das Diagramm ändern"
 
@@ -594,50 +594,58 @@ msgstr "Rahmen"
 msgid "Units"
 msgstr "Einheiten"
 
-#: src/editDlg.c:94
+#: src/editDlg.c:98
 msgid " Settings"
 msgstr "Einstellungen"
 
-#: src/editDlg.c:116
+#: src/editDlg.c:121
 msgid ""
 "Max. number of significant digits when output floating point decimal numbers"
 msgstr ""
 "Max. Anzahl von signifikanten Stellen bei der Ausgabe von Gleitkomma-"
 "Dezimalzahlen"
 
-#: src/editDlg.c:121
+#: src/editDlg.c:127
 msgid "Output _precision"
 msgstr "Ausgabe_genauigkeit"
 
-#: src/editDlg.c:128
+#: src/editDlg.c:135
 msgid "Frequency unit to be used for input/output"
 msgstr "Einheit für Frequenz-Werte bei der Ein-/Ausgabe"
 
-#: src/editDlg.c:142
+#: src/editDlg.c:150
 msgid "_Frequency unit"
 msgstr "Einheit der _Frequenz"
 
-#: src/editDlg.c:149
+#: src/editDlg.c:157
 msgid "Time unit to be used for input/output"
 msgstr "Einheit für Zeit-Werte bei der Ein-/Ausgabe"
 
-#: src/editDlg.c:164
+#: src/editDlg.c:173
 msgid "_Time unit"
 msgstr "Einheit der _Zeit"
 
-#: src/editDlg.c:169
+#: src/editDlg.c:178
 msgid "_In-/Output"
 msgstr "_Ein-/Ausgabe"
 
-#: src/editDlg.c:178
-msgid "Synthesis"
-msgstr "Synthese"
+#: src/editDlg.c:194
+msgid "Coefficient(s) _zero threshold"
+msgstr "_Null-Schwelle für Koeffizient(en)"
 
-#: src/editDlg.c:188
+#: src/editDlg.c:201
+msgid "Coefficients below this value are treated as zero"
+msgstr "Koeffizienten kleiner als diese Schwelle werden zu Null gesetzt."
+
+#: src/editDlg.c:210
+msgid "_Synthesis"
+msgstr "_Synthese"
+
+#: src/editDlg.c:220
 msgid "_No roots calculation"
 msgstr "Pole/Nullstellen _nicht berechnen"
 
-#: src/editDlg.c:191
+#: src/editDlg.c:223
 msgid ""
 "Suppress roots calculation and do not display them (for stability "
 "analysis).\n"
@@ -647,32 +655,32 @@ msgstr ""
 "(zur Stabilitätsanalyse) gewünscht.\n"
 "Sie müssen die Anwendung neu starten, damit diese Einstellung wirksam wird!"
 
-#: src/editDlg.c:200
-msgid "Analysis"
-msgstr "Analyse"
+#: src/editDlg.c:232
+msgid "_Analysis"
+msgstr "_Analyse"
 
 # Tooltip
-#: src/editDlg.c:337
+#: src/editDlg.c:370
 msgid "Author of filter/system"
 msgstr "Autor des Filters/Systems"
 
-#: src/editDlg.c:346
+#: src/editDlg.c:379
 msgid "_Author"
 msgstr "_Autor"
 
-#: src/editDlg.c:363
+#: src/editDlg.c:396
 msgid "Project title"
 msgstr "Projekttitel"
 
-#: src/editDlg.c:366
+#: src/editDlg.c:399
 msgid "_Title"
 msgstr "_Titel"
 
-#: src/editDlg.c:383
+#: src/editDlg.c:416
 msgid "Project description"
 msgstr "Projektbeschreibung"
 
-#: src/editDlg.c:393
+#: src/editDlg.c:426
 msgid "_Description"
 msgstr "_Beschreibung"
 
@@ -814,7 +822,7 @@ msgstr "Modulwinkel in Grad"
 msgid "Angle"
 msgstr "Modul"
 
-#: src/stdIirDesignDlg.c:691
+#: src/stdIirDesignDlg.c:693
 msgid "Order must be even for band-pass/band-stop."
 msgstr "Für eine(n) Bandsperre/Bandpaß muß die Ordnung gerade sein."
 
@@ -939,7 +947,7 @@ msgstr "<i>Beschreibung</i>:"
 msgid "Could not load predefined filter(s) from '%s'"
 msgstr "Konnte das vordefinierte Filter von '%s' nicht laden"
 
-#: src/miscDesignDlg.c:500
+#: src/miscDesignDlg.c:501
 msgid ""
 "For this digital system only a limited set of design data is available. Thus "
 "the <i>Type</i> box and <i>Description</i> field will not reflect the "
@@ -950,37 +958,37 @@ msgstr ""
 "<i>Beschreibung</i> nicht aktualisiert (natürlich aber die angezeigten "
 "Koeffizienten)."
 
-#: src/miscDesignDlg.c:635
+#: src/miscDesignDlg.c:637
 #, c-format
 msgid "Could not load predefined filter from '%s'"
 msgstr "Konnte das vor definierte Filter nicht von '%s' laden"
 
-#: src/projectFile.c:688
+#: src/projectFile.c:687
 #, c-format
 msgid "Unexpected tag '%s'"
 msgstr "Unerwartetes Tag '%s'."
 
-#: src/projectFile.c:755
+#: src/projectFile.c:754
 #, c-format
 msgid "Syntax error at line %d"
 msgstr "Syntaxfehler in Zeile %d."
 
-#: src/projectFile.c:1133
+#: src/projectFile.c:1132
 #, c-format
 msgid "Mandatory tag '%s' missing"
 msgstr "Pflicht-Tag '%s' nicht gefunden."
 
-#: src/projectFile.c:1159
+#: src/projectFile.c:1158
 #, c-format
 msgid "Unknown frequency transform type %d"
 msgstr "Unbekannte Frequenztransformation %d"
 
-#: src/projectFile.c:1532
+#: src/projectFile.c:1531
 #, c-format
 msgid "Something seems wrong with the project in '%s'"
 msgstr "Irgendetwas scheint mit dem Projekt in '%s' nicht in Ordnung."
 
-#: src/dialogSupport.c:55
+#: src/dialogSupport.c:59
 #, c-format
 msgid "Input \"<b>%s</b>\" is invalid for <b>%s</b> (min. %G, max. %G)."
 msgstr "Eingabe \"<b>%s</b>\" für <b>%s</b> ist ungültig (Min. %G, Max. %G)."
@@ -1033,7 +1041,7 @@ msgstr "Parameter des Kaiser-Fensters"
 msgid "α="
 msgstr "α="
 
-#: src/linFirDesignDlg.c:649
+#: src/linFirDesignDlg.c:651
 msgid "Order must be even for frequency transformation."
 msgstr "Für eine Frequenztransformation muß die Ordnung gerade sein."
 

@@ -203,13 +203,13 @@ static void transformTypeChanged (GtkComboBox *combobox, gpointer user_data)
  *        which isn't part of the project).
  *
  *  \param topWidget    Toplevel widget.
- *  \param boxDesignDlg GtkVBox widget, which is the container for the dialog.
+ *  \param boxDesignDlg \c GtkVBox widget, which is the container for this dialog.
  *                      The dialog must be mapped to row 1 of it.
- *  \param pPrefs       Pointer to desktop preferences.
+ *  \param pPrefs       Pointer to general preferences.
  *
  ******************************************************************************/
 void linFirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
-                            const CFG_DESKTOP* pPrefs)
+                            const CFG_GENERAL_SETTINGS* pPrefs)
 {
     LINFIR_TYPE type;
     LINFIR_DSPWIN win;
@@ -294,7 +294,7 @@ void linFirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, 1, 2, 1, 1);
     gtk_widget_set_tooltip_text (widget, _("Bandwidth"));
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_WIDTH_CHARS);
+    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
     GLADE_HOOKUP_OBJECT (topWidget, widget, LINFIRDLG_ENTRY_BANDW);
 
     label = gtk_label_new (NULL);
@@ -313,7 +313,7 @@ void linFirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     gtk_grid_attach (GTK_GRID (table), widget, 1, 1, 1, 1);
     gtk_widget_set_tooltip_text (widget, _("Cutoff frequency (high-pass) or center"
                                            " frequency (band-pass, band-stop)"));
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_WIDTH_CHARS);
+    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
     GLADE_HOOKUP_OBJECT (topWidget, widget, LINFIRDLG_ENTRY_CENTER);
 
     label = gtk_label_new (NULL);
@@ -356,7 +356,7 @@ void linFirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     widget = gtk_entry_new ();                            /* cutoff frequency */
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, 1, 2, 1, 1);
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_WIDTH_CHARS);
+    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
     gtk_widget_set_tooltip_text (widget, _("Cutoff frequency"));
     GLADE_HOOKUP_OBJECT (topWidget, widget, LINFIRDLG_ENTRY_CUTOFF);
 
@@ -375,7 +375,7 @@ void linFirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, 1, 1, 1, 1);
     gtk_widget_set_tooltip_text (widget, _("Sample frequency"));
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_WIDTH_CHARS);
+    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
     GLADE_HOOKUP_OBJECT (topWidget, widget, LINFIRDLG_ENTRY_SAMPLE);
 
     label = gtk_label_new (NULL);
@@ -442,7 +442,7 @@ void linFirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     gtk_widget_set_sensitive (widget, FALSE);
     gtk_widget_set_tooltip_text (widget, _("Parameter of Kaiser window"));
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_WIDTH_CHARS);
+    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
     GLADE_HOOKUP_OBJECT (topWidget, widget, LINFIRDLG_ENTRY_KAISER);
 
     label = gtk_label_new (_("α="));
@@ -475,11 +475,12 @@ void linFirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
  *  \param pDesign      Pointer to linear FIR design data.
  *  \param pFilter      Pointer to filter coefficients (only member \a f0 used
  *                      as input).
- *  \param pPrefs       Pointer to desktop preferences.
+ *  \param pPrefs       Pointer to general preferences.
  *
  ******************************************************************************/
 void linFirDesignDlgPreset (GtkWidget *topWidget, const LINFIR_DESIGN *pDesign,
-                            const FLTCOEFF *pFilter, const CFG_DESKTOP* pPrefs)
+                            const FLTCOEFF *pFilter,
+                            const CFG_GENERAL_SETTINGS* pPrefs)
 {
     gtk_label_set_text (GTK_LABEL (lookup_widget (topWidget, LINFIRDLG_UNIT_SAMPLE)),
                         pPrefs->frequUnit.name);                 /* set units */
@@ -594,13 +595,14 @@ BOOL linFirDesignDlgActive (GtkWidget *topWidget)
 /** Linear FIR filter design dialog ready/apply function.
  *
  *  \param topWidget    Toplevel widget.
- *  \param pPrefs       Pointer to desktop preferences.
+ *  \param pPrefs       Pointer to general preferences.
  *
  *  \return             \ref flterr::FLTERR_NONE "FLTERR_NONE" on success, or
  *                      a warning about tolerable errors (but filter valid),
  *                      else a failure indication from \ref flterr.
  ******************************************************************************/
-int linFirDesignDlgApply (GtkWidget *topWidget, const CFG_DESKTOP* pPrefs)
+int linFirDesignDlgApply (GtkWidget *topWidget,
+                          const CFG_GENERAL_SETTINGS* pPrefs)
 {
     GtkWidget *combo;
     FLTCOEFF filter;

@@ -11,6 +11,7 @@
 /* INCLUDE FILES **************************************************************/
 
 #include "gui.h"
+#include "cfgSettings.h" /* CFG_GENERAL_SETTINGS */
 
 
 #ifdef  __cplusplus
@@ -25,9 +26,10 @@ extern "C" {
 /** DFCGen dialog creation.
  *
  *  \param root         Top level widget.
+ *  \param pPrefs       Pointer to general preferences.
  *
  ******************************************************************************/
-    void mainDlgCreate (GtkWidget *root);
+    void mainDlgCreate (GtkWidget *root, const CFG_GENERAL_SETTINGS *pPrefs);
 
 
 /* FUNCTION *******************************************************************/

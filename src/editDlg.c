@@ -12,6 +12,7 @@
 #include "responseWin.h"
 #include "rootsPlot.h"
 #include "dialogSupport.h"
+#include "filterSupport.h"
 #include "mainDlg.h"
 #include "editDlg.h"
 
@@ -24,6 +25,7 @@
 #define EDITSETDLG_COMBO_UNIT_FREQU    "comboUnitFrequ"
 #define EDITSETDLG_COMBO_UNIT_TIME     "comboUnitTime"
 #define EDITSETDLG_SPIN_PREC           "spinOutputPrec"
+#define EDITSETDLG_ENTRY_ZERO_COEFF    "entryZeroCoeff"
 #define EDITSETDLG_CHECK_ANLYS_NOROOTS "checkAnlysNoRoots"
 
 #define EDITINFODLG_ENTRY_AUTHOR       "entryAuthor"
@@ -63,7 +65,8 @@ static PLOT_UNIT unitT[] =
 
 static char *dupInfoStr (const char* info);
 static GtkWidget* createInfoDlg (GtkWidget *topWidget, const DFCPRJ_INFO *pInfo);
-static GtkWidget* createSettingsDlg (GtkWidget *topWidget, const CFG_DESKTOP* pPrefs);
+static GtkWidget* createSettingsDlg (GtkWidget *topWidget,
+                                     const CFG_GENERAL_SETTINGS* pPrefs);
 static int searchUnit (PLOT_UNIT units[], int size, const char* unitName);
 static GtkResponseType editDlgSettingsAccept (GtkWidget* dialog);
 
@@ -76,13 +79,15 @@ static GtkResponseType editDlgSettingsAccept (GtkWidget* dialog);
 /** Application settings dialog creation function.
  *
  *  \param topWidget    Parent widget.
- *  \param pPrefs       Pointer to desktop preferences.
+ *  \param pPrefs       Pointer to general preferences.
  *
  *  \return Settings dialog widget pointer.
  ******************************************************************************/
-static GtkWidget* createSettingsDlg (GtkWidget *topWidget, const CFG_DESKTOP* pPrefs)
+static GtkWidget* createSettingsDlg (GtkWidget *topWidget,
+                                     const CFG_GENERAL_SETTINGS* pPrefs)
 {
     int i;
+    char text[128];
     GtkWidget *dialog, *widget, *label, *box, *table, *notebook;
     GtkAdjustment *spinAdjust;
 
@@ -100,7 +105,7 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget, const CFG_DESKTOP* pP
     notebook = gtk_notebook_new ();
     gtk_box_pack_start (GTK_BOX (box), notebook, TRUE, TRUE, 0);
 
-    /* start of 1st notebook tab */
+    /* start of 1st notebook tab (in-/output) */
     box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
     gtk_container_add (GTK_CONTAINER (notebook), box);
 
@@ -110,12 +115,13 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget, const CFG_DESKTOP* pP
     gtk_grid_set_row_spacing (GTK_GRID (table), 6);
     gtk_grid_set_column_spacing (GTK_GRID (table), 6);
 
-    spinAdjust = gtk_adjustment_new (pPrefs->outprec, 1, DBL_DIG, 1, 1, 0);
+    spinAdjust = gtk_adjustment_new (pPrefs->outPrec, 1, DBL_DIG, 1, 1, 0);
     widget = gtk_spin_button_new (spinAdjust, 1, 0);
     gtk_grid_attach (GTK_GRID (table), widget, 1, 0, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("Max. number of significant digits when output floating point decimal numbers"));
+    gtk_widget_set_tooltip_text (
+        widget, _("Max. number of significant digits when output floating "
+                  "point decimal numbers"));
     gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (widget), TRUE);
-    gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     GLADE_HOOKUP_OBJECT (dialog, widget, EDITSETDLG_SPIN_PREC);
 
     label = gtk_label_new_with_mnemonic (_("Output _precision"));
@@ -125,7 +131,8 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget, const CFG_DESKTOP* pP
 
     box = gtk_event_box_new ();
     gtk_grid_attach (GTK_GRID (table), box, 1, 1, 1, 1);
-    gtk_widget_set_tooltip_text (box, _("Frequency unit to be used for input/output"));
+    gtk_widget_set_tooltip_text (
+        box, _("Frequency unit to be used for input/output"));
 
     widget = gtk_combo_box_text_new ();
     gtk_container_add (GTK_CONTAINER (box), widget);
@@ -133,7 +140,8 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget, const CFG_DESKTOP* pP
 
     for (i = 0; i < N_ELEMENTS (unitF); i++)
     {
-        gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (widget), unitF[i].name);
+        gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (widget),
+                                        unitF[i].name);
     } /* for */
 
     gtk_combo_box_set_active (GTK_COMBO_BOX (widget),
@@ -154,7 +162,8 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget, const CFG_DESKTOP* pP
 
     for (i = 0; i < N_ELEMENTS (unitT); i++)
     {
-        gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (widget), unitT[i].name);
+        gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (widget),
+                                        unitT[i].name);
     } /* for */
 
     gtk_combo_box_set_active (GTK_COMBO_BOX (widget),
@@ -171,16 +180,39 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget, const CFG_DESKTOP* pP
                                 gtk_notebook_get_nth_page (
                                     GTK_NOTEBOOK (notebook), 0), label);
 
-    /* start of 2nd notebook tab */
+    /* start of 2nd notebook tab (synthesis) */
     box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
     gtk_container_add (GTK_CONTAINER (notebook), box);
-    gtk_container_set_border_width (GTK_CONTAINER (box), 6);
-    label = gtk_label_new (_("Synthesis"));
+
+    table = gtk_grid_new ();
+    gtk_container_add (GTK_CONTAINER (box), table);
+    gtk_container_set_border_width (GTK_CONTAINER (table), 6);
+    gtk_widget_set_margin_start (table, GUI_INDENT_CHILD_PIXEL);
+    gtk_grid_set_row_spacing (GTK_GRID (table), 6);
+    gtk_grid_set_column_spacing (GTK_GRID (table), 6);
+
+    label = gtk_label_new_with_mnemonic (_("Coefficient(s) _zero threshold"));
+    gtk_grid_attach (GTK_GRID (table), label, 0, 0, 1, 1);
+    gtk_widget_set_halign (label, GTK_ALIGN_END);
+
+    widget = gtk_entry_new ();
+    gtk_grid_attach (GTK_GRID (table), widget, 1, 0, 1, 1);
+    gtk_widget_set_tooltip_text (
+        widget, _("Coefficients below this value are treated as zero"));
+    gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
+    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
+    /* NOTE: Do not use dlgSetDouble() here, because it uses pPrefs->outPrec */
+    g_snprintf (text, sizeof(text), "%.*G", DBL_DIG, pPrefs->zeroCoeff);
+    gtk_entry_set_text (GTK_ENTRY (widget), text);
+    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
+    GLADE_HOOKUP_OBJECT (dialog, widget, EDITSETDLG_ENTRY_ZERO_COEFF);
+
+    label = gtk_label_new_with_mnemonic (_("_Synthesis"));
     gtk_notebook_set_tab_label (GTK_NOTEBOOK (notebook),
                                 gtk_notebook_get_nth_page (
                                     GTK_NOTEBOOK (notebook), 1), label);
 
-    /* start of 3rd notebook tab */
+    /* start of 3rd notebook tab (analysis) */
     box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
     gtk_container_add (GTK_CONTAINER (notebook), box);
     gtk_container_set_border_width (GTK_CONTAINER (box), 6);
@@ -193,11 +225,11 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget, const CFG_DESKTOP* pP
                                    "You will need to restart the application "
                                    "for this setting to take effect!"));
     gtk_toggle_button_set_active (
-        GTK_TOGGLE_BUTTON (widget), pPrefs->flags & CFG_FLAG_ANLYS_NOROOTS);
+        GTK_TOGGLE_BUTTON (widget), pPrefs->flags & CFG_PREFS_FLAG_ANLYS_NOROOTS);
 
     GLADE_HOOKUP_OBJECT (dialog, widget, EDITSETDLG_CHECK_ANLYS_NOROOTS);
 
-    label = gtk_label_new (_("Analysis"));
+    label = gtk_label_new_with_mnemonic (_("_Analysis"));
     gtk_notebook_set_tab_label (GTK_NOTEBOOK (notebook),
                                 gtk_notebook_get_nth_page (
                                     GTK_NOTEBOOK (notebook), 2), label);
@@ -263,27 +295,30 @@ static int searchUnit (PLOT_UNIT units[], int size, const char* unitName)
  ******************************************************************************/
 static GtkResponseType editDlgSettingsAccept (GtkWidget* dialog)
 {
-    CFG_DESKTOP settings;
+    CFG_GENERAL_SETTINGS prefs;
 
     int idxTime = gtk_combo_box_get_active(
         GTK_COMBO_BOX (lookup_widget (dialog, EDITSETDLG_COMBO_UNIT_TIME)));
     int idxFrequ = gtk_combo_box_get_active(
         GTK_COMBO_BOX (lookup_widget (dialog, EDITSETDLG_COMBO_UNIT_FREQU)));
 
-    if (dlgGetInt (dialog, EDITSETDLG_SPIN_PREC, 1, DBL_DIG, &settings.outprec))
+    if (dlgGetInt (dialog, EDITSETDLG_SPIN_PREC, 1, DBL_DIG, &prefs.outPrec) &&
+        dlgGetDouble (dialog, EDITSETDLG_ENTRY_ZERO_COEFF, 0.0, 0.5, 1.0, &prefs.zeroCoeff))
     {
-        settings.timeUnit = unitT[idxTime];
-        settings.frequUnit = unitF[idxFrequ];
-        settings.flags = 0u;
+        prefs.timeUnit = unitT[idxTime];
+        prefs.frequUnit = unitF[idxFrequ];
+        prefs.flags = 0u;
 
         if (gtk_toggle_button_get_active (
                 GTK_TOGGLE_BUTTON (
                     lookup_widget (dialog, EDITSETDLG_CHECK_ANLYS_NOROOTS))))
         {
-            settings.flags |= CFG_FLAG_ANLYS_NOROOTS;
+            prefs.flags |= CFG_PREFS_FLAG_ANLYS_NOROOTS;
         } /* if */
 
-        cfgSetDesktopPrefs (&settings);             /* save new preferences */
+        cfgSetGeneralPrefs (&prefs);                /* save new preferences */
+        filterSupportSetOptions (prefs.zeroCoeff);      /* inform client(s) */
+        dlgSupportSetOptions (prefs.outPrec);
         mainDlgRedraw (NULL);          /* redraw all plots and coefficients */
 
         return GTK_RESPONSE_OK;
@@ -461,8 +496,8 @@ void editDlgSettingsActivate (GtkWidget* widget, gpointer user_data)
 {
     gint result;
 
-    GtkWidget *dialog = createSettingsDlg (gtk_widget_get_toplevel (widget),
-                                           cfgGetDesktopPrefs ());
+    GtkWidget *dialog = createSettingsDlg (
+        gtk_widget_get_toplevel (widget), cfgGetGeneralPrefs ());
     do
     {
         result = gtk_dialog_run (GTK_DIALOG (dialog));

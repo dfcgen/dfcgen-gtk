@@ -26,9 +26,14 @@ extern "C" {
 #endif
 
 
-#define GUI_ENTRY_WIDTH_CHARS   8 /**< Width of all entry fields for numerics */
-#define GUI_LABEL_WRAP_CHARS    32 /**< Wrap of long \e Label widgets in dialogs */
-#define GUI_INDENT_CHILD_PIXEL  12 /**< Extra left/start indent of child widget */
+ /** Width (in chars) of \c GtkEntry for a float/double number (max. is near
+  *  DBL_DIG + 5), to be used with gtk_entry_set_width_chars().
+  */
+#define GUI_ENTRY_FLOAT_WIDTH    10
+
+/** Extra left/start indent of some child widgets.
+*/
+#define GUI_INDENT_CHILD_PIXEL   12
 
 
 
