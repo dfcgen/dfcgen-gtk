@@ -1,4 +1,226 @@
-2026-09-06  Ralf Hoppe  <dfcgen@rho62.de>
+2026-11-28  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
+
+	* src/editDlg.c (createSettingsDlg, editDlgSettingsAccept): Add
+	a preferences synthesis value for the zero coefficients threshold.
+	* src/mainDlg.c (mainDlgCoeffAction, mainDlgCreate): Ditto.
+	* src/main.c (main): Ditto.
+	* src/filterSupport.c: (checkPolyZ, filterCheck): Ditto.
+	* include/filterSupport.h: Ditto.
+	* src/cfgSettings.c: (cfgCacheSettings, cfgCacheSettings): Ditto.
+	* include/cfgSettings.h: Ditto.
+	* po/de.po, help/de/de.po, help/C/dialog-settings.page: Ditto.
+
+2026-11-27  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
+
+	* configure.ac (AC_MSG_CHECKING): Add configure option
+	--disable-help to disable help/manual, use define
+	PACKAGE_HELP_ENABLE in source code.
+
+	* src/responseWin.c (onSettingsBtnClicked): Make manual/help buttons
+	conditional on pre-processor define PACKAGE_HELP_ENABLE.
+	* src/responseDlg.c (responseDlgCreate): Ditto.
+	* src/mainDlg.c (mainDlgCreate): Ditto.
+	* src/helpDlg.c (helpDlgMenuManualActivate): Ditto.
+	* include/helpDlg.h: Ditto.
+	* src/editDlg.c (createSettingsDlg, createInfoDlg)
+	(editDlgInfoActivate, editDlgSettingsActivate)
+	(editDlgSettingsActivate): Ditto.
+	* src/designDlg.c (designDlgHelp): Ditto.
+	* include/designDlg.h: Ditto.
+
+2026-11-26  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
+
+	* src/mainDlg.c (mainDlgCreate, mainDlgUpdateStatusbar): Roots
+	drawing and stability analysis is a preferences option now.
+	* src/rootsPlot.c (rootsPlotRedraw, rootsPlotUpdate): Ditto.
+	* src/filterSupport.c (calcFilterRoots, isFilterStable): Ditto.
+	* src/editDlg.c (createSettingsDlg, editDlgSettingsAccept): Ditto.
+	* src/cfgSettings.c (cfgCacheSettings, cfgFlushSettings): Ditto.
+	* include/cfgSettings.h (CFG_DESKTOP): Ditto.
+	* include/designDlg.h (DESIGNDLG_DRAW_ROOTS): Ditto.
+	* po/de.po, help/de/de.po, help/C/dialog-settings.page: Ditto.
+
+	* src/main.c (main): Create top widget before reading preferences.
+
+	* src/cfgSettings.c (cfgReadInteger, cfgReadDouble, cfgReadFlag):
+	Improve error handling via cfgHandleReadError().
+
+	* src/support.c (lookup_widget): Remove g_warning() if not found.
+
+	* include/responseDlg.h: Some minor source code style changes.
+	* include/mainDlg.h: Ditto.
+
+2026-11-24  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
+
+	* src/responseWin.c: Response window status line shows coordinate.
+	(responseWinBtnPrintActivate): Renamed to onPrintBtnClicked().
+	(responseWinBtnPropActivate): Renamed to onSettingsBtnClicked().
+	(responseWinButtonPress): Renamed to onButtonPressEvent().
+	(responseWinButtonRelease): Renamed to onButtonReleaseEvent().
+	(responseWinKeyPress): Renamed to onKeyPressEvent().
+	(responseWinCreate): Request getting all GDK motion notify events.
+	(responseWinStatusShow): New function.
+	(onLeaveWindowEvent): New function, also cancelling zoom mode.
+	(responseWinStatusShow, isCoordinateInsideDiag): New function.
+	(responseWinDrawHandler): Revision using responseWinStatusShow().
+	(onMotionNotifyEvent): Revision using responseWinStatusShow().
+	(onButtonPressEvent): Revision using isCoordinateInsideDiag().
+
+2026-11-23  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
+
+	* src/responseWin.c (responseWinCreate): Rename "preferences" to "settings".
+	* src/responseDlg.c (responseDlgCreate): Ditto.
+	* src/mainDlg.c (mainDlgCreate): Ditto.
+	* po/de.po: Ditto.
+	* help/de/de.po: Ditto.
+	* help/C/menu-file.page: Ditto.
+	* help/C/menu-edit.page: Ditto.
+	* help/C/dialog-settings.page: Ditto.
+	* help/C/dialog-plot.page: Ditto.
+
+	* include/gui.h (GUI_BUTTON_LABEL_PREFS, GUI_MENU_LABEL_PREFS): Renamed.
+
+	* src/cfgSettings.c (cfgFlushSettings, cfgCacheSettings):
+	Improved error handling, more debug logs.
+
+2026-11-22  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
+
+	* src/stdIirFilter.c (approxCauer): Added/Changed DEBUG_LOG().
+	* src/linFirFilter.c (genRectangularSystem, genCosine2System)
+	(genSquaredSystem, genGaussianSystem): Ditto.
+	* src/mathPoly.c (mathPolyTransform, mathPolyRoots2Coeffs):
+	Ditto.
+	* src/mathFuncs.c (mathFuncKaiser): Ditto.
+
+	* src/fileDlg.c (previewUpdate): Add g_free() to fix memory leak.
+
+2026-11-21  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
+
+	* src/stdIirFilter.c (approxButterworth, approxChebyPassband)
+	(approxChebyStopband, approxCauer, approxBessel)
+	(stdIirFilterGen): Consistent use filter errors (no mixing of
+	errors from POSIX and GSL).
+	* include/stdIirFilter.h: Ditto.
+	* src/stdIirDesignDlg.c	(stdIirDesignDlgApply): Ditto.
+	* include/stdIirDesignDlg.h: Ditto.
+	* src/miscFilter.c (miscFilterGen): Ditto.
+	* include/miscFilter.h: Ditto.
+	* src/miscDesignDlg.c (miscDesignDlgApply): Ditto.
+	* include/miscDesignDlg.h: Ditto.
+	* src/linFirFilter.c (genCosineSystem, genCosine2System)
+	(genCosine2System, genSquaredSystem, genGaussianSystem)
+	(linFirFilterGen): Ditto.
+	* include/linFirFilter.h: Ditto.
+	* src/linFirDesignDlg.c (linFirDesignDlgApply): Ditto.
+	* include/linFirDesignDlg.h: Ditto.
+	* src/mainDlg.c (mainDlgQuit, mainDlgCoeffAction)
+	(mainDlgRedraw): Ditto.
+	* include/mainDlg.h: Ditto.
+	* src/filterSupport.c (checkPolyZ, filterDuplicate, filterFree)
+	(normFilterMagnitude): Ditto.
+	* include/filterSupport.h: Ditto.
+	* src/editDlg.c (editDlgSettingsAccept, editDlgInfoActivate):
+	Ditto.
+	* src/designDlg.c (designDlgRedraw, designDlgApply)
+	(designDlgIsSuccess): Ditto.
+	* include/designDlg.h: Ditto.
+	* src/fileDlg.c (fileDlgNewActivate, fileDlgOpenActivate): Ditto.
+	* src/dfcProject.c (dfcPrjExport, dfcPrjSetFilter): Ditto.
+	* po/de.po: Ditto.
+
+	* src/mathPoly.c (mathPolyMallocCoeffs, mathPolyMallocRoots)
+	(mathPolyFree, mathPolyBessel, mathPolyTransform)
+	(mathPolyRoots2Coeffs, mathPolyCoeffs2Roots): Ensure returned
+	error codes are from GSL only.
+	* include/mathPoly.h: Ditto.
+
+	* src/dialogSupport.c (dlgAsk, dlgWarn, dlgError): Support
+	changed error handling with new support functions.
+	* include/dialogSupport.h: Ditto.
+
+	* src/filterSupport.c (calcFilterRoots, isFilterStable): Add
+	support for system stability evaluation.
+
+	* src/mainDlg.c (mainDlgUpdateStatusbar): Display system stability.
+
+	* src/rootsPlot.c (calcRoots): Moved calcRoots() to filterSupport.c.
+	* include/rootsPlot.h (rootsPlotRedraw): Make a local function.
+
+	* include/dfcgen.h (FLTCOEFF): Improved description of fields.
+
+	* data/templates/export.txt: Minor changes in header of filter
+	export templates.
+	* data/templates/export.m (export): Ditto.
+	* data/templates/export.c: Ditto.
+
+2026-11-20  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
+
+	* src/filterPrint.c (filterPrintDo, filterPrintPreview): Throw
+	error message on print preview (unsupported).
+	* po/de.po: Ditto.
+
+2026-11-19  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
+
+	* dist/debian/dfcgen-gtk.metainfo.xml: Add Metainfo file.
+	* dist/debian/Makefile.am (metainfo_DATA): Ditto.
+	* dist/debian/install: Ditto.
+
+	* dist/debian/dfcgen-gtk.desktop (Categories): Corrected.
+
+2026-11-10  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
+
+	* Makefile.am (SUBDIRS): Add subdir help.
+	* configure.ac (AC_CONFIG_FILES): Ditto.
+
+	* help/*: Add Mallard XML based manual (help).
+
+	* src/designDlg.c (designDlgHelp): Implement help functionality.
+	* src/editDlg.c (createSettingsDlg): Ditto.
+	(editDlgSettingsActivate): Ditto.
+	(editDlgInfoActivate): Ditto.
+	* include/designDlg.h (designDlgHelp): Ditto.
+	* src/helpDlg.c (helpDlgMenuAboutActivate, helpDlgMenuManualActivate):
+	Ditto.
+	* include/helpDlg.h: Ditto.
+	* src/mainDlg.c (mainDlgCreate): Ditto.
+	* src/responseDlg.c (responseDlgCreate): Ditto.
+	* src/responseWin.c (responseWinBtnPropActivate): Ditto.
+
+	* src/stdIirFilter.c (stdIirFilterGen): Fix a bug in Standard IIR
+	synthesis of band-pass / band-stop.
+
+2026-10-20  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
+
+	* src/stdIirFilter.c: Wording, spelling, units improved.
+	* src/stdIirDesignDlg.c: Ditto.
+	* src/rootsPlot.c: Ditto.
+	* src/responseWin.c: Ditto.
+	* src/responseDlg.c: Ditto.
+	* src/miscFilter.c: Ditto.
+	* src/miscDesignDlg.c: Ditto.
+	* src/mathPoly.c: Ditto.
+	* src/mainDlg.c: Ditto.
+	* src/linFirDesignDlg.c: Ditto.
+	* src/filterResponse.c: Ditto.
+	* src/editDlg.c: Ditto.
+	* src/designDlg.c: Ditto.
+	* include/rootsPlot.h: Ditto.
+	* include/miscFilter.h: Ditto.
+	* include/filterResponse.h: Ditto.
+	* data/filters/integrator_trapez.dfc: Ditto.
+	* data/filters/integrator_simpson.dfc: Ditto.
+	* data/filters/integrator_rect.dfc: Ditto.
+	* data/filters/differentiator2.dfc: Ditto.
+	* data/filters/differentiator1.dfc: Ditto.
+	* po/de.po: Ditto.
+
+	* src/support.c (createImageButton): Fix the problem of missing button
+	images (since GTK 3.10).
+
+	* src/editDlg.c (createSettingsDlg): Remove "RFU" notebook tab from
+	DFCGen settings dialog.
+
+2026-09-16  Ralf Hoppe  <dfcgen@rho62.de>
 
 	* configure.ac (AM_GNU_GETTEXT_VERSION): Bump to gettext-0.21.
 	* ABOUT-NLS: Upgrade to gettext-0.21.
