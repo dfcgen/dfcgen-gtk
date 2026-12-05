@@ -26,15 +26,38 @@ extern "C" {
 #endif
 
 
- /** Width (in chars) of \c GtkEntry for a float/double number (max. is near
-  *  DBL_DIG + 5), to be used with gtk_entry_set_width_chars().
+ /**
+  * \brief      Width (in chars) of a \c GtkEntry for float numbers.
+  * \attention  This value must be less than #GUI_ENTRY_FLOAT_MAXWIDTH.
   */
-#define GUI_ENTRY_FLOAT_WIDTH    10
+#define GUI_ENTRY_FLOAT_WIDTH       10
 
-/** Extra left/start indent of some child widgets.
-*/
-#define GUI_INDENT_CHILD_PIXEL   12
 
+ /**
+  * \brief      Maximum width (in chars) of a \c GtkEntry for float values.
+  */
+#define GUI_ENTRY_FLOAT_MAXWIDTH    (DBL_DIG + 5)
+
+
+/**
+ * \brief       Border width (in pixel) of a \c GtkFrame, \c GtkGrid, \c GtkDialog
+ *              or any grouping widget, sometimes also big labels/entries.
+ */
+#define GUI_DIALOG_BORDER_WIDTH     10
+
+
+/**
+ * \brief       Vertical child spacing, for example within \c GtkBox or
+ *              between \c GtkGrid cells, typ. "lines" of dialog elements.
+ */
+#define GUI_DIALOG_CHILD_VSPACING   6
+
+
+/**
+ * \brief       Horizontal child spacing, e.g. between a \c GtkLabel and the
+ *              associated  \c GtkEntry field or between \c GtkGrid cells.
+ */
+#define GUI_DIALOG_CHILD_HSPACING   8
 
 
 /**
@@ -95,11 +118,18 @@ extern "C" {
  *
  *  @{
  */
-#define GUI_BUTTON_LABEL_OK             G_("_OK")
-#define GUI_BUTTON_LABEL_CANCEL         G_("_Cancel")
-#define GUI_BUTTON_LABEL_APPLY          G_("_Apply")
-#define GUI_BUTTON_LABEL_HELP           G_("_Help")
-#define GUI_BUTTON_LABEL_PRINT          G_("_Print")
+#define GUI_BUTTON_LABEL_GTK_OK         "_OK" /* LC_ALL name in GTK \e gettext domain */
+#define GUI_BUTTON_LABEL_GTK_CANCEL     "_Cancel"
+#define GUI_BUTTON_LABEL_GTK_APPLY      "_Apply"
+#define GUI_BUTTON_LABEL_GTK_HELP       "_Help"
+#define GUI_BUTTON_LABEL_GTK_PRINT      "_Print"
+
+#define GUI_BUTTON_LABEL_OK             G_(GUI_BUTTON_LABEL_GTK_OK)
+#define GUI_BUTTON_LABEL_CANCEL         G_(GUI_BUTTON_LABEL_GTK_CANCEL)
+#define GUI_BUTTON_LABEL_APPLY          G_(GUI_BUTTON_LABEL_GTK_APPLY)
+#define GUI_BUTTON_LABEL_HELP           G_(GUI_BUTTON_LABEL_GTK_HELP)
+#define GUI_BUTTON_LABEL_PRINT          G_(GUI_BUTTON_LABEL_GTK_PRINT)
+
 #define GUI_BUTTON_LABEL_SETTINGS       _("Settings")
 
 #define GUI_MENU_LABEL_HELP             G_("_Help")

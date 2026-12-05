@@ -265,7 +265,7 @@ static BOOL mainDlgCoeffEdit (FLTCOEFF *pFilter, MATHPOLY *poly, int index)
         g_strdup_printf (_("Changes coefficient of tap z<sup>-%d</sup> in"
                            " the selected list to a new value."), index);
 
-    BOOL ret = dlgPopupDouble (GTK_WINDOW (topWidget),
+    BOOL ret = dlgPopupDouble (topWidget,
                                _("Edit coefficient"),
                                _("_New"), intro, poly->coeff + index);
     g_free (intro);
@@ -293,7 +293,7 @@ static BOOL mainDlgCoeffsFactor (FLTCOEFF *pFilter, MATHPOLY *poly, int index)
     int i;
     double factor = 1.0;
 
-    BOOL ret = dlgPopupDouble (GTK_WINDOW (topWidget),
+    BOOL ret = dlgPopupDouble (topWidget,
                                _("Multiply coefficients"),
                                _("_Factor"),
                                _("Multiplies all coefficients in the"
@@ -327,20 +327,9 @@ static BOOL mainDlgCoeffsFactor (FLTCOEFF *pFilter, MATHPOLY *poly, int index)
  ******************************************************************************/
 static BOOL mainDlgCoeffsRound (FLTCOEFF *pFilter, MATHPOLY *poly, int index)
 {
-    int i;
-
-    GtkWidget *dialog =
-        gtk_message_dialog_new (GTK_WINDOW (topWidget),
-                                GTK_DIALOG_DESTROY_WITH_PARENT,
-                                GTK_MESSAGE_WARNING,
-                                GTK_BUTTONS_YES_NO,
-                                _("Do you really want to round all"
-                                  " coefficients in the selected list?"));
-
-    i = gtk_dialog_run (GTK_DIALOG (dialog));
-    gtk_widget_destroy (dialog);
-
-    if (i != GTK_RESPONSE_YES)                      /* user wants it (really) */
+    int i = dlgAsk (topWidget, _("Do you really want to round all"
+                                 " coefficients in the selected list?"));
+    if (i != GTK_RESPONSE_YES)                    /* user wants it (really) */
     {
         return FALSE;
     } /* if */
@@ -480,7 +469,7 @@ static void treeDblClickedCallback (GtkTreeView *treeview, GtkTreePath *path,
     (void) column;                                                /* unused */
     (void) path;
 
-    mainDlgCoeffAction (GTK_WIDGET(treeview), userdata);
+    mainDlgCoeffAction (GTK_WIDGET (treeview), userdata);
 }
 
 
@@ -659,11 +648,11 @@ static void coeffRedrawListViews (FLTCOEFF *pFilter)
 /** DFCGen dialog creation.
  *
  *
- *  \param root         Top level widget.
+ *  \param rootWin      Top level widget, a \c GtkWindow.
  *  \param pPrefs       Pointer to general preferences.
  *
  ******************************************************************************/
-void mainDlgCreate (GtkWidget *root, const CFG_GENERAL_SETTINGS *pPrefs)
+void mainDlgCreate (GtkWidget *rootWin, const CFG_GENERAL_SETTINGS *pPrefs)
 {
     int i;
     BOOL noRootsAnlys; /* don't do roots calculation (for stability analysis) */
@@ -673,12 +662,12 @@ void mainDlgCreate (GtkWidget *root, const CFG_GENERAL_SETTINGS *pPrefs)
     GtkWidget *menuMain, *menuMainItem, *menuContainer, *submenuContainer;
     GtkWidget *toolbarMain, *menuItem;
     GtkWidget *widget, *label, *table, *button;
-    GtkWidget *hbox1, *hbox2, *hbox3, *vbox1, *vpaneFilter;
+    GtkWidget *hbox1, *hbox2, *vbox1, *hboxFilterBtn, *vpaneFilter;
     GtkWidget *boxDesignDlg, *boxFilterDlg, *comboFilterClass;
 
     GtkAccelGroup *accelGroup = gtk_accel_group_new ();
 
-    topWidget = root;                                 /* save for later use */
+    topWidget = rootWin;                              /* save for later use */
 
 #ifndef G_OS_WIN32
     {
@@ -695,11 +684,11 @@ void mainDlgCreate (GtkWidget *root, const CFG_GENERAL_SETTINGS *pPrefs)
 #endif /* G_OS_WIN32 */
 
     gtk_window_set_role (GTK_WINDOW (topWidget), PACKAGE);
-
     g_signal_connect ((gpointer) topWidget, "destroy",
                       G_CALLBACK (mainDlgDestroy), NULL);
 
-    vbox1 = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+    vbox1 = gtk_box_new (GTK_ORIENTATION_VERTICAL, GUI_DIALOG_CHILD_VSPACING);
+    gtk_container_set_border_width (GTK_CONTAINER (vbox1), GUI_DIALOG_BORDER_WIDTH);
     gtk_container_add (GTK_CONTAINER (topWidget), vbox1);
 
     menuMain = gtk_menu_bar_new ();
@@ -946,36 +935,36 @@ void mainDlgCreate (GtkWidget *root, const CFG_GENERAL_SETTINGS *pPrefs)
     gtk_container_add (GTK_CONTAINER (toolbarMain), button);
     g_signal_connect ((gpointer) button, "clicked", G_CALLBACK (mainDlgQuit), NULL);
 
-    hbox1 = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+    hbox1 = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, GUI_DIALOG_CHILD_HSPACING);
     gtk_box_pack_start (GTK_BOX (vbox1), hbox1, TRUE, TRUE, 0);
-    gtk_container_set_border_width (GTK_CONTAINER (hbox1), 6);
 
-    boxDesignDlg = gtk_box_new (GTK_ORIENTATION_VERTICAL, 6);
+    /* vertical design dialog box (inside hbox1) */
+    boxDesignDlg = gtk_box_new (GTK_ORIENTATION_VERTICAL, GUI_DIALOG_CHILD_VSPACING);
     gtk_box_pack_start (GTK_BOX (hbox1), boxDesignDlg, FALSE, FALSE, 0);
-    gtk_container_set_border_width (GTK_CONTAINER (boxDesignDlg), 6);
 
-    hbox3 = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
-    gtk_box_pack_start (GTK_BOX (boxDesignDlg), hbox3, FALSE, FALSE, 0);
-    gtk_container_set_border_width (GTK_CONTAINER (hbox3), 6);
+    hbox2 = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, GUI_DIALOG_CHILD_HSPACING);
+    gtk_box_pack_start (GTK_BOX (boxDesignDlg), hbox2, FALSE, FALSE,
+                        GUI_DIALOG_CHILD_HSPACING);
 
+    /* "Class" combobox */
     label = gtk_label_new_with_mnemonic (_("<b>_Class</b>"));
     gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
-    gtk_box_pack_start (GTK_BOX (hbox3), label, FALSE, FALSE, 0);
+    gtk_box_pack_start (GTK_BOX (hbox2), label, FALSE, FALSE, 0);
 
     widget = gtk_event_box_new ();
-    gtk_box_pack_start (GTK_BOX (hbox3), widget, FALSE, FALSE, 0);
+    gtk_box_pack_start (GTK_BOX (hbox2), widget, FALSE, FALSE, 0);
     gtk_widget_set_tooltip_text (widget, _("Class of filter (or system)"));
 
     comboFilterClass = gtk_combo_box_text_new ();
     gtk_container_add (GTK_CONTAINER (widget), comboFilterClass);
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), comboFilterClass);
 
+    /* action buttons */
     widget = gtk_button_box_new (GTK_ORIENTATION_HORIZONTAL);
+    gtk_widget_set_margin_top (widget, GUI_DIALOG_BORDER_WIDTH);
     gtk_widget_set_valign (widget, GTK_ALIGN_END);
     gtk_box_pack_start (GTK_BOX (boxDesignDlg), widget, TRUE, TRUE, 0);
-    gtk_container_set_border_width (GTK_CONTAINER (widget), 6);
     gtk_button_box_set_layout (GTK_BUTTON_BOX (widget), GTK_BUTTONBOX_SPREAD);
-    gtk_box_set_spacing (GTK_BOX (widget), 16);
 
     button = createImageButton (GUI_BUTTON_LABEL_HELP, GUI_BUTTON_IMAGE_HELP);
     gtk_container_add (GTK_CONTAINER (widget), button);
@@ -994,12 +983,15 @@ void mainDlgCreate (GtkWidget *root, const CFG_GENERAL_SETTINGS *pPrefs)
     GLADE_HOOKUP_OBJECT (topWidget, button, MAINDLG_BTN_APPLY);
 
     /* create right side (vertical) GtkBox used to display filter data */
-    boxFilterDlg = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+    boxFilterDlg = gtk_box_new (GTK_ORIENTATION_VERTICAL, GUI_DIALOG_CHILD_VSPACING);
     gtk_box_pack_start (GTK_BOX (hbox1), boxFilterDlg, TRUE, TRUE, 0);
-    gtk_container_set_border_width (GTK_CONTAINER (boxFilterDlg), 6);
-
 
     table = gtk_grid_new ();  /* coefficients: gtk_table_new (2, 2, FALSE); */
+    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
+    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
+    gtk_container_set_border_width (GTK_CONTAINER (table), GUI_DIALOG_BORDER_WIDTH);
+    gtk_grid_set_column_homogeneous (GTK_GRID (table), TRUE);
+
     noRootsAnlys = pPrefs->flags & CFG_PREFS_FLAG_ANLYS_NOROOTS;
 
     if (noRootsAnlys)  /* NO roots calculation? */
@@ -1011,14 +1003,16 @@ void mainDlgCreate (GtkWidget *root, const CFG_GENERAL_SETTINGS *pPrefs)
         GtkWidget *draw = rootsPlotCreate ();
 
         vpaneFilter = gtk_paned_new (GTK_ORIENTATION_VERTICAL);
+#if GTK_CHECK_VERSION(3, 16, 0)
+        gtk_paned_set_wide_handle (GTK_PANED (vpaneFilter), TRUE);
+#endif
         gtk_box_pack_start (GTK_BOX (boxFilterDlg), vpaneFilter, TRUE, TRUE, 0);
-        gtk_container_set_border_width (GTK_CONTAINER (vpaneFilter), 6);
 
         widget = gtk_frame_new (NULL);
+        gtk_container_set_border_width (GTK_CONTAINER (widget), GUI_DIALOG_BORDER_WIDTH);
         gtk_paned_pack1 (GTK_PANED (vpaneFilter), widget, FALSE, FALSE);
-        gtk_container_set_border_width (GTK_CONTAINER (widget), 6);
         gtk_container_add (GTK_CONTAINER (widget), draw);
-        GLADE_HOOKUP_OBJECT (topWidget, draw, DESIGNDLG_DRAW_ROOTS);
+        GLADE_HOOKUP_OBJECT (topWidget, draw, DESIGN_DLG_OBJREF_DRAW_ROOTS);
 
         label = gtk_label_new (_("<b>Roots</b>"));
         gtk_frame_set_label_widget (GTK_FRAME (widget), label);
@@ -1026,10 +1020,6 @@ void mainDlgCreate (GtkWidget *root, const CFG_GENERAL_SETTINGS *pPrefs)
 
         gtk_paned_pack2 (GTK_PANED (vpaneFilter), table, TRUE, TRUE);
     } /* else */
-
-    gtk_container_set_border_width (GTK_CONTAINER (table), 6);
-    gtk_grid_set_column_spacing (GTK_GRID (table), 16);
-    gtk_grid_set_column_homogeneous (GTK_GRID (table), TRUE);
 
     widget = gtk_scrolled_window_new (NULL, NULL);
     gtk_grid_attach (GTK_GRID (table), widget, 1, 1, 1, 1);
@@ -1069,10 +1059,14 @@ void mainDlgCreate (GtkWidget *root, const CFG_GENERAL_SETTINGS *pPrefs)
     gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
     gtk_label_set_ellipsize (GTK_LABEL (label), PANGO_ELLIPSIZE_END);
 
-    hbox2 = gtk_button_box_new (GTK_ORIENTATION_HORIZONTAL);
-    gtk_box_pack_start (GTK_BOX (boxFilterDlg), hbox2, FALSE, FALSE, 0);
-    gtk_container_set_border_width (GTK_CONTAINER (hbox2), 6);
-    gtk_box_set_spacing (GTK_BOX (hbox2), 6);
+    /* coefficients buttons (with some extra space above) */
+    hboxFilterBtn = gtk_button_box_new (GTK_ORIENTATION_HORIZONTAL);
+    gtk_box_set_spacing (GTK_BOX (hboxFilterBtn), GUI_DIALOG_CHILD_HSPACING);
+    gtk_box_pack_start (GTK_BOX (boxFilterDlg), hboxFilterBtn, FALSE, FALSE, 0);
+    gtk_widget_set_margin_top (hboxFilterBtn, GUI_DIALOG_BORDER_WIDTH);
+    /* align buttons left/right border with roots/table boundaries */
+    gtk_widget_set_margin_start (hboxFilterBtn, GUI_DIALOG_BORDER_WIDTH);
+    gtk_widget_set_margin_end (hboxFilterBtn, GUI_DIALOG_BORDER_WIDTH);
 
     for (i = 0, pAction = mainDlgCoeffBtn;
          i < N_ELEMENTS (mainDlgCoeffBtn);
@@ -1080,7 +1074,7 @@ void mainDlgCreate (GtkWidget *root, const CFG_GENERAL_SETTINGS *pPrefs)
     {
         pAction->btn = createImageButton (gettext (pAction->label),
                                           pAction->stock);
-        gtk_container_add (GTK_CONTAINER (hbox2), pAction->btn);
+        gtk_container_add (GTK_CONTAINER (hboxFilterBtn), pAction->btn);
         gtk_widget_set_sensitive (pAction->btn, FALSE);
         gtk_widget_set_tooltip_text (pAction->btn, gettext (pAction->tooltip));
 
@@ -1088,8 +1082,11 @@ void mainDlgCreate (GtkWidget *root, const CFG_GENERAL_SETTINGS *pPrefs)
                           G_CALLBACK (mainDlgCoeffAction), pAction);
     } /* for */
 
+    /* statusbar with separator on top */
     widget = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
+    gtk_widget_set_margin_top (widget, GUI_DIALOG_BORDER_WIDTH);
     gtk_box_pack_start (GTK_BOX (vbox1), widget, FALSE, FALSE, 0);
+
     statusbar = gtk_statusbar_new ();
     gtk_box_pack_start (GTK_BOX (vbox1), statusbar, FALSE, FALSE, 0);
 
@@ -1101,9 +1098,8 @@ void mainDlgCreate (GtkWidget *root, const CFG_GENERAL_SETTINGS *pPrefs)
                       NULL);
 
     /* store pointers to some widgets, for use with lookup_widget() */
-    GLADE_HOOKUP_OBJECT_NO_REF (topWidget, topWidget, "topWidget");
-    GLADE_HOOKUP_OBJECT (topWidget, boxDesignDlg, "boxDesignDlg");
-    GLADE_HOOKUP_OBJECT (topWidget, comboFilterClass, DESIGNDLG_COMBO_CLASS);
+    GLADE_HOOKUP_OBJECT (topWidget, boxDesignDlg, DESIGN_DLG_OBJREF_VBOX_DESIGN);
+    GLADE_HOOKUP_OBJECT (topWidget, comboFilterClass, DESIGN_DLG_OBJREF_COMBO_CLASS);
 
     gtk_window_add_accel_group (GTK_WINDOW (topWidget), accelGroup);
     gtk_widget_show_all (topWidget);
@@ -1152,16 +1148,16 @@ void mainDlgUpdateStatusbar ()
     pFilter = dfcPrjGetFilter ();
 
     if ((pFilter != NULL) && /* roots calculation (stability anlys) enabled? */
-        (lookup_widget (topWidget, DESIGNDLG_DRAW_ROOTS) != NULL))
+        (lookup_widget (topWidget, DESIGN_DLG_OBJREF_DRAW_ROOTS) != NULL))
     {
         switch (isFilterStable (pFilter))
         {
             case FLTERR_NONE:
-                status = N_ ("system stability good");
+                status = N_("system stability good");
                 break;
 
             case FLTERR_WARN_UNSTABLE:
-                status = N_ ("system NOT stable");
+                status = N_("system NOT stable");
                 break;
 
             default:
@@ -1184,11 +1180,11 @@ void mainDlgUpdateStatusbar ()
     {
         if (pInfo->title == NULL)                  /* no title, but status? */
         {
-            msg = g_strdup_printf ("[%s]", gettext (status));
+            msg = g_strdup_printf ("[ %s ]", gettext (status));
         }
         else                                  /* title and status available */
         {
-            msg = g_strdup_printf ("[%s]   %s", gettext (status), pInfo->title);
+            msg = g_strdup_printf ("[ %s ]   %s", gettext (status), pInfo->title);
         }
     } /* else */
 

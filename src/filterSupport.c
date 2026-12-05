@@ -326,7 +326,7 @@ int calcFilterRoots (FLTCOEFF *pFilter)
  *
  *  \return             system stability indication, using values from \ref flterr
  *  \retval FLTERR_NONE             system is stable
- *  \retval FLTERR_WARN_UNSTABLE    system is \em not stable
+ *  \retval FLTERR_WARN_UNSTABLE    system is \e not stable
  *  \retval FLTERR_FAILURE()        failed to determine stability
  ******************************************************************************/
 int isFilterStable (FLTCOEFF *pFilter)
@@ -457,7 +457,7 @@ int normFilterMagnitude (FLTCOEFF *pFilter, double f, double refgain)
 
 
 /* FUNCTION *******************************************************************/
-/** Set general configuration option(s) for \em filterSupport software module.
+/** Set general configuration option(s) for \e filterSupport software module.
  *
  *  \param zeroCoeff    zero coefficient(s) threshold
  *

@@ -34,7 +34,7 @@ typedef BOOL (*DESIGNDLG_ACTIVE_FUNC)(GtkWidget *topWidget);
 
 
 /** Design dialog descriptor.
- */ 
+ */
 typedef struct
 {
     char *name;                                     /**< Name of filter class */
@@ -45,12 +45,6 @@ typedef struct
     DESIGNDLG_APPLY_FUNC apply;             /**< Design dialog apply function */
     DESIGNDLG_ACTIVE_FUNC active;    /**< Design dialog active check function */
 } DESIGNDLG_DESC;
-
-
-/* LOCAL CONSTANT DEFINITIONS *************************************************/
-
-#define DESIGNDLG_DEFAULT       FLTCLASS_DEFAULT          /**< Default design */
-
 
 
 /* LOCAL VARIABLE DEFINITIONS *************************************************/
@@ -97,14 +91,14 @@ static void designDlgAdopt (GtkWidget *topWidget, FLTCLASS type)
     FLTCLASS i;
 
     BOOL unspecified = (type < 0) || (type >= FLTCLASS_SIZE);
-    GtkWidget* boxWidget = lookup_widget (topWidget, "boxDesignDlg");
+    GtkWidget* boxWidget = lookup_widget (topWidget, DESIGN_DLG_OBJREF_VBOX_DESIGN);
     ASSERT (boxWidget != NULL);
 
     if (unspecified)
     {
         if (currentDlgType == FLTCLASS_NOTDEF)             /* the first call? */
         {
-            type = DESIGNDLG_DEFAULT;            /* set default startup value */
+            type = FLTCLASS_DEFAULT;             /* set default startup value */
         } /* if */
         else
         {
@@ -190,12 +184,12 @@ BOOL designDlgIsSuccess (GtkWidget* topWidget, int err, const char* msg)
  *                      for the \e realize event (unused).
  *
  ******************************************************************************/
-void designDlgBoxRealize(GtkWidget *widget, gpointer user_data)
+void designDlgBoxRealize (GtkWidget *widget, gpointer user_data)
 {
     FLTCLASS index;                     /* selection in filter class combobox */
 
     GtkWidget *topWidget = gtk_widget_get_toplevel (widget);
-    GtkWidget* classWidget = lookup_widget (topWidget, DESIGNDLG_COMBO_CLASS);
+    GtkWidget* classWidget = lookup_widget (topWidget, DESIGN_DLG_OBJREF_COMBO_CLASS);
 
     ASSERT (topWidget != NULL);
     ASSERT (classWidget != NULL);
@@ -208,11 +202,11 @@ void designDlgBoxRealize(GtkWidget *widget, gpointer user_data)
 
     if (gtk_widget_is_toplevel (topWidget))
     {
-        index = dfcPrjGetDesign(NULL);
+        index = dfcPrjGetDesign (NULL);
 
         if ((index < 0) || (index >= FLTCLASS_SIZE))
         {
-            index = DESIGNDLG_DEFAULT;           /* set default startup value */
+            index = FLTCLASS_DEFAULT;            /* set default startup value */
         } /* if */
 
         /* The following call emits a "changed" event, which then forces
@@ -233,8 +227,8 @@ void designDlgBoxRealize(GtkWidget *widget, gpointer user_data)
  ******************************************************************************/
 void designDlgOnFilterComboChanged (GtkComboBox* combobox, gpointer user_data)
 {
-    FLTCLASS index = gtk_combo_box_get_active(combobox);
-    GtkWidget* topWidget = gtk_widget_get_toplevel (GTK_WIDGET(combobox));
+    FLTCLASS index = gtk_combo_box_get_active (combobox);
+    GtkWidget* topWidget = gtk_widget_get_toplevel (GTK_WIDGET (combobox));
 
     ASSERT (topWidget != NULL);
     ASSERT (index < FLTCLASS_SIZE);
@@ -261,7 +255,7 @@ void designDlgRedraw (GtkWidget *topWidget)
     {
         gtk_combo_box_set_active (
             GTK_COMBO_BOX (
-                lookup_widget (topWidget, DESIGNDLG_COMBO_CLASS)), type);
+                lookup_widget (topWidget, DESIGN_DLG_OBJREF_COMBO_CLASS)), type);
 
         dlgDesc[type].preset (topWidget, &design, dfcPrjGetFilter (),
                               cfgGetGeneralPrefs ());

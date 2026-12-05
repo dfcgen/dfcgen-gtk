@@ -222,6 +222,8 @@ void linFirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     GSList *dspWinRadioGroup = NULL;
 
     linFirDesignDlgMain = gtk_grid_new ();  /* gtk_table_new (2, 2, FALSE); */
+    gtk_grid_set_row_spacing (GTK_GRID (linFirDesignDlgMain), GUI_DIALOG_CHILD_VSPACING);
+    gtk_grid_set_column_spacing (GTK_GRID (linFirDesignDlgMain), GUI_DIALOG_CHILD_HSPACING);
     gtk_widget_set_valign (linFirDesignDlgMain, GTK_ALIGN_START);
     gtk_box_pack_start (GTK_BOX (boxDesignDlg), linFirDesignDlgMain, FALSE, FALSE, 0);
     gtk_box_reorder_child (GTK_BOX (boxDesignDlg), linFirDesignDlgMain, 1);
@@ -231,25 +233,23 @@ void linFirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
      */
     frame = gtk_frame_new (NULL);
     gtk_grid_attach (GTK_GRID (linFirDesignDlgMain), frame, 0, 1, 1, 1);
-    gtk_container_set_border_width (GTK_CONTAINER (frame), 6);
 
     label = gtk_label_new (_("<b>Characteristic</b>"));
     gtk_frame_set_label_widget (GTK_FRAME (frame), label);
     gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
 
-    box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+    box = gtk_box_new (GTK_ORIENTATION_VERTICAL, GUI_DIALOG_CHILD_VSPACING);
+
+    gtk_container_set_border_width (GTK_CONTAINER (box), GUI_DIALOG_BORDER_WIDTH);
     gtk_container_add (GTK_CONTAINER (frame), box);
-    gtk_container_set_border_width (GTK_CONTAINER (box), 6);
-    gtk_widget_set_margin_start (box, GUI_INDENT_CHILD_PIXEL);
 
     for (type = 0; type < LINFIR_TYPE_SIZE; type++)
     {
-        linFirDlgChar[type].btn = 
+        linFirDlgChar[type].btn =
             gtk_radio_button_new_with_mnemonic (
                 NULL, gettext (linFirDlgChar[type].name));
 
         gtk_box_pack_start (GTK_BOX (box), linFirDlgChar[type].btn, FALSE, FALSE, 0);
-        gtk_container_set_border_width (GTK_CONTAINER (linFirDlgChar[type].btn), 1);
         gtk_radio_button_set_group (GTK_RADIO_BUTTON (linFirDlgChar[type].btn), firTypeRadioGroup);
         firTypeRadioGroup = gtk_radio_button_get_group (GTK_RADIO_BUTTON (linFirDlgChar[type].btn));
     } /* for */
@@ -259,18 +259,16 @@ void linFirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
      */
     frame = gtk_frame_new (NULL);
     gtk_grid_attach (GTK_GRID (linFirDesignDlgMain), frame, 1, 0, 1, 1);
-    gtk_container_set_border_width (GTK_CONTAINER (frame), 6);
 
     label = gtk_label_new (_("<b>Transform</b>"));
     gtk_frame_set_label_widget (GTK_FRAME (frame), label);
     gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
 
     table = gtk_grid_new ();                /* gtk_table_new (4, 3, FALSE); */
+    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
+    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
+    gtk_container_set_border_width (GTK_CONTAINER (table), GUI_DIALOG_BORDER_WIDTH);
     gtk_container_add (GTK_CONTAINER (frame), table);
-    gtk_container_set_border_width (GTK_CONTAINER (table), 6);
-    gtk_widget_set_margin_start (table, GUI_INDENT_CHILD_PIXEL);
-    gtk_grid_set_row_spacing (GTK_GRID (table), 6);
-    gtk_grid_set_column_spacing (GTK_GRID (table), 6);
 
     widget = gtk_event_box_new ();
     gtk_grid_attach (GTK_GRID (table), widget, 1, 0, 2, 1);
@@ -340,20 +338,19 @@ void linFirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
      */
     frame = gtk_frame_new (NULL);
     gtk_grid_attach (GTK_GRID (linFirDesignDlgMain), frame, 0, 0, 1, 1);
-    gtk_container_set_border_width (GTK_CONTAINER (frame), 6);
 
     label = gtk_label_new (_("<b>Low-pass</b>"));
     gtk_frame_set_label_widget (GTK_FRAME (frame), label);
     gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
 
     table = gtk_grid_new ();                /* gtk_table_new (3, 3, FALSE); */
+    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
+    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
+    gtk_container_set_border_width (GTK_CONTAINER (table), GUI_DIALOG_BORDER_WIDTH);
     gtk_container_add (GTK_CONTAINER (frame), table);
-    gtk_container_set_border_width (GTK_CONTAINER (table), 6);
-    gtk_widget_set_margin_start (table, GUI_INDENT_CHILD_PIXEL);
-    gtk_grid_set_row_spacing (GTK_GRID (table), 6);
-    gtk_grid_set_column_spacing (GTK_GRID (table), 6);
 
-    widget = gtk_entry_new ();                            /* cutoff frequency */
+    /* cutoff frequency */
+    widget = gtk_entry_new ();
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, 1, 2, 1, 1);
     gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
@@ -374,7 +371,7 @@ void linFirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     widget = gtk_entry_new ();                            /* sample frequency */
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, 1, 1, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("Sample frequency"));
+    gtk_widget_set_tooltip_text (widget, _("Sampling frequency"));
     gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
     GLADE_HOOKUP_OBJECT (topWidget, widget, LINFIRDLG_ENTRY_SAMPLE);
 
@@ -388,7 +385,6 @@ void linFirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     gtk_grid_attach (GTK_GRID (table), label, 2, 1, 1, 1);
     gtk_widget_set_halign (label, GTK_ALIGN_START);
     GLADE_HOOKUP_OBJECT (topWidget, label, LINFIRDLG_UNIT_SAMPLE);
-
 
     /* degree spin-button */
     spinAdjust = gtk_adjustment_new (1, FLT_DEGREE_MIN, FLT_DEGREE_MAX, 1, 10, 0);
@@ -405,21 +401,20 @@ void linFirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
 
 
-    /* DSP window
+    /* Windowing Function
      */
     frame = gtk_frame_new (NULL);
     gtk_grid_attach (GTK_GRID (linFirDesignDlgMain), frame, 1, 1, 1, 1);
-    gtk_container_set_border_width (GTK_CONTAINER (frame), 6);
 
     label = gtk_label_new (_("<b>Window</b>"));
     gtk_frame_set_label_widget (GTK_FRAME (frame), label);
     gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
 
     table = gtk_grid_new ();                /* gtk_table_new (5, 3, FALSE); */
+    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
+    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
+    gtk_container_set_border_width (GTK_CONTAINER (table), GUI_DIALOG_BORDER_WIDTH);
     gtk_container_add (GTK_CONTAINER (frame), table);
-    gtk_container_set_border_width (GTK_CONTAINER (table), 6);
-    gtk_widget_set_margin_start (table, GUI_INDENT_CHILD_PIXEL);
-    gtk_grid_set_column_spacing (GTK_GRID (table), 6);
 
     for (win = 0; win < LINFIR_DSPWIN_SIZE; win++)
     {
@@ -429,13 +424,11 @@ void linFirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
 
         gtk_grid_attach (GTK_GRID (table), linFirDlgWin[win].btn,
                          0, win, (win == LINFIR_DSPWIN_KAISER)? 1 : 2, 1);
-        gtk_container_set_border_width (GTK_CONTAINER (linFirDlgWin[win].btn), 1);
         gtk_radio_button_set_group (GTK_RADIO_BUTTON (linFirDlgWin[win].btn), dspWinRadioGroup);
         dspWinRadioGroup = gtk_radio_button_get_group (GTK_RADIO_BUTTON (linFirDlgWin[win].btn));
         g_signal_connect ((gpointer) linFirDlgWin[win].btn, "toggled",
                           G_CALLBACK (filterWindowChanged), &linFirDlgWin[win]);
     } /* for */
-
 
     widget = gtk_entry_new ();
     gtk_grid_attach (GTK_GRID (table), widget, 2, 4, 1, 1);

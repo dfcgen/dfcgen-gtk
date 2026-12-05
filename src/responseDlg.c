@@ -274,40 +274,37 @@ static void colorChooserApply (GtkColorChooser *colorsel, gpointer user_data)
  *                      from cairoPlot.h then the calls into
  *                      gtk_combo_box_text_append_text() must be adopted.
  *
- *  \param topWindow    Parent window.
+ *  \param topWidget    Top widget.
  *  \param pDiag        Pointer to current plot configuration (for preset).
  *
  *  \return             Dialog widget.
  ******************************************************************************/
-GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag)
+GtkWidget* responseDlgCreate (GtkWidget *topWidget, PLOT_DIAG *pDiag)
 {
+    static const DLG_ACTION_BTN actions[] =
+    {
+        {GUI_BUTTON_LABEL_GTK_HELP, GUI_BUTTON_IMAGE_HELP, GTK_RESPONSE_HELP},
+        {GUI_BUTTON_LABEL_GTK_CANCEL, GUI_BUTTON_IMAGE_CANCEL, GTK_RESPONSE_CANCEL},
+        {GUI_BUTTON_LABEL_GTK_APPLY, GUI_BUTTON_IMAGE_APPLY, GTK_RESPONSE_APPLY},
+        {GUI_BUTTON_LABEL_GTK_OK, GUI_BUTTON_IMAGE_OK, GTK_RESPONSE_OK}
+    };
+
     GtkWidget *widget, *label, *box, *frame, *table, *colorSel;
     GtkAdjustment *spinAdjust;
     char *axisName;
 
-    GtkWidget *responseDlg = gtk_dialog_new ();
-    gtk_window_set_transient_for (GTK_WINDOW (responseDlg), topWindow);
-    gtk_window_set_destroy_with_parent (GTK_WINDOW (responseDlg), TRUE);
+    GtkWidget *dialog = dlgNewDialog (topWidget, _("Response Plot Settings"));
+    gtk_window_set_icon_name (GTK_WINDOW (dialog), GUI_ICON_IMAGE_PREFS);
 
-    /* Some generic and global layout settings first
-     */
-    gtk_window_set_title (GTK_WINDOW (responseDlg), _("Response Plot Settings"));
-    gtk_window_set_resizable (GTK_WINDOW (responseDlg), FALSE);
-    gtk_window_set_icon_name (GTK_WINDOW (responseDlg), GUI_ICON_IMAGE_PREFS);
-    gtk_window_set_type_hint (GTK_WINDOW (responseDlg), GDK_WINDOW_TYPE_HINT_DIALOG);
+    /* x- and y-side of dialog */
+    box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, GUI_DIALOG_CHILD_HSPACING);
+    gtk_box_pack_start (
+        GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))),
+        box, FALSE, FALSE, 0);
 
-    box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6); /* x- and y-side of dialog */
-    gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (responseDlg))),
-                        box, FALSE, FALSE, 6);
-
-    /* x-axis
-     */
+    /* x-axis */
     frame = gtk_frame_new (NULL);
     gtk_box_pack_start (GTK_BOX (box), frame, TRUE, TRUE, 0);
-    gtk_container_set_border_width (GTK_CONTAINER (frame), 6);
-
-    /* x-axis values
-     */
     axisName = g_strdup_printf ("<b>%s '%s'</b>", _("Axis"),
                                 gettext (pDiag->x.name));
     label = gtk_label_new (axisName);
@@ -316,11 +313,10 @@ GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag)
     gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
 
     table = gtk_grid_new ();                /* gtk_table_new (5, 3, FALSE); */
+    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
+    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
+    gtk_container_set_border_width (GTK_CONTAINER (table), GUI_DIALOG_BORDER_WIDTH);
     gtk_container_add (GTK_CONTAINER (frame), table);
-    gtk_container_set_border_width (GTK_CONTAINER (table), 6);
-    gtk_widget_set_margin_start (table, GUI_INDENT_CHILD_PIXEL);
-    gtk_grid_set_row_spacing (GTK_GRID (table), 6);
-    gtk_grid_set_column_spacing (GTK_GRID (table), 6);
 
     label = gtk_label_new (_("Start"));                            /* x-start */
     gtk_grid_attach (GTK_GRID (table), label, 0, 0, 1, 1);
@@ -331,8 +327,8 @@ GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag)
     gtk_widget_set_tooltip_text (widget, _("Start of x-axis interval"));
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
-    GLADE_HOOKUP_OBJECT (responseDlg, widget, RESPONSE_DLG_ENTRY_STARTX);
-    responseDlgSetEntry (responseDlg, RESPONSE_DLG_ENTRY_STARTX,
+    GLADE_HOOKUP_OBJECT (dialog, widget, RESPONSE_DLG_ENTRY_STARTX);
+    responseDlgSetEntry (dialog, RESPONSE_DLG_ENTRY_STARTX,
                          pDiag->x.pUnit, pDiag->x.start);
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
 
@@ -347,8 +343,8 @@ GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag)
     gtk_widget_set_tooltip_text (widget, _("End of x-axis interval"));
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
-    GLADE_HOOKUP_OBJECT (responseDlg, widget, RESPONSE_DLG_ENTRY_STOPX);
-    responseDlgSetEntry (responseDlg, RESPONSE_DLG_ENTRY_STOPX,
+    GLADE_HOOKUP_OBJECT (dialog, widget, RESPONSE_DLG_ENTRY_STOPX);
+    responseDlgSetEntry (dialog, RESPONSE_DLG_ENTRY_STOPX,
                          pDiag->x.pUnit, pDiag->x.stop);
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
 
@@ -361,7 +357,7 @@ GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag)
     gtk_grid_attach (GTK_GRID (table), widget, 1, 4, 1, 1);
     gtk_widget_set_tooltip_text (widget, _("The number of samples to be used (0 = all)"));
     gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (widget), TRUE);
-    GLADE_HOOKUP_OBJECT (responseDlg, widget, RESPONSE_DLG_SPIN_SAMPLES);
+    GLADE_HOOKUP_OBJECT (dialog, widget, RESPONSE_DLG_SPIN_SAMPLES);
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
 
@@ -393,18 +389,13 @@ GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag)
         gtk_widget_hide (widget);
     } /* else */
 
-    createLogGridButton (responseDlg, GTK_GRID (table),
+    createLogGridButton (dialog, GTK_GRID (table),
                          RESPONSE_DLG_CHKBTN_LOGX, RESPONSE_DLG_CHKBTN_GRIDX,
                          &pDiag->x);
 
-    /* y-axis
-     */
+    /* y-axis */
     frame = gtk_frame_new (NULL);
     gtk_box_pack_start (GTK_BOX (box), frame, TRUE, TRUE, 0);
-    gtk_container_set_border_width (GTK_CONTAINER (frame), 6);
-
-    /* y-axis values
-     */
     axisName = g_strdup_printf ("<b>%s '%s'</b>", _("Axis"),
                                 gettext (pDiag->y.name));
     label = gtk_label_new (axisName);
@@ -413,11 +404,10 @@ GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag)
     gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
 
     table = gtk_grid_new ();                /* gtk_table_new (5, 3, FALSE); */
+    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
+    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
+    gtk_container_set_border_width (GTK_CONTAINER (table), GUI_DIALOG_BORDER_WIDTH);
     gtk_container_add (GTK_CONTAINER (frame), table);
-    gtk_container_set_border_width (GTK_CONTAINER (table), 6);
-    gtk_widget_set_margin_start (table, GUI_INDENT_CHILD_PIXEL);
-    gtk_grid_set_row_spacing (GTK_GRID (table), 6);
-    gtk_grid_set_column_spacing (GTK_GRID (table), 6);
 
     label = gtk_label_new (_("Start"));                            /* y-start */
     gtk_grid_attach (GTK_GRID (table), label, 0, 0, 1, 1);
@@ -429,8 +419,8 @@ GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag)
     gtk_widget_set_sensitive (widget, FALSE);
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
-    GLADE_HOOKUP_OBJECT (responseDlg, widget, RESPONSE_DLG_ENTRY_STARTY);
-    responseDlgSetEntry (responseDlg, RESPONSE_DLG_ENTRY_STARTY,
+    GLADE_HOOKUP_OBJECT (dialog, widget, RESPONSE_DLG_ENTRY_STARTY);
+    responseDlgSetEntry (dialog, RESPONSE_DLG_ENTRY_STARTY,
                          pDiag->y.pUnit, pDiag->y.start);
     gtk_widget_set_sensitive (widget, !(pDiag->y.flags & PLOT_AXIS_FLAG_AUTO));
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
@@ -445,8 +435,8 @@ GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag)
     gtk_widget_set_sensitive (widget, FALSE);
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
-    GLADE_HOOKUP_OBJECT (responseDlg, widget, RESPONSE_DLG_ENTRY_STOPY);
-    responseDlgSetEntry (responseDlg, RESPONSE_DLG_ENTRY_STOPY,
+    GLADE_HOOKUP_OBJECT (dialog, widget, RESPONSE_DLG_ENTRY_STOPY);
+    responseDlgSetEntry (dialog, RESPONSE_DLG_ENTRY_STOPY,
                          pDiag->y.pUnit, pDiag->y.stop);
     gtk_widget_set_sensitive (widget, !(pDiag->y.flags & PLOT_AXIS_FLAG_AUTO));
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
@@ -471,7 +461,7 @@ GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag)
     } /* else */
 
 
-    createLogGridButton (responseDlg, GTK_GRID (table),
+    createLogGridButton (dialog, GTK_GRID (table),
                          RESPONSE_DLG_CHKBTN_LOGY, RESPONSE_DLG_CHKBTN_GRIDY,
                          &pDiag->y);
 
@@ -479,32 +469,29 @@ GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag)
     gtk_widget_set_tooltip_text (widget, _("Autoscaling of y-axis with respect"
                                            " to minimum and maximum values in interval"));
     gtk_grid_attach (GTK_GRID (table), widget, 1, 4, 2, 1);
-    gtk_container_set_border_width (GTK_CONTAINER (widget), 1);
     gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (widget),
                                   pDiag->y.flags & PLOT_AXIS_FLAG_AUTO);
-    GLADE_HOOKUP_OBJECT (responseDlg, widget, RESPONSE_DLG_CHKBTN_AUTOSCALE);
+    GLADE_HOOKUP_OBJECT (dialog, widget, RESPONSE_DLG_CHKBTN_AUTOSCALE);
     g_signal_connect (widget, "toggled", G_CALLBACK (autoScalingChanged), NULL);
 
 
     /* Style settings
      */
     widget = gtk_expander_new (NULL);                        /* style xpander */
-    gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (responseDlg))),
-                        widget, FALSE, FALSE, 6);
-    gtk_widget_set_margin_start (widget, GUI_INDENT_CHILD_PIXEL);
-    gtk_expander_set_spacing (GTK_EXPANDER (widget), 6);
-
+    gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))),
+                        widget, FALSE, FALSE, 0);
     label = gtk_label_new (_("<b>Style</b>"));
     gtk_expander_set_label_widget (GTK_EXPANDER (widget), label);
     gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
 
-    box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 24);
+    box = gtk_box_new (GTK_ORIENTATION_VERTICAL, GUI_DIALOG_CHILD_VSPACING);
+    gtk_container_set_border_width (GTK_CONTAINER (box), GUI_DIALOG_BORDER_WIDTH);
     gtk_container_add (GTK_CONTAINER (widget), box);
 
     table = gtk_grid_new ();                /* gtk_table_new (2, 3, FALSE); */
-    gtk_box_pack_start (GTK_BOX (box), table, FALSE, FALSE, 6);
-    gtk_grid_set_row_spacing (GTK_GRID (table), 6);
-    gtk_grid_set_column_spacing (GTK_GRID (table), 6);
+    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
+    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
+    gtk_box_pack_start (GTK_BOX (box), table, FALSE, FALSE, 0);
 
     label = gtk_label_new (_("Graph"));
     gtk_grid_attach (GTK_GRID (table), label, 0, 0, 1, 1);
@@ -521,7 +508,7 @@ GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag)
     gtk_box_pack_start (GTK_BOX (box), colorSel, FALSE, FALSE, 0);
     gtk_color_chooser_set_use_alpha (GTK_COLOR_CHOOSER (colorSel), FALSE);
     gtk_color_chooser_set_rgba (GTK_COLOR_CHOOSER (colorSel), responseDlgColorVals);
-    GLADE_HOOKUP_OBJECT (responseDlg, colorSel, RESPONSE_DLG_COLOR_SELECT);
+    GLADE_HOOKUP_OBJECT (dialog, colorSel, RESPONSE_DLG_COLOR_SELECT);
     g_signal_connect (colorSel, "color-activated", G_CALLBACK (colorChooserApply), NULL);
 
     widget = gtk_event_box_new ();
@@ -530,12 +517,17 @@ GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag)
 
     box = gtk_combo_box_text_new ();
     gtk_container_add (GTK_CONTAINER (widget), box);
-    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (box), _("Line (continuous)")); /* PLOT_STYLE_LINE_ONLY */
-    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (box), _("Circle (discrete)")); /* PLOT_STYLE_CIRCLE_ONLY */
-    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (box), _("Samples (discrete)")); /* PLOT_STYLE_CIRCLE_SAMPLE */
-    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (box), _("Cross (discrete)")); /* PLOT_STYLE_CROSS_ONLY */
-    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (box), _("Box (discrete)")); /* PLOT_STYLE_BOX_ONLY */
-    GLADE_HOOKUP_OBJECT (responseDlg, box, RESPONSE_DLG_COMBO_GRAPH);
+    gtk_combo_box_text_append_text (                /* PLOT_STYLE_LINE_ONLY */
+        GTK_COMBO_BOX_TEXT (box), _("Line (continuous)"));
+    gtk_combo_box_text_append_text (              /* PLOT_STYLE_CIRCLE_ONLY */
+        GTK_COMBO_BOX_TEXT (box), _("Circle (discrete)"));
+    gtk_combo_box_text_append_text (            /* PLOT_STYLE_CIRCLE_SAMPLE */
+        GTK_COMBO_BOX_TEXT (box), _("Samples (discrete)"));
+    gtk_combo_box_text_append_text (               /* PLOT_STYLE_CROSS_ONLY */
+        GTK_COMBO_BOX_TEXT (box), _("Cross (discrete)"));
+    gtk_combo_box_text_append_text (                 /* PLOT_STYLE_BOX_ONLY */
+        GTK_COMBO_BOX_TEXT (box), _("Box (discrete)"));
+    GLADE_HOOKUP_OBJECT (dialog, box, RESPONSE_DLG_COMBO_GRAPH);
     gtk_combo_box_set_active (GTK_COMBO_BOX (box), pDiag->style);
 
     widget = gtk_event_box_new ();
@@ -544,40 +536,28 @@ GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag)
 
     box = gtk_combo_box_text_new ();
     gtk_container_add (GTK_CONTAINER (widget), box);
-    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (box), _("Labels")); /* PLOT_COLOR_LABELS */
-    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (box), _("Grid")); /* PLOT_COLOR_GRID */
-    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (box), _("Graph")); /* PLOT_COLOR_GRAPH */
-    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (box), _("Box")); /* PLOT_COLOR_BOX */
-    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (box), _("Units")); /* PLOT_COLOR_AXIS_NAME */
 
-    GLADE_HOOKUP_OBJECT (responseDlg, box, RESPONSE_DLG_COMBO_COLOR);
+    gtk_combo_box_text_append_text (                   /* PLOT_COLOR_LABELS */
+        GTK_COMBO_BOX_TEXT (box), _("Labels"));
+    gtk_combo_box_text_append_text (                     /* PLOT_COLOR_GRID */
+        GTK_COMBO_BOX_TEXT (box), _("Grid"));
+    gtk_combo_box_text_append_text (                    /* PLOT_COLOR_GRAPH */
+        GTK_COMBO_BOX_TEXT (box), _("Graph"));
+    gtk_combo_box_text_append_text (                      /* PLOT_COLOR_BOX */
+        GTK_COMBO_BOX_TEXT (box), _("Box"));
+    gtk_combo_box_text_append_text (                /* PLOT_COLOR_AXIS_NAME */
+        GTK_COMBO_BOX_TEXT (box), _("Units"));
+
+    GLADE_HOOKUP_OBJECT (dialog, box, RESPONSE_DLG_COMBO_COLOR);
     g_signal_connect (box, "changed", G_CALLBACK (colorItemChanged), NULL);
 
     gtk_combo_box_set_active (GTK_COMBO_BOX (box), 0);
 
+    /* action area (buttons), then show dialog */
+    dlgAddActionButtons (dialog, GTK_RESPONSE_OK, N_ELEMENTS (actions), actions);
+    gtk_widget_show_all (dialog);
 
-    /* Action area (buttons)
-     */
-    widget = createImageButton (GUI_BUTTON_LABEL_HELP, GUI_BUTTON_IMAGE_HELP);
-    gtk_dialog_add_action_widget (GTK_DIALOG (responseDlg), widget, GTK_RESPONSE_HELP);
-    gtk_widget_set_sensitive (widget, PACKAGE_HELP_ENABLE);
-
-    widget = createImageButton (GUI_BUTTON_LABEL_CANCEL, GUI_BUTTON_IMAGE_CANCEL);
-    gtk_dialog_add_action_widget (GTK_DIALOG (responseDlg), widget, GTK_RESPONSE_CANCEL);
-    gtk_widget_set_can_default (widget, TRUE);
-
-    widget = createImageButton (GUI_BUTTON_LABEL_APPLY, GUI_BUTTON_IMAGE_APPLY);
-    gtk_dialog_add_action_widget (GTK_DIALOG (responseDlg), widget, GTK_RESPONSE_APPLY);
-    gtk_widget_set_can_default (widget, TRUE);
-
-    widget = createImageButton (GUI_BUTTON_LABEL_OK, GUI_BUTTON_IMAGE_OK);
-    gtk_dialog_add_action_widget (GTK_DIALOG (responseDlg), widget, GTK_RESPONSE_OK);
-    gtk_widget_set_can_default (widget, TRUE);
-
-    gtk_widget_grab_default (widget);
-    gtk_widget_show_all (responseDlg);
-
-    return responseDlg;
+    return dialog;
 } /* responseDlgCreate() */
 
 

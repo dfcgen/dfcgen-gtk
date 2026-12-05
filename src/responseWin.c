@@ -280,7 +280,7 @@ static BOOL responseWinStatusShow (RESPONSE_WIN* pDesc, int x, int y)
 
     if (pDesc->points >= 0)
     {
-        posxy = g_snprintf (status, sizeof (status), _("[%d points]  "),
+        posxy = g_snprintf (status, sizeof (status), _("[ %d points ]  "),
                             pDesc->points);
     } /* if */
 
@@ -391,19 +391,14 @@ static void onPrintBtnClicked (GtkWidget* srcWidget, gpointer user_data)
  */
 static void responseWinCreate (RESPONSE_WIN *pDesc)
 {
-    GtkWidget *vbox;
-    GtkWidget *separator;
-    GtkWidget *hbox;
-    GtkWidget *btnSettings;
+    GtkWidget *vbox, *hbox, *separator, *btnSettings;
     GdkPixbuf *iconPixbuf;
 
     pDesc->topWidget = gtk_window_new (GTK_WINDOW_TOPLEVEL);
-
-    gtk_window_set_title (GTK_WINDOW (pDesc->topWidget),
-                          gtk_label_get_text (
-                              GTK_LABEL (
-                                  gtk_bin_get_child (
-                                      GTK_BIN (pDesc->menuref)))));
+    gtk_window_set_title (
+        GTK_WINDOW (pDesc->topWidget),
+        gtk_label_get_text (
+            GTK_LABEL (gtk_bin_get_child (GTK_BIN (pDesc->menuref)))));
     gtk_window_set_destroy_with_parent (GTK_WINDOW (pDesc->topWidget), TRUE);
     gtk_window_set_focus_on_map (GTK_WINDOW (pDesc->topWidget), FALSE);
 
@@ -415,7 +410,8 @@ static void responseWinCreate (RESPONSE_WIN *pDesc)
         g_object_unref (iconPixbuf);
     } /* if */
 
-    vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+    vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, GUI_DIALOG_CHILD_VSPACING);
+    gtk_container_set_border_width (GTK_CONTAINER (vbox), GUI_DIALOG_BORDER_WIDTH);
     gtk_container_add (GTK_CONTAINER (pDesc->topWidget), vbox);
 
     pDesc->draw = gtk_drawing_area_new ();
@@ -425,26 +421,26 @@ static void responseWinCreate (RESPONSE_WIN *pDesc)
                            GDK_POINTER_MOTION_MASK | GDK_BUTTON_MOTION_MASK |
                            GDK_KEY_PRESS_MASK |
                            GDK_BUTTON_PRESS_MASK | GDK_BUTTON_RELEASE_MASK);
-    gtk_box_pack_start (GTK_BOX (vbox), pDesc->draw, TRUE, TRUE, 6);
+    gtk_box_pack_start (GTK_BOX (vbox), pDesc->draw, TRUE, TRUE, 0);
 
     separator = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
     gtk_box_pack_start (GTK_BOX (vbox), separator, FALSE, FALSE, 0);
 
-    hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
-    gtk_box_pack_start (GTK_BOX (vbox), hbox, FALSE, FALSE, 6);
+    hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, GUI_DIALOG_CHILD_VSPACING);
+    gtk_box_pack_start (GTK_BOX (vbox), hbox, FALSE, FALSE, 0);
 
     pDesc->labelStatus = gtk_label_new ("");
-    gtk_box_pack_start (GTK_BOX (hbox), pDesc->labelStatus, FALSE, FALSE, 6);
+    gtk_box_pack_start (GTK_BOX (hbox), pDesc->labelStatus, FALSE, FALSE, 0);
     gtk_label_set_single_line_mode (GTK_LABEL (pDesc->labelStatus), TRUE);
 
     pDesc->btnPrint = createImageButton (GUI_BUTTON_LABEL_PRINT, GUI_BUTTON_IMAGE_PRINT);
-    gtk_box_pack_end (GTK_BOX (hbox), pDesc->btnPrint, FALSE, FALSE, 6);
+    gtk_box_pack_end (GTK_BOX (hbox), pDesc->btnPrint, FALSE, FALSE, 0);
     gtk_widget_set_can_default (pDesc->btnPrint, TRUE);
     gtk_widget_set_tooltip_text (pDesc->btnPrint, _("Print this response plot"));
 
     btnSettings = createImageButton (GUI_BUTTON_LABEL_SETTINGS,
                                      GUI_BUTTON_IMAGE_PREFS);
-    gtk_box_pack_end (GTK_BOX (hbox), btnSettings, FALSE, FALSE, 6);
+    gtk_box_pack_end (GTK_BOX (hbox), btnSettings, FALSE, FALSE, 0);
     gtk_widget_set_can_default (btnSettings, TRUE);
     gtk_widget_set_tooltip_text (btnSettings, _("Adjust response plot settings"));
 
@@ -606,7 +602,7 @@ static void onSettingsBtnClicked (GtkButton *button, gpointer user_data)
     gint result;
 
     RESPONSE_WIN *pDesc = user_data;
-    GtkWidget *dialog = responseDlgCreate (GTK_WINDOW (pDesc->topWidget), &pDesc->diag);
+    GtkWidget *dialog = responseDlgCreate (pDesc->topWidget, &pDesc->diag);
 
     do
     {

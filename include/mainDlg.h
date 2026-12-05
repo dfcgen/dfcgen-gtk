@@ -25,11 +25,11 @@ extern "C" {
 /* FUNCTION *******************************************************************/
 /** DFCGen dialog creation.
  *
- *  \param root         Top level widget.
+ *  \param rootWin      Top level widget, a \c GtkWindow.
  *  \param pPrefs       Pointer to general preferences.
  *
  ******************************************************************************/
-    void mainDlgCreate (GtkWidget *root, const CFG_GENERAL_SETTINGS *pPrefs);
+    void mainDlgCreate (GtkWidget *rootWin, const CFG_GENERAL_SETTINGS *pPrefs);
 
 
 /* FUNCTION *******************************************************************/

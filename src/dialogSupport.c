@@ -317,9 +317,83 @@ void dlgSetDouble (GtkWidget* topWidget, const char *name,
 
 
 /* FUNCTION *******************************************************************/
+/**
+ *  \brief Create a new dialog using \c gtk_dialog_new() with some adjustments.
+ *
+ *  \param topWidget    Top widget.
+ *  \param title        Title of window.
+ *
+ *  \return             New \c GtkDialog widget.
+ ******************************************************************************/
+GtkWidget* dlgNewDialog (GtkWidget* topWidget, const char* title)
+{
+    GtkWidget *dialog = gtk_dialog_new ();
+
+    gtk_window_set_transient_for (GTK_WINDOW (dialog), GTK_WINDOW (topWidget));
+    gtk_window_set_destroy_with_parent (GTK_WINDOW (dialog), TRUE);
+    gtk_window_set_title (GTK_WINDOW (dialog), title);
+    gtk_window_set_type_hint (GTK_WINDOW (dialog), GDK_WINDOW_TYPE_HINT_DIALOG);
+    gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
+    gtk_container_set_border_width (GTK_CONTAINER (dialog), GUI_DIALOG_BORDER_WIDTH);
+
+    /* dialog area as a vertical GtkBox */
+    gtk_box_set_spacing (
+        GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))),
+        GUI_DIALOG_CHILD_VSPACING);
+
+    return dialog;
+} /* dlgNewDialog() */
+
+
+
+/* FUNCTION *****************************************************************/
+/**
+ *  \brief Add action area buttons to dialog.
+ *
+ *  \param dialog       Dialog widget, created with gtk_dialog_new().
+ *  \param grab         Response ID of button which shall be seen
+ *                      as default widget on key \e Enter.
+ *  \param num          Number of buttons (elements) in array \p btn.
+ *  \param btn          Buttons to show.
+ *
+ ****************************************************************************/
+void dlgAddActionButtons (GtkWidget* dialog, int grab,
+                          int num, const DLG_ACTION_BTN *btn)
+{
+    int i;
+
+    GtkWidget *vbox = gtk_dialog_get_content_area (GTK_DIALOG (dialog));
+
+    /* draw a horizontal line with some extra margin at top */
+    GtkWidget *spacer = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
+    gtk_widget_set_margin_top (GTK_WIDGET (spacer), GUI_DIALOG_BORDER_WIDTH);
+    gtk_box_pack_start (GTK_BOX (vbox), spacer, FALSE, FALSE, 0);
+
+    for (i = 0; i < num; ++i, ++btn)
+    {
+        GtkWidget *widget = createImageButton (G_(btn->name), btn->img);
+        gtk_dialog_add_action_widget (GTK_DIALOG (dialog), widget, btn->resp);
+        gtk_widget_set_can_default (widget, TRUE);
+
+        if (btn->resp == grab)
+        {
+            gtk_widget_grab_default (widget);
+        } /* if */
+
+        if (btn->resp == GTK_RESPONSE_HELP)
+        {
+            gtk_widget_set_sensitive (widget, PACKAGE_HELP_ENABLE);
+        } /* if */
+    } /* for */
+
+} /* dlgAddActionButtons() */
+
+
+
+/* FUNCTION *******************************************************************/
 /** A little popup dialog, where the user shall enter a double value.
  *
- *  \param topWindow    Parent window.
+ *  \param topWidget    Top widget.
  *  \param title        Title of window.
  *  \param label        Label to put before the GtkEntry text field.
  *  \param comment      An introduction displayed at top of the dialog (may be
@@ -329,71 +403,71 @@ void dlgSetDouble (GtkWidget* topWidget, const char *name,
  *
  *  \return             TRUE on success, FALSE if the user has canceled.
  ******************************************************************************/
-BOOL dlgPopupDouble (GtkWindow *topWindow, char *title, char *label,
+BOOL dlgPopupDouble (GtkWidget *topWidget, char *title, char *label,
                      char *comment, double *pResult)
 {
+    static const DLG_ACTION_BTN actions[] =
+    {
+        {GUI_BUTTON_LABEL_GTK_CANCEL, GUI_BUTTON_IMAGE_CANCEL, GTK_RESPONSE_CANCEL},
+        {GUI_BUTTON_LABEL_GTK_OK, GUI_BUTTON_IMAGE_OK, GTK_RESPONSE_OK}
+    };
+
     BOOL ret;
     char text[128];
-    GtkWidget *widget, *entry, *vbox, *hbox;
+    GtkWidget *widget, *entry, *hbox;
 
-    GtkWidget *dialog = gtk_dialog_new ();
-    gtk_window_set_transient_for (GTK_WINDOW (dialog), topWindow);
-    gtk_window_set_destroy_with_parent (GTK_WINDOW (dialog), TRUE);
+    GtkWidget *dialog = dlgNewDialog (topWidget, title);
+    GtkWidget *vbox = gtk_dialog_get_content_area (GTK_DIALOG (dialog));
 
-    gtk_window_set_title (GTK_WINDOW (dialog), title);
-    gtk_window_set_type_hint (GTK_WINDOW (dialog), GDK_WINDOW_TYPE_HINT_DIALOG);
-    vbox = gtk_dialog_get_content_area (GTK_DIALOG (dialog));
-    gtk_container_set_border_width (GTK_CONTAINER (vbox), 6);
-
+    /* comment text widget, a label */
     if (comment != NULL)
     {
         widget = gtk_label_new (comment);
         gtk_label_set_max_width_chars (GTK_LABEL (widget), 32);
         gtk_label_set_line_wrap (GTK_LABEL (widget), TRUE);
         gtk_label_set_use_markup (GTK_LABEL (widget), TRUE);
-        gtk_box_pack_start (GTK_BOX (vbox), widget, FALSE, FALSE, 6);
+        gtk_box_pack_start (GTK_BOX (vbox), widget, FALSE, FALSE, 0);
     } /* if */
 
-    hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
-    gtk_box_pack_start (GTK_BOX (vbox), hbox, FALSE, FALSE, 6);
+    /* horizontal box used for GtkEntry widget and associated GtkLabel */
+    hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, GUI_DIALOG_CHILD_HSPACING);
+    gtk_box_pack_start (GTK_BOX (vbox), hbox, FALSE, FALSE, 0);
+
+    /* add right-aligned label */
     widget = gtk_label_new_with_mnemonic (label);
+    gtk_widget_set_halign (widget, GTK_ALIGN_END);
     gtk_box_pack_start (GTK_BOX (hbox), widget, FALSE, FALSE, 0);
 
+    /* then add entry field (and it's value) */
     entry = gtk_entry_new ();
     gtk_box_pack_start (GTK_BOX (hbox), entry, FALSE, FALSE, 0);
-    gtk_entry_set_width_chars (GTK_ENTRY (entry), GUI_ENTRY_FLOAT_WIDTH);
+    gtk_entry_set_width_chars (GTK_ENTRY (entry),
+                               GUI_ENTRY_FLOAT_MAXWIDTH);
     gtk_entry_set_activates_default (GTK_ENTRY (entry), TRUE);
-    g_snprintf (text, sizeof(text), "%.*G", sOutPrec, *pResult);
+    g_snprintf (text, sizeof (text), "%.*G", sOutPrec, *pResult);
     gtk_entry_set_text (GTK_ENTRY (entry), text);
-    GLADE_HOOKUP_OBJECT (dialog, entry, "entry");
     gtk_label_set_mnemonic_widget (GTK_LABEL (widget), entry);
+    GLADE_HOOKUP_OBJECT (dialog, entry, "dlgPopupEntry");
 
-    widget = createImageButton (GUI_BUTTON_LABEL_CANCEL, GUI_BUTTON_IMAGE_CANCEL);
-    gtk_dialog_add_action_widget (GTK_DIALOG (dialog), widget, GTK_RESPONSE_CANCEL);
-    gtk_widget_set_can_default (widget, TRUE);
-
-    widget = createImageButton (GUI_BUTTON_LABEL_OK, GUI_BUTTON_IMAGE_OK);
-    gtk_dialog_add_action_widget (GTK_DIALOG (dialog), widget, GTK_RESPONSE_OK);
-    gtk_widget_set_can_default (widget, TRUE);
-    gtk_widget_grab_default (widget);
-
+    /* action area (buttons), then show dialog */
+    dlgAddActionButtons (dialog, GTK_RESPONSE_OK, N_ELEMENTS (actions), actions);
     gtk_widget_show_all (dialog);
 
     do
     {
         if (gtk_dialog_run (GTK_DIALOG (dialog)) == GTK_RESPONSE_CANCEL)
         {
-            GLADE_HOOKUP_OBJECT_NO_REF (dialog, NULL, "entry");
+            GLADE_HOOKUP_OBJECT_NO_REF (dialog, NULL, "dlgPopupEntry");
             gtk_widget_destroy (dialog);
             return FALSE;
         } /* if */
 
-        ret = dlgGetDouble (dialog, "entry", -DBL_MAX, DBL_MAX, 1.0, pResult);
-
+        ret = dlgGetDouble (dialog, "dlgPopupEntry", -DBL_MAX, DBL_MAX, 1.0,
+                            pResult);
     } while (!ret);
 
 
-    GLADE_HOOKUP_OBJECT_NO_REF (dialog, NULL, "entry");
+    GLADE_HOOKUP_OBJECT_NO_REF (dialog, NULL, "dlgPopupEntry");
     gtk_widget_destroy (dialog);
 
     return ret;
@@ -402,7 +476,7 @@ BOOL dlgPopupDouble (GtkWindow *topWindow, char *title, char *label,
 
 
 /* FUNCTION *******************************************************************/
-/** Set general configuration option(s) for \em dialogSupport software module.
+/** Set general configuration option(s) for \e dialogSupport software module.
  *
  *  \param outPrec      output precision for double values (a'la \c printf)
  *

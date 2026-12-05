@@ -22,16 +22,18 @@
 
 /* LOCAL CONSTANT DEFINITIONS *************************************************/
 
-#define EDITSETDLG_COMBO_UNIT_FREQU    "comboUnitFrequ"
-#define EDITSETDLG_COMBO_UNIT_TIME     "comboUnitTime"
-#define EDITSETDLG_SPIN_PREC           "spinOutputPrec"
-#define EDITSETDLG_ENTRY_ZERO_COEFF    "entryZeroCoeff"
-#define EDITSETDLG_CHECK_ANLYS_NOROOTS "checkAnlysNoRoots"
+#define EDITSETDLG_COMBO_UNIT_FREQU     "comboUnitFrequ"
+#define EDITSETDLG_COMBO_UNIT_TIME      "comboUnitTime"
+#define EDITSETDLG_SPIN_PREC            "spinOutputPrec"
+#define EDITSETDLG_ENTRY_ZERO_COEFF     "entryZeroCoeff"
+#define EDITSETDLG_CHECK_ANLYS_NOROOTS  "checkAnlysNoRoots"
 
-#define EDITINFODLG_ENTRY_AUTHOR       "entryAuthor"
-#define EDITINFODLG_ENTRY_TITLE        "entryTitle"
-#define EDITINFODLG_TEXTVIEW_DESC      "textviewDesc"
+#define EDITINFODLG_ENTRY_AUTHOR        "entryAuthor"
+#define EDITINFODLG_ENTRY_TITLE         "entryTitle"
+#define EDITINFODLG_TEXTVIEW_DESC       "textviewDesc"
 
+#define EDITINFODLG_ENTRY_AUTHOR_MAXLEN 32
+#define EDITINFODLG_ENTRY_TITLE_MAXLEN  80
 
 
 /* LOCAL VARIABLE DEFINITIONS *************************************************/
@@ -86,34 +88,35 @@ static GtkResponseType editDlgSettingsAccept (GtkWidget* dialog);
 static GtkWidget* createSettingsDlg (GtkWidget *topWidget,
                                      const CFG_GENERAL_SETTINGS* pPrefs)
 {
+    static const DLG_ACTION_BTN actions[] =
+    {
+        {GUI_BUTTON_LABEL_GTK_HELP, GUI_BUTTON_IMAGE_HELP, GTK_RESPONSE_HELP},
+        {GUI_BUTTON_LABEL_GTK_CANCEL, GUI_BUTTON_IMAGE_CANCEL, GTK_RESPONSE_CANCEL},
+        {GUI_BUTTON_LABEL_GTK_OK, GUI_BUTTON_IMAGE_OK, GTK_RESPONSE_OK}
+    };
+
     int i;
     char text[128];
-    GtkWidget *dialog, *widget, *label, *box, *table, *notebook;
+    GtkWidget *widget, *label, *box, *table, *notebook;
     GtkAdjustment *spinAdjust;
 
-    dialog = gtk_dialog_new ();
-    gtk_window_set_transient_for (GTK_WINDOW (dialog), GTK_WINDOW (topWidget));
-    gtk_window_set_destroy_with_parent (GTK_WINDOW (dialog), TRUE);
-
-    gtk_container_set_border_width (GTK_CONTAINER (dialog), 6);
-    gtk_window_set_title (GTK_WINDOW (dialog), _(PACKAGE " Settings"));
-    gtk_window_set_resizable (GTK_WINDOW (dialog), FALSE);
+    GtkWidget *dialog = dlgNewDialog (topWidget, _(PACKAGE " Settings"));
     gtk_window_set_icon_name (GTK_WINDOW (dialog), GUI_ICON_IMAGE_PREFS);
-    gtk_window_set_type_hint (GTK_WINDOW (dialog), GDK_WINDOW_TYPE_HINT_DIALOG);
 
-    box = gtk_dialog_get_content_area (GTK_DIALOG (dialog));
     notebook = gtk_notebook_new ();
-    gtk_box_pack_start (GTK_BOX (box), notebook, TRUE, TRUE, 0);
+    gtk_box_pack_start (
+        GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))),
+        notebook, TRUE, TRUE, 0);
 
     /* start of 1st notebook tab (in-/output) */
-    box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 0);
+    box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, GUI_DIALOG_CHILD_HSPACING);
+    gtk_container_set_border_width (GTK_CONTAINER (box), GUI_DIALOG_BORDER_WIDTH);
     gtk_container_add (GTK_CONTAINER (notebook), box);
 
     table = gtk_grid_new ();                /* gtk_table_new (3, 2, FALSE); */
-    gtk_box_pack_start (GTK_BOX (box), table, TRUE, TRUE, 0);
-    gtk_container_set_border_width (GTK_CONTAINER (table), 6);
-    gtk_grid_set_row_spacing (GTK_GRID (table), 6);
-    gtk_grid_set_column_spacing (GTK_GRID (table), 6);
+    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
+    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
+    gtk_box_pack_start (GTK_BOX (box), table, FALSE, FALSE, 0);
 
     spinAdjust = gtk_adjustment_new (pPrefs->outPrec, 1, DBL_DIG, 1, 1, 0);
     widget = gtk_spin_button_new (spinAdjust, 1, 0);
@@ -154,7 +157,8 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget,
 
     box = gtk_event_box_new ();
     gtk_grid_attach (GTK_GRID (table), box, 1, 2, 1, 1);
-    gtk_widget_set_tooltip_text (box, _("Time unit to be used for input/output"));
+    gtk_widget_set_tooltip_text (
+        box, _("Time unit to be used for input/output"));
 
     widget = gtk_combo_box_text_new ();
     gtk_container_add (GTK_CONTAINER (box), widget);
@@ -181,15 +185,14 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget,
                                     GTK_NOTEBOOK (notebook), 0), label);
 
     /* start of 2nd notebook tab (synthesis) */
-    box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+    box = gtk_box_new (GTK_ORIENTATION_VERTICAL, GUI_DIALOG_CHILD_HSPACING);
+    gtk_container_set_border_width (GTK_CONTAINER (box), GUI_DIALOG_BORDER_WIDTH);
     gtk_container_add (GTK_CONTAINER (notebook), box);
 
     table = gtk_grid_new ();
+    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
+    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
     gtk_container_add (GTK_CONTAINER (box), table);
-    gtk_container_set_border_width (GTK_CONTAINER (table), 6);
-    gtk_widget_set_margin_start (table, GUI_INDENT_CHILD_PIXEL);
-    gtk_grid_set_row_spacing (GTK_GRID (table), 6);
-    gtk_grid_set_column_spacing (GTK_GRID (table), 6);
 
     label = gtk_label_new_with_mnemonic (_("Coefficient(s) _zero threshold"));
     gtk_grid_attach (GTK_GRID (table), label, 0, 0, 1, 1);
@@ -213,9 +216,9 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget,
                                     GTK_NOTEBOOK (notebook), 1), label);
 
     /* start of 3rd notebook tab (analysis) */
-    box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+    box = gtk_box_new (GTK_ORIENTATION_VERTICAL, GUI_DIALOG_CHILD_VSPACING);
+    gtk_container_set_border_width (GTK_CONTAINER (box), GUI_DIALOG_BORDER_WIDTH);
     gtk_container_add (GTK_CONTAINER (notebook), box);
-    gtk_container_set_border_width (GTK_CONTAINER (box), 6);
 
     widget = gtk_check_button_new_with_mnemonic (_("_No roots calculation"));
     gtk_container_add (GTK_CONTAINER (box), widget);
@@ -234,24 +237,8 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget,
                                 gtk_notebook_get_nth_page (
                                     GTK_NOTEBOOK (notebook), 2), label);
 
-    /* start of buttons area */
-    widget = createImageButton (GUI_BUTTON_LABEL_HELP, GUI_BUTTON_IMAGE_HELP);
-    gtk_widget_show (widget);
-    gtk_dialog_add_action_widget (GTK_DIALOG (dialog), widget,
-                                  GTK_RESPONSE_HELP);
-    gtk_widget_set_sensitive (widget, PACKAGE_HELP_ENABLE);
-    gtk_widget_set_can_default (widget, TRUE);
-
-    widget = createImageButton (GUI_BUTTON_LABEL_CANCEL, GUI_BUTTON_IMAGE_CANCEL);
-    gtk_dialog_add_action_widget (GTK_DIALOG (dialog), widget,
-                                  GTK_RESPONSE_CANCEL);
-    gtk_widget_set_can_default (widget, TRUE);
-
-    widget = createImageButton (GUI_BUTTON_LABEL_OK, GUI_BUTTON_IMAGE_OK);
-    gtk_dialog_add_action_widget (GTK_DIALOG (dialog), widget,
-                                  GTK_RESPONSE_OK);
-    gtk_widget_set_can_default (widget, TRUE);
-
+    /* action area (buttons), then show dialog */
+    dlgAddActionButtons (dialog, GTK_RESPONSE_OK, N_ELEMENTS (actions), actions);
     gtk_widget_show_all (dialog);
 
     return dialog;
@@ -339,17 +326,17 @@ static GtkResponseType editDlgSettingsAccept (GtkWidget* dialog)
  ******************************************************************************/
 static GtkWidget* createInfoDlg (GtkWidget *topWidget, const DFCPRJ_INFO *pInfo)
 {
-    GtkWidget *dialog, *widget, *entry, *label, *table;
-    GdkPixbuf *pixbuf;
+    static const DLG_ACTION_BTN actions[] =
+    {
+        {GUI_BUTTON_LABEL_GTK_HELP, GUI_BUTTON_IMAGE_HELP, GTK_RESPONSE_HELP},
+        {GUI_BUTTON_LABEL_GTK_CANCEL, GUI_BUTTON_IMAGE_CANCEL, GTK_RESPONSE_CANCEL},
+        {GUI_BUTTON_LABEL_GTK_OK, GUI_BUTTON_IMAGE_OK, GTK_RESPONSE_OK}
+    };
 
-    dialog = gtk_dialog_new ();
-    gtk_window_set_transient_for (GTK_WINDOW (dialog), GTK_WINDOW (topWidget));
-    gtk_window_set_destroy_with_parent (GTK_WINDOW (dialog), TRUE);
+    GtkWidget *widget, *entry, *label, *table;
 
-    gtk_window_set_title (GTK_WINDOW (dialog), _("Project Info"));
-    gtk_window_set_type_hint (GTK_WINDOW (dialog), GDK_WINDOW_TYPE_HINT_DIALOG);
-
-    pixbuf = createPixbufFromFile (PACKAGE_ICON);
+    GtkWidget *dialog = dlgNewDialog (topWidget, _("Project Info"));
+    GdkPixbuf *pixbuf = createPixbufFromFile (PACKAGE_ICON);
 
     if (pixbuf != NULL)
     {
@@ -357,21 +344,21 @@ static GtkWidget* createInfoDlg (GtkWidget *topWidget, const DFCPRJ_INFO *pInfo)
         g_object_unref (pixbuf);
     } /* if */
 
-
     table = gtk_grid_new ();                /* gtk_table_new (3, 2, FALSE); */
-    gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))),
-                        table, TRUE, TRUE, 0);
-    gtk_container_set_border_width (GTK_CONTAINER (table), 6);
-    gtk_grid_set_row_spacing (GTK_GRID (table), 6);
-    gtk_grid_set_column_spacing (GTK_GRID (table), 6);
+    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
+    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
+    gtk_box_pack_start (
+        GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))),
+        table, TRUE, TRUE, 0);
 
-    entry = gtk_entry_new ();                                       /* author */
+    /* author */
+    entry = gtk_entry_new ();
     gtk_grid_attach (GTK_GRID (table), entry, 1, 0, 1, 1);
     gtk_widget_set_halign (entry, GTK_ALIGN_FILL);
     gtk_widget_set_hexpand (entry, TRUE);
     gtk_widget_set_tooltip_text (entry, _("Author of filter/system"));
-    gtk_entry_set_max_length (GTK_ENTRY (entry), 40);
-    gtk_entry_set_activates_default (GTK_ENTRY (entry), TRUE);
+    gtk_entry_set_width_chars (GTK_ENTRY (entry), EDITINFODLG_ENTRY_AUTHOR_MAXLEN);
+    gtk_entry_set_max_length (GTK_ENTRY (entry), EDITINFODLG_ENTRY_AUTHOR_MAXLEN);
     gtk_entry_set_text (GTK_ENTRY (entry),
                         (pInfo->author == NULL) ? g_get_user_name () : pInfo->author);
     gtk_entry_set_activates_default (GTK_ENTRY (entry), TRUE);
@@ -383,11 +370,13 @@ static GtkWidget* createInfoDlg (GtkWidget *topWidget, const DFCPRJ_INFO *pInfo)
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), entry);
     gtk_grid_attach (GTK_GRID (table), label, 0, 0, 1, 1);
 
-    entry = gtk_entry_new ();                                        /* title */
+    /* title */
+    entry = gtk_entry_new ();
     gtk_grid_attach (GTK_GRID (table), entry, 1, 1, 1, 1);
     gtk_widget_set_halign (entry, GTK_ALIGN_FILL);
     gtk_widget_set_hexpand (entry, TRUE);
-    gtk_entry_set_max_length (GTK_ENTRY (entry), 80);
+    gtk_entry_set_width_chars (GTK_ENTRY (entry), EDITINFODLG_ENTRY_AUTHOR_MAXLEN);
+    gtk_entry_set_max_length (GTK_ENTRY (entry), EDITINFODLG_ENTRY_TITLE_MAXLEN);
     gtk_entry_set_activates_default (GTK_ENTRY (entry), TRUE);
 
     if (pInfo->title != NULL)
@@ -403,14 +392,17 @@ static GtkWidget* createInfoDlg (GtkWidget *topWidget, const DFCPRJ_INFO *pInfo)
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), entry);
     gtk_grid_attach (GTK_GRID (table), label, 0, 1, 1, 1);
 
-    widget = gtk_scrolled_window_new (NULL, NULL);             /* description */
+    /* description */
+    widget = gtk_scrolled_window_new (NULL, NULL);
     gtk_grid_attach (GTK_GRID (table), widget, 1, 2, 1, 1);
     gtk_widget_set_hexpand (widget, TRUE);
     gtk_widget_set_halign (widget, GTK_ALIGN_FILL);
     gtk_widget_set_vexpand (widget, TRUE);
     gtk_widget_set_valign (widget, GTK_ALIGN_FILL);
-    gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (widget), GTK_POLICY_NEVER, GTK_POLICY_ALWAYS);
-    gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (widget), GTK_SHADOW_IN);
+    gtk_scrolled_window_set_policy (
+        GTK_SCROLLED_WINDOW (widget), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
+    gtk_scrolled_window_set_shadow_type (
+        GTK_SCROLLED_WINDOW (widget), GTK_SHADOW_IN);
 
     entry = gtk_text_view_new ();
     gtk_container_add (GTK_CONTAINER (widget), entry);
@@ -430,19 +422,8 @@ static GtkWidget* createInfoDlg (GtkWidget *topWidget, const DFCPRJ_INFO *pInfo)
     gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
     gtk_grid_attach (GTK_GRID (table), label, 0, 2, 1, 1);
 
-    widget = createImageButton (GUI_BUTTON_LABEL_HELP, GUI_BUTTON_IMAGE_HELP);
-    gtk_dialog_add_action_widget (GTK_DIALOG (dialog), widget, GTK_RESPONSE_HELP);
-    gtk_widget_set_sensitive (widget, PACKAGE_HELP_ENABLE);
-    gtk_widget_set_can_default (widget, TRUE);
-
-    widget = createImageButton (GUI_BUTTON_LABEL_CANCEL, GUI_BUTTON_IMAGE_CANCEL);
-    gtk_dialog_add_action_widget (GTK_DIALOG (dialog), widget, GTK_RESPONSE_CANCEL);
-    gtk_widget_set_can_default (widget, TRUE);
-
-    widget = createImageButton (GUI_BUTTON_LABEL_OK, GUI_BUTTON_IMAGE_OK);
-    gtk_dialog_add_action_widget (GTK_DIALOG (dialog), widget, GTK_RESPONSE_OK);
-    gtk_widget_set_can_default (widget, TRUE);
-
+    /* action area (buttons), then show dialog */
+    dlgAddActionButtons (dialog, GTK_RESPONSE_OK, N_ELEMENTS (actions), actions);
     gtk_widget_show_all (dialog);
 
     return dialog;
@@ -579,7 +560,7 @@ void editDlgInfoActivate (GtkWidget* widget, gpointer user_data)
                 g_free (tmp);
                 dfcPrjSetInfo (&info);                            /* save all */
                 mainDlgUpdateStatusbar ();
-                break;
+                break; /* GTK_RESPONSE_OK */
 
 #if PACKAGE_HELP_ENABLE
             case GTK_RESPONSE_HELP:
@@ -588,7 +569,7 @@ void editDlgInfoActivate (GtkWidget* widget, gpointer user_data)
                                         GDK_CURRENT_TIME,
                                         NULL);
                 result = GTK_RESPONSE_REJECT;
-                break;
+                break; /* GTK_RESPONSE_HELP */
 #endif /* PACKAGE_HELP_ENABLE */
 
             default:

@@ -49,8 +49,10 @@ typedef union dlg
 
 /* GLOBAL CONSTANT DECLARATIONS ***********************************************/
 
-#define DESIGNDLG_COMBO_CLASS   "comboFilterClass" /**< Filter class combobox widget name */
-#define DESIGNDLG_DRAW_ROOTS    "rootsDrawArea" /**< \c GtkDrawingArea for roots */
+#define DESIGN_DLG_OBJREF_VBOX_DESIGN   "vboxDesignDlg" /**< Design dialog (vertical) \c GtkBox */
+#define DESIGN_DLG_OBJREF_COMBO_CLASS   "comboFilterClass" /**< Filter class \c GtkComboBox */
+#define DESIGN_DLG_OBJREF_DRAW_ROOTS    "rootsDrawArea" /**< \c GtkDrawingArea for roots display */
+
 
 
 /* EXPORTED FUNCTIONS *********************************************************/
@@ -80,7 +82,7 @@ BOOL designDlgIsSuccess (GtkWidget* topWidget, int err, const char* msg);
  *
  *  \return             Nothing.
  ******************************************************************************/
-    void designDlgBoxRealize(GtkWidget *widget, gpointer user_data);
+    void designDlgBoxRealize (GtkWidget *widget, gpointer user_data);
 
 
 /* FUNCTION *******************************************************************/

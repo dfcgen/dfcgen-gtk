@@ -108,7 +108,7 @@ typedef struct
 #define FLTCLASS_DEFAULT        FLTCLASS_MISC /**< default filter class (raw) */
 
 
-/** Define to be used in element \em flags of structure FTRDESIGN to indicate
+/** Define to be used in element \e flags of structure FTRDESIGN to indicate
     that center frequency (BP, BS) is geometric mean of cutoff frequencies
     \f$f_c = \sqrt{f_1 f_2}\f$. Normally (arithmetic mean) it is calculated by
     \f$f_c = (f_1 + f_2) / 2\f$.

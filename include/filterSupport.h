@@ -43,7 +43,7 @@ extern "C" {
 
 
 #define FLTERR_WARN_COEFFS      -3   /**< warning: dropped coeffs near zero */
-#define FLTERR_WARN_UNSTABLE    -4      /**< warning: system \em not stable */
+#define FLTERR_WARN_UNSTABLE    -4      /**< warning: system \e not stable */
 
 /** @}
  */
@@ -127,7 +127,7 @@ int calcFilterRoots (FLTCOEFF *pFilter);
  *
  *  \return             system stability indication, using values from \ref flterr
  *  \retval FLTERR_NONE system is stable
- *  \retval FLTERR_WARNING() system is \em not stable
+ *  \retval FLTERR_WARNING() system is \e not stable
  *  \retval FLTERR_FAILURE() failed to determine stability
  ******************************************************************************/
 int isFilterStable (FLTCOEFF *pFilter);
@@ -169,7 +169,7 @@ int isFilterStable (FLTCOEFF *pFilter);
 
 
 /* FUNCTION *******************************************************************/
-/** Set general configuration option(s) for \em filterSupport software module.
+/** Set general configuration option(s) for \e filterSupport software module.
  *
  *  \param zeroCoeff    zero coefficient(s) threshold
  *

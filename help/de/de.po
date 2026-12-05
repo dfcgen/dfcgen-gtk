@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: dfcgen-gtk 0.7\n"
-"POT-Creation-Date: 2026-11-28 16:44+0100\n"
-"PO-Revision-Date: 2026-11-28 18:45+0100\n"
+"POT-Creation-Date: 2026-11-29 10:03+0100\n"
+"PO-Revision-Date: 2026-12-05 20:57+0100\n"
 "Last-Translator: Ralf Hoppe <ralf.hoppe@dfcgen.de>\n"
 "Language-Team: German <ralf.hoppe@dfcgen.de>\n"
 "Language: de\n"
@@ -895,7 +895,8 @@ msgstr ""
 #. (itstool) path: note/p
 #: C/dialog-settings.page:55
 msgid "Changes to this value will only take effect during the next synthesis."
-msgstr "Änderungen an diesem Wert werden erst bei der nächsten Synthese wirksam."
+msgstr ""
+"Änderungen an diesem Wert werden erst bei der nächsten Synthese wirksam."
 
 #. (itstool) path: section/title
 #: C/dialog-settings.page:65

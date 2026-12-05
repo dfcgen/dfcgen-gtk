@@ -18,6 +18,21 @@ extern "C" {
 #endif
 
 
+/* GLOBAL TYPE DECLARATIONS ***************************************************/
+
+
+    /**
+     * \brief   Action area button definition.
+     */
+    typedef struct
+    {
+        const char* name;   /**< button label name in GTK \e gettext domain */
+        const char* img; /** button image name, e.g. "gtk-ok" or "gtk-help" */
+        int resp;  /**< Response ID of this button, e.g. \c GTK_RESPONSE_OK */
+    } DLG_ACTION_BTN;
+
+
+
 /* EXPORTED FUNCTIONS *********************************************************/
 
 
@@ -121,9 +136,36 @@ gint dlgAsk (GtkWidget* topWidget, const char* format, ...);
 
 
 /* FUNCTION *******************************************************************/
+/**
+ *  \brief Create a new dialog using \c gtk_dialog_new() with some adjustments.
+ *
+ *  \param topWidget    Top widget.
+ *  \param title        Title of window.
+ *
+ *  \return             New \c GtkDialog widget.
+ ******************************************************************************/
+    GtkWidget* dlgNewDialog (GtkWidget* topWidget, const char* title);
+
+
+/* FUNCTION *****************************************************************/
+/**
+ *  \brief Add action area buttons to dialog.
+ *
+ *  \param dialog       Dialog widget, created with gtk_dialog_new().
+ *  \param grab         Response ID of button which shall be seen
+ *                      as default widget on key \e Enter.
+ *  \param num          Number of buttons (elements) in array \p btn.
+ *  \param btn          Buttons to show.
+ *
+ ****************************************************************************/
+    void dlgAddActionButtons (GtkWidget* dialog, int grab,
+                              int num, const DLG_ACTION_BTN *btn);
+
+
+/* FUNCTION *******************************************************************/
 /** A little popup dialog, where the user shall enter a double value.
  *
- *  \param topWindow    Parent window.
+ *  \param topWidget    Top widget.
  *  \param title        Title of window.
  *  \param label        Label to put before the GtkEntry text field.
  *  \param comment      An introduction displayed at top of the dialog (may be
@@ -133,12 +175,12 @@ gint dlgAsk (GtkWidget* topWidget, const char* format, ...);
  *
  *  \return             TRUE on success, FALSE if the user has canceled.
  ******************************************************************************/
-    BOOL dlgPopupDouble (GtkWindow *topWindow, char *title, char *label,
+    BOOL dlgPopupDouble (GtkWidget *topWidget, char *title, char *label,
                          char *comment, double *pResult);
 
 
 /* FUNCTION *******************************************************************/
-/** Set general configuration option(s) for \em dialogSupport software module.
+/** Set general configuration option(s) for \e dialogSupport software module.
  *
  *  \param outPrec      output precision for double values (a'la \c printf)
  *

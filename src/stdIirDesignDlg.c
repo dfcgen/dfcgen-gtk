@@ -212,6 +212,8 @@ void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     GSList *iirTypeRadioGroup = NULL;
 
     stdIirDesignDlgMain = gtk_grid_new ();  /* gtk_table_new (2, 2, FALSE); */
+    gtk_grid_set_row_spacing (GTK_GRID (stdIirDesignDlgMain), GUI_DIALOG_CHILD_VSPACING);
+    gtk_grid_set_column_spacing (GTK_GRID (stdIirDesignDlgMain), GUI_DIALOG_CHILD_HSPACING);
     gtk_widget_set_valign (stdIirDesignDlgMain, GTK_ALIGN_START);
     gtk_box_pack_start (GTK_BOX (boxDesignDlg), stdIirDesignDlgMain, FALSE, FALSE, 0);
     gtk_box_reorder_child (GTK_BOX (boxDesignDlg), stdIirDesignDlgMain, 1);
@@ -221,16 +223,14 @@ void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
      */
     frame = gtk_frame_new (NULL);
     gtk_grid_attach (GTK_GRID (stdIirDesignDlgMain), frame, 0, 1, 1, 1);
-    gtk_container_set_border_width (GTK_CONTAINER (frame), 6);
 
     label = gtk_label_new (_("<b>Characteristic</b>"));
     gtk_frame_set_label_widget (GTK_FRAME (frame), label);
     gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
 
-    box = gtk_box_new (GTK_ORIENTATION_VERTICAL, 0);
+    box = gtk_box_new (GTK_ORIENTATION_VERTICAL, GUI_DIALOG_CHILD_VSPACING);
+    gtk_container_set_border_width (GTK_CONTAINER (box), GUI_DIALOG_BORDER_WIDTH);
     gtk_container_add (GTK_CONTAINER (frame), box);
-    gtk_container_set_border_width (GTK_CONTAINER (box), 6);
-    gtk_widget_set_margin_start (box, GUI_INDENT_CHILD_PIXEL);
 
     for (type = 0; type < STDIIR_TYPE_SIZE; type++)
     {
@@ -239,7 +239,6 @@ void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
                 NULL, gettext (stdIirDlgChar[type].name));
 
         gtk_box_pack_start (GTK_BOX (box), stdIirDlgChar[type].btn, FALSE, FALSE, 0);
-        gtk_container_set_border_width (GTK_CONTAINER (stdIirDlgChar[type].btn), 1);
         gtk_radio_button_set_group (GTK_RADIO_BUTTON (stdIirDlgChar[type].btn), iirTypeRadioGroup);
         iirTypeRadioGroup = gtk_radio_button_get_group (GTK_RADIO_BUTTON (stdIirDlgChar[type].btn));
 
@@ -252,18 +251,16 @@ void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
      */
     frame = gtk_frame_new (NULL);
     gtk_grid_attach (GTK_GRID (stdIirDesignDlgMain), frame, 1, 0, 1, 1);
-    gtk_container_set_border_width (GTK_CONTAINER (frame), 6);
 
     label = gtk_label_new (_("<b>Transform</b>"));
     gtk_frame_set_label_widget (GTK_FRAME (frame), label);
     gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
 
     table = gtk_grid_new ();                /* gtk_table_new (4, 3, FALSE); */
+    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
+    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
+    gtk_container_set_border_width (GTK_CONTAINER (table), GUI_DIALOG_BORDER_WIDTH);
     gtk_container_add (GTK_CONTAINER (frame), table);
-    gtk_container_set_border_width (GTK_CONTAINER (table), 6);
-    gtk_widget_set_margin_start (table, GUI_INDENT_CHILD_PIXEL);
-    gtk_grid_set_row_spacing (GTK_GRID (table), 6);
-    gtk_grid_set_column_spacing (GTK_GRID (table), 6);
 
     widget = gtk_event_box_new ();
     gtk_grid_attach (GTK_GRID (table), widget, 1, 0, 2, 1);
@@ -333,18 +330,16 @@ void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
      */
     frame = gtk_frame_new (NULL);
     gtk_grid_attach (GTK_GRID (stdIirDesignDlgMain), frame, 0, 0, 1, 1);
-    gtk_container_set_border_width (GTK_CONTAINER (frame), 6);
 
     label = gtk_label_new (_("<b>Low-pass</b>"));
     gtk_frame_set_label_widget (GTK_FRAME (frame), label);
     gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
 
     table = gtk_grid_new ();                /* gtk_table_new (3, 3, FALSE); */
+    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
+    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
+    gtk_container_set_border_width (GTK_CONTAINER (table), GUI_DIALOG_BORDER_WIDTH);
     gtk_container_add (GTK_CONTAINER (frame), table);
-    gtk_container_set_border_width (GTK_CONTAINER (table), 6);
-    gtk_widget_set_margin_start (table, GUI_INDENT_CHILD_PIXEL);
-    gtk_grid_set_row_spacing (GTK_GRID (table), 6);
-    gtk_grid_set_column_spacing (GTK_GRID (table), 6);
 
     widget = gtk_entry_new ();                            /* cutoff frequency */
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
@@ -367,7 +362,7 @@ void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     widget = gtk_entry_new ();                            /* sample frequency */
     gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
     gtk_grid_attach (GTK_GRID (table), widget, 1, 1, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("Sample frequency"));
+    gtk_widget_set_tooltip_text (widget, _("Sampling frequency"));
     gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
     GLADE_HOOKUP_OBJECT (topWidget, widget, STDIIRDLG_ENTRY_SAMPLE);
 
@@ -401,18 +396,16 @@ void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
      */
     frame = gtk_frame_new (NULL);
     gtk_grid_attach (GTK_GRID (stdIirDesignDlgMain), frame, 1, 1, 1, 1);
-    gtk_container_set_border_width (GTK_CONTAINER (frame), 6);
 
     label = gtk_label_new (_("<b>Parameters</b>"));
     gtk_frame_set_label_widget (GTK_FRAME (frame), label);
     gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
 
     table = gtk_grid_new ();                /* gtk_table_new (3, 3, FALSE); */
+    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
+    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
+    gtk_container_set_border_width (GTK_CONTAINER (table), GUI_DIALOG_BORDER_WIDTH);
     gtk_container_add (GTK_CONTAINER (frame), table);
-    gtk_container_set_border_width (GTK_CONTAINER (table), 6);
-    gtk_widget_set_margin_start (table, GUI_INDENT_CHILD_PIXEL);
-    gtk_grid_set_row_spacing (GTK_GRID (table), 6);
-    gtk_grid_set_column_spacing (GTK_GRID (table), 6);
 
     label = gtk_label_new ("dB");
     gtk_grid_attach (GTK_GRID (table), label, 2, 0, 1, 1);

@@ -25,12 +25,12 @@ extern "C" {
 /* FUNCTION *******************************************************************/
 /** Creates the properties dialog for a response plot.
  *
- *  \param topWindow    Parent window.
+ *  \param topWidget    Top widget.
  *  \param pDiag        Pointer to current plot configuration (for preset).
  *
  *  \return             Dialog widget.
  ******************************************************************************/
-    GtkWidget* responseDlgCreate (GtkWindow *topWindow, PLOT_DIAG *pDiag);
+    GtkWidget* responseDlgCreate (GtkWidget *topWidget, PLOT_DIAG *pDiag);
 
 
 /* FUNCTION *******************************************************************/

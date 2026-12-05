@@ -1,7 +1,7 @@
 /**
  * \file        main.c
  * \brief       DFCGen main file.
- * \note        Initial main.c file generated with \em Glade for GTK 2.
+ * \note        Initial main.c file generated with \e Glade for GTK 2.
  * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
