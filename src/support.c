@@ -2,7 +2,7 @@
  * \file        support.c
  * \brief       Support functions, defines and macros, mostly for \e gettext,
  *              widget and file handling.
- * \copyright   Copyright (C) 2006-2022, 2026 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 #include "gui.h"     /* includes base.h and config.h */
@@ -67,10 +67,11 @@ gchar* getPackageDirectory (DIRECTORY_ID dir_id)
 {
     static const gchar* pkgdir[DIR_ID_SIZE] =
     {
-        PACKAGE_TEMPLATES_DIR,                       /* (0) DIR_ID_TEMPLATES */
-        PACKAGE_PIXMAPS_DIR,                           /* (1) DIR_ID_PIXMAPS */
-        PACKAGE_FILTERS_DIR,                           /* (2) DIR_ID_FILTERS */
-        PACKAGE_LOCALE_DIR                              /* (3) DIR_ID_LOCALE */
+        [DIR_ID_TEMPLATES] = PACKAGE_TEMPLATES_DIR,
+        [DIR_ID_PIXMAPS] = PACKAGE_PIXMAPS_DIR,
+        [DIR_ID_FILTERS] = PACKAGE_FILTERS_DIR,
+        [DIR_ID_LOCALE] = PACKAGE_LOCALE_DIR,
+        [DIR_ID_HELP] = PACKAGE_HELP_DIR
     };
 
     gchar* path;
@@ -111,7 +112,6 @@ gchar* getPackageDirectory (DIRECTORY_ID dir_id)
 
     return path;
 } /* getPackageDirectory() */
-
 
 
 

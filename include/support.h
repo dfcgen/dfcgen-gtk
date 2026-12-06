@@ -2,7 +2,7 @@
  * \file        support.h
  * \brief       Support functions, defines and macros, mostly for \e gettext,
  *              widget and file handling.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 #ifndef SUPPORT_H
@@ -72,10 +72,8 @@
 /* GLOBAL TYPE DECLARATIONS ***************************************************/
 
 
-/** Directory Path Identifiers.
- *
- *  \attention Don't change the enums, because order must match array indices
- *             in support.c.
+/**
+ * \brief   Directory Path Identifiers.
  */
 typedef enum
 {
@@ -84,6 +82,7 @@ typedef enum
     DIR_ID_PIXMAPS = 1,                               /**< Pixmaps directory */
     DIR_ID_FILTERS = 2,                    /**< Predefined filters directory */
     DIR_ID_LOCALE = 3,                                 /**< Locale directory */
+    DIR_ID_HELP = 4,                                     /**< Help directory */
 
     DIR_ID_SIZE                               /**< Size of DIRECTORY_ID enum */
 } DIRECTORY_ID;

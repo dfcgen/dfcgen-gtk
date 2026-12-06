@@ -1,10 +1,11 @@
 ## Makefile.am
 ##
-## Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+## Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
 ##
 
 AM_CPPFLAGS = \
 	-DPACKAGE_LOCALE_DIR=\"$(localedir)\" \
+	-DPACKAGE_HELP_DIR=\"$(helpdir)\" \
 	-DPACKAGE_PIXMAPS_DIR=\"$(pkgpixmapsdir)\" \
 	-DPACKAGE_FILTERS_DIR=\"$(pkgfiltersdir)\" \
 	-DPACKAGE_TEMPLATES_DIR=\"$(pkgtemplatesdir)\" \
