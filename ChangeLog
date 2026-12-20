@@ -1,3 +1,160 @@
+2026-12-21  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
+
+	Revision of dialog creation and re-structuring of GTK support
+	routines
+
+	* include/support.h:
+	(GLADE_HOOKUP_OBJECT): Renamed to HOOKUP_OBJREF.
+	(GLADE_HOOKUP_OBJECT_NO_REF): Renamed to HOOKUP_OBJUNREF.
+	(HOOKUP_OBJFIND): New macro for lookupWidget().
+
+	* src/support.c:
+	(lookup_widget): Renamed to lookupWidget().
+	(createPixbufFromFile, createImageMenuItem, createImageButton):
+	Moved to dialogSupport.c.
+
+	* src/dialogSupport.c:
+	(dlgError, dlgWarn): Moved to msgBox.c, then renamed and revised.
+	(dlgAsk, dlgAnyVaList, dlgErrorFile): Ditto.
+	(dlgPopupDouble): Ditto.
+	(dlgGetDouble): Renamed to dlgGetFloat(), make use of HOOKUP_OBFIND.
+	(dlgSetDouble): Renamed to dlgSetFloat(), make use of HOOKUP_OBFIND.
+	(dlgGetInt, dlgSetInt): Make use of macro HOOKUP_OBFIND.
+	(dlgNewLabel, dlgNewFrame, dlgNewTable, dlgNewEditOnTable)
+	(dlgNewSpinOnTable, dlgNewChkButtonOnTable, dlgNewComboOnTable)
+	(dlgNewPixbufFromFile, dlgNewImageMenuItem, dlgNewImageButton):
+	Added new dialog support functions.
+
+	* include/dialogSupport.h (DLG_MAKE_OBJREF, DLG_IS_OBJREF): Added.
+
+	* src/msgBox.c (msgBoxAnyVaList, msgBoxAsk, msgBoxWarn, msgBoxError)
+	(msgBoxFileErr, msgBoxEditFloat): Added new functions.
+	* include/msgBox.h: Ditto.
+
+	* src/mainDlg.c:
+	(MAINDLG_COEFF_OPERATION): Renamed this type to MAINDLG_COEFF_OP.
+	(mainDlgCoeffBtn): Tooltips improved.
+	(mainDlgQuit, mainDlgCoeffEdit, mainDlgCoeffsFactor)
+	(mainDlgCoeffsRound, mainDlgCoeffAction): Adopt to renamed
+	message box functions.
+	(mainDlgCreate): Make use of new dialog support functions.
+	(mainDlgUpdate, mainDlgUpdateStatusbar): Make use of renamed
+	macros from support.c.
+
+	* src/designDlg.c:
+	(designDlgAdopt): Adopt to renamed macros in support.c.
+	(designDlgBoxRealize): Removed some redundant code.
+
+	* src/miscDesignDlg.c:
+	(updateLayout, miscDesignDlgPreset, miscDesignDlgDestroy)
+	(miscDesignDlgActive): Adopt to renamed macros in support.c.
+	(createDialog, miscDesignDlgCreate): Make use of new dialog
+	support functions.
+	(miscDesignDlgApply): Adopt to renamed message box functions.
+
+	* src/stdIirDesignDlg.c:
+	(filterTypeChanged, transformTypeChanged)
+	(stdIirDesignDlgActive, stdIirDesignDlgPreset)
+	(stdIirDesignDlgDestroy): Adopt to renamed macros in support.c.
+	(stdIirDesignDlgCreate): Make use of new dialog support functions.
+	(stdIirDesignDlgApply): Adopt to renamed message box functions.
+
+	* src/linFirDesignDlg.c:
+	(filterWindowChanged, transformTypeChanged)
+	(linFirDesignDlgActive, linFirDesignDlgPreset)
+	(linFirDesignDlgDestroy): Adopt to renamed macros in support.c.
+	(linFirDesignDlgCreate): Make use of new dialog support functions.
+	(linFirDesignDlgApply): Adopt to renamed message box functions.
+
+	* src/responseWin.c:
+	(responseWidget): Variable renamed to responseWin.
+	(responseWinCreate): Make use of new dialog support functions.
+	(onSettingsBtnClicked): Handle "For all compat. axis", which is new.
+	(responseWinMenuActivate): Call cfgRestoreResponseSettings() here.
+	(xAxisSettingsApplyOther): Added.
+	(responseWinMapped): Removed.
+
+	* src/responseDlg.c:
+	(responseDlgSetEntry): Renamed to setFloatEntryByUnit().
+	(responseDlgGetAxis): Renamed to getPlotAxisValues().
+	(autoScalingChanged, colorItemChanged, responseDlgApply): Make
+	use of renamed macros from support.c.
+	(responseDlgCreate): Make use of new dialog support functions.
+	(createLogGridButton): Removed.
+
+	* src/helpDlg.c (helpDlgMenuAboutActivate)
+	(helpDlgMenuManualActivate): Fix use of PACKAGE_HELP_ENABLE.
+	* include/helpDlg.h: Ditto.
+	* include/designDlg.h: Ditto.
+
+	* src/filterPrint.c (filterPrintPreview): Adopt to renamed
+	message box functions.
+
+	* src/fileDlg.c (fileDlgOpenActivate, fileDlgSaveActivate)
+	(fileDlgSaveAsActivate, fileDlgExportActivate): Adopt to renamed
+	message box functions.
+
+	* src/editDlg.c:
+	(createSettingsDlg, editDlgSettingsAccept, createInfoDlg): Make
+	use of new dialog support functions.
+	(editDlgSettingsActivate): Throw a message box on change of
+	setting "Avoid roots calculation".
+	(editDlgInfoActivate): Adopt to renamed macros in support.c.
+
+	* src/cfgSettings.c (CFG_RESPONSE_SETTINGS):
+	(cfgRestoreResponseSettings, cfgSaveResponseSettings): Fix
+	handling of flag CFG_FLAG_VISIBLE and of output precision.
+
+	* src/Makefile.am (dfcgen_gtk_SOURCES): Added msgBox.c.
+
+	* include/rootsPlot.h: Some minor comment changes.
+	* include/responseWin.h: Ditto.
+	* include/linFirDesignDlg.h: Ditto.
+	* include/cfgSettings.h: Ditto.
+
+	* include/responseDlg.h (RESPONSEDLG_SPIN_MAX): Added.
+
+	* include/gui.h: Revision of string defines.
+
+	* include/cairoPlot.h:
+	(PLOT_AXISNAME_FORMAT): Added some space.
+	(PLOT_AXIS_FLAG_USER): Added new define.
+
+	* include/Makefile.am (noinst_HEADERS): Added msgBox.h.
+
+	* po/POTFILES.in: Added msgBox.c
+
+	* po/de.po: Update German translation.
+
+	* help/de/de.po: Added option description "For each compat. axis".
+
+	* help/C/dialog-plot.page: Update German help translation.
+
+
+2026-12-12  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
+
+	* src/Makefile.am: Support for define PACKAGE_HELP_DIR.
+	* src/support.c (getPackageDirectory): Ditto.
+
+	* include/support.h (DIRECTORY_ID): Add enum DIR_ID_HELP.
+
+2026-12-05  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
+
+	* src/mainDlg.c (mainDlgCreate): Revision of row/column spacing and
+	border width handling.
+	* src/designDlg.c (designDlgAdopt, designDlgBoxRealize, designDlgRedraw): Ditto.
+	* include/designDlg.h: Ditto.
+	* src/stdIirDesignDlg.c (stdIirDesignDlgCreate): Ditto.
+	* src/linFirDesignDlg.c (linFirDesignDlgCreate): Ditto.
+	* src/editDlg.c (createSettingsDlg, createInfoDlg): Ditto.
+	* src/responseWin.c (responseWinCreate): Ditto.
+	* src/responseDlg.c (responseDlgCreate): Ditto.
+
+	* include/gui.h: Revise button label and border width defines.
+
+	* src/dialogSupport.c (dlgNewDialog, dlgAddActionButtons): Added.
+	* include/dialogSupport.h (DLG_ACTION_BTN): Added.
+
 2026-11-28  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
 
 	* src/editDlg.c (createSettingsDlg, editDlgSettingsAccept): Add

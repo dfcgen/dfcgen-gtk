@@ -1,7 +1,7 @@
 /**
  * \file        responseWin.h
  * \brief       Digital filter response window creation and callbacks.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 #ifndef RESPONSE_WIN_H
@@ -19,24 +19,12 @@ extern "C" {
 #endif
 
 
-/* GLOBAL TYPE DECLARATIONS ***************************************************/
-
-
-/* GLOBAL CONSTANT DECLARATIONS ***********************************************/
-
-
-/* GLOBAL VARIABLE DECLARATIONS ***********************************************/
-
-
-/* GLOBAL MACRO DEFINITIONS ***************************************************/
-
-
 /* EXPORTED FUNCTIONS *********************************************************/
 
 
 /* FUNCTION *******************************************************************/
 /** Toggles visibility of a filter response widget/window. This function
- *  should be called if a \e GtkCheckMenuItem from the \e View menu receives
+ *  should be called if a \c GtkCheckMenuItem from the \e View menu receives
  *  an \e activate event.
  *
  *  \param menuitem     Menu item which has received the \e activate event.
@@ -63,8 +51,3 @@ extern "C" {
 
 
 #endif /* RESPONSE_WIN_H */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/

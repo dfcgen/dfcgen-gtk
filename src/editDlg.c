@@ -11,6 +11,7 @@
 #include "dfcProject.h"
 #include "responseWin.h"
 #include "rootsPlot.h"
+#include "msgBox.h"
 #include "dialogSupport.h"
 #include "filterSupport.h"
 #include "mainDlg.h"
@@ -22,25 +23,27 @@
 
 /* LOCAL CONSTANT DEFINITIONS *************************************************/
 
-#define EDITSETDLG_COMBO_UNIT_FREQU     "comboUnitFrequ"
-#define EDITSETDLG_COMBO_UNIT_TIME      "comboUnitTime"
-#define EDITSETDLG_SPIN_PREC            "spinOutputPrec"
-#define EDITSETDLG_ENTRY_ZERO_COEFF     "entryZeroCoeff"
-#define EDITSETDLG_CHECK_ANLYS_NOROOTS  "checkAnlysNoRoots"
+#define EDITSETDLG_OBJREF_COMBO_UNIT_FREQU      DLG_MAKE_OBJREF("comboUnitFrequ")
+#define EDITSETDLG_OBJREF_COMBO_UNIT_TIME       DLG_MAKE_OBJREF("comboUnitTime")
+#define EDITSETDLG_OBJREF_SPIN_PREC             DLG_MAKE_OBJREF("spinOutputPrec")
+#define EDITSETDLG_OBJREF_ENTRY_ZERO_COEFF      DLG_MAKE_OBJREF("entryZeroCoeff")
+#define EDITSETDLG_OBJREF_CHECK_ANLYS_NOROOTS   DLG_MAKE_OBJREF("checkAnlysNoRoots")
 
-#define EDITINFODLG_ENTRY_AUTHOR        "entryAuthor"
-#define EDITINFODLG_ENTRY_TITLE         "entryTitle"
-#define EDITINFODLG_TEXTVIEW_DESC       "textviewDesc"
+#define EDITINFODLG_OBJREF_ENTRY_AUTHOR         DLG_MAKE_OBJREF("entryAuthor")
+#define EDITINFODLG_OBJREF_ENTRY_TITLE          DLG_MAKE_OBJREF("entryTitle")
+#define EDITINFODLG_OBJREF_TEXTVIEW_DESC        DLG_MAKE_OBJREF("textviewDesc")
 
-#define EDITINFODLG_ENTRY_AUTHOR_MAXLEN 32
-#define EDITINFODLG_ENTRY_TITLE_MAXLEN  80
+#define EDITINFODLG_MAXLEN_ENTRY_AUTHOR         32
+#define EDITINFODLG_MAXLEN_ENTRY_TITLE          80
 
 
 /* LOCAL VARIABLE DEFINITIONS *************************************************/
 
-/** Frequency units
+/**
+ * \brief Frequency units.
+ * \note  No translation of units!
  */
-static PLOT_UNIT unitF[] =
+static const PLOT_UNIT unitF[] =
 {
     {"Hz", 1.0},
     {"kHz", GSL_CONST_NUM_KILO},
@@ -49,9 +52,11 @@ static PLOT_UNIT unitF[] =
 };
 
 
-/** Time units
+/**
+ * \brief Time units.
+ * \note  No translation of units!
  */
-static PLOT_UNIT unitT[] =
+static const PLOT_UNIT unitT[] =
 {
     {"s", 1.0},
     {"ms", GSL_CONST_NUM_MILLI},
@@ -69,8 +74,9 @@ static char *dupInfoStr (const char* info);
 static GtkWidget* createInfoDlg (GtkWidget *topWidget, const DFCPRJ_INFO *pInfo);
 static GtkWidget* createSettingsDlg (GtkWidget *topWidget,
                                      const CFG_GENERAL_SETTINGS* pPrefs);
-static int searchUnit (PLOT_UNIT units[], int size, const char* unitName);
-static GtkResponseType editDlgSettingsAccept (GtkWidget* dialog);
+static int searchUnit (const PLOT_UNIT* units, int size, const char* unitName);
+static GtkResponseType editDlgSettingsAccept (GtkWidget* dialog,
+                                              unsigned int prefFlagsOld);
 
 
 
@@ -88,19 +94,12 @@ static GtkResponseType editDlgSettingsAccept (GtkWidget* dialog);
 static GtkWidget* createSettingsDlg (GtkWidget *topWidget,
                                      const CFG_GENERAL_SETTINGS* pPrefs)
 {
-    static const DLG_ACTION_BTN actions[] =
-    {
-        {GUI_BUTTON_LABEL_GTK_HELP, GUI_BUTTON_IMAGE_HELP, GTK_RESPONSE_HELP},
-        {GUI_BUTTON_LABEL_GTK_CANCEL, GUI_BUTTON_IMAGE_CANCEL, GTK_RESPONSE_CANCEL},
-        {GUI_BUTTON_LABEL_GTK_OK, GUI_BUTTON_IMAGE_OK, GTK_RESPONSE_OK}
-    };
-
-    int i;
-    char text[128];
     GtkWidget *widget, *label, *box, *table, *notebook;
-    GtkAdjustment *spinAdjust;
 
-    GtkWidget *dialog = dlgNewDialog (topWidget, _(PACKAGE " Settings"));
+    char* title = g_strdup_printf ("%s %s", PACKAGE, _("Settings"));
+    GtkWidget *dialog = dlgNewDialog (topWidget, title);
+
+    g_free (title);
     gtk_window_set_icon_name (GTK_WINDOW (dialog), GUI_ICON_IMAGE_PREFS);
 
     notebook = gtk_notebook_new ();
@@ -113,71 +112,70 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget,
     gtk_container_set_border_width (GTK_CONTAINER (box), GUI_DIALOG_BORDER_WIDTH);
     gtk_container_add (GTK_CONTAINER (notebook), box);
 
-    table = gtk_grid_new ();                /* gtk_table_new (3, 2, FALSE); */
-    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
-    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
+    table = dlgNewTable (0);                /* gtk_table_new (3, 2, FALSE); */
     gtk_box_pack_start (GTK_BOX (box), table, FALSE, FALSE, 0);
 
-    spinAdjust = gtk_adjustment_new (pPrefs->outPrec, 1, DBL_DIG, 1, 1, 0);
-    widget = gtk_spin_button_new (spinAdjust, 1, 0);
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 0, 1, 1);
-    gtk_widget_set_tooltip_text (
-        widget, _("Max. number of significant digits when output floating "
-                  "point decimal numbers"));
-    gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (widget), TRUE);
-    GLADE_HOOKUP_OBJECT (dialog, widget, EDITSETDLG_SPIN_PREC);
+    { /* output precision */
+        static const DLG_EDIT_ATTACH spinOutPrec =
+        {
+            .left = 0, .top = 0,
+            .front = N_("Output _precision"),
+            .tooltip = N_("Max. number of significant digits when output "
+                          "floating point decimal numbers"),
+            .objref = EDITSETDLG_OBJREF_SPIN_PREC,
+            .hexpand = FALSE,
+            .back = NULL,
+            .lower = 1,
+            .upper = DBL_DIG,
+        };
 
-    label = gtk_label_new_with_mnemonic (_("Output _precision"));
-    gtk_grid_attach (GTK_GRID (table), label, 0, 0, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
+        (void) dlgNewSpinOnTable (dialog, table, pPrefs->outPrec, &spinOutPrec);
+    }
 
-    box = gtk_event_box_new ();
-    gtk_grid_attach (GTK_GRID (table), box, 1, 1, 1, 1);
-    gtk_widget_set_tooltip_text (
-        box, _("Frequency unit to be used for input/output"));
+    { /* frequency unit */
+        static const DLG_COMBO_ATTACH comboFreqUnit =
+        {
+            .left = 0, .top = 1, .width = 1,
+            .front = N_("_Frequency unit"),
+            .tooltip = N_("Frequency unit to be used for input/output"),
+            .objref = EDITSETDLG_OBJREF_COMBO_UNIT_FREQU,
+            .num = N_ELEMENTS (unitF),
+            .items = {
+                [0] = unitF[0].name,
+                [1] = unitF[1].name,
+                [2] = unitF[2].name,
+                [3] = unitF[3].name }
+        };
 
-    widget = gtk_combo_box_text_new ();
-    gtk_container_add (GTK_CONTAINER (box), widget);
-    GLADE_HOOKUP_OBJECT (dialog, widget, EDITSETDLG_COMBO_UNIT_FREQU);
+        widget = dlgNewComboOnTable (dialog, table, &comboFreqUnit);
 
-    for (i = 0; i < N_ELEMENTS (unitF); i++)
-    {
-        gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (widget),
-                                        unitF[i].name);
-    } /* for */
+        gtk_combo_box_set_active (
+            GTK_COMBO_BOX (widget),
+            searchUnit (unitF, N_ELEMENTS (unitF), pPrefs->frequUnit.name));
+    }
 
-    gtk_combo_box_set_active (GTK_COMBO_BOX (widget),
-                              searchUnit (unitF, N_ELEMENTS (unitF),
-                                          pPrefs->frequUnit.name));
-    label = gtk_label_new_with_mnemonic (_("_Frequency unit"));
-    gtk_grid_attach (GTK_GRID (table), label, 0, 1, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
+    { /* time unit */
+        static const DLG_COMBO_ATTACH comboTimeUnit =
+        {
+            .left = 0, .top = 2, .width = 1,
+            .front = N_("_Time unit"),
+            .tooltip = N_("Time unit to be used for input/output"),
+            .objref = EDITSETDLG_OBJREF_COMBO_UNIT_TIME,
+            .num = N_ELEMENTS (unitT),
+            .items = {
+                [0] = unitT[0].name,
+                [1] = unitT[1].name,
+                [2] = unitT[2].name,
+                [3] = unitT[3].name,
+                [4] = unitT[4].name }
+        };
 
-    box = gtk_event_box_new ();
-    gtk_grid_attach (GTK_GRID (table), box, 1, 2, 1, 1);
-    gtk_widget_set_tooltip_text (
-        box, _("Time unit to be used for input/output"));
+        widget = dlgNewComboOnTable (dialog, table, &comboTimeUnit);
 
-    widget = gtk_combo_box_text_new ();
-    gtk_container_add (GTK_CONTAINER (box), widget);
-    GLADE_HOOKUP_OBJECT (dialog, widget, EDITSETDLG_COMBO_UNIT_TIME);
-
-    for (i = 0; i < N_ELEMENTS (unitT); i++)
-    {
-        gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (widget),
-                                        unitT[i].name);
-    } /* for */
-
-    gtk_combo_box_set_active (GTK_COMBO_BOX (widget),
-                              searchUnit (unitT, N_ELEMENTS (unitT),
-                                          pPrefs->timeUnit.name));
-
-    label = gtk_label_new_with_mnemonic (_("_Time unit"));
-    gtk_grid_attach (GTK_GRID (table), label, 0, 2, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
+        gtk_combo_box_set_active (GTK_COMBO_BOX (widget),
+                                  searchUnit (unitT, N_ELEMENTS (unitT),
+                                              pPrefs->timeUnit.name));
+    }
 
     label = gtk_label_new_with_mnemonic (_("_In-/Output"));
     gtk_notebook_set_tab_label (GTK_NOTEBOOK (notebook),
@@ -189,26 +187,26 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget,
     gtk_container_set_border_width (GTK_CONTAINER (box), GUI_DIALOG_BORDER_WIDTH);
     gtk_container_add (GTK_CONTAINER (notebook), box);
 
-    table = gtk_grid_new ();
-    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
-    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
+    table = dlgNewTable (0);
     gtk_container_add (GTK_CONTAINER (box), table);
 
-    label = gtk_label_new_with_mnemonic (_("Coefficient(s) _zero threshold"));
-    gtk_grid_attach (GTK_GRID (table), label, 0, 0, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
+    { /* zero threshold for coefficients */
+        static const DLG_EDIT_ATTACH editZeroCoeff =
+        {
+            .left = 0, .top = 0, .chwidth = GUI_ENTRY_FLOAT_WIDTH,
+            .front = N_("Coefficient(s) _zero threshold"),
+            .tooltip = N_("Coefficients below this value are treated as zero"),
+            .objref = EDITSETDLG_OBJREF_ENTRY_ZERO_COEFF,
+            .hexpand = TRUE,
+            .back = NULL,
+        };
 
-    widget = gtk_entry_new ();
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 0, 1, 1);
-    gtk_widget_set_tooltip_text (
-        widget, _("Coefficients below this value are treated as zero"));
-    gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
-    /* NOTE: Do not use dlgSetDouble() here, because it uses pPrefs->outPrec */
-    g_snprintf (text, sizeof(text), "%.*G", DBL_DIG, pPrefs->zeroCoeff);
-    gtk_entry_set_text (GTK_ENTRY (widget), text);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
-    GLADE_HOOKUP_OBJECT (dialog, widget, EDITSETDLG_ENTRY_ZERO_COEFF);
+        char text[128];
+
+        /* NOTE: Do not use dlgSetFloat(), because it uses pPrefs->outPrec */
+        g_snprintf (text, sizeof(text), "%.*G", DBL_DIG, pPrefs->zeroCoeff);
+        (void) dlgNewEditOnTable (dialog, table, text, &editZeroCoeff);
+    }
 
     label = gtk_label_new_with_mnemonic (_("_Synthesis"));
     gtk_notebook_set_tab_label (GTK_NOTEBOOK (notebook),
@@ -220,25 +218,44 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget,
     gtk_container_set_border_width (GTK_CONTAINER (box), GUI_DIALOG_BORDER_WIDTH);
     gtk_container_add (GTK_CONTAINER (notebook), box);
 
-    widget = gtk_check_button_new_with_mnemonic (_("_No roots calculation"));
-    gtk_container_add (GTK_CONTAINER (box), widget);
-    gtk_widget_set_tooltip_text (widget,
-                                 _("Suppress roots calculation and do not "
-                                   "display them (for stability analysis).\n"
-                                   "You will need to restart the application "
-                                   "for this setting to take effect!"));
-    gtk_toggle_button_set_active (
-        GTK_TOGGLE_BUTTON (widget), pPrefs->flags & CFG_PREFS_FLAG_ANLYS_NOROOTS);
+    table = dlgNewTable (0);
+    gtk_container_add (GTK_CONTAINER (box), table);
 
-    GLADE_HOOKUP_OBJECT (dialog, widget, EDITSETDLG_CHECK_ANLYS_NOROOTS);
+    {
+        static const DLG_CHKBTN_ATTACH chkBtnNoRootsDesc =
+        {
+            .left = 0, .top = 0, .width = 1,
+            .name = N_("_Avoid roots calculation"),
+            .tooltip = N_("Suppress roots calculation and do not display "
+                          "them (for stability analysis).\n"
+                          "You will need to restart the application for "
+                          "this setting to take effect!"),
+            .objref = EDITSETDLG_OBJREF_CHECK_ANLYS_NOROOTS
+        };
+
+
+        (void) dlgNewChkButtonOnTable (
+            dialog, table, pPrefs->flags & CFG_PREFS_FLAG_ANLYS_NOROOTS,
+            &chkBtnNoRootsDesc);
+    }
 
     label = gtk_label_new_with_mnemonic (_("_Analysis"));
     gtk_notebook_set_tab_label (GTK_NOTEBOOK (notebook),
                                 gtk_notebook_get_nth_page (
                                     GTK_NOTEBOOK (notebook), 2), label);
 
-    /* action area (buttons), then show dialog */
-    dlgAddActionButtons (dialog, GTK_RESPONSE_OK, N_ELEMENTS (actions), actions);
+    { /* action area (buttons) */
+        static const DLG_ACTION_BTN actions[] =
+        {
+            {GUI_BUTTON_LABEL_HELP_MSGID, GUI_BUTTON_IMAGE_HELP, GTK_RESPONSE_HELP},
+            {GUI_BUTTON_LABEL_CANCEL_MSGID, GUI_BUTTON_IMAGE_CANCEL, GTK_RESPONSE_CANCEL},
+            {GUI_BUTTON_LABEL_OK_MSGID, GUI_BUTTON_IMAGE_OK, GTK_RESPONSE_OK}
+        };
+
+        dlgAddActionButtons (dialog, GTK_RESPONSE_OK,
+                             N_ELEMENTS (actions), actions);
+    }
+
     gtk_widget_show_all (dialog);
 
     return dialog;
@@ -256,7 +273,7 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget,
  *  \return             Index of unit in array \p units. If not found then it
  *                      returns 0.
  ******************************************************************************/
-static int searchUnit (PLOT_UNIT units[], int size, const char* unitName)
+static int searchUnit (const PLOT_UNIT* units, int size, const char* unitName)
 {
     int i;
 
@@ -277,20 +294,24 @@ static int searchUnit (PLOT_UNIT units[], int size, const char* unitName)
 /** Reads and possibly accepts all values from a \e Settings dialog.
  *
  *  \param dialog       Dialog widget handle.
+ *  \param prefFlagsOld Old general settings flags (from time before dialog).
  *
  *  \return             GTK_RESPONSE_OK on success, else GTK_RESPONSE_REJECT.
  ******************************************************************************/
-static GtkResponseType editDlgSettingsAccept (GtkWidget* dialog)
+static GtkResponseType editDlgSettingsAccept (GtkWidget* dialog,
+                                              unsigned int prefFlagsOld)
 {
     CFG_GENERAL_SETTINGS prefs;
 
-    int idxTime = gtk_combo_box_get_active(
-        GTK_COMBO_BOX (lookup_widget (dialog, EDITSETDLG_COMBO_UNIT_TIME)));
-    int idxFrequ = gtk_combo_box_get_active(
-        GTK_COMBO_BOX (lookup_widget (dialog, EDITSETDLG_COMBO_UNIT_FREQU)));
+    int idxTime = gtk_combo_box_get_active (
+        GTK_COMBO_BOX (HOOKUP_OBJFIND (dialog,
+                                       EDITSETDLG_OBJREF_COMBO_UNIT_TIME)));
+    int idxFrequ = gtk_combo_box_get_active (
+        GTK_COMBO_BOX (HOOKUP_OBJFIND (dialog,
+                                       EDITSETDLG_OBJREF_COMBO_UNIT_FREQU)));
 
-    if (dlgGetInt (dialog, EDITSETDLG_SPIN_PREC, 1, DBL_DIG, &prefs.outPrec) &&
-        dlgGetDouble (dialog, EDITSETDLG_ENTRY_ZERO_COEFF, 0.0, 0.5, 1.0, &prefs.zeroCoeff))
+    if (dlgGetInt (dialog, EDITSETDLG_OBJREF_SPIN_PREC, 1, DBL_DIG, &prefs.outPrec) &&
+        dlgGetFloat (dialog, EDITSETDLG_OBJREF_ENTRY_ZERO_COEFF, 0.0, 0.5, 1.0, &prefs.zeroCoeff))
     {
         prefs.timeUnit = unitT[idxTime];
         prefs.frequUnit = unitF[idxFrequ];
@@ -298,9 +319,19 @@ static GtkResponseType editDlgSettingsAccept (GtkWidget* dialog)
 
         if (gtk_toggle_button_get_active (
                 GTK_TOGGLE_BUTTON (
-                    lookup_widget (dialog, EDITSETDLG_CHECK_ANLYS_NOROOTS))))
+                    HOOKUP_OBJFIND (dialog, EDITSETDLG_OBJREF_CHECK_ANLYS_NOROOTS))))
         {
             prefs.flags |= CFG_PREFS_FLAG_ANLYS_NOROOTS;
+        } /* if */
+
+        if ((prefFlagsOld ^ prefs.flags) & CFG_PREFS_FLAG_ANLYS_NOROOTS)
+        {
+            msgBoxWarn (dialog,
+                        _("You have changed the analysis option \"Avoid "
+                          "roots calculation\".\n\n"
+                          "Please notice that you will need to restart "
+                          "the application\n"
+                          "for this setting to take effect!"));
         } /* if */
 
         cfgSetGeneralPrefs (&prefs);                /* save new preferences */
@@ -326,17 +357,12 @@ static GtkResponseType editDlgSettingsAccept (GtkWidget* dialog)
  ******************************************************************************/
 static GtkWidget* createInfoDlg (GtkWidget *topWidget, const DFCPRJ_INFO *pInfo)
 {
-    static const DLG_ACTION_BTN actions[] =
-    {
-        {GUI_BUTTON_LABEL_GTK_HELP, GUI_BUTTON_IMAGE_HELP, GTK_RESPONSE_HELP},
-        {GUI_BUTTON_LABEL_GTK_CANCEL, GUI_BUTTON_IMAGE_CANCEL, GTK_RESPONSE_CANCEL},
-        {GUI_BUTTON_LABEL_GTK_OK, GUI_BUTTON_IMAGE_OK, GTK_RESPONSE_OK}
-    };
-
+    int height;
+    PangoLayout *layout;
     GtkWidget *widget, *entry, *label, *table;
 
     GtkWidget *dialog = dlgNewDialog (topWidget, _("Project Info"));
-    GdkPixbuf *pixbuf = createPixbufFromFile (PACKAGE_ICON);
+    GdkPixbuf *pixbuf = dlgNewPixbufFromFile (PACKAGE_ICON);
 
     if (pixbuf != NULL)
     {
@@ -344,70 +370,62 @@ static GtkWidget* createInfoDlg (GtkWidget *topWidget, const DFCPRJ_INFO *pInfo)
         g_object_unref (pixbuf);
     } /* if */
 
-    table = gtk_grid_new ();                /* gtk_table_new (3, 2, FALSE); */
-    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
-    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
+    table = dlgNewTable (0);                /* gtk_table_new (3, 2, FALSE); */
     gtk_box_pack_start (
         GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))),
         table, TRUE, TRUE, 0);
 
-    /* author */
-    entry = gtk_entry_new ();
-    gtk_grid_attach (GTK_GRID (table), entry, 1, 0, 1, 1);
-    gtk_widget_set_halign (entry, GTK_ALIGN_FILL);
-    gtk_widget_set_hexpand (entry, TRUE);
-    gtk_widget_set_tooltip_text (entry, _("Author of filter/system"));
-    gtk_entry_set_width_chars (GTK_ENTRY (entry), EDITINFODLG_ENTRY_AUTHOR_MAXLEN);
-    gtk_entry_set_max_length (GTK_ENTRY (entry), EDITINFODLG_ENTRY_AUTHOR_MAXLEN);
-    gtk_entry_set_text (GTK_ENTRY (entry),
-                        (pInfo->author == NULL) ? g_get_user_name () : pInfo->author);
-    gtk_entry_set_activates_default (GTK_ENTRY (entry), TRUE);
-    gtk_widget_grab_focus (entry);
-    GLADE_HOOKUP_OBJECT (dialog, entry, EDITINFODLG_ENTRY_AUTHOR);
+    { /* author */
+        static const DLG_EDIT_ATTACH editAuthor =
+        {
+            .left = 0, .top = 0, .chwidth = EDITINFODLG_MAXLEN_ENTRY_AUTHOR,
+            .front = N_("_Author"),
+            .tooltip = N_("Author of filter/system"),
+            .objref = EDITINFODLG_OBJREF_ENTRY_AUTHOR,
+            .hexpand = TRUE,
+        };
 
-    label = gtk_label_new_with_mnemonic (_("_Author"));
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), entry);
-    gtk_grid_attach (GTK_GRID (table), label, 0, 0, 1, 1);
+        entry = dlgNewEditOnTable (
+            dialog, table, (pInfo->author == NULL) ? g_get_user_name () :
+            pInfo->author, &editAuthor);
 
-    /* title */
-    entry = gtk_entry_new ();
-    gtk_grid_attach (GTK_GRID (table), entry, 1, 1, 1, 1);
-    gtk_widget_set_halign (entry, GTK_ALIGN_FILL);
-    gtk_widget_set_hexpand (entry, TRUE);
-    gtk_entry_set_width_chars (GTK_ENTRY (entry), EDITINFODLG_ENTRY_AUTHOR_MAXLEN);
-    gtk_entry_set_max_length (GTK_ENTRY (entry), EDITINFODLG_ENTRY_TITLE_MAXLEN);
-    gtk_entry_set_activates_default (GTK_ENTRY (entry), TRUE);
+        gtk_widget_grab_focus (entry);
+    }
 
-    if (pInfo->title != NULL)
-    {
-        gtk_entry_set_text (GTK_ENTRY (entry), pInfo->title);
-    } /* if */
+    { /* title */
+        static const DLG_EDIT_ATTACH editTitle =
+        {
+            .left = 0, .top = 1, .chwidth = EDITINFODLG_MAXLEN_ENTRY_AUTHOR,
+            .front = N_("_Title"),
+            .tooltip = N_("Project title"),
+            .objref = EDITINFODLG_OBJREF_ENTRY_TITLE,
+            .hexpand = TRUE,
+        };
 
-    gtk_widget_set_tooltip_text (entry, _("Project title"));
-    GLADE_HOOKUP_OBJECT (dialog, entry, EDITINFODLG_ENTRY_TITLE);
-
-    label = gtk_label_new_with_mnemonic (_("_Title"));
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), entry);
-    gtk_grid_attach (GTK_GRID (table), label, 0, 1, 1, 1);
+        entry = dlgNewEditOnTable (dialog, table, (pInfo->title == NULL) ?
+                                                  "" : pInfo->title, &editTitle);
+        gtk_entry_set_max_length (GTK_ENTRY (entry),
+                                  EDITINFODLG_MAXLEN_ENTRY_TITLE);
+    }
 
     /* description */
     widget = gtk_scrolled_window_new (NULL, NULL);
     gtk_grid_attach (GTK_GRID (table), widget, 1, 2, 1, 1);
-    gtk_widget_set_hexpand (widget, TRUE);
-    gtk_widget_set_halign (widget, GTK_ALIGN_FILL);
-    gtk_widget_set_vexpand (widget, TRUE);
-    gtk_widget_set_valign (widget, GTK_ALIGN_FILL);
-    gtk_scrolled_window_set_policy (
-        GTK_SCROLLED_WINDOW (widget), GTK_POLICY_NEVER, GTK_POLICY_AUTOMATIC);
+    gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (widget),
+                                    GTK_POLICY_AUTOMATIC,
+                                    GTK_POLICY_AUTOMATIC);
     gtk_scrolled_window_set_shadow_type (
         GTK_SCROLLED_WINDOW (widget), GTK_SHADOW_IN);
 
     entry = gtk_text_view_new ();
     gtk_container_add (GTK_CONTAINER (widget), entry);
-    gtk_text_view_set_wrap_mode (GTK_TEXT_VIEW (entry), GTK_WRAP_WORD);
+    gtk_text_view_set_wrap_mode (GTK_TEXT_VIEW (entry), GTK_WRAP_NONE);
     gtk_widget_set_tooltip_text (entry, _("Project description"));
+    layout = pango_layout_new (gtk_widget_get_pango_context (entry));
+    pango_layout_set_text (layout, "M\nM\nM\nM\nM\nM\nM\nM", -1); /* 8 lines */
+    pango_layout_get_size (layout, NULL, &height);
+    g_object_unref (layout);
+    gtk_widget_set_size_request (widget, -1, PANGO_PIXELS (height));
 
     if (pInfo->desc != NULL)
     {
@@ -415,15 +433,23 @@ static GtkWidget* createInfoDlg (GtkWidget *topWidget, const DFCPRJ_INFO *pInfo)
             gtk_text_view_get_buffer (GTK_TEXT_VIEW (entry)), pInfo->desc, -1);
     } /* if */
 
-    GLADE_HOOKUP_OBJECT (dialog, entry, EDITINFODLG_TEXTVIEW_DESC);
+    HOOKUP_OBJREF (dialog, entry, EDITINFODLG_OBJREF_TEXTVIEW_DESC);
 
-    label = gtk_label_new_with_mnemonic (_("_Description"));
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
+    label = dlgNewLabel (_("_Description"), GTK_ALIGN_END, widget);
     gtk_grid_attach (GTK_GRID (table), label, 0, 2, 1, 1);
 
-    /* action area (buttons), then show dialog */
-    dlgAddActionButtons (dialog, GTK_RESPONSE_OK, N_ELEMENTS (actions), actions);
+    { /* action area (buttons) */
+        static const DLG_ACTION_BTN actions[] =
+        {
+            {GUI_BUTTON_LABEL_HELP_MSGID, GUI_BUTTON_IMAGE_HELP, GTK_RESPONSE_HELP},
+            {GUI_BUTTON_LABEL_CANCEL_MSGID, GUI_BUTTON_IMAGE_CANCEL, GTK_RESPONSE_CANCEL},
+            {GUI_BUTTON_LABEL_OK_MSGID, GUI_BUTTON_IMAGE_OK, GTK_RESPONSE_OK}
+        };
+
+        dlgAddActionButtons (dialog, GTK_RESPONSE_OK,
+                             N_ELEMENTS (actions), actions);
+    }
+
     gtk_widget_show_all (dialog);
 
     return dialog;
@@ -477,8 +503,12 @@ void editDlgSettingsActivate (GtkWidget* widget, gpointer user_data)
 {
     gint result;
 
+    const CFG_GENERAL_SETTINGS* pPrefs = cfgGetGeneralPrefs ();
+    unsigned prefFlagsOld = pPrefs->flags;
+
     GtkWidget *dialog = createSettingsDlg (
-        gtk_widget_get_toplevel (widget), cfgGetGeneralPrefs ());
+        gtk_widget_get_toplevel (widget), pPrefs);
+
     do
     {
         result = gtk_dialog_run (GTK_DIALOG (dialog));
@@ -486,7 +516,7 @@ void editDlgSettingsActivate (GtkWidget* widget, gpointer user_data)
         switch (result)
         {
             case GTK_RESPONSE_OK:
-                result = editDlgSettingsAccept (dialog);
+                result = editDlgSettingsAccept (dialog, prefFlagsOld);
                 break;
 
 #if PACKAGE_HELP_ENABLE
@@ -529,8 +559,9 @@ void editDlgInfoActivate (GtkWidget* widget, gpointer user_data)
     GtkTextIter start, stop;
 
     DFCPRJ_INFO info = {NULL, NULL, NULL};
-    GtkWidget *dialog = createInfoDlg (gtk_widget_get_toplevel (widget),
-                                       dfcPrjGetInfo ());
+    GtkWidget *dialog = createInfoDlg (
+        gtk_widget_get_toplevel (widget), dfcPrjGetInfo ());
+
     do
     {
         result = gtk_dialog_run (GTK_DIALOG (dialog));
@@ -539,26 +570,29 @@ void editDlgInfoActivate (GtkWidget* widget, gpointer user_data)
         {
             case GTK_RESPONSE_OK:
                 info.author = dupInfoStr (
-                    gtk_entry_get_text (                        /* get author */
+                    gtk_entry_get_text (                      /* get author */
                         GTK_ENTRY (
-                            lookup_widget (dialog, EDITINFODLG_ENTRY_AUTHOR))));
+                            HOOKUP_OBJFIND (dialog,
+                                            EDITINFODLG_OBJREF_ENTRY_AUTHOR))));
 
                 info.title = dupInfoStr (
-                    gtk_entry_get_text (                         /* get title */
+                    gtk_entry_get_text (                       /* get title */
                         GTK_ENTRY (
-                            lookup_widget (dialog, EDITINFODLG_ENTRY_TITLE))));
+                            HOOKUP_OBJFIND (dialog,
+                                            EDITINFODLG_OBJREF_ENTRY_TITLE))));
 
                 buffer = gtk_text_view_get_buffer (
                     GTK_TEXT_VIEW (
-                        lookup_widget (dialog, EDITINFODLG_TEXTVIEW_DESC)));
+                        HOOKUP_OBJFIND (dialog,
+                                        EDITINFODLG_OBJREF_TEXTVIEW_DESC)));
 
                 gtk_text_buffer_get_start_iter (buffer, &start);
                 gtk_text_buffer_get_end_iter (buffer, &stop);
                 tmp = gtk_text_buffer_get_text (buffer, &start, &stop, FALSE);
 
-                info.desc = dupInfoStr (tmp);              /* set description */
+                info.desc = dupInfoStr (tmp);            /* set description */
                 g_free (tmp);
-                dfcPrjSetInfo (&info);                            /* save all */
+                dfcPrjSetInfo (&info);                          /* save all */
                 mainDlgUpdateStatusbar ();
                 break; /* GTK_RESPONSE_OK */
 

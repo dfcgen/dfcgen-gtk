@@ -12,6 +12,7 @@
 #include "support.h"           /* gettext macros and file handling functions */
 
 #include <gtk/gtk.h>
+#include <float.h>  /* DBL_DIG */
 
 
 #ifdef  __cplusplus
@@ -20,7 +21,14 @@ extern "C" {
 
 
 #if (GTK_MAJOR_VERSION == 3)
-#define GUI_GTK_GETTEXT_DOMAIN  "gtk30"       /**< \e gettext domain of GTK */
+/**
+ * \brief       \e gettext domain of GTK.
+ * \note        Use the following (example) command to see all message strings in \e gettext database:
+ *              \code{.bash}
+ *              msgunfmt /usr/share/locale/de/LC_MESSAGES/gtk30.mo > gtk30.po
+ *              \endcode
+ */
+#define GUI_GTK_GETTEXT_DOMAIN  "gtk30"
 #else
 #error "Adopt GUI_GTK_GETTEXT_DOMAIN to GTK version!"
 #endif
@@ -65,7 +73,7 @@ extern "C" {
  * \param[in]   str     String to translate.
  * \return      Translated string.
  */
-#define G_(str) dgettext (GUI_GTK_GETTEXT_DOMAIN, (str))
+#define G_(str)     dgettext (GUI_GTK_GETTEXT_DOMAIN, (str))
 
 
 
@@ -89,6 +97,7 @@ extern "C" {
 #define GUI_BUTTON_IMAGE_OK             "gtk-ok"
 #define GUI_BUTTON_IMAGE_CANCEL         "gtk-cancel"
 #define GUI_BUTTON_IMAGE_APPLY          "gtk-apply"
+#define GUI_BUTTON_IMAGE_CLOSE          "gtk-close"
 #define GUI_BUTTON_IMAGE_HELP           "gtk-help"
 #define GUI_BUTTON_IMAGE_PRINT          "document-print"
 #define GUI_BUTTON_IMAGE_OPEN           "gtk-open"
@@ -105,7 +114,7 @@ extern "C" {
 #define GUI_MENU_IMAGE_PRINT            "document-print"
 #define GUI_MENU_IMAGE_OPEN             "document-open"
 #define GUI_MENU_IMAGE_SAVE             "document-save"
-#define GUI_MENU_IMAGE_SAVE_AS          "document-save-as"
+#define GUI_MENU_IMAGE_SAVEAS           "document-save-as"
 #define GUI_MENU_IMAGE_NEW              "document-new"
 #define GUI_MENU_IMAGE_EXPORT           "document-export" /* not available in Adwaita */
 #define GUI_MENU_IMAGE_PREFS            GUI_ICON_IMAGE_PREFS
@@ -114,36 +123,83 @@ extern "C" {
 /** @} */
 
 
-/** @defgroup gui_labels Re-used Labels
+/** @defgroup   gui_labels Re-used Labels
  *
+ *  @note       Defines with suffix \c MSGID are un-translated \e gettext
+ *              strings (\c LC_ALL=C).  Defines with suffix \c MSGSTR are
+ *^             translated strings, associated with a \e gettext domain and
+ *              for a particular language.
  *  @{
  */
-#define GUI_BUTTON_LABEL_GTK_OK         "_OK" /* LC_ALL name in GTK \e gettext domain */
-#define GUI_BUTTON_LABEL_GTK_CANCEL     "_Cancel"
-#define GUI_BUTTON_LABEL_GTK_APPLY      "_Apply"
-#define GUI_BUTTON_LABEL_GTK_HELP       "_Help"
-#define GUI_BUTTON_LABEL_GTK_PRINT      "_Print"
+#define GUI_BUTTON_LABEL_OK_MSGID       "_OK"
+#define GUI_BUTTON_LABEL_OK_MSGSTR      G_("_OK")
 
-#define GUI_BUTTON_LABEL_OK             G_(GUI_BUTTON_LABEL_GTK_OK)
-#define GUI_BUTTON_LABEL_CANCEL         G_(GUI_BUTTON_LABEL_GTK_CANCEL)
-#define GUI_BUTTON_LABEL_APPLY          G_(GUI_BUTTON_LABEL_GTK_APPLY)
-#define GUI_BUTTON_LABEL_HELP           G_(GUI_BUTTON_LABEL_GTK_HELP)
-#define GUI_BUTTON_LABEL_PRINT          G_(GUI_BUTTON_LABEL_GTK_PRINT)
+#define GUI_BUTTON_LABEL_CANCEL_MSGID   "_Cancel"
+#define GUI_BUTTON_LABEL_CANCEL_MSGSTR  G_("_Cancel")
 
-#define GUI_BUTTON_LABEL_SETTINGS       _("Settings")
+#define GUI_BUTTON_LABEL_APPLY_MSGID    "_Apply"
+#define GUI_BUTTON_LABEL_APPLY_MSGSTR   G_("_Apply")
 
-#define GUI_MENU_LABEL_HELP             G_("_Help")
-#define GUI_MENU_LABEL_MANUAL           _("Manual")
-#define GUI_MENU_LABEL_ABOUT            G_("About")
-#define GUI_MENU_LABEL_PRINT            GUI_BUTTON_LABEL_PRINT
-#define GUI_MENU_LABEL_OPEN             G_("_Open")
-#define GUI_MENU_LABEL_SAVE             G_("_Save")
-#define GUI_MENU_LABEL_SAVE_AS          _("Save _As")
-#define GUI_MENU_LABEL_NEW              _("_New")
-#define GUI_MENU_LABEL_EXPORT           _("_Export")
-#define GUI_MENU_LABEL_SETTINGS         GUI_BUTTON_LABEL_SETTINGS
-#define GUI_MENU_LABEL_INFO             _("Project Info")
-#define GUI_MENU_LABEL_QUIT             _("_Quit")
+#define GUI_BUTTON_LABEL_CLOSE_MSGID    "_Close"
+#define GUI_BUTTON_LABEL_CLOSE_MSGSTR   G_("_Close")
+
+#define GUI_BUTTON_LABEL_HELP_MSGID     "_Help"
+#define GUI_BUTTON_LABEL_HELP_MSGSTR    G_("_Help")
+
+#define GUI_BUTTON_LABEL_PRINT_MSGID    "_Print"
+#define GUI_BUTTON_LABEL_PRINT_MSGSTR   G_("_Print")
+
+#define GUI_BUTTON_LABEL_PREFS_MSGSTR   G_("_Preferences")
+
+
+#define GUI_MENU_LABEL_HELP_DOMAIN      GUI_GTK_GETTEXT_DOMAIN
+#define GUI_MENU_LABEL_HELP_MSGID       "_Help"
+#define GUI_MENU_LABEL_HELP_MSGSTR      G_("_Help")
+
+#define GUI_MENU_LABEL_MANUAL_DOMAIN    GETTEXT_PACKAGE
+#define GUI_MENU_LABEL_MANUAL_MSGID     "Manual"
+#define GUI_MENU_LABEL_MANUAL_MSGSTR    _("Manual")
+
+#define GUI_MENU_LABEL_ABOUT_DOMAIN     GUI_GTK_GETTEXT_DOMAIN
+#define GUI_MENU_LABEL_ABOUT_MSGID      "About"
+#define GUI_MENU_LABEL_ABOUT_MSGSTR     G_("About")
+
+#define GUI_MENU_LABEL_PRINT_DOMAIN     GUI_GTK_GETTEXT_DOMAIN
+#define GUI_MENU_LABEL_PRINT_MSGID      "_Print"
+#define GUI_MENU_LABEL_PRINT_MSGSTR     G_("_Print")
+
+#define GUI_MENU_LABEL_OPEN_DOMAIN      GUI_GTK_GETTEXT_DOMAIN
+#define GUI_MENU_LABEL_OPEN_MSGID       "_Open"
+#define GUI_MENU_LABEL_OPEN_MSGSTR      G_("_Open")
+
+#define GUI_MENU_LABEL_SAVE_DOMAIN      GUI_GTK_GETTEXT_DOMAIN
+#define GUI_MENU_LABEL_SAVE_MSGID       "_Save"
+#define GUI_MENU_LABEL_SAVE_MSGSTR      G_("_Save")
+
+#define GUI_MENU_LABEL_NEW_DOMAIN       GUI_GTK_GETTEXT_DOMAIN
+#define GUI_MENU_LABEL_NEW_MSGID        "_New"
+#define GUI_MENU_LABEL_NEW_MSGSTR       G_("_New")
+
+
+#define GUI_MENU_LABEL_SAVEAS_DOMAIN    GUI_GTK_GETTEXT_DOMAIN
+#define GUI_MENU_LABEL_SAVEAS_MSGID     "Save _As"
+#define GUI_MENU_LABEL_SAVEAS_MSGSTR    G_("Save _As")
+
+#define GUI_MENU_LABEL_PREFS_DOMAIN     GUI_GTK_GETTEXT_DOMAIN
+#define GUI_MENU_LABEL_PREFS_MSGID      "_Preferences"
+#define GUI_MENU_LABEL_PREFS_MSGSTR     G_("_Preferences")
+
+#define GUI_MENU_LABEL_EXPORT_DOMAIN    GETTEXT_PACKAGE         /* config.h */
+#define GUI_MENU_LABEL_EXPORT_MSGID     N_("_Export")
+#define GUI_MENU_LABEL_EXPORT_MSGSTR    _("_Export")
+
+#define GUI_MENU_LABEL_INFO_DOMAIN      GETTEXT_PACKAGE         /* config.h */
+#define GUI_MENU_LABEL_INFO_MSGID       N_("Project Info")
+#define GUI_MENU_LABEL_INFO_MSGSTR      _("Project Info")
+
+#define GUI_MENU_LABEL_QUIT_DOMAIN      GUI_GTK_GETTEXT_DOMAIN
+#define GUI_MENU_LABEL_QUIT_MSGID       "_Quit"
+#define GUI_MENU_LABEL_QUIT_MSGSTR      G_("_Quit")
 
 /** @} */
 

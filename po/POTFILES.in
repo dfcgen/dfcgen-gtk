@@ -1,5 +1,5 @@
 # List of source files containing translatable strings.
-# Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+# Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
 
 # Source files
 include/gui.h
@@ -26,6 +26,7 @@ src/miscDesignDlg.c
 src/projectFile.c
 src/miscFilter.c
 src/dialogSupport.c
+src/msgBox.c
 src/responsePlot.c
 src/linFirDesignDlg.c
 src/linFirFilter.c

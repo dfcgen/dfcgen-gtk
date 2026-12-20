@@ -23,9 +23,9 @@ extern "C" {
 
 
 /* FUNCTION *******************************************************************/
-/** Creates a \e GtkDrawingArea used for roots display.
+/** Creates a \c GtkDrawingArea used for roots display.
  *
- *  \return             Pointer to widget (\e GtkDrawingArea, GDK drawable), which
+ *  \return             Pointer to widget (\c GtkDrawingArea, GDK drawable), which
  *                      is used in function rootsPlotUpdate() to draw polynomial
  *                      roots.
  ******************************************************************************/

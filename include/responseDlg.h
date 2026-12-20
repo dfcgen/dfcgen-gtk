@@ -19,6 +19,11 @@ extern "C" {
 #endif
 
 
+/* GLOBAL CONSTANT DECLARATIONS ***********************************************/
+#define RESPONSEDLG_SPIN_MAX        16384      /**< Maximum number of samples */
+
+
+
 /* EXPORTED FUNCTIONS *********************************************************/
 
 

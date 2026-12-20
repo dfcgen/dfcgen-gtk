@@ -7,7 +7,7 @@
 
 /* INCLUDE FILES **************************************************************/
 
-#include "gui.h"
+#include "dialogSupport.h"
 #include "helpDlg.h"
 
 
@@ -27,7 +27,7 @@ void helpDlgMenuAboutActivate (GtkMenuItem* menuitem, gpointer user_data)
     static const gchar *authors[] = {PACKAGE_AUTHOR, NULL};
     static const gchar *documenters[] = {PACKAGE_AUTHOR, NULL};
 
-    GdkPixbuf* pixbuf = createPixbufFromFile (PACKAGE_ICON);
+    GdkPixbuf* pixbuf = dlgNewPixbufFromFile (PACKAGE_ICON);
     gchar* version = g_strdup_printf (_("Version %s"), VERSION);
     GtkWidget* dialog = gtk_about_dialog_new ();
     gtk_window_set_transient_for (
@@ -59,7 +59,6 @@ void helpDlgMenuAboutActivate (GtkMenuItem* menuitem, gpointer user_data)
 } /* helpDlgMenuAboutActivate() */
 
 
-#if PACKAGE_HELP_ENABLE
 
 /* FUNCTION *******************************************************************/
 /** \e Manual request (activated from menu item \e Help \e Manual).
@@ -71,9 +70,13 @@ void helpDlgMenuAboutActivate (GtkMenuItem* menuitem, gpointer user_data)
  ******************************************************************************/
 void helpDlgMenuManualActivate (GtkMenuItem* menuitem, gpointer user_data)
 {
+
+#if PACKAGE_HELP_ENABLE
+
     gtk_show_uri_on_window (
         GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (menuitem))),
         GUI_HELP_URI_MANUAL, GDK_CURRENT_TIME, NULL);
-} /* helpDlgMenuManualActivate() */
 
 #endif /* PACKAGE_HELP_ENABLE */
+
+} /* helpDlgMenuManualActivate() */

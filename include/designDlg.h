@@ -10,7 +10,7 @@
 
 /* INCLUDE FILES **************************************************************/
 
-#include "gui.h"
+#include "dialogSupport.h"
 #include "miscFilter.h"
 #include "linFirFilter.h"
 #include "stdIirFilter.h"
@@ -49,9 +49,9 @@ typedef union dlg
 
 /* GLOBAL CONSTANT DECLARATIONS ***********************************************/
 
-#define DESIGN_DLG_OBJREF_VBOX_DESIGN   "vboxDesignDlg" /**< Design dialog (vertical) \c GtkBox */
-#define DESIGN_DLG_OBJREF_COMBO_CLASS   "comboFilterClass" /**< Filter class \c GtkComboBox */
-#define DESIGN_DLG_OBJREF_DRAW_ROOTS    "rootsDrawArea" /**< \c GtkDrawingArea for roots display */
+#define DESIGN_DLG_OBJREF_VBOX_DESIGN   DLG_MAKE_OBJREF("vboxDesignDlg") /**< Design dialog (vertical) \c GtkBox */
+#define DESIGN_DLG_OBJREF_COMBO_CLASS   DLG_MAKE_OBJREF("comboFilterClass") /**< Filter class \c GtkComboBox */
+#define DESIGN_DLG_OBJREF_DRAW_ROOTS    DLG_MAKE_OBJREF("rootsDrawArea") /**< \c GtkDrawingArea for roots display */
 
 
 
@@ -62,7 +62,7 @@ typedef union dlg
 /** Determines error/success after filter synthesis and throws user
  *  messages accordingly.
  *
- *  \param topWidget    Top level widget.
+ *  \param topWidget    Top level widget (or any in chain).
  *  \param err          Error returned from filter/system synthesis.
  *  \param msg          Default error message (if \p err does not indicate
  *                      a specific failure).
@@ -77,12 +77,12 @@ BOOL designDlgIsSuccess (GtkWidget* topWidget, int err, const char* msg);
 /** This function should be called, if the design dialog (box) is realized.
  *
  *
- *  \param widget       Widget pointer.
+ *  \param topWidget    Top level widget (or any in chain).
  *  \param user_data    Pointer to user data (unused).
  *
  *  \return             Nothing.
  ******************************************************************************/
-    void designDlgBoxRealize (GtkWidget *widget, gpointer user_data);
+    void designDlgBoxRealize (GtkWidget *topWidget, gpointer user_data);
 
 
 /* FUNCTION *******************************************************************/
@@ -119,7 +119,6 @@ BOOL designDlgIsSuccess (GtkWidget* topWidget, int err, const char* msg);
 void designDlgApply (GtkButton *button, gpointer data);
 
 
-#if PACKAGE_HELP_ENABLE
 
 /* FUNCTION *******************************************************************/
 /** This function should be called if the \e Help button emits the \e clicked
@@ -132,8 +131,6 @@ void designDlgApply (GtkButton *button, gpointer data);
  *
  ******************************************************************************/
 void designDlgHelp (GtkButton *button, gpointer data);
-
-#endif /* PACKAGE_HELP_ENABLE */
 
 
 #ifdef  __cplusplus

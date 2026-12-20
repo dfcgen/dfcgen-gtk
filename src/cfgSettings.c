@@ -44,8 +44,8 @@ typedef struct
     CFG_AXIS_SETTINGS y;
     PLOT_STYLE style;                                   /**< Style of graph */
     int num;                                 /**< Number of samples to take */
-    unsigned flags;                        /**< Flags, see CFG_FLAG_VISIBLE */
-    GdkRGBA color[PLOT_COLOR_SIZE];                        /**< Color array */
+    unsigned int flags;                   /**< Flags, e.g. CFG_FLAG_VISIBLE */
+    GdkRGBA colors[PLOT_COLOR_SIZE];                      /**< Colors array */
 } CFG_RESPONSE_SETTINGS;
 
 
@@ -53,9 +53,10 @@ typedef struct
 
 /* LOCAL CONSTANT DEFINITIONS *************************************************/
 
-#define CFG_DEFAULT_F_STOP      10E3              /**< Default stop frequency */
+#define CFG_DEFAULT_F_STOP      10E3            /**< Default stop frequency */
 #define CFG_DEFAULT_T_STOP      (10 / CFG_DEFAULT_F_STOP) /**< Default stop time */
-#define CFG_FLAG_VISIBLE        1             /**< Response window is visible */
+#define CFG_FLAG_VISIBLE        1    /**< Flag: response plot window exists */
+
 
 /** \brief  Color format in config file
  *  \note   To be backward compatible do not use gdk_rgba_to_string() for the
@@ -390,14 +391,14 @@ const CFG_GENERAL_SETTINGS* cfgCacheSettings (GtkWidget *widget)
 
     for (i = 0, pSet = respSet; i < RESPONSE_TYPE_SIZE; i++, pSet++)
     {
-        pSet->color[PLOT_COLOR_LABELS] =
-        pSet->color[PLOT_COLOR_AXIS_NAME] =
-        pSet->color[PLOT_COLOR_BOX] =
-        pSet->color[PLOT_COLOR_GRID] =
-        pSet->color[PLOT_COLOR_GRAPH] = colorNormal;
+        pSet->colors[PLOT_COLOR_LABELS] =
+        pSet->colors[PLOT_COLOR_AXIS_NAME] =
+        pSet->colors[PLOT_COLOR_BOX] =
+        pSet->colors[PLOT_COLOR_GRID] =
+        pSet->colors[PLOT_COLOR_GRAPH] = colorNormal;
 
-        pSet->color[PLOT_COLOR_NOTE_TEXT] =
-        pSet->color[PLOT_COLOR_NOTE_BOX] = colorInactive;
+        pSet->colors[PLOT_COLOR_NOTE_TEXT] =
+        pSet->colors[PLOT_COLOR_NOTE_BOX] = colorInactive;
     } /* for */
 
 
@@ -438,7 +439,7 @@ const CFG_GENERAL_SETTINGS* cfgCacheSettings (GtkWidget *widget)
                 {                                 /* get all colors from list */
                     if (gdk_rgba_parse (&colorNormal, colorList[colorIdx]))
                     {
-                        pSet->color[colorIdx] = colorNormal;
+                        pSet->colors[colorIdx] = colorNormal;
                     } /* if */
                     else
                     {
@@ -555,9 +556,9 @@ int cfgFlushSettings ()
         for (colorIdx = 0; colorIdx < PLOT_COLOR_SIZE; colorIdx++)
         {
             colorStr[colorIdx] = g_strdup_printf (COLOR_FORMAT_STRING,
-                                                  (guint)(pSet->color[colorIdx].red * 65535.0),
-                                                  (guint)(pSet->color[colorIdx].green * 65535.0),
-                                                  (guint)(pSet->color[colorIdx].blue * 65535.0));
+                                                  (guint)(pSet->colors[colorIdx].red * 65535.0),
+                                                  (guint)(pSet->colors[colorIdx].green * 65535.0),
+                                                  (guint)(pSet->colors[colorIdx].blue * 65535.0));
         } /* for */
 
         g_key_file_set_string_list (keyFile, pSet->key, CFG_KEY_COLORS,
@@ -611,15 +612,18 @@ int cfgFlushSettings ()
 
 
 
-/* FUNCTION *******************************************************************/
-/** Saves the response window configuration settings. It is assumed that the
- *  response window is closed when calling this function.
+/* FUNCTION *****************************************************************/
+/**
+ *  \brief  Saves the response window configuration settings.
+ *  \note   The values in \p pDiag->colors are not copied if this pointer is
+ *          \c NULL.
  *
- *  \param type         Type of response plot/window.
- *  \param pDiag        Pointer to plot which holds the current settings.
+ *  \param  type         Type of response plot.
+ *  \param  pDiag        Response plot diagram which has the current settings.
+ *  \param  exists       \c TRUE if plot window does exist, else \c FALSE.
  *
- ******************************************************************************/
-void cfgSaveResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag)
+ ****************************************************************************/
+void cfgSaveResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag, BOOL exists)
 {
     CFG_RESPONSE_SETTINGS* pSet = &respSet[type];
 
@@ -633,54 +637,61 @@ void cfgSaveResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag)
     pSet->style = pDiag->style;
     pSet->num = pDiag->num;
 
-    memcpy (pSet->color, pDiag->colors, PLOT_COLOR_SIZE * sizeof (pSet->color[0]));
-    pSet->flags &= ~CFG_FLAG_VISIBLE;              /* assume window is closed */
+    if (exists)
+    {
+        pSet->flags |= CFG_FLAG_VISIBLE;
+    } /* if */
+    else
+    {
+        pSet->flags &= ~CFG_FLAG_VISIBLE;
+    } /* else */
+
+    if (pDiag->colors != NULL)
+    {
+        memcpy (pSet->colors, pDiag->colors,
+                PLOT_COLOR_SIZE * sizeof (pSet->colors[0]));
+    } /* if */
 
 } /* cfgSaveResponseSettings() */
 
 
-/* FUNCTION *******************************************************************/
-/** Restores the response window configuration settings. It is assumed that the
- *  response window is visible when calling this function with a valid \a pDiag
- *  pointer.
+/* FUNCTION *****************************************************************/
+/**
+ *  \brief  Restores the response window configuration settings.
+ *  \note   The values in \p pDiag->colors are not copied if this pointer is
+ *          \c NULL.
  *
- *  \param type         Type of response plot/window.
- *  \param pDiag        Pointer to plot which gets the settings from last
- *                      session. If \a pDiag is NULL, then the last
- *                      \e Visibility state is returned. But notice that
- *                      colors are always unallocated.
+ *  \param  type        Type of response plot.
+ *  \param  pDiag       Response plot diagram which gets the config settings.
  *
- *  \return             TRUE if the response window should be visible (on),
- *                      FALSE if not (off).
+ *  \return             \c TRUE if the response window should be created,
+ *                      else \c FALSE (last saved state was OFF).
  *
- ******************************************************************************/
+ ****************************************************************************/
 BOOL cfgRestoreResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag)
 {
-    BOOL state;
-
     CFG_RESPONSE_SETTINGS* pSet = &respSet[type];
 
-    state = pSet->flags & CFG_FLAG_VISIBLE;            /* save old visibility */
+    pDiag->x.start = pSet->x.start;
+    pDiag->x.stop = pSet->x.stop;
+    pDiag->x.flags = pSet->x.flags;
+    pDiag->y.start = pSet->y.start;
+    pDiag->y.stop = pSet->y.stop;
+    pDiag->y.flags = pSet->y.flags;
 
-    if (pDiag != NULL)
+    pDiag->x.prec = deskPrefs.outPrec;             /* tricky (or clever ;-) */
+    pDiag->y.prec = deskPrefs.outPrec;
+
+    pDiag->style = pSet->style;
+    pDiag->num = pSet->num;
+
+    if (pDiag->colors != NULL)
     {
-        pDiag->x.start = pSet->x.start;
-        pDiag->x.stop = pSet->x.stop;
-        pDiag->x.flags = pSet->x.flags;
-        pDiag->y.start = pSet->y.start;
-        pDiag->y.stop = pSet->y.stop;
-        pDiag->y.flags = pSet->y.flags;
-
-        pDiag->style = pSet->style;
-        pDiag->num = pSet->num;
-
-        memcpy (pDiag->colors, pSet->color, PLOT_COLOR_SIZE * sizeof (pSet->color[0]));
-        pSet->flags |= CFG_FLAG_VISIBLE;                  /* prepare for save */
-
+        memcpy (pDiag->colors, pSet->colors,
+                PLOT_COLOR_SIZE * sizeof (pSet->colors[0]));
     } /* if */
 
-    return state;
-
+    return (pSet->flags & CFG_FLAG_VISIBLE);
 } /* cfgRestoreResponseSettings() */
 
 

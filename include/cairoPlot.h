@@ -1,7 +1,7 @@
 /**
  * \file        cairoPlot.h
  * \brief       Two-dimensional plot functions, normally for filter responses.
- * \copyright   Copyright (C) 2006-2022,  Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2022, 2026,  Ralf Hoppe <dfcgen@rho62.de>
  */
 
 #ifndef CAIROPLOT_H
@@ -28,9 +28,10 @@ extern "C" {
 #define PLOT_AXIS_MIN           (-PLOT_AXIS_MAX)     /**< Minimum world value */
 
 
-#define PLOT_AXIS_FLAG_LOG      1                       /**< logarithmic axis */
-#define PLOT_AXIS_FLAG_GRID     2                           /**< display grid */
-#define PLOT_AXIS_FLAG_AUTO     4                 /**< auto-scaling of y-axis */
+#define PLOT_AXIS_FLAG_LOG      (1 << 0)              /**< logarithmic axis */
+#define PLOT_AXIS_FLAG_GRID     (1 << 1)                  /**< display grid */
+#define PLOT_AXIS_FLAG_AUTO     (1 << 2)        /**< auto-scaling of y-axis */
+#define PLOT_AXIS_FLAG_USER     (1 << 15) /**< avail. for caller (unused else) */
 
 
 
@@ -47,13 +48,15 @@ extern "C" {
         PLOT_STYLE_CIRCLE_ONLY = 1,
         PLOT_STYLE_CIRCLE_SAMPLE = 2,
         PLOT_STYLE_CROSS_ONLY = 3,
-        PLOT_STYLE_BOX_ONLY = 4
+        PLOT_STYLE_BOX_ONLY = 4,
+
+        PLOT_STYLE_SIZE
     } PLOT_STYLE;
 
 
     /** Plot color identifiers.
      */
-    typedef enum 
+    typedef enum
     {
         PLOT_COLOR_LABELS = 0,       /**< Axis label numbers color identifier */
         PLOT_COLOR_GRID = 1,                 /**< Grid lines color identifier */
@@ -78,7 +81,7 @@ extern "C" {
 
             \see http://physics.nist.gov/cuu/Units.
         */
-        char *name;
+        const char *name;
         double multiplier;                      /**< Multiplier for this unit */
     } PLOT_UNIT;
 
@@ -206,7 +209,7 @@ extern "C" {
 
 /** Format string for axis name and unit (if exist).
  */
-#define PLOT_AXISNAME_FORMAT(name, unit) name " [" unit "]"
+#define PLOT_AXISNAME_FORMAT(name, unit) name "  [" unit "]"
 
 
 /* EXPORTED FUNCTIONS *********************************************************/

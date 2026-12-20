@@ -14,6 +14,7 @@
 #include "stdIirFilter.h"
 #include "filterSupport.h"
 #include "dialogSupport.h"
+#include "msgBox.h"
 #include "stdIirDesignDlg.h"
 
 
@@ -36,30 +37,29 @@ typedef struct
 
 /** Label for center frequency
  */
-#define STDIIRDLG_LABEL_CENTER_TEXT  _("f<sub>Center</sub>")
+#define STDIIRDLG_TEXT_LABEL_CENTER     N_("f<sub>Center</sub>")
 
 /** Label for cutoff frequency
  */
-#define STDIIRDLG_LABEL_CUTOFF_TEXT  _("f<sub>Cutoff</sub>")
+#define STDIIRDLG_TEXT_LABEL_CUTOFF     N_("f<sub>Cutoff</sub>")
 
 
-#define STDIIRDLG_WIDGET_MAIN   "stdIirDesignDlgMain"
-#define STDIIRDLG_COMBO_FTR     "comboFtrType"
-#define STDIIRDLG_ENTRY_BANDW   "entryBandwidth"
-#define STDIIRDLG_LABEL_CENTER  "labelCenterF"
-#define STDIIRDLG_CHKBTN_GEOMETRIC "checkGeometric"
-#define STDIIRDLG_ENTRY_CENTER  "entryCenterF"
-#define STDIIRDLG_ENTRY_CUTOFF  "entryCutF"
-#define STDIIRDLG_ENTRY_SAMPLE  "entrySampleF"
-#define STDIIRDLG_SPIN_DEGREE   "spinDegree"
-#define STDIIRDLG_ENTRY_RIPPLE  "entryRipple"
-#define STDIIRDLG_ENTRY_MINATT  "entryMinAtt"
-#define STDIIRDLG_SPIN_ANGLE    "spinAngle"
-
-#define STDIIRDLG_UNIT_CUTOFF   "unitCutF"
-#define STDIIRDLG_UNIT_SAMPLE   "unitSampleF"
-#define STDIIRDLG_UNIT_CENTER   "unitCenterF"
-#define STDIIRDLG_UNIT_BANDW    "unitBandwidth"
+#define STDIIRDLG_OBJREF_WIDGET_MAIN    DLG_MAKE_OBJREF("stdIirDesignDlgMain")
+#define STDIIRDLG_OBJREF_COMBO_FTR      DLG_MAKE_OBJREF("comboFtrType")
+#define STDIIRDLG_OBJREF_ENTRY_BANDW    DLG_MAKE_OBJREF("entryBandwidth")
+#define STDIIRDLG_OBJREF_LABEL_CENTER   DLG_MAKE_OBJREF("labelCenterF")
+#define STDIIRDLG_OBJREF_CHKBTN_GEOMETRIC DLG_MAKE_OBJREF("checkGeometric")
+#define STDIIRDLG_OBJREF_ENTRY_CENTER   DLG_MAKE_OBJREF("entryCenterF")
+#define STDIIRDLG_OBJREF_ENTRY_CUTOFF   DLG_MAKE_OBJREF("entryCutF")
+#define STDIIRDLG_OBJREF_ENTRY_SAMPLE   DLG_MAKE_OBJREF("entrySampleF")
+#define STDIIRDLG_OBJREF_SPIN_DEGREE    DLG_MAKE_OBJREF("spinDegree")
+#define STDIIRDLG_OBJREF_ENTRY_RIPPLE   DLG_MAKE_OBJREF("entryRipple")
+#define STDIIRDLG_OBJREF_ENTRY_MINATT   DLG_MAKE_OBJREF("entryMinAtt")
+#define STDIIRDLG_OBJREF_SPIN_ANGLE     DLG_MAKE_OBJREF("spinAngle")
+#define STDIIRDLG_OBJREF_UNIT_CUTOFF    DLG_MAKE_OBJREF("unitCutF")
+#define STDIIRDLG_OBJREF_UNIT_SAMPLE    DLG_MAKE_OBJREF("unitSampleF")
+#define STDIIRDLG_OBJREF_UNIT_CENTER    DLG_MAKE_OBJREF("unitCenterF")
+#define STDIIRDLG_OBJREF_UNIT_BANDW     DLG_MAKE_OBJREF("unitBandwidth")
 
 
 /* LOCAL VARIABLE DEFINITIONS *************************************************/
@@ -78,7 +78,7 @@ static STDIIR_DLG_CHAR stdIirDlgChar[STDIIR_TYPE_SIZE] =
 }; /* stdIirDlgChar[] */
 
 
-static const gboolean ftrEntry[FTR_SIZE][5] =
+static const gboolean ftrEntryEnable[FTR_SIZE][5] =
 {                  /* entryCutF, entryCenterF, entryBandwidth, checkGeometric, evenDegree */
     [FTR_NON]      = {TRUE,      FALSE,        FALSE,          FALSE,          FALSE},
     [FTR_HIGHPASS] = {FALSE,     TRUE,         FALSE,          FALSE,          FALSE},
@@ -90,11 +90,31 @@ static const gboolean ftrEntry[FTR_SIZE][5] =
 
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
 
+static void updateAllUnits (GtkWidget* topWidget, const CFG_GENERAL_SETTINGS* pPrefs);
 static void filterTypeChanged (GtkRadioButton* radiobutton, gpointer user_data);
 static void transformTypeChanged (GtkComboBox *combobox, gpointer user_data);
 
 
 /* LOCAL FUNCTION DEFINITIONS *************************************************/
+
+
+/* FUNCTION *******************************************************************/
+/** Update all edit field units in design dialog from passed-in settings.
+ *
+ *  \param topWidget    Toplevel widget.
+ *  \param pPrefs       Pointer to general preferences.
+ *
+ ******************************************************************************/
+static void updateAllUnits (GtkWidget* topWidget, const CFG_GENERAL_SETTINGS* pPrefs)
+{
+    const char* unit = pPrefs->frequUnit.name;
+
+    gtk_label_set_text (GTK_LABEL (HOOKUP_OBJFIND (topWidget, STDIIRDLG_OBJREF_UNIT_BANDW)), unit);
+    gtk_label_set_text (GTK_LABEL (HOOKUP_OBJFIND (topWidget, STDIIRDLG_OBJREF_UNIT_CENTER)), unit);
+    gtk_label_set_text (GTK_LABEL (HOOKUP_OBJFIND (topWidget, STDIIRDLG_OBJREF_UNIT_SAMPLE)), unit);
+    gtk_label_set_text (GTK_LABEL (HOOKUP_OBJFIND (topWidget, STDIIRDLG_OBJREF_UNIT_CUTOFF)), unit);
+
+} /* updateAllUnits() */
 
 
 /* FUNCTION *******************************************************************/
@@ -110,19 +130,19 @@ static void filterTypeChanged (GtkRadioButton* radiobutton, gpointer user_data)
 {
     STDIIR_DLG_CHAR *pDesc = (STDIIR_DLG_CHAR*) user_data;
 
-    if (gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON(radiobutton)))
+    if (gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (radiobutton)))
     {                                              /* really not de-activated */
-        gtk_widget_set_sensitive (lookup_widget (GTK_WIDGET (radiobutton),
-                                                 STDIIRDLG_ENTRY_RIPPLE),
-                                  pDesc->hasRipple);
+        gtk_widget_set_sensitive (
+            HOOKUP_OBJFIND (GTK_WIDGET (radiobutton),
+                            STDIIRDLG_OBJREF_ENTRY_RIPPLE), pDesc->hasRipple);
 
-        gtk_widget_set_sensitive (lookup_widget (GTK_WIDGET (radiobutton),
-                                                 STDIIRDLG_ENTRY_MINATT),
-                                  pDesc->hasStopband);
+        gtk_widget_set_sensitive (
+            HOOKUP_OBJFIND (GTK_WIDGET (radiobutton),
+                            STDIIRDLG_OBJREF_ENTRY_MINATT), pDesc->hasStopband);
 
-        gtk_widget_set_sensitive (lookup_widget (GTK_WIDGET (radiobutton),
-                                                 STDIIRDLG_SPIN_ANGLE),
-                                  pDesc->hasAngle);
+        gtk_widget_set_sensitive (
+            HOOKUP_OBJFIND (GTK_WIDGET (radiobutton),
+                            STDIIRDLG_OBJREF_SPIN_ANGLE), pDesc->hasAngle);
     } /* if */
 } /* filterTypeChanged() */
 
@@ -141,33 +161,40 @@ static void transformTypeChanged (GtkComboBox *combobox, gpointer user_data)
     int i, index;
     GtkWidget *widget[4];
 
-    GtkWidget *label = lookup_widget (GTK_WIDGET (combobox), STDIIRDLG_LABEL_CENTER);
+    GtkWidget *label = HOOKUP_OBJFIND (
+        GTK_WIDGET (combobox), STDIIRDLG_OBJREF_LABEL_CENTER);
 
-    widget[0] = lookup_widget (GTK_WIDGET (combobox), STDIIRDLG_ENTRY_CUTOFF);
-    widget[1] = lookup_widget (GTK_WIDGET (combobox), STDIIRDLG_ENTRY_CENTER);
-    widget[2] = lookup_widget (GTK_WIDGET (combobox), STDIIRDLG_ENTRY_BANDW);
-    widget[3] = lookup_widget (GTK_WIDGET (combobox), STDIIRDLG_CHKBTN_GEOMETRIC);
+    widget[0] = HOOKUP_OBJFIND (GTK_WIDGET (combobox),
+                                STDIIRDLG_OBJREF_ENTRY_CUTOFF);
+    widget[1] = HOOKUP_OBJFIND (GTK_WIDGET (combobox),
+                                STDIIRDLG_OBJREF_ENTRY_CENTER);
+    widget[2] = HOOKUP_OBJFIND (GTK_WIDGET (combobox),
+                                STDIIRDLG_OBJREF_ENTRY_BANDW);
+    widget[3] = HOOKUP_OBJFIND (GTK_WIDGET (combobox),
+                                STDIIRDLG_OBJREF_CHKBTN_GEOMETRIC);
 
-    index = gtk_combo_box_get_active(combobox);
+    index = gtk_combo_box_get_active (combobox);
 
     if (index < 0)
     {
-        index = 0;                       /* set any, in case nothing selected */
+        index = 0;                     /* set any, in case nothing selected */
     } /* if */
 
 
     switch (index)
     {
         case FTR_HIGHPASS:
-            gtk_label_set_markup_with_mnemonic (GTK_LABEL(label), STDIIRDLG_LABEL_CUTOFF_TEXT);
+            gtk_label_set_markup_with_mnemonic (
+                GTK_LABEL (label), STDIIRDLG_TEXT_LABEL_CUTOFF);
             break;
 
         case FTR_BANDPASS:
         case FTR_BANDSTOP:
-            gtk_label_set_markup_with_mnemonic (GTK_LABEL(label), STDIIRDLG_LABEL_CENTER_TEXT);
+            gtk_label_set_markup_with_mnemonic (
+                GTK_LABEL (label), STDIIRDLG_TEXT_LABEL_CENTER);
             break;
 
-        case FTR_NON: 
+        case FTR_NON:
         default:
 
             break;
@@ -175,9 +202,9 @@ static void transformTypeChanged (GtkComboBox *combobox, gpointer user_data)
     } /* switch */
 
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < N_ELEMENTS (ftrEntryEnable); i++)
     {
-        gtk_widget_set_sensitive (widget[i], ftrEntry[index][i]);
+        gtk_widget_set_sensitive (widget[i], ftrEntryEnable[index][i]);
     } /* for */
 
 } /* transformTypeChanged() */
@@ -203,30 +230,25 @@ static void transformTypeChanged (GtkComboBox *combobox, gpointer user_data)
 void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
                             const CFG_GENERAL_SETTINGS* pPrefs)
 {
+    int i;
     STDIIR_TYPE type;
 
-    GtkWidget *stdIirDesignDlgMain, *comboFtr;
-    GtkWidget *widget, *label, *frame, *box, *table;
-    GtkAdjustment *spinAdjust;
+    GtkWidget *stdIirDesignDlgMain;
+    GtkWidget *label, *frame, *box, *table;
 
     GSList *iirTypeRadioGroup = NULL;
 
-    stdIirDesignDlgMain = gtk_grid_new ();  /* gtk_table_new (2, 2, FALSE); */
-    gtk_grid_set_row_spacing (GTK_GRID (stdIirDesignDlgMain), GUI_DIALOG_CHILD_VSPACING);
-    gtk_grid_set_column_spacing (GTK_GRID (stdIirDesignDlgMain), GUI_DIALOG_CHILD_HSPACING);
+    stdIirDesignDlgMain = dlgNewTable (0); /* gtk_table_new (2, 2, FALSE); */
     gtk_widget_set_valign (stdIirDesignDlgMain, GTK_ALIGN_START);
-    gtk_box_pack_start (GTK_BOX (boxDesignDlg), stdIirDesignDlgMain, FALSE, FALSE, 0);
+    gtk_box_pack_start (GTK_BOX (boxDesignDlg), stdIirDesignDlgMain,
+                        FALSE, FALSE, 0);
     gtk_box_reorder_child (GTK_BOX (boxDesignDlg), stdIirDesignDlgMain, 1);
-    GLADE_HOOKUP_OBJECT (topWidget, stdIirDesignDlgMain, STDIIRDLG_WIDGET_MAIN);
+    HOOKUP_OBJREF (topWidget, stdIirDesignDlgMain, STDIIRDLG_OBJREF_WIDGET_MAIN);
 
     /* Characteristic
      */
-    frame = gtk_frame_new (NULL);
+    frame = dlgNewFrame (_("<b>Characteristic</b>"), 0);
     gtk_grid_attach (GTK_GRID (stdIirDesignDlgMain), frame, 0, 1, 1, 1);
-
-    label = gtk_label_new (_("<b>Characteristic</b>"));
-    gtk_frame_set_label_widget (GTK_FRAME (frame), label);
-    gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
 
     box = gtk_box_new (GTK_ORIENTATION_VERTICAL, GUI_DIALOG_CHILD_VSPACING);
     gtk_container_set_border_width (GTK_CONTAINER (box), GUI_DIALOG_BORDER_WIDTH);
@@ -234,7 +256,7 @@ void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
 
     for (type = 0; type < STDIIR_TYPE_SIZE; type++)
     {
-        stdIirDlgChar[type].btn = 
+        stdIirDlgChar[type].btn =
             gtk_radio_button_new_with_mnemonic (
                 NULL, gettext (stdIirDlgChar[type].name));
 
@@ -246,227 +268,184 @@ void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
                           G_CALLBACK (filterTypeChanged), &stdIirDlgChar[type]);
     } /* for */
 
+    gtk_toggle_button_set_active (
+        GTK_TOGGLE_BUTTON (stdIirDlgChar[STDIIR_TYPE_BUTTERWORTH].btn), TRUE);
 
     /* Frequency transformation
      */
-    frame = gtk_frame_new (NULL);
+    frame = dlgNewFrame (_("<b>Transform</b>"), 0);
     gtk_grid_attach (GTK_GRID (stdIirDesignDlgMain), frame, 1, 0, 1, 1);
 
-    label = gtk_label_new (_("<b>Transform</b>"));
-    gtk_frame_set_label_widget (GTK_FRAME (frame), label);
-    gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
-
-    table = gtk_grid_new ();                /* gtk_table_new (4, 3, FALSE); */
-    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
-    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
-    gtk_container_set_border_width (GTK_CONTAINER (table), GUI_DIALOG_BORDER_WIDTH);
+    table = dlgNewTable (GUI_DIALOG_BORDER_WIDTH); /* gtk_table_new (4, 3, FALSE); */
     gtk_container_add (GTK_CONTAINER (frame), table);
 
-    widget = gtk_event_box_new ();
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 0, 2, 1);
-    gtk_widget_set_tooltip_text (widget, _("Type of frequency transformation"));
+    { /* frequency transform combobox */
+        static const DLG_COMBO_ATTACH comboFreqTrf =
+        {
+            .left = 0, .top = 0, .width = 1,
+            .front = N_("_Type"),
+            .tooltip = N_("Type of frequency transformation"),
+            .objref = STDIIRDLG_OBJREF_COMBO_FTR,
+            .num = FTR_SIZE,
+            .items = {
+                [FTR_NON] = N_("None"),
+                [FTR_HIGHPASS] = N_("High-pass"),
+                [FTR_BANDPASS] = N_("Band-pass"),
+                [FTR_BANDSTOP] = N_("Band-stop") }
+        };
 
-    label = gtk_label_new_with_mnemonic (_("_Type"));
-    gtk_grid_attach (GTK_GRID (table), label, 0, 0, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
+        GtkWidget* combo = dlgNewComboOnTable (topWidget, table, &comboFreqTrf);
+        gtk_combo_box_set_active (GTK_COMBO_BOX (combo), FTR_NON);
 
-    comboFtr = gtk_combo_box_text_new ();   /* frequency transform combobox */
-    gtk_container_add (GTK_CONTAINER (widget), comboFtr);
-    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (comboFtr), _("None"));
-    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (comboFtr), _("High-pass"));
-    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (comboFtr), _("Band-pass"));
-    gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (comboFtr), _("Band-stop"));
+        g_signal_connect ((gpointer) combo, "changed",
+                          G_CALLBACK (transformTypeChanged), NULL);
+    }
 
-    GLADE_HOOKUP_OBJECT (topWidget, comboFtr, STDIIRDLG_COMBO_FTR);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), comboFtr);
+    { /* bandwidth, center frequency */
+        static const DLG_EDIT_ATTACH ftrEditDesc[] =
+        {
+            { .left = 0, .top = 1, .chwidth = GUI_ENTRY_FLOAT_WIDTH,
+              .front = STDIIRDLG_OBJREF_LABEL_CENTER,
+              .tooltip = N_("Cutoff frequency (high-pass) or center "
+                            "frequency (band-pass, band-stop)"),
+              .objref = STDIIRDLG_OBJREF_ENTRY_CENTER,
+              .hexpand = TRUE,
+              .back = STDIIRDLG_OBJREF_UNIT_CENTER },
+            { .left = 0, .top = 2, .chwidth = GUI_ENTRY_FLOAT_WIDTH,
+              .front = N_("f<sub>Bandw.</sub>"),
+              .tooltip = N_("Bandwidth"),
+              .objref = STDIIRDLG_OBJREF_ENTRY_BANDW,
+              .hexpand = TRUE,
+              .back = STDIIRDLG_OBJREF_UNIT_BANDW }
+        };
 
-    widget = gtk_entry_new ();                                   /* bandwidth */
-    gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 2, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("Bandwidth"));
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
-    GLADE_HOOKUP_OBJECT (topWidget, widget, STDIIRDLG_ENTRY_BANDW);
+        for (i = 0; i < N_ELEMENTS (ftrEditDesc); ++i)
+        {
+            (void) dlgNewEditOnTable (topWidget, table, "", &ftrEditDesc[i]);
+        } /* for */
 
-    label = gtk_label_new (NULL);
-    gtk_label_set_markup_with_mnemonic (GTK_LABEL (label), _("f<sub>Bandw.</sub>"));
-    gtk_grid_attach (GTK_GRID (table), label, 0, 2, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
+        label = HOOKUP_OBJFIND (GTK_WIDGET (topWidget),
+                                STDIIRDLG_OBJREF_LABEL_CENTER);
+        gtk_label_set_markup_with_mnemonic (           /* set default value */
+            GTK_LABEL (label), gettext (STDIIRDLG_TEXT_LABEL_CENTER));
+    }
 
-    label = gtk_label_new (pPrefs->frequUnit.name);         /* bandwidth unit */
-    gtk_grid_attach (GTK_GRID (table), label, 2, 2, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_START);
-    GLADE_HOOKUP_OBJECT (topWidget, label, STDIIRDLG_UNIT_BANDW);
+    { /* check button "Geometric" */
+        static const DLG_CHKBTN_ATTACH chkBtnGeometricDesc =
+        {
+            .left = 1, .top = 3, .width = 1,
+            .name = N_("_Geometric"),
+            .tooltip = N_("Check this if the center frequency shall be the "
+                          "geometric mean between both cutoff frequencies "
+                          "(otherwise it is the arithmetic mean)."),
+            .objref = STDIIRDLG_OBJREF_CHKBTN_GEOMETRIC
+        };
 
-    widget = gtk_entry_new ();                            /* center frequency */
-    gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 1, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("Cutoff frequency (high-pass) or center"
-                                           " frequency (band-pass, band-stop)"));
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
-    GLADE_HOOKUP_OBJECT (topWidget, widget, STDIIRDLG_ENTRY_CENTER);
-
-    label = gtk_label_new (NULL);
-    gtk_label_set_markup_with_mnemonic (GTK_LABEL (label), STDIIRDLG_LABEL_CENTER_TEXT);
-    gtk_grid_attach (GTK_GRID (table), label, 0, 1, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
-    GLADE_HOOKUP_OBJECT (topWidget, label, STDIIRDLG_LABEL_CENTER);
-
-    label = gtk_label_new (pPrefs->frequUnit.name);  /* center frequency unit */
-    gtk_grid_attach (GTK_GRID (table), label, 2, 1, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_START);
-    GLADE_HOOKUP_OBJECT (topWidget, label, STDIIRDLG_UNIT_CENTER);
-
-    widget = gtk_check_button_new_with_mnemonic (_("_Geometric"));
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 3, 1, 1);
-    gtk_widget_set_tooltip_text (widget,
-                                 _("Check this if the center frequency shall be the"
-                                   " geometric mean between both cutoff frequencies"
-                                   " (otherwise it is the arithmetic mean)."));
-    GLADE_HOOKUP_OBJECT (topWidget, widget, STDIIRDLG_CHKBTN_GEOMETRIC);
+        (void) dlgNewChkButtonOnTable (
+            topWidget, table, FALSE, &chkBtnGeometricDesc);
+    }
 
     /* Reference Lowpass
      */
-    frame = gtk_frame_new (NULL);
+    frame = dlgNewFrame (_("<b>Low-pass</b>"), 0);
     gtk_grid_attach (GTK_GRID (stdIirDesignDlgMain), frame, 0, 0, 1, 1);
 
-    label = gtk_label_new (_("<b>Low-pass</b>"));
-    gtk_frame_set_label_widget (GTK_FRAME (frame), label);
-    gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
-
-    table = gtk_grid_new ();                /* gtk_table_new (3, 3, FALSE); */
-    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
-    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
-    gtk_container_set_border_width (GTK_CONTAINER (table), GUI_DIALOG_BORDER_WIDTH);
+    table = dlgNewTable (GUI_DIALOG_BORDER_WIDTH); /* gtk_table_new (3, 3, FALSE); */
     gtk_container_add (GTK_CONTAINER (frame), table);
 
-    widget = gtk_entry_new ();                            /* cutoff frequency */
-    gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 2, 1, 1);
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
-    gtk_widget_set_tooltip_text (widget, _("Cutoff frequency"));
-    GLADE_HOOKUP_OBJECT (topWidget, widget, STDIIRDLG_ENTRY_CUTOFF);
+    { /* sample frequency, cutoff frequency */
+        static const DLG_EDIT_ATTACH lpEditDesc[] =
+        {
+            { .left = 0, .top = 1, .chwidth = GUI_ENTRY_FLOAT_WIDTH,
+              .front = N_("f<sub>_Sample</sub>"),
+              .tooltip = N_("Sampling frequency"),
+              .objref = STDIIRDLG_OBJREF_ENTRY_SAMPLE,
+              .hexpand = TRUE,
+              .back = STDIIRDLG_OBJREF_UNIT_SAMPLE },
+            { .left = 0, .top = 2, .chwidth = GUI_ENTRY_FLOAT_WIDTH,
+              .front = STDIIRDLG_TEXT_LABEL_CUTOFF,
+              .tooltip = N_("Cutoff frequency"),
+              .objref = STDIIRDLG_OBJREF_ENTRY_CUTOFF,
+              .hexpand = TRUE,
+              .back = STDIIRDLG_OBJREF_UNIT_CUTOFF },
+        };
 
-    label = gtk_label_new (NULL);
-    gtk_label_set_markup_with_mnemonic (GTK_LABEL (label), STDIIRDLG_LABEL_CUTOFF_TEXT);
-    gtk_grid_attach (GTK_GRID (table), label, 0, 2, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
+        for (i = 0; i < N_ELEMENTS (lpEditDesc); ++i)
+        {
+            (void) dlgNewEditOnTable (topWidget, table, "", &lpEditDesc[i]);
+        } /* for */
+    }
 
-    label = gtk_label_new (pPrefs->frequUnit.name); /* cutoff frequency unit label */
-    gtk_grid_attach (GTK_GRID (table), label, 2, 2, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_START);
-    GLADE_HOOKUP_OBJECT (topWidget, label, STDIIRDLG_UNIT_CUTOFF);
+    { /* degree spin-button */
+        static const DLG_EDIT_ATTACH spinSystemOrder =
+        {
+            .left = 0, .top = 0,
+            .front = N_("_Order"),
+            .tooltip = N_("Order of filter"),
+            .objref = STDIIRDLG_OBJREF_SPIN_DEGREE,
+            .hexpand = FALSE,
+            .back = NULL,
+            .lower = FLT_DEGREE_MIN,
+            .upper = FLT_DEGREE_MAX,
+        };
 
-    widget = gtk_entry_new ();                            /* sample frequency */
-    gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 1, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("Sampling frequency"));
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
-    GLADE_HOOKUP_OBJECT (topWidget, widget, STDIIRDLG_ENTRY_SAMPLE);
-
-    label = gtk_label_new (NULL);
-    gtk_label_set_markup_with_mnemonic (GTK_LABEL (label), _("f<sub>_Sample</sub>"));
-    gtk_grid_attach (GTK_GRID (table), label, 0, 1, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
-
-    label = gtk_label_new (pPrefs->frequUnit.name);  /* sample frequency unit */
-    gtk_grid_attach (GTK_GRID (table), label, 2, 1, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_START);
-    GLADE_HOOKUP_OBJECT (topWidget, label, STDIIRDLG_UNIT_SAMPLE);
-
-
-    /* degree spin-button */
-    spinAdjust = gtk_adjustment_new (1, FLT_DEGREE_MIN, FLT_DEGREE_MAX, 1, 10, 0);
-    widget = gtk_spin_button_new (spinAdjust, 1, 0);
-    gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 0, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("Order of filter"));
-    gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (widget), TRUE);
-    GLADE_HOOKUP_OBJECT (topWidget, widget, STDIIRDLG_SPIN_DEGREE);
-
-    label = gtk_label_new_with_mnemonic (_("_Order"));
-    gtk_grid_attach (GTK_GRID (table), label, 0, 0, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
+        (void) dlgNewSpinOnTable (topWidget, table, 1, &spinSystemOrder);
+    }
 
     /* Parameters
      */
-    frame = gtk_frame_new (NULL);
+    frame = dlgNewFrame (_("<b>Parameters</b>"), 0);
     gtk_grid_attach (GTK_GRID (stdIirDesignDlgMain), frame, 1, 1, 1, 1);
 
-    label = gtk_label_new (_("<b>Parameters</b>"));
-    gtk_frame_set_label_widget (GTK_FRAME (frame), label);
-    gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
-
-    table = gtk_grid_new ();                /* gtk_table_new (3, 3, FALSE); */
-    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
-    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
-    gtk_container_set_border_width (GTK_CONTAINER (table), GUI_DIALOG_BORDER_WIDTH);
+    table = dlgNewTable (GUI_DIALOG_BORDER_WIDTH); /* gtk_table_new (3, 3, FALSE); */
     gtk_container_add (GTK_CONTAINER (frame), table);
 
-    label = gtk_label_new ("dB");
-    gtk_grid_attach (GTK_GRID (table), label, 2, 0, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_START);
+    { /* passband ripple, stopband attenuation */
+        static const DLG_EDIT_ATTACH paramEditDesc[] =
+        {
+            { .left = 0, .top = 0, .chwidth = GUI_ENTRY_FLOAT_WIDTH,
+              .front = N_("Ripple"),
+              .tooltip = N_("Passband ripple in dB"),
+              .objref = STDIIRDLG_OBJREF_ENTRY_RIPPLE,
+              .hexpand = TRUE,
+              .back = "dB" }, /* no translation for units! */
+            { .left = 0, .top = 1, .chwidth = GUI_ENTRY_FLOAT_WIDTH,
+              .front = N_("Stop"),
+              .tooltip = N_("Stopband attenuation in dB"),
+              .objref = STDIIRDLG_OBJREF_ENTRY_MINATT,
+              .hexpand = TRUE,
+              .back = "dB" } /* no translation for units! */
+        };
 
-    label = gtk_label_new ("dB");
-    gtk_grid_attach (GTK_GRID (table), label, 2, 1, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_START);
+        for (i = 0; i < N_ELEMENTS (paramEditDesc); ++i)
+        {
+            gtk_widget_set_sensitive (
+                dlgNewEditOnTable (topWidget, table, "", &paramEditDesc[i]),
+                FALSE);
+        } /* for */
+    }
 
-    label = gtk_label_new ("°");       /* angle unit (degree, coded as UTF-8) */
-    gtk_grid_attach (GTK_GRID (table), label, 2, 2, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_START);
+    { /* elliptic angle */
+        static const DLG_EDIT_ATTACH spinModAngle =
+        {
+            .left = 0, .top = 2,
+            .front = N_("Angle"),
+            .tooltip = N_("Modular angle in degree"),
+            .objref = STDIIRDLG_OBJREF_SPIN_ANGLE,
+            .hexpand = FALSE,
+            .back = "°",             /* angle unit (degree, coded as UTF-8) */
+            .lower = 1,
+            .upper = 89,
+        };
 
-    widget = gtk_entry_new ();                 /* passband ripple attenuation */
-    gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 0, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("Passband ripple in dB"));
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
-    gtk_widget_set_sensitive (widget, FALSE);
-    GLADE_HOOKUP_OBJECT (topWidget, widget, STDIIRDLG_ENTRY_RIPPLE);
+        gtk_widget_set_sensitive (
+            dlgNewSpinOnTable (topWidget, table, 45, &spinModAngle), FALSE);
+    }
 
-    label = gtk_label_new_with_mnemonic (_("Ripple"));
-    gtk_grid_attach (GTK_GRID (table), label, 0, 0, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
-
-    widget = gtk_entry_new ();                /* minimum stopband attenuation */
-    gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 1, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("Stopband attenuation in dB"));
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
-    gtk_widget_set_sensitive (widget, FALSE);
-    GLADE_HOOKUP_OBJECT (topWidget, widget, STDIIRDLG_ENTRY_MINATT);
-
-    label = gtk_label_new_with_mnemonic (_("Stop"));
-    gtk_grid_attach (GTK_GRID (table), label, 0, 1, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
-
-    spinAdjust = gtk_adjustment_new (45, 1, 89, 1, 10, 0); /* elliptic angle */
-    widget = gtk_spin_button_new (spinAdjust, 1, 0);
-    gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 2, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("Modular angle in degree"));
-    gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (widget), TRUE);
-    gtk_widget_set_sensitive (widget, FALSE);
-    GLADE_HOOKUP_OBJECT (topWidget, widget, STDIIRDLG_SPIN_ANGLE);
-
-    label = gtk_label_new_with_mnemonic (_("Angle"));
-    gtk_grid_attach (GTK_GRID (table), label, 0, 2, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
-
-    g_signal_connect ((gpointer) comboFtr, "changed",
-                      G_CALLBACK (transformTypeChanged),
-                      NULL);
-
+    /* Finalize
+     */
+    updateAllUnits (topWidget, pPrefs);
     gtk_widget_show_all (stdIirDesignDlgMain);
-
-    gtk_combo_box_set_active (GTK_COMBO_BOX (comboFtr), FTR_NON);
-    gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (stdIirDlgChar[STDIIR_TYPE_BUTTERWORTH].btn), TRUE);
 
 } /* stdIirDesignDlgCreate() */
 
@@ -485,65 +464,62 @@ void stdIirDesignDlgPreset (GtkWidget *topWidget, const STDIIR_DESIGN *pDesign,
                             const FLTCOEFF *pFilter,
                             const CFG_GENERAL_SETTINGS* pPrefs)
 {
-    gtk_label_set_text (GTK_LABEL (lookup_widget (topWidget, STDIIRDLG_UNIT_SAMPLE)),
-                        pPrefs->frequUnit.name);                 /* set units */
-    gtk_label_set_text (GTK_LABEL (lookup_widget (topWidget, STDIIRDLG_UNIT_CUTOFF)),
-                        pPrefs->frequUnit.name);
-    gtk_label_set_text (GTK_LABEL (lookup_widget (topWidget, STDIIRDLG_UNIT_CENTER)),
-                        pPrefs->frequUnit.name);
-    gtk_label_set_text (GTK_LABEL (lookup_widget (topWidget, STDIIRDLG_UNIT_BANDW)),
-                        pPrefs->frequUnit.name);
+    updateAllUnits (topWidget, pPrefs);
 
-    gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (
-                                      stdIirDlgChar[pDesign->type].btn), TRUE);
+    gtk_toggle_button_set_active (
+        GTK_TOGGLE_BUTTON (stdIirDlgChar[pDesign->type].btn), TRUE);
 
-    if (stdIirDlgChar[pDesign->type].hasRipple)            /* passband ripple */
+    if (stdIirDlgChar[pDesign->type].hasRipple)          /* passband ripple */
     {
-        dlgSetDouble (topWidget, STDIIRDLG_ENTRY_RIPPLE, 1.0, pDesign->ripple);
+        dlgSetFloat (topWidget, STDIIRDLG_OBJREF_ENTRY_RIPPLE, 1.0, pDesign->ripple);
     } /* if */
 
-    if (stdIirDlgChar[pDesign->type].hasStopband)     /* stopband attenuation */
+    if (stdIirDlgChar[pDesign->type].hasStopband)   /* stopband attenuation */
     {
-        dlgSetDouble (topWidget, STDIIRDLG_ENTRY_MINATT, 1.0, pDesign->minatt);
+        dlgSetFloat (topWidget, STDIIRDLG_OBJREF_ENTRY_MINATT, 1.0, pDesign->minatt);
     } /* if */
 
-    if (stdIirDlgChar[pDesign->type].hasAngle)    /* modular angle (elliptic) */
+    if (stdIirDlgChar[pDesign->type].hasAngle)  /* modular angle (elliptic) */
     {
-        dlgSetDouble (topWidget, STDIIRDLG_SPIN_ANGLE, 1.0, pDesign->angle);
+        dlgSetFloat (topWidget, STDIIRDLG_OBJREF_SPIN_ANGLE, 1.0, pDesign->angle);
     } /* if */
 
-    gtk_spin_button_set_value (GTK_SPIN_BUTTON (lookup_widget (topWidget, STDIIRDLG_SPIN_DEGREE)),
-                               pDesign->order);                     /* degree */
+    gtk_spin_button_set_value (                                   /* degree */
+        GTK_SPIN_BUTTON (
+            HOOKUP_OBJFIND (topWidget, STDIIRDLG_OBJREF_SPIN_DEGREE)),
+        pDesign->order);
 
-    dlgSetDouble (topWidget, STDIIRDLG_ENTRY_SAMPLE,      /* sample frequency */
-                  pPrefs->frequUnit.multiplier, pFilter->f0);
+    dlgSetFloat (topWidget, STDIIRDLG_OBJREF_ENTRY_SAMPLE,   /* sample rate */
+                 pPrefs->frequUnit.multiplier, pFilter->f0);
 
-    gtk_combo_box_set_active(GTK_COMBO_BOX (lookup_widget (topWidget, STDIIRDLG_COMBO_FTR)),
-                                            pDesign->ftr.type);  /* transform */
+    gtk_combo_box_set_active (
+        GTK_COMBO_BOX (
+            HOOKUP_OBJFIND (topWidget, STDIIRDLG_OBJREF_COMBO_FTR)),
+        pDesign->ftr.type);                                    /* transform */
 
-    if (ftrEntry[pDesign->ftr.type][0])
+    if (ftrEntryEnable[pDesign->ftr.type][0])
     {
-        dlgSetDouble (topWidget, STDIIRDLG_ENTRY_CUTOFF,  /* cutoff frequency */
+        dlgSetFloat (topWidget, STDIIRDLG_OBJREF_ENTRY_CUTOFF,  /* f_cutoff */
                       pPrefs->frequUnit.multiplier, pDesign->cutoff);
     } /* if */
 
-    if (ftrEntry[pDesign->ftr.type][1])
+    if (ftrEntryEnable[pDesign->ftr.type][1])
     {
-        dlgSetDouble (topWidget, STDIIRDLG_ENTRY_CENTER,  /* center frequency */
+        dlgSetFloat (topWidget, STDIIRDLG_OBJREF_ENTRY_CENTER,  /* f_center */
                       pPrefs->frequUnit.multiplier, pDesign->ftr.fc);
     } /* if */
 
-    if (ftrEntry[pDesign->ftr.type][2])
+    if (ftrEntryEnable[pDesign->ftr.type][2])
     {
-        dlgSetDouble (topWidget, STDIIRDLG_ENTRY_BANDW,          /* bandwidth */
+        dlgSetFloat (topWidget, STDIIRDLG_OBJREF_ENTRY_BANDW,  /* bandwidth */
                       pPrefs->frequUnit.multiplier, pDesign->ftr.bw);
     } /* if */
 
-    if (ftrEntry[pDesign->ftr.type][3])             /* geometric check button */
+    if (ftrEntryEnable[pDesign->ftr.type][3])     /* geometric check button */
     {
         gtk_toggle_button_set_active (
             GTK_TOGGLE_BUTTON (
-                lookup_widget (topWidget, STDIIRDLG_CHKBTN_GEOMETRIC)),
+                HOOKUP_OBJFIND (topWidget, STDIIRDLG_OBJREF_CHKBTN_GEOMETRIC)),
             pDesign->ftr.flags & FTRDESIGN_FLAG_CENTER_GEOMETRIC);
     } /* if */
 
@@ -561,25 +537,26 @@ void stdIirDesignDlgPreset (GtkWidget *topWidget, const STDIIR_DESIGN *pDesign,
  ******************************************************************************/
 void stdIirDesignDlgDestroy (GtkWidget *topWidget)
 {
-    GtkWidget* widget = lookup_widget (topWidget, STDIIRDLG_WIDGET_MAIN);
+    GtkWidget* widget = HOOKUP_OBJFIND (
+        topWidget, STDIIRDLG_OBJREF_WIDGET_MAIN);
 
     if (widget != NULL)
     {                                                /* remove all references */
-        GLADE_HOOKUP_OBJECT_NO_REF (topWidget, NULL, STDIIRDLG_COMBO_FTR);
-        GLADE_HOOKUP_OBJECT_NO_REF (topWidget, NULL, STDIIRDLG_CHKBTN_GEOMETRIC);
-        GLADE_HOOKUP_OBJECT_NO_REF (topWidget, NULL, STDIIRDLG_ENTRY_BANDW);
-        GLADE_HOOKUP_OBJECT_NO_REF (topWidget, NULL, STDIIRDLG_LABEL_CENTER);
-        GLADE_HOOKUP_OBJECT_NO_REF (topWidget, NULL, STDIIRDLG_ENTRY_CENTER);
-        GLADE_HOOKUP_OBJECT_NO_REF (topWidget, NULL, STDIIRDLG_ENTRY_CUTOFF);
-        GLADE_HOOKUP_OBJECT_NO_REF (topWidget, NULL, STDIIRDLG_ENTRY_SAMPLE);
-        GLADE_HOOKUP_OBJECT_NO_REF (topWidget, NULL, STDIIRDLG_SPIN_DEGREE);
-        GLADE_HOOKUP_OBJECT_NO_REF (topWidget, NULL, STDIIRDLG_ENTRY_RIPPLE);
-        GLADE_HOOKUP_OBJECT_NO_REF (topWidget, NULL, STDIIRDLG_ENTRY_MINATT);
-        GLADE_HOOKUP_OBJECT_NO_REF (topWidget, NULL, STDIIRDLG_SPIN_ANGLE);
+        HOOKUP_OBJUNREF (topWidget, NULL, STDIIRDLG_OBJREF_COMBO_FTR);
+        HOOKUP_OBJUNREF (topWidget, NULL, STDIIRDLG_OBJREF_CHKBTN_GEOMETRIC);
+        HOOKUP_OBJUNREF (topWidget, NULL, STDIIRDLG_OBJREF_ENTRY_BANDW);
+        HOOKUP_OBJUNREF (topWidget, NULL, STDIIRDLG_OBJREF_LABEL_CENTER);
+        HOOKUP_OBJUNREF (topWidget, NULL, STDIIRDLG_OBJREF_ENTRY_CENTER);
+        HOOKUP_OBJUNREF (topWidget, NULL, STDIIRDLG_OBJREF_ENTRY_CUTOFF);
+        HOOKUP_OBJUNREF (topWidget, NULL, STDIIRDLG_OBJREF_ENTRY_SAMPLE);
+        HOOKUP_OBJUNREF (topWidget, NULL, STDIIRDLG_OBJREF_SPIN_DEGREE);
+        HOOKUP_OBJUNREF (topWidget, NULL, STDIIRDLG_OBJREF_ENTRY_RIPPLE);
+        HOOKUP_OBJUNREF (topWidget, NULL, STDIIRDLG_OBJREF_ENTRY_MINATT);
+        HOOKUP_OBJUNREF (topWidget, NULL, STDIIRDLG_OBJREF_SPIN_ANGLE);
 
-        GLADE_HOOKUP_OBJECT_NO_REF(topWidget, NULL, STDIIRDLG_WIDGET_MAIN);
+        HOOKUP_OBJUNREF (topWidget, NULL, STDIIRDLG_OBJREF_WIDGET_MAIN);
 
-        gtk_widget_destroy(widget);
+        gtk_widget_destroy (widget);
     } /* if */
 
 } /* stdIirDesignDlgDestroy() */
@@ -596,7 +573,8 @@ void stdIirDesignDlgDestroy (GtkWidget *topWidget)
  ******************************************************************************/
 BOOL stdIirDesignDlgActive (GtkWidget *topWidget)
 {
-    GtkWidget* widget = lookup_widget (topWidget, STDIIRDLG_WIDGET_MAIN);
+    GtkWidget* widget = HOOKUP_OBJFIND (
+        topWidget, STDIIRDLG_OBJREF_WIDGET_MAIN);
 
     return (widget != NULL);
 } /* stdIirDesignDlgActive() */
@@ -623,26 +601,26 @@ int stdIirDesignDlgApply (GtkWidget *topWidget,
     STDIIR_DESIGN design = {STDIIR_TYPE_SIZE - 1, 0};        /* preset design */
 
     while ((design.type > 0) &&               /* look for active radio button */
-           !gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON(stdIirDlgChar[design.type].btn)))
+           !gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (stdIirDlgChar[design.type].btn)))
     {
         --design.type;
     } /* while */
 
 
-    combo = lookup_widget (topWidget, STDIIRDLG_COMBO_FTR);
+    combo = HOOKUP_OBJFIND (topWidget, STDIIRDLG_OBJREF_COMBO_FTR);
 
-    if (dlgGetInt (topWidget, STDIIRDLG_SPIN_DEGREE, FLT_DEGREE_MIN,
+    if (dlgGetInt (topWidget, STDIIRDLG_OBJREF_SPIN_DEGREE, FLT_DEGREE_MIN,
                    FLT_DEGREE_MAX, &design.order) &&
-        dlgGetDouble (topWidget, STDIIRDLG_ENTRY_SAMPLE, FLT_SAMPLE_MIN,
-                      FLT_SAMPLE_MAX, pPrefs->frequUnit.multiplier, &filter.f0))
+        dlgGetFloat (topWidget, STDIIRDLG_OBJREF_ENTRY_SAMPLE, FLT_SAMPLE_MIN,
+                     FLT_SAMPLE_MAX, pPrefs->frequUnit.multiplier, &filter.f0))
     {
         gint idx;
 
         if (stdIirDlgChar[design.type].hasRipple)
         {                                        /* get passband ripple in dB */
-            if (!dlgGetDouble (topWidget, STDIIRDLG_ENTRY_RIPPLE,
-                               STDIIR_RIPPLE_MIN, STDIIR_RIPPLE_MAX, 1.0,
-                               &design.ripple))
+            if (!dlgGetFloat (topWidget, STDIIRDLG_OBJREF_ENTRY_RIPPLE,
+                              STDIIR_RIPPLE_MIN, STDIIR_RIPPLE_MAX, 1.0,
+                              &design.ripple))
             {
                 return FLTERR_FAIL_DLGMSG;
             } /* if */
@@ -651,9 +629,9 @@ int stdIirDesignDlgApply (GtkWidget *topWidget,
 
         if (stdIirDlgChar[design.type].hasStopband)
         {                                   /* get stopband attenuation in dB */
-            if (!dlgGetDouble (topWidget, STDIIRDLG_ENTRY_MINATT,
-                               STDIIR_STOPATT_MIN, STDIIR_STOPATT_MAX, 1.0,
-                               &design.minatt))
+            if (!dlgGetFloat (topWidget, STDIIRDLG_OBJREF_ENTRY_MINATT,
+                              STDIIR_STOPATT_MIN, STDIIR_STOPATT_MAX, 1.0,
+                              &design.minatt))
             {
                 return FLTERR_FAIL_DLGMSG;
             } /* if */
@@ -661,9 +639,9 @@ int stdIirDesignDlgApply (GtkWidget *topWidget,
 
         if (stdIirDlgChar[design.type].hasAngle)
         {                                                /* get modular angle */
-            if (!dlgGetDouble (topWidget, STDIIRDLG_SPIN_ANGLE,
-                               STDIIR_ANGLE_MIN, STDIIR_ANGLE_MAX, 1.0,
-                               &design.angle))
+            if (!dlgGetFloat (topWidget, STDIIRDLG_OBJREF_SPIN_ANGLE,
+                              STDIIR_ANGLE_MIN, STDIIR_ANGLE_MAX, 1.0,
+                              &design.angle))
             {
                 return FLTERR_FAIL_DLGMSG;
             } /* if */
@@ -681,47 +659,49 @@ int stdIirDesignDlgApply (GtkWidget *topWidget,
             design.ftr.type = idx;
         } /* else */
 
-        if (ftrEntry[design.ftr.type][4] && GSL_IS_ODD(design.order))
+        if (ftrEntryEnable[design.ftr.type][4] && GSL_IS_ODD(design.order))
         {
-            dlgError(topWidget, _("Order must be even for band-pass/band-stop."));
+            msgBoxError (topWidget,
+                         _("Order must be even for band-pass/band-stop."));
             return FLTERR_FAIL_DLGMSG;
         }
 
-        if (ftrEntry[design.ftr.type][0]) /* lowpass cutoff frequency required? */
+        if (ftrEntryEnable[design.ftr.type][0]) /* lowpass cutoff frequency required? */
         {
-            if (!dlgGetDouble (topWidget, STDIIRDLG_ENTRY_CUTOFF,
-                               FLT_SAMPLE_MIN / 2, FLT_SAMPLE_MAX / 2,
-                               pPrefs->frequUnit.multiplier, &design.cutoff))
+            if (!dlgGetFloat (topWidget, STDIIRDLG_OBJREF_ENTRY_CUTOFF,
+                              FLT_SAMPLE_MIN / 2, FLT_SAMPLE_MAX / 2,
+                              pPrefs->frequUnit.multiplier, &design.cutoff))
             {
                 return FLTERR_FAIL_DLGMSG;
             } /* if */
         } /* if */
 
-        if (ftrEntry[design.ftr.type][1])       /* center frequency required? */
+        if (ftrEntryEnable[design.ftr.type][1]) /* center frequency required? */
         {
-            if (!dlgGetDouble (topWidget, STDIIRDLG_ENTRY_CENTER,
-                               FLT_SAMPLE_MIN / 2, FLT_SAMPLE_MAX / 2,
-                               pPrefs->frequUnit.multiplier, &design.ftr.fc))
+            if (!dlgGetFloat (topWidget, STDIIRDLG_OBJREF_ENTRY_CENTER,
+                              FLT_SAMPLE_MIN / 2, FLT_SAMPLE_MAX / 2,
+                              pPrefs->frequUnit.multiplier, &design.ftr.fc))
             {
                 return FLTERR_FAIL_DLGMSG;
             } /* if */
         } /* if */
 
-        if (ftrEntry[design.ftr.type][2])              /* bandwidth required? */
+        if (ftrEntryEnable[design.ftr.type][2])      /* bandwidth required? */
         {
-            if (!dlgGetDouble (topWidget, STDIIRDLG_ENTRY_BANDW,
-                               FLT_SAMPLE_MIN / 2, FLT_SAMPLE_MAX / 2,
-                               pPrefs->frequUnit.multiplier, &design.ftr.bw))
+            if (!dlgGetFloat (topWidget, STDIIRDLG_OBJREF_ENTRY_BANDW,
+                              FLT_SAMPLE_MIN / 2, FLT_SAMPLE_MAX / 2,
+                              pPrefs->frequUnit.multiplier, &design.ftr.bw))
             {
                 return FLTERR_FAIL_DLGMSG;
             } /* if */
         } /* if */
 
-        if (ftrEntry[design.ftr.type][3]) /* geometric bandwidth check button? */
+        if (ftrEntryEnable[design.ftr.type][3]) /* geometric bandwidth check button? */
         {
             if (gtk_toggle_button_get_active (
                     GTK_TOGGLE_BUTTON (
-                        lookup_widget (topWidget, STDIIRDLG_CHKBTN_GEOMETRIC))))
+                        HOOKUP_OBJFIND (topWidget,
+                                        STDIIRDLG_OBJREF_CHKBTN_GEOMETRIC))))
             {
                 design.ftr.flags |= FTRDESIGN_FLAG_CENTER_GEOMETRIC;
             } /* if */
@@ -732,9 +712,9 @@ int stdIirDesignDlgApply (GtkWidget *topWidget,
 
         if (FLTERR_TOLERABLE (err))
         {
-            if (!ftrEntry[design.ftr.type][0])
+            if (!ftrEntryEnable[design.ftr.type][0])
             {        /* show (derived) lowpass cutoff frequency on HP, BP, BS */
-                dlgSetDouble (topWidget, STDIIRDLG_ENTRY_CUTOFF,
+                dlgSetFloat (topWidget, STDIIRDLG_OBJREF_ENTRY_CUTOFF,
                               pPrefs->frequUnit.multiplier, design.cutoff);
             } /* if */
 

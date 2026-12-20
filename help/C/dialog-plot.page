@@ -67,11 +67,17 @@
       <gui>Stop</gui> values).</p>
     </item>
     <item>
-      <title><gui>Samples</gui></title>
+      <title><gui>For each compat. axis</gui></title>
 
       <note style="sidebar">
         <p>(X-axis only)</p>
       </note>
+
+      <p>If active then applies all x-axis settings to each axes with same
+      name, in every response plot window.</p>
+    </item>
+    <item>
+      <title><gui>Samples</gui></title>
 
       <p>Number of samples to be calculated for plotting the curve (zero means
       <em>automatic</em>).</p>
@@ -86,6 +92,12 @@
         <em>OR</em> increases the calculation effort, depending on it's value
         <em>AND</em> the size of the response plot window.</p>
       </note>
+
+      <note style="warning">
+        <p>This spin button is disabled for response plots which have only
+        discrete time values, as for example the impulse response plot.</p>
+      </note>
+
     </item>
 
   </terms>

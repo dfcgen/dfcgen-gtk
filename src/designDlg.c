@@ -9,7 +9,7 @@
 
 #include "gui.h"
 #include "filterSupport.h"
-#include "dialogSupport.h"
+#include "msgBox.h"
 #include "mainDlg.h"
 #include "designDlg.h"
 #include "linFirDesignDlg.h"
@@ -37,7 +37,6 @@ typedef BOOL (*DESIGNDLG_ACTIVE_FUNC)(GtkWidget *topWidget);
  */
 typedef struct
 {
-    char *name;                                     /**< Name of filter class */
     char *help;                                                 /**< Help URI */
     DESIGNDLG_CREATE_FUNC create;        /**< Design dialog creation function */
     DESIGNDLG_PRESET_FUNC preset;          /**< Design dialog preset function */
@@ -51,18 +50,18 @@ typedef struct
 
 static DESIGNDLG_DESC dlgDesc[FLTCLASS_SIZE] =
 {
-    {                                                        /* FLTCLASS_MISC */
-        N_("Miscellaneous"), GUI_HELP_URI_DESIGN_MISC,
+    {                                                      /* FLTCLASS_MISC */
+        GUI_HELP_URI_DESIGN_MISC,
         miscDesignDlgCreate, (DESIGNDLG_PRESET_FUNC)miscDesignDlgPreset,
         miscDesignDlgDestroy, miscDesignDlgApply, miscDesignDlgActive
     },
-    {                                                      /* FLTCLASS_LINFIR */
-        N_("Linear FIR"), GUI_HELP_URI_DESIGN_LINFIR,
+    {                                                    /* FLTCLASS_LINFIR */
+        GUI_HELP_URI_DESIGN_LINFIR,
         linFirDesignDlgCreate, (DESIGNDLG_PRESET_FUNC)linFirDesignDlgPreset,
         linFirDesignDlgDestroy, linFirDesignDlgApply, linFirDesignDlgActive
     },
-    {                                                      /* FLTCLASS_STDIIR */
-        N_("Standard IIR"), GUI_HELP_URI_DESIGN_STDIIR,
+    {                                                    /* FLTCLASS_STDIIR */
+        GUI_HELP_URI_DESIGN_STDIIR,
         stdIirDesignDlgCreate, (DESIGNDLG_PRESET_FUNC)stdIirDesignDlgPreset,
         stdIirDesignDlgDestroy, stdIirDesignDlgApply, stdIirDesignDlgActive
     }
@@ -88,10 +87,10 @@ static void designDlgAdopt (GtkWidget *topWidget, FLTCLASS type)
 {
     static FLTCLASS currentDlgType = FLTCLASS_NOTDEF;
 
-    FLTCLASS i;
-
     BOOL unspecified = (type < 0) || (type >= FLTCLASS_SIZE);
-    GtkWidget* boxWidget = lookup_widget (topWidget, DESIGN_DLG_OBJREF_VBOX_DESIGN);
+    GtkWidget* boxWidget =
+        HOOKUP_OBJFIND (topWidget, DESIGN_DLG_OBJREF_VBOX_DESIGN);
+
     ASSERT (boxWidget != NULL);
 
     if (unspecified)
@@ -110,12 +109,13 @@ static void designDlgAdopt (GtkWidget *topWidget, FLTCLASS type)
     {
         if (currentDlgType != FLTCLASS_NOTDEF)         /* not the first call? */
         {
+            FLTCLASS i;
+
             for (i = 0; i < FLTCLASS_SIZE; i++)
             {
                 dlgDesc[i].destroy (topWidget); /* does nothing if not active */
             } /* for */
         } /* if */
-
 
         dlgDesc[type].create (topWidget, boxWidget, cfgGetGeneralPrefs ());
         gtk_window_resize (GTK_WINDOW (topWidget), 1, 1); /* resize to minimum */
@@ -149,23 +149,23 @@ BOOL designDlgIsSuccess (GtkWidget* topWidget, int err, const char* msg)
             break;
 
         case FLTERR_WARN_COEFFS:
-            dlgWarn (topWidget, _("Filter generation has dropped some "
-                                  "(near zero) coefficients, but the "
-                                  "filter is still valid."));
+            msgBoxWarn (topWidget,
+                        _("Filter generation has dropped some (near zero) "
+                          "coefficients, but the filter is still valid."));
             break;
 
         case FLTERR_FAIL_INVAL:
-            dlgError (topWidget, _("Filter generation failed, because there "
-                                   "are input parameters that simply don’t go "
-                                   "together.\nExamples are cutoff vs. sampling "
-                                   "frequency or the ripple/stop attenuation "
-                                   "vs. modular angle."));
+            msgBoxError (topWidget,
+                         _("Filter generation failed, because there are input "
+                           "parameters that simply don’t go together.\n"
+                           "Examples are cutoff vs. sampling frequency or "
+                           "the ripple/stop attenuation vs. modular angle."));
             break;
 
         default:
             if (FLTERR_FAILURE (err) && (msg != NULL))
             {
-                dlgError (topWidget, msg);         /* default error message */
+                msgBoxError (topWidget, msg);      /* default error message */
             } /* if */
 
             break;
@@ -179,41 +179,31 @@ BOOL designDlgIsSuccess (GtkWidget* topWidget, int err, const char* msg)
 /** This function should be called, if the design dialog (box) is realized.
  *
  *
- *  \param widget       Widget pointer to \a boxDesignDlg, a GtkVBox.
+ *  \param topWidget    Top level widget (or any in chain).
  *  \param user_data    Pointer to user data as passed to g_signal_connect()
  *                      for the \e realize event (unused).
  *
  ******************************************************************************/
-void designDlgBoxRealize (GtkWidget *widget, gpointer user_data)
+void designDlgBoxRealize (GtkWidget *topWidget, gpointer user_data)
 {
-    FLTCLASS index;                     /* selection in filter class combobox */
+    GtkWidget* classWidget;
 
-    GtkWidget *topWidget = gtk_widget_get_toplevel (widget);
-    GtkWidget* classWidget = lookup_widget (topWidget, DESIGN_DLG_OBJREF_COMBO_CLASS);
+    FLTCLASS index = dfcPrjGetDesign (NULL);
 
     ASSERT (topWidget != NULL);
+    classWidget = HOOKUP_OBJFIND (topWidget, DESIGN_DLG_OBJREF_COMBO_CLASS);
     ASSERT (classWidget != NULL);
 
-    for (index = 0; index < FLTCLASS_SIZE; index++)
+    if ((index < 0) || (index >= FLTCLASS_SIZE))
     {
-        gtk_combo_box_text_append_text (GTK_COMBO_BOX_TEXT (classWidget),
-                                        gettext (dlgDesc[index].name));
-    } /* for */
-
-    if (gtk_widget_is_toplevel (topWidget))
-    {
-        index = dfcPrjGetDesign (NULL);
-
-        if ((index < 0) || (index >= FLTCLASS_SIZE))
-        {
-            index = FLTCLASS_DEFAULT;            /* set default startup value */
-        } /* if */
-
-        /* The following call emits a "changed" event, which then forces
-         * execution of designDlgAdopt().
-         */
-        gtk_combo_box_set_active (GTK_COMBO_BOX (classWidget), index);
+        index = FLTCLASS_DEFAULT;              /* set default startup value */
     } /* if */
+
+    /* The following call emits a "changed" event, which then forces
+     * execution of designDlgAdopt().
+     */
+    gtk_combo_box_set_active (GTK_COMBO_BOX (classWidget), index);
+
 } /* designDlgBoxRealize() */
 
 
@@ -230,8 +220,9 @@ void designDlgOnFilterComboChanged (GtkComboBox* combobox, gpointer user_data)
     FLTCLASS index = gtk_combo_box_get_active (combobox);
     GtkWidget* topWidget = gtk_widget_get_toplevel (GTK_WIDGET (combobox));
 
-    ASSERT (topWidget != NULL);
+    ASSERT ((topWidget != NULL) && GTK_IS_WINDOW (topWidget));
     ASSERT (index < FLTCLASS_SIZE);
+
     designDlgAdopt (topWidget, index);
 
 } /* designDlgOnFilterComboChanged() */
@@ -255,7 +246,8 @@ void designDlgRedraw (GtkWidget *topWidget)
     {
         gtk_combo_box_set_active (
             GTK_COMBO_BOX (
-                lookup_widget (topWidget, DESIGN_DLG_OBJREF_COMBO_CLASS)), type);
+                HOOKUP_OBJFIND (topWidget, DESIGN_DLG_OBJREF_COMBO_CLASS)),
+            type);
 
         dlgDesc[type].preset (topWidget, &design, dfcPrjGetFilter (),
                               cfgGetGeneralPrefs ());
@@ -278,8 +270,10 @@ void designDlgApply (GtkButton *button, gpointer data)
     int err;
 
     GtkWidget *topWidget = gtk_widget_get_toplevel (GTK_WIDGET (button));
-    GtkComboBox* combobox = GTK_COMBO_BOX (data);
-    FLTCLASS type = gtk_combo_box_get_active (combobox);
+    GtkComboBox* comboFltClass = GTK_COMBO_BOX (data);
+    FLTCLASS type = gtk_combo_box_get_active (comboFltClass);
+
+    ASSERT ((topWidget != NULL) && GTK_IS_WINDOW (topWidget));
 
     if (type >= 0)
     {
@@ -287,11 +281,11 @@ void designDlgApply (GtkButton *button, gpointer data)
 
         if (dfcPrjGetFlags () & DFCPRJ_FLAG_SUPERSEDED)
         {
-            ack = dlgAsk (topWidget,
-                          _("Somewhere along the way you made some direct "
-                            "changes at the coefficients of current filter.\n"
-                            "Would you really forget these changes and "
-                            "generate new filter coefficients?"));
+            ack = msgBoxAsk (topWidget,
+                             _("Somewhere along the way you made some direct "
+                               "changes at the coefficients of current filter.\n"
+                               "Would you really forget these changes and "
+                               "generate new filter coefficients?"));
         } /* if */
 
         if (ack == GTK_RESPONSE_YES)                         /* apply really? */
@@ -312,8 +306,6 @@ void designDlgApply (GtkButton *button, gpointer data)
 
 
 
-#if PACKAGE_HELP_ENABLE
-
 /* FUNCTION *******************************************************************/
 /** This function is called if the \e Help button emits the \e clicked signal.
  *
@@ -325,11 +317,11 @@ void designDlgApply (GtkButton *button, gpointer data)
  ******************************************************************************/
 void designDlgHelp (GtkButton *button, gpointer data)
 {
+#if PACKAGE_HELP_ENABLE
     char* uri;
 
-    GtkWidget *topWidget = gtk_widget_get_toplevel (GTK_WIDGET (button));
-    GtkComboBox* combobox = GTK_COMBO_BOX (data);
-    FLTCLASS type = gtk_combo_box_get_active (combobox);
+    GtkComboBox* comboFltClass = GTK_COMBO_BOX (data);
+    FLTCLASS type = gtk_combo_box_get_active (comboFltClass);
 
     if (type >= 0)
     {
@@ -340,8 +332,15 @@ void designDlgHelp (GtkButton *button, gpointer data)
         uri = GUI_HELP_URI_DESIGN_UNDEF;
     } /* else */
 
-    gtk_show_uri_on_window (GTK_WINDOW (topWidget),
-                            uri, GDK_CURRENT_TIME, NULL);
-} /* designDlgHelp() */
+    gtk_show_uri_on_window (
+        GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (button))),
+        uri, GDK_CURRENT_TIME, NULL);
+
+#else
+
+    (void) button;
+    (void) data;
 
 #endif /* PACKAGE_HELP_ENABLE */
+
+} /* designDlgHelp() */

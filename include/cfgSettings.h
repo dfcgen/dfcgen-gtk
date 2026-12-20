@@ -89,32 +89,35 @@ typedef struct
     void cfgSetGeneralPrefs (CFG_GENERAL_SETTINGS* newPrefs);
 
 
-/* FUNCTION *******************************************************************/
-/** Saves the response window configuration settings. It is assumed that the
- *  response window is closed when calling this function.
+
+/* FUNCTION *****************************************************************/
+/**
+ *  \brief  Saves the response window configuration settings.
+ *  \note   The values in \p pDiag->colors are not copied if this pointer is
+ *          \c NULL.
  *
- *  \param type         Type of response plot/window.
- *  \param pDiag        Pointer to plot which holds the current settings.
+ *  \param  type         Type of response plot.
+ *  \param  pDiag        Response plot diagram which has the current settings.
+ *  \param  exists       \c TRUE if plot window does exist, else \c FALSE.
  *
- ******************************************************************************/
-    void cfgSaveResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag);
+ ****************************************************************************/
+    void cfgSaveResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag, BOOL exists);
 
 
 
-/* FUNCTION *******************************************************************/
-/** Restores the response window configuration settings. It is assumed that the
- *  response window is visible when calling this function with a valid \a pDiag
- *  pointer.
+/* FUNCTION *****************************************************************/
+/**
+ *  \brief  Restores the response window configuration settings.
+ *  \note   The values in \p pDiag->colors are not copied if this pointer is
+ *          \c NULL.
  *
- *  \param type         Type of response plot/window.
- *  \param pDiag        Pointer to plot which gets the settings from last
- *                      session. If \a pDiag is NULL, then the last
- *                      \e Visibility state is returned.
+ *  \param  type        Type of response plot.
+ *  \param  pDiag       Response plot diagram which gets the config settings.
  *
- *  \return             TRUE if the response window should be visible (on),
- *                      FALSE if not (off).
+ *  \return             \c TRUE if the response window should be created,
+ *                      else \c FALSE (last saved state was OFF).
  *
- ******************************************************************************/
+ ****************************************************************************/
     BOOL cfgRestoreResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag);
 
 

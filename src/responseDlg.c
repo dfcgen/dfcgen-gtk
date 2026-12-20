@@ -7,8 +7,8 @@
 
 /* INCLUDE FILES **************************************************************/
 
-#include "gui.h"
 #include "dialogSupport.h"
+#include "msgBox.h"
 #include "responseDlg.h"
 #include "responseWin.h"
 
@@ -18,21 +18,20 @@
 
 /* LOCAL CONSTANT DEFINITIONS *************************************************/
 
-#define RESPONSE_DLG_SPIN_MAX           16384 /**< Maximum number of samples */
-
-#define RESPONSE_DLG_ENTRY_STARTX       "entryStartX" /**< Widget name x-start */
-#define RESPONSE_DLG_ENTRY_STOPX        "entryStopX"  /**< Widget name x-stop */
-#define RESPONSE_DLG_CHKBTN_LOGX        "checkLogX" /**< Widget name of check button for logarithmic scaling */
-#define RESPONSE_DLG_CHKBTN_GRIDX       "checkGridX" /**< Widget name of check button for grid */
-#define RESPONSE_DLG_SPIN_SAMPLES       "spinSamples" /**< Widget name samples */
-#define RESPONSE_DLG_ENTRY_STARTY       "entryStartY" /**< Widget name y-start */
-#define RESPONSE_DLG_ENTRY_STOPY        "entryStopY"  /**< Widget name y-stop */
-#define RESPONSE_DLG_CHKBTN_LOGY        "checkLogY" /**< Widget name of check button for logarithmic scaling */
-#define RESPONSE_DLG_CHKBTN_GRIDY       "checkGridY" /**< Widget name of check button for grid */
-#define RESPONSE_DLG_CHKBTN_AUTOSCALE   "checkAutoscale" /**< Widget name of check button for autoscaling */
-#define RESPONSE_DLG_COMBO_GRAPH        "comboGraphStyle"
-#define RESPONSE_DLG_COMBO_COLOR        "comboColorStyle"
-#define RESPONSE_DLG_COLOR_SELECT       "colorSelect"
+#define RESPONSEDLG_OBJREF_ENTRY_STARTX DLG_MAKE_OBJREF("entryStartX")
+#define RESPONSEDLG_OBJREF_ENTRY_STOPX  DLG_MAKE_OBJREF("entryStopX")
+#define RESPONSEDLG_OBJREF_CHKBTN_LOGX  DLG_MAKE_OBJREF("checkLogX")
+#define RESPONSEDLG_OBJREF_CHKBTN_GRIDX DLG_MAKE_OBJREF("checkGridX")
+#define RESPONSEDLG_OBJREF_APPLY_ALLX   DLG_MAKE_OBJREF("checkAllAxis")
+#define RESPONSEDLG_OBJREF_SPIN_SAMPLES DLG_MAKE_OBJREF("spinSamples")
+#define RESPONSEDLG_OBJREF_ENTRY_STARTY DLG_MAKE_OBJREF("entryStartY")
+#define RESPONSEDLG_OBJREF_ENTRY_STOPY  DLG_MAKE_OBJREF("entryStopY")
+#define RESPONSEDLG_OBJREF_CHKBTN_LOGY  DLG_MAKE_OBJREF("checkLogY")
+#define RESPONSEDLG_OBJREF_CHKBTN_GRIDY DLG_MAKE_OBJREF("checkGridY")
+#define RESPONSEDLG_OBJREF_CHKBTN_AUTOSCALE DLG_MAKE_OBJREF("checkAutoscale")
+#define RESPONSEDLG_OBJREF_COMBO_GRAPH  DLG_MAKE_OBJREF("comboGraphStyle")
+#define RESPONSEDLG_OBJREF_COMBO_COLOR  DLG_MAKE_OBJREF("comboColorStyle")
+#define RESPONSEDLG_OBJREF_COLOR_SELECT DLG_MAKE_OBJREF("colorSelect")
 
 
 /* LOCAL VARIABLE DEFINITIONS *************************************************/
@@ -43,17 +42,14 @@ static PLOT_COLOR responseDlgColorItem; /**< Curently selected color item (label
 
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
 
-static void responseDlgSetEntry (GtkWidget* topWidget, const char *name,
+static void setFloatEntryByUnit (GtkWidget* topWidget, const char *name,
                                  const PLOT_UNIT *pUnit, double value);
-static void createLogGridButton (GtkWidget *topWidget, GtkGrid *table,
-                                 char *logBtnName, char *gridBtnName,
-                                 PLOT_AXIS *pAxis);
 static void autoScalingChanged (GtkCheckButton* button, gpointer user_data);
 static void applyStyleColor (GtkComboBox *combobox, GtkColorChooser *colorsel);
 static void colorItemChanged (GtkComboBox *combobox, gpointer user_data);
 static void colorChooserApply (GtkColorChooser *colorsel, gpointer user_data);
-static int responseDlgGetAxis (GtkWidget* topWidget, const char *widgets[],
-                                double vmin, double vmax, PLOT_AXIS *pAxis);
+static int getPlotAxisValues (GtkWidget* topWidget, const char *widgets[],
+                              double vmin, double vmax, PLOT_AXIS *pAxis);
 
 
 
@@ -61,15 +57,15 @@ static int responseDlgGetAxis (GtkWidget* topWidget, const char *widgets[],
 
 
 /* FUNCTION *******************************************************************/
-/** Sets a double value into a GtkEntry dialog widget.
+/** Sets a float/double value into a \c GtkEntry dialog widget.
  *
  *  \param topWidget    Toplevel widget.
- *  \param name         Name of text entry widget (as set by GLADE_HOOKUP_OBJECT).
+ *  \param name         Name of text entry widget (as set by HOOKUP_OBJREF).
  *  \param pUnit        Pointer to unit descriptor (may be NULL).
  *  \param value        The double value to set.
  *
  ******************************************************************************/
-static void responseDlgSetEntry (GtkWidget* topWidget, const char *name,
+static void setFloatEntryByUnit (GtkWidget* topWidget, const char *name,
                                  const PLOT_UNIT *pUnit, double value)
 {
     double multiplier = 1.0;
@@ -79,8 +75,8 @@ static void responseDlgSetEntry (GtkWidget* topWidget, const char *name,
         multiplier = pUnit->multiplier;
     } /* if */
 
-    dlgSetDouble (topWidget, name, multiplier, value);
-} /* responseDlgSetEntry() */
+    dlgSetFloat (topWidget, name, multiplier, value);
+} /* setFloatEntryByUnit() */
 
 
 /* FUNCTION *******************************************************************/
@@ -100,8 +96,8 @@ static void responseDlgSetEntry (GtkWidget* topWidget, const char *name,
  *  \return             0 on success, else an error code from errno.h or
  *                      gsl_error.h.
  ******************************************************************************/
-static int responseDlgGetAxis (GtkWidget* topWidget, const char *widgets[],
-                                double vmin, double vmax, PLOT_AXIS *pAxis)
+static int getPlotAxisValues (GtkWidget* topWidget, const char *widgets[],
+                              double vmin, double vmax, PLOT_AXIS *pAxis)
 {
     double multiplier = 1.0;
     int err = 0;
@@ -109,7 +105,7 @@ static int responseDlgGetAxis (GtkWidget* topWidget, const char *widgets[],
     pAxis->flags &= ~(PLOT_AXIS_FLAG_LOG | PLOT_AXIS_FLAG_GRID);
 
     if (gtk_toggle_button_get_active (
-            GTK_TOGGLE_BUTTON (lookup_widget (topWidget, widgets[2]))))
+            GTK_TOGGLE_BUTTON (HOOKUP_OBJFIND (topWidget, widgets[2]))))
     {
         pAxis->flags |= PLOT_AXIS_FLAG_LOG;
 
@@ -120,7 +116,7 @@ static int responseDlgGetAxis (GtkWidget* topWidget, const char *widgets[],
     } /* if */
 
     if (gtk_toggle_button_get_active (
-            GTK_TOGGLE_BUTTON (lookup_widget (topWidget, widgets[3]))))
+            GTK_TOGGLE_BUTTON (HOOKUP_OBJFIND (topWidget, widgets[3]))))
     {
         pAxis->flags |= PLOT_AXIS_FLAG_GRID;
     } /* if */
@@ -133,18 +129,18 @@ static int responseDlgGetAxis (GtkWidget* topWidget, const char *widgets[],
             multiplier = pAxis->pUnit->multiplier;
         } /* if */
 
-        if (dlgGetDouble (topWidget, widgets[0], vmin, vmax, multiplier,
-                          &pAxis->start) &&
-            dlgGetDouble (topWidget, widgets[1], vmin, vmax, multiplier,
-                          &pAxis->stop))
+        if (dlgGetFloat (topWidget, widgets[0], vmin, vmax, multiplier,
+                         &pAxis->start) &&
+            dlgGetFloat (topWidget, widgets[1], vmin, vmax, multiplier,
+                         &pAxis->stop))
         {
             err = cairoPlotChkRange (pAxis);
 
             if (err != 0)                                  /* range not okay? */
             {
-                dlgError (topWidget,
-                          _("Range (start, stop) for axis '%s' is invalid."),
-                          pAxis->name);
+                msgBoxError (topWidget,
+                             _("Range (start, stop) for axis '%s' is invalid."),
+                             pAxis->name);
             } /* if */
         } /* if */
         else
@@ -154,39 +150,8 @@ static int responseDlgGetAxis (GtkWidget* topWidget, const char *widgets[],
     } /* if */
 
     return err;
-} /* responseDlgGetAxis() */
+} /* getPlotAxisValues() */
 
-
-
-/* FUNCTION *******************************************************************/
-/** Creates the dialog check buttons for logarithmic scaling and grid on/off.
- *
- *  \param topWidget    Top level widget.
- *  \param table        Table, where the buttons are located.
- *  \param logBtnName   Name of button for logarithmic scaling (used in macro
- *                      GLADE_HOOKUP_OBJECT).
- *  \param gridBtnName  Name of button for grid on/off (used in macro
- *                      GLADE_HOOKUP_OBJECT).
- *  \param pAxis        Pointer to current plot configuration of axis.
- *
- ******************************************************************************/
-static void createLogGridButton (GtkWidget *topWidget, GtkGrid *table,
-                                 char *logBtnName, char *gridBtnName,
-                                 PLOT_AXIS *pAxis)
-{
-    GtkWidget *checkbutton = gtk_check_button_new_with_mnemonic (_("Logarithmic"));
-
-    gtk_grid_attach (table, checkbutton, 1, 2, 2, 1);
-    gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (checkbutton),
-                                  pAxis->flags & PLOT_AXIS_FLAG_LOG);
-    GLADE_HOOKUP_OBJECT (topWidget, checkbutton, logBtnName);
-
-    checkbutton = gtk_check_button_new_with_mnemonic (_("Grid Lines"));
-    gtk_grid_attach (table, checkbutton, 1, 3, 2, 1);
-    gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (checkbutton),
-                                  pAxis->flags & PLOT_AXIS_FLAG_GRID);
-    GLADE_HOOKUP_OBJECT (topWidget, checkbutton, gridBtnName);
-} /* createLogGridButton() */
 
 
 /* FUNCTION *******************************************************************/
@@ -201,11 +166,11 @@ static void autoScalingChanged (GtkCheckButton* button, gpointer user_data)
 {
     gboolean sensitive = !gtk_toggle_button_get_active (GTK_TOGGLE_BUTTON (button));
 
-    gtk_widget_set_sensitive (lookup_widget (GTK_WIDGET (button),
-                                             RESPONSE_DLG_ENTRY_STARTY),
+    gtk_widget_set_sensitive (HOOKUP_OBJFIND (GTK_WIDGET (button),
+                                              RESPONSEDLG_OBJREF_ENTRY_STARTY),
                               sensitive);
-    gtk_widget_set_sensitive (lookup_widget (GTK_WIDGET (button),
-                                             RESPONSE_DLG_ENTRY_STOPY),
+    gtk_widget_set_sensitive (HOOKUP_OBJFIND (GTK_WIDGET (button),
+                                              RESPONSEDLG_OBJREF_ENTRY_STOPY),
                               sensitive);
 } /* autoScalingChanged() */
 
@@ -214,7 +179,7 @@ static void autoScalingChanged (GtkCheckButton* button, gpointer user_data)
 /** Appply currently selected color.
  *
  *  \param combobox     Combobox widget which identifies the item.
- *  \param colorsel     \e GtkColorChooser widget.
+ *  \param colorsel     \c GtkColorChooser widget.
  *
  ******************************************************************************/
 static void applyStyleColor (GtkComboBox *combobox, GtkColorChooser *colorsel)
@@ -235,7 +200,7 @@ static void applyStyleColor (GtkComboBox *combobox, GtkColorChooser *colorsel)
 
 
 /* FUNCTION *******************************************************************/
-/** This function is called if the color item \e GtkComboBox selection changes.
+/** This function is called if the color item \c GtkComboBox selection changes.
  *
  *  \param combobox     Combobox widget which determines the color selection.
  *  \param user_data    User data set when the signal handler was connected (unused).
@@ -243,24 +208,27 @@ static void applyStyleColor (GtkComboBox *combobox, GtkColorChooser *colorsel)
  ******************************************************************************/
 static void colorItemChanged (GtkComboBox *combobox, gpointer user_data)
 {
-    applyStyleColor (combobox, GTK_COLOR_CHOOSER (
-        lookup_widget (GTK_WIDGET (combobox), RESPONSE_DLG_COLOR_SELECT)));
-
+    applyStyleColor (combobox,
+                     GTK_COLOR_CHOOSER (
+                         HOOKUP_OBJFIND (GTK_WIDGET (combobox),
+                                         RESPONSEDLG_OBJREF_COLOR_SELECT)));
 } /* colorItemChanged() */
 
 
 /* FUNCTION *******************************************************************/
-/** This function is called if the selected color in \e GtkColorChooser has been applied.
+/** This function is called if the selected color in \c GtkColorChooser has been applied.
  *
- *  \param colorsel     \e GtkColorChooser widget.
+ *  \param colorsel     \c GtkColorChooser widget.
  *  \param user_data    User data set when the signal handler was connected (unused).
  *
  ******************************************************************************/
 static void colorChooserApply (GtkColorChooser *colorsel, gpointer user_data)
 {
-    applyStyleColor (GTK_COMBO_BOX (
-                         lookup_widget (GTK_WIDGET (colorsel), RESPONSE_DLG_COMBO_COLOR)),
-                     colorsel);
+    applyStyleColor (
+        GTK_COMBO_BOX (
+            HOOKUP_OBJFIND (GTK_WIDGET (colorsel),
+                            RESPONSEDLG_OBJREF_COMBO_COLOR)),
+        colorsel);
 } /* colorChooserApply() */
 
 
@@ -281,280 +249,311 @@ static void colorChooserApply (GtkColorChooser *colorsel, gpointer user_data)
  ******************************************************************************/
 GtkWidget* responseDlgCreate (GtkWidget *topWidget, PLOT_DIAG *pDiag)
 {
-    static const DLG_ACTION_BTN actions[] =
-    {
-        {GUI_BUTTON_LABEL_GTK_HELP, GUI_BUTTON_IMAGE_HELP, GTK_RESPONSE_HELP},
-        {GUI_BUTTON_LABEL_GTK_CANCEL, GUI_BUTTON_IMAGE_CANCEL, GTK_RESPONSE_CANCEL},
-        {GUI_BUTTON_LABEL_GTK_APPLY, GUI_BUTTON_IMAGE_APPLY, GTK_RESPONSE_APPLY},
-        {GUI_BUTTON_LABEL_GTK_OK, GUI_BUTTON_IMAGE_OK, GTK_RESPONSE_OK}
-    };
-
-    GtkWidget *widget, *label, *box, *frame, *table, *colorSel;
-    GtkAdjustment *spinAdjust;
+    int i;
+    GtkWidget *widget, *label, *combo, *vbox, *hbox, *frame, *table, *colorSel;
     char *axisName;
 
     GtkWidget *dialog = dlgNewDialog (topWidget, _("Response Plot Settings"));
     gtk_window_set_icon_name (GTK_WINDOW (dialog), GUI_ICON_IMAGE_PREFS);
+    vbox = gtk_dialog_get_content_area (GTK_DIALOG (dialog));
 
     /* x- and y-side of dialog */
-    box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, GUI_DIALOG_CHILD_HSPACING);
-    gtk_box_pack_start (
-        GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))),
-        box, FALSE, FALSE, 0);
+    hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, GUI_DIALOG_CHILD_HSPACING);
+    gtk_box_set_homogeneous (GTK_BOX (hbox), TRUE);
+    gtk_box_pack_start (GTK_BOX (vbox), hbox, FALSE, FALSE, 0);
 
     /* x-axis */
-    frame = gtk_frame_new (NULL);
-    gtk_box_pack_start (GTK_BOX (box), frame, TRUE, TRUE, 0);
-    axisName = g_strdup_printf ("<b>%s '%s'</b>", _("Axis"),
+    axisName = g_strdup_printf (_("<b>Axis: %s</b>"),
                                 gettext (pDiag->x.name));
-    label = gtk_label_new (axisName);
+    frame = dlgNewFrame (axisName, 0);
     g_free (axisName);
-    gtk_frame_set_label_widget (GTK_FRAME (frame), label);
-    gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
+    gtk_box_pack_start (GTK_BOX (hbox), frame, TRUE, TRUE, 0);
 
-    table = gtk_grid_new ();                /* gtk_table_new (5, 3, FALSE); */
-    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
-    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
-    gtk_container_set_border_width (GTK_CONTAINER (table), GUI_DIALOG_BORDER_WIDTH);
+    table = dlgNewTable (GUI_DIALOG_BORDER_WIDTH); /* gtk_table_new (5, 3, FALSE); */
     gtk_container_add (GTK_CONTAINER (frame), table);
 
-    label = gtk_label_new (_("Start"));                            /* x-start */
-    gtk_grid_attach (GTK_GRID (table), label, 0, 0, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
+    { /* x-axis Start/Stop edit fields */
+        static DLG_EDIT_ATTACH xAxisEditDesc[] =
+        {
+            { .left = 0, .top = 0, .chwidth = GUI_ENTRY_FLOAT_WIDTH,
+              .front = N_("Start"),
+              .tooltip = N_("Start of x-axis interval"),
+              .objref = RESPONSEDLG_OBJREF_ENTRY_STARTX,
+              .hexpand = TRUE,
+              .back = NULL }, /* overwritten before calling dlgNewEditOnTable() */
+            { .left = 0, .top = 1, .chwidth = GUI_ENTRY_FLOAT_WIDTH,
+              .front = N_("Stop"),
+              .tooltip = N_("End of x-axis interval"),
+              .objref = RESPONSEDLG_OBJREF_ENTRY_STOPX,
+              .hexpand = TRUE,
+              .back = NULL } /* overwritten before calling dlgNewEditOnTable() */
+        };
 
-    widget = gtk_entry_new ();
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 0, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("Start of x-axis interval"));
-    gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
-    GLADE_HOOKUP_OBJECT (dialog, widget, RESPONSE_DLG_ENTRY_STARTX);
-    responseDlgSetEntry (dialog, RESPONSE_DLG_ENTRY_STARTX,
-                         pDiag->x.pUnit, pDiag->x.start);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
+        GtkWidget* entry[N_ELEMENTS (xAxisEditDesc)];
 
-    gtk_widget_grab_focus (widget);
+        if (pDiag->x.pUnit != NULL)
+        {
+            xAxisEditDesc[0].back = pDiag->x.pUnit->name;
+            xAxisEditDesc[1].back = pDiag->x.pUnit->name;
+        } /* if */
+        else
+        {
+            xAxisEditDesc[0].back = NULL;
+            xAxisEditDesc[1].back = NULL;
+        } /* else */
 
-    label = gtk_label_new (_("Stop"));                              /* x-stop */
-    gtk_grid_attach (GTK_GRID (table), label, 0, 1, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
+        for (i = 0; i < N_ELEMENTS (xAxisEditDesc); ++i)
+        {
+            entry[i] = dlgNewEditOnTable (dialog, table, "", &xAxisEditDesc[i]);
+        } /* for */
 
-    widget = gtk_entry_new ();
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 1, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("End of x-axis interval"));
-    gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
-    GLADE_HOOKUP_OBJECT (dialog, widget, RESPONSE_DLG_ENTRY_STOPX);
-    responseDlgSetEntry (dialog, RESPONSE_DLG_ENTRY_STOPX,
-                         pDiag->x.pUnit, pDiag->x.stop);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
+        setFloatEntryByUnit (dialog, RESPONSEDLG_OBJREF_ENTRY_STARTX,
+                             pDiag->x.pUnit, pDiag->x.start);
+        setFloatEntryByUnit (dialog, RESPONSEDLG_OBJREF_ENTRY_STOPX,
+                             pDiag->x.pUnit, pDiag->x.stop);
+        gtk_widget_grab_focus (entry[0]);    /* set focus to pDiag->x.start */
+    }
 
-    label = gtk_label_new (_("Samples"));                          /* samples */
-    gtk_grid_attach (GTK_GRID (table), label, 0, 4, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
+    { /* check buttons */
+        static const DLG_CHKBTN_ATTACH chkBtnAxisDesc[] =
+        {
+            {
+                .left = 1, .top = 2, .width = 2,
+                .name = N_("Logarithmic"),
+                .tooltip = N_("Use logarithmic axis scaling (if possible)"),
+                .objref = RESPONSEDLG_OBJREF_CHKBTN_LOGX
+            },
+            {
+                .left = 1, .top = 3, .width = 2,
+                .name = N_("Grid lines"),
+                .tooltip = N_("Show grid lines for this axis"),
+                .objref = RESPONSEDLG_OBJREF_CHKBTN_GRIDX
+            },
+            {
+                .left = 1, .top = 4, .width = 2,
+                .name = N_("For all compat. axes"),
+                .tooltip = N_("Apply x-axis settings to all axes with "
+                              "same name, in every response plot window"),
+                .objref = RESPONSEDLG_OBJREF_APPLY_ALLX
+            }
+        };
 
-    spinAdjust = gtk_adjustment_new (0, 0, RESPONSE_DLG_SPIN_MAX, 1, 10, 0);
-    widget = gtk_spin_button_new (spinAdjust, 1, 0);
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 4, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("The number of samples to be used (0 = all)"));
-    gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (widget), TRUE);
-    GLADE_HOOKUP_OBJECT (dialog, widget, RESPONSE_DLG_SPIN_SAMPLES);
-    gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
+        gboolean active[N_ELEMENTS (chkBtnAxisDesc)] =
+        {
+            pDiag->x.flags & PLOT_AXIS_FLAG_LOG,
+            pDiag->x.flags & PLOT_AXIS_FLAG_GRID,
+            FALSE
+        };
 
-    if (pDiag->initFunc == NULL)
-    {
-        gtk_spin_button_set_value (GTK_SPIN_BUTTON (widget), pDiag->num);
-    } /* if */
-    else
-    {
-        gtk_widget_set_sensitive (widget, FALSE);
-    } /* else */
-
-    label = gtk_label_new (NULL);                             /* x-start unit */
-    gtk_grid_attach (GTK_GRID (table), label, 2, 0, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_START);
-
-    widget = gtk_label_new (NULL);                             /* x-stop unit */
-    gtk_grid_attach (GTK_GRID (table), widget, 2, 1, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_START);
-
-    if (pDiag->x.pUnit != NULL)
-    {
-        gtk_label_set_text (GTK_LABEL (label), pDiag->x.pUnit->name);
-        gtk_label_set_text (GTK_LABEL (widget), pDiag->x.pUnit->name);
-    } /* if */
-    else
-    {
-        gtk_widget_hide (label);
-        gtk_widget_hide (widget);
-    } /* else */
-
-    createLogGridButton (dialog, GTK_GRID (table),
-                         RESPONSE_DLG_CHKBTN_LOGX, RESPONSE_DLG_CHKBTN_GRIDX,
-                         &pDiag->x);
+        for (i = 0; i < N_ELEMENTS (chkBtnAxisDesc); ++i)
+        {
+            (void) dlgNewChkButtonOnTable (
+                dialog, table, active[i], &chkBtnAxisDesc[i]);
+        } /* for */
+    }
 
     /* y-axis */
-    frame = gtk_frame_new (NULL);
-    gtk_box_pack_start (GTK_BOX (box), frame, TRUE, TRUE, 0);
-    axisName = g_strdup_printf ("<b>%s '%s'</b>", _("Axis"),
+    axisName = g_strdup_printf (_("<b>Axis: %s</b>"),
                                 gettext (pDiag->y.name));
-    label = gtk_label_new (axisName);
+    frame = dlgNewFrame (axisName, 0);
     g_free (axisName);
-    gtk_frame_set_label_widget (GTK_FRAME (frame), label);
-    gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
+    gtk_box_pack_start (GTK_BOX (hbox), frame, TRUE, TRUE, 0);
 
-    table = gtk_grid_new ();                /* gtk_table_new (5, 3, FALSE); */
-    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
-    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
-    gtk_container_set_border_width (GTK_CONTAINER (table), GUI_DIALOG_BORDER_WIDTH);
+    table = dlgNewTable (GUI_DIALOG_BORDER_WIDTH); /* gtk_table_new (5, 3, FALSE); */
     gtk_container_add (GTK_CONTAINER (frame), table);
 
-    label = gtk_label_new (_("Start"));                            /* y-start */
-    gtk_grid_attach (GTK_GRID (table), label, 0, 0, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
+    { /* y-axis Start/Stop edit fields */
+        static DLG_EDIT_ATTACH yAxisEditDesc[] =
+        {
+            { .left = 0, .top = 0, .chwidth = GUI_ENTRY_FLOAT_WIDTH,
+              .front = N_("Start"),
+              .tooltip = N_("Start of y-axis interval"),
+              .objref = RESPONSEDLG_OBJREF_ENTRY_STARTY,
+              .hexpand = TRUE,
+              .back = NULL }, /* overwritten before calling dlgNewEditOnTable() */
+            { .left = 0, .top = 1, .chwidth = GUI_ENTRY_FLOAT_WIDTH,
+              .front = N_("Stop"),
+              .tooltip = N_("End of y-axis interval"),
+              .objref = RESPONSEDLG_OBJREF_ENTRY_STOPY,
+              .hexpand = TRUE,
+              .back = NULL } /* overwritten before calling dlgNewEditOnTable() */
+        };
 
-    widget = gtk_entry_new ();
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 0, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("Start of y-axis interval"));
-    gtk_widget_set_sensitive (widget, FALSE);
-    gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
-    GLADE_HOOKUP_OBJECT (dialog, widget, RESPONSE_DLG_ENTRY_STARTY);
-    responseDlgSetEntry (dialog, RESPONSE_DLG_ENTRY_STARTY,
-                         pDiag->y.pUnit, pDiag->y.start);
-    gtk_widget_set_sensitive (widget, !(pDiag->y.flags & PLOT_AXIS_FLAG_AUTO));
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
+        GtkWidget* entry[N_ELEMENTS (yAxisEditDesc)];
 
-    label = gtk_label_new (_("Stop"));                              /* y-stop */
-    gtk_grid_attach (GTK_GRID (table), label, 0, 1, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
+        if (pDiag->y.pUnit != NULL)
+        {
+            yAxisEditDesc[0].back = pDiag->y.pUnit->name;
+            yAxisEditDesc[1].back = pDiag->y.pUnit->name;
+        } /* if */
+        else
+        {
+            yAxisEditDesc[0].back = NULL;
+            yAxisEditDesc[1].back = NULL;
+        } /* else */
 
-    widget = gtk_entry_new ();
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 1, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("End of y-axis interval"));
-    gtk_widget_set_sensitive (widget, FALSE);
-    gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
-    GLADE_HOOKUP_OBJECT (dialog, widget, RESPONSE_DLG_ENTRY_STOPY);
-    responseDlgSetEntry (dialog, RESPONSE_DLG_ENTRY_STOPY,
-                         pDiag->y.pUnit, pDiag->y.stop);
-    gtk_widget_set_sensitive (widget, !(pDiag->y.flags & PLOT_AXIS_FLAG_AUTO));
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
+        for (i = 0; i < N_ELEMENTS (yAxisEditDesc); ++i)
+        {
+            entry[i] = dlgNewEditOnTable (dialog, table, "", &yAxisEditDesc[i]);
+        } /* for */
 
-    label = gtk_label_new (NULL);                             /* y-start unit */
-    gtk_grid_attach (GTK_GRID (table), label, 2, 0, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_START);
+        setFloatEntryByUnit (dialog, RESPONSEDLG_OBJREF_ENTRY_STARTY,
+                             pDiag->y.pUnit, pDiag->y.start);
+        setFloatEntryByUnit (dialog, RESPONSEDLG_OBJREF_ENTRY_STOPY,
+                             pDiag->y.pUnit, pDiag->y.stop);
 
-    widget = gtk_label_new (NULL);                             /* y-stop unit */
-    gtk_grid_attach (GTK_GRID (table), widget, 2, 1, 1, 1);
-    gtk_widget_set_halign (widget, GTK_ALIGN_START);
+        for (i = 0; i < N_ELEMENTS (entry); ++i)
+        {
+            gtk_widget_set_sensitive (entry[i], !(pDiag->y.flags & PLOT_AXIS_FLAG_AUTO));
+        } /* for */
+    }
 
-    if (pDiag->y.pUnit != NULL)
-    {
-        gtk_label_set_text (GTK_LABEL (label), pDiag->y.pUnit->name);
-        gtk_label_set_text (GTK_LABEL (widget), pDiag->y.pUnit->name);
-    } /* if */
-    else
-    {
-        gtk_widget_hide (label);
-        gtk_widget_hide (widget);
-    } /* else */
+    { /* check buttons */
+        static const DLG_CHKBTN_ATTACH chkBtnAxisDesc[] =
+        {
+            {
+                .left = 1, .top = 2, .width = 2,
+                .name = N_("Logarithmic"),
+                .tooltip = N_("Use logarithmic axis scaling (if possible)"),
+                .objref = RESPONSEDLG_OBJREF_CHKBTN_LOGY
+            },
+            {
+                .left = 1, .top = 3, .width = 2,
+                .name = N_("Grid lines"),
+                .tooltip = N_("Show grid lines for this axis"),
+                .objref = RESPONSEDLG_OBJREF_CHKBTN_GRIDY
+            },
+            {   /* NOTE: must be the last element in array! */
+                .left = 1, .top = 4, .width = 2,
+                .name = N_("Autoscaling"),
+                .tooltip = N_("Autoscaling of y-axis with respect to "
+                              "minimum and maximum values in interval"),
+                .objref = RESPONSEDLG_OBJREF_CHKBTN_AUTOSCALE
+            }
+        };
 
+        gboolean active[N_ELEMENTS (chkBtnAxisDesc)] =
+        {
+            pDiag->y.flags & PLOT_AXIS_FLAG_LOG,
+            pDiag->y.flags & PLOT_AXIS_FLAG_GRID,
+            pDiag->y.flags & PLOT_AXIS_FLAG_AUTO
+        };
 
-    createLogGridButton (dialog, GTK_GRID (table),
-                         RESPONSE_DLG_CHKBTN_LOGY, RESPONSE_DLG_CHKBTN_GRIDY,
-                         &pDiag->y);
+        for (i = 0; i < N_ELEMENTS (chkBtnAxisDesc); ++i)
+        {
+            widget = dlgNewChkButtonOnTable (
+                dialog, table, active[i], &chkBtnAxisDesc[i]);
+        } /* for */
 
-    widget = gtk_check_button_new_with_mnemonic (_("Autoscaling"));
-    gtk_widget_set_tooltip_text (widget, _("Autoscaling of y-axis with respect"
-                                           " to minimum and maximum values in interval"));
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 4, 2, 1);
-    gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (widget),
-                                  pDiag->y.flags & PLOT_AXIS_FLAG_AUTO);
-    GLADE_HOOKUP_OBJECT (dialog, widget, RESPONSE_DLG_CHKBTN_AUTOSCALE);
-    g_signal_connect (widget, "toggled", G_CALLBACK (autoScalingChanged), NULL);
+        g_signal_connect (widget, "toggled", G_CALLBACK (autoScalingChanged), NULL);
+    }
 
+    /* both axis (common) settings */
+    table = dlgNewTable (GUI_DIALOG_BORDER_WIDTH);
+    gtk_box_pack_start (GTK_BOX (vbox), table, FALSE, FALSE, 0);
+
+    { /* spin button "Samples" */
+        static const DLG_EDIT_ATTACH spinNumSamples =
+        {
+            .left = 0, .top = 0, .hexpand = FALSE,
+            .front = N_("Samples"),
+            .tooltip = N_("The number of samples to be used (0 = all)"),
+            .objref = RESPONSEDLG_OBJREF_SPIN_SAMPLES,
+            .hexpand = FALSE,
+            .back = NULL,
+            .lower = 0,
+            .upper = RESPONSEDLG_SPIN_MAX,
+        };
+
+        if (pDiag->initFunc == NULL)
+        {
+            (void) dlgNewSpinOnTable (dialog, table, pDiag->num, &spinNumSamples);
+        } /* if */
+        else
+        {
+            widget = dlgNewSpinOnTable (dialog, table, 0, &spinNumSamples);
+            gtk_widget_set_sensitive (widget, FALSE);
+        } /* else */
+    }
 
     /* Style settings
      */
-    widget = gtk_expander_new (NULL);                        /* style xpander */
-    gtk_box_pack_start (GTK_BOX (gtk_dialog_get_content_area (GTK_DIALOG (dialog))),
-                        widget, FALSE, FALSE, 0);
-    label = gtk_label_new (_("<b>Style</b>"));
+    widget = gtk_expander_new (NULL);                     /* style expander */
+    gtk_box_pack_start (GTK_BOX (vbox), widget, FALSE, FALSE, 0);
+    label = dlgNewLabel (_("<b>Style</b>"), GTK_ALIGN_FILL, NULL);
     gtk_expander_set_label_widget (GTK_EXPANDER (widget), label);
-    gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
 
-    box = gtk_box_new (GTK_ORIENTATION_VERTICAL, GUI_DIALOG_CHILD_VSPACING);
-    gtk_container_set_border_width (GTK_CONTAINER (box), GUI_DIALOG_BORDER_WIDTH);
-    gtk_container_add (GTK_CONTAINER (widget), box);
+    vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, GUI_DIALOG_CHILD_VSPACING);
+    gtk_container_set_border_width (GTK_CONTAINER (vbox), GUI_DIALOG_BORDER_WIDTH);
+    gtk_container_add (GTK_CONTAINER (widget), vbox);
 
-    table = gtk_grid_new ();                /* gtk_table_new (2, 3, FALSE); */
-    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
-    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
-    gtk_box_pack_start (GTK_BOX (box), table, FALSE, FALSE, 0);
-
-    label = gtk_label_new (_("Graph"));
-    gtk_grid_attach (GTK_GRID (table), label, 0, 0, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
-
-    label = gtk_label_new (_("Color"));
-    gtk_grid_attach (GTK_GRID (table), label, 0, 1, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
+    table = dlgNewTable (0);                /* gtk_table_new (2, 3, FALSE); */
+    gtk_box_pack_start (GTK_BOX (vbox), table, FALSE, FALSE, 0);
 
     responseDlgColorItem = 0;                         /* color item selection */
     memcpy (responseDlgColorVals, pDiag->colors, sizeof (responseDlgColorVals));
 
     colorSel = gtk_color_chooser_widget_new ();
-    gtk_box_pack_start (GTK_BOX (box), colorSel, FALSE, FALSE, 0);
+    gtk_box_pack_start (GTK_BOX (vbox), colorSel, FALSE, FALSE, 0);
     gtk_color_chooser_set_use_alpha (GTK_COLOR_CHOOSER (colorSel), FALSE);
     gtk_color_chooser_set_rgba (GTK_COLOR_CHOOSER (colorSel), responseDlgColorVals);
-    GLADE_HOOKUP_OBJECT (dialog, colorSel, RESPONSE_DLG_COLOR_SELECT);
+    HOOKUP_OBJREF (dialog, colorSel, RESPONSEDLG_OBJREF_COLOR_SELECT);
     g_signal_connect (colorSel, "color-activated", G_CALLBACK (colorChooserApply), NULL);
 
-    widget = gtk_event_box_new ();
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 0, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("Style of graph"));
+    { /* graph style */
+        static const DLG_COMBO_ATTACH comboStyleGraph =
+        {
+            .left = 0, .top = 0, .width = 1,
+            .front = N_("Graph"),
+            .tooltip = N_("Style of graph"),
+            .objref = RESPONSEDLG_OBJREF_COMBO_GRAPH,
+            .num = PLOT_STYLE_SIZE,
+            .items = {
+                [PLOT_STYLE_LINE_ONLY] = N_("Line (continuous)"),
+                [PLOT_STYLE_CIRCLE_ONLY] = N_("Circle (discrete)"),
+                [PLOT_STYLE_CIRCLE_SAMPLE] = N_("Samples (discrete)"),
+                [PLOT_STYLE_CROSS_ONLY] = N_("Cross (discrete)"),
+                [PLOT_STYLE_BOX_ONLY] = N_("Box (discrete)") }
+        };
 
-    box = gtk_combo_box_text_new ();
-    gtk_container_add (GTK_CONTAINER (widget), box);
-    gtk_combo_box_text_append_text (                /* PLOT_STYLE_LINE_ONLY */
-        GTK_COMBO_BOX_TEXT (box), _("Line (continuous)"));
-    gtk_combo_box_text_append_text (              /* PLOT_STYLE_CIRCLE_ONLY */
-        GTK_COMBO_BOX_TEXT (box), _("Circle (discrete)"));
-    gtk_combo_box_text_append_text (            /* PLOT_STYLE_CIRCLE_SAMPLE */
-        GTK_COMBO_BOX_TEXT (box), _("Samples (discrete)"));
-    gtk_combo_box_text_append_text (               /* PLOT_STYLE_CROSS_ONLY */
-        GTK_COMBO_BOX_TEXT (box), _("Cross (discrete)"));
-    gtk_combo_box_text_append_text (                 /* PLOT_STYLE_BOX_ONLY */
-        GTK_COMBO_BOX_TEXT (box), _("Box (discrete)"));
-    GLADE_HOOKUP_OBJECT (dialog, box, RESPONSE_DLG_COMBO_GRAPH);
-    gtk_combo_box_set_active (GTK_COMBO_BOX (box), pDiag->style);
+        combo = dlgNewComboOnTable (dialog, table, &comboStyleGraph);
+        gtk_combo_box_set_active (GTK_COMBO_BOX (combo), pDiag->style);
+    }
 
-    widget = gtk_event_box_new ();
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 1, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("Choose the color item to be changed, then modify the color"));
+    { /* color style */
+        static const DLG_COMBO_ATTACH comboStyleColor =
+        {
+            .left = 0, .top = 1, .width = 1,
+            .front = N_("Color"),
+            .tooltip = N_("Choose the color item to be changed, then modify the color"),
+            .objref = RESPONSEDLG_OBJREF_COMBO_COLOR,
+            .num = 5,
+            .items = {
+                [PLOT_COLOR_LABELS] = N_("Labels"),
+                [PLOT_COLOR_GRID] = N_("Grid"),
+                [PLOT_COLOR_GRAPH] = N_("Graph"),
+                [PLOT_COLOR_BOX] = N_("Box"),
+                [PLOT_COLOR_AXIS_NAME] = N_("Units") }
+        };
 
-    box = gtk_combo_box_text_new ();
-    gtk_container_add (GTK_CONTAINER (widget), box);
+        combo = dlgNewComboOnTable (dialog, table, &comboStyleColor);
+        gtk_combo_box_set_active (GTK_COMBO_BOX (combo), 0);
+        g_signal_connect (combo, "changed", G_CALLBACK (colorItemChanged), NULL);
+    }
 
-    gtk_combo_box_text_append_text (                   /* PLOT_COLOR_LABELS */
-        GTK_COMBO_BOX_TEXT (box), _("Labels"));
-    gtk_combo_box_text_append_text (                     /* PLOT_COLOR_GRID */
-        GTK_COMBO_BOX_TEXT (box), _("Grid"));
-    gtk_combo_box_text_append_text (                    /* PLOT_COLOR_GRAPH */
-        GTK_COMBO_BOX_TEXT (box), _("Graph"));
-    gtk_combo_box_text_append_text (                      /* PLOT_COLOR_BOX */
-        GTK_COMBO_BOX_TEXT (box), _("Box"));
-    gtk_combo_box_text_append_text (                /* PLOT_COLOR_AXIS_NAME */
-        GTK_COMBO_BOX_TEXT (box), _("Units"));
+    { /* action area (buttons) */
+        static const DLG_ACTION_BTN actions[] =
+        {
+            {GUI_BUTTON_LABEL_HELP_MSGID, GUI_BUTTON_IMAGE_HELP, GTK_RESPONSE_HELP},
+            {GUI_BUTTON_LABEL_CANCEL_MSGID, GUI_BUTTON_IMAGE_CANCEL, GTK_RESPONSE_CANCEL},
+            {GUI_BUTTON_LABEL_APPLY_MSGID, GUI_BUTTON_IMAGE_APPLY, GTK_RESPONSE_APPLY},
+            {GUI_BUTTON_LABEL_OK_MSGID, GUI_BUTTON_IMAGE_OK, GTK_RESPONSE_OK}
+        };
 
-    GLADE_HOOKUP_OBJECT (dialog, box, RESPONSE_DLG_COMBO_COLOR);
-    g_signal_connect (box, "changed", G_CALLBACK (colorItemChanged), NULL);
+        dlgAddActionButtons (dialog, GTK_RESPONSE_OK,
+                             N_ELEMENTS (actions), actions);
+    }
 
-    gtk_combo_box_set_active (GTK_COMBO_BOX (box), 0);
-
-    /* action area (buttons), then show dialog */
-    dlgAddActionButtons (dialog, GTK_RESPONSE_OK, N_ELEMENTS (actions), actions);
     gtk_widget_show_all (dialog);
 
     return dialog;
@@ -574,51 +573,62 @@ int responseDlgApply (GtkWidget *dialog, PLOT_DIAG *pDiag)
 {
     static const char *xWidgets[] =
     {
-        RESPONSE_DLG_ENTRY_STARTX,
-        RESPONSE_DLG_ENTRY_STOPX,
-        RESPONSE_DLG_CHKBTN_LOGX,
-        RESPONSE_DLG_CHKBTN_GRIDX
+        RESPONSEDLG_OBJREF_ENTRY_STARTX,
+        RESPONSEDLG_OBJREF_ENTRY_STOPX,
+        RESPONSEDLG_OBJREF_CHKBTN_LOGX,
+        RESPONSEDLG_OBJREF_CHKBTN_GRIDX
     };
 
     static const char *yWidgets[] =
     {
-        RESPONSE_DLG_ENTRY_STARTY,
-        RESPONSE_DLG_ENTRY_STOPY,
-        RESPONSE_DLG_CHKBTN_LOGY,
-        RESPONSE_DLG_CHKBTN_GRIDY
+        RESPONSEDLG_OBJREF_ENTRY_STARTY,
+        RESPONSEDLG_OBJREF_ENTRY_STOPY,
+        RESPONSEDLG_OBJREF_CHKBTN_LOGY,
+        RESPONSEDLG_OBJREF_CHKBTN_GRIDY
     };
 
-
     PLOT_DIAG tmpDiag = *pDiag;
-    int err = responseDlgGetAxis (dialog, xWidgets, 0,
-                                  PLOT_AXIS_MAX, &tmpDiag.x);
+    int err = getPlotAxisValues (dialog, xWidgets, 0,
+                                 PLOT_AXIS_MAX, &tmpDiag.x);
     if (err == 0)
     {
         tmpDiag.y.flags &= ~PLOT_AXIS_FLAG_AUTO;
 
         if (gtk_toggle_button_get_active (
                 GTK_TOGGLE_BUTTON (
-                    lookup_widget (dialog, RESPONSE_DLG_CHKBTN_AUTOSCALE))))
+                    HOOKUP_OBJFIND (dialog,
+                                    RESPONSEDLG_OBJREF_CHKBTN_AUTOSCALE))))
         {
             tmpDiag.y.flags |= PLOT_AXIS_FLAG_AUTO;
         } /* if */
 
-        err = responseDlgGetAxis (dialog, yWidgets, PLOT_AXIS_MIN,
-                                  PLOT_AXIS_MAX, &tmpDiag.y);
+        err = getPlotAxisValues (dialog, yWidgets, PLOT_AXIS_MIN,
+                                 PLOT_AXIS_MAX, &tmpDiag.y);
         if (err == 0)
         {
-            if (dlgGetInt (dialog, RESPONSE_DLG_SPIN_SAMPLES, 0,
-                           RESPONSE_DLG_SPIN_MAX, &tmpDiag.num))
+            if (dlgGetInt (dialog, RESPONSEDLG_OBJREF_SPIN_SAMPLES, 0,
+                           RESPONSEDLG_SPIN_MAX, &tmpDiag.num))
             {
                 colorItemChanged (                 /* save last changed color */
                     GTK_COMBO_BOX (
-                        lookup_widget (dialog, RESPONSE_DLG_COMBO_COLOR)), NULL);
+                        HOOKUP_OBJFIND (dialog,
+                                        RESPONSEDLG_OBJREF_COMBO_COLOR)),
+                    NULL);
 
-                tmpDiag.style = gtk_combo_box_get_active(
-                    GTK_COMBO_BOX (lookup_widget (dialog, RESPONSE_DLG_COMBO_GRAPH)));
+                tmpDiag.style = gtk_combo_box_get_active (
+                    GTK_COMBO_BOX (
+                        HOOKUP_OBJFIND (dialog,
+                                        RESPONSEDLG_OBJREF_COMBO_GRAPH)));
 
-                *pDiag = tmpDiag;                        /* set return values */
-                memcpy (pDiag->colors, responseDlgColorVals, sizeof (responseDlgColorVals));
+                if (gtk_toggle_button_get_active (
+                        GTK_TOGGLE_BUTTON (HOOKUP_OBJFIND (dialog, RESPONSEDLG_OBJREF_APPLY_ALLX))))
+                {
+                    tmpDiag.x.flags |= PLOT_AXIS_FLAG_USER;
+                } /* if */
+
+                *pDiag = tmpDiag;
+                memcpy (pDiag->colors, responseDlgColorVals,
+                        sizeof (responseDlgColorVals));
             } /* if */
             else
             {

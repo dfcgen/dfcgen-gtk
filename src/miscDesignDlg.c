@@ -13,6 +13,7 @@
 #include "projectFile.h"
 #include "filterSupport.h"
 #include "dialogSupport.h"
+#include "msgBox.h"
 #include "miscFilter.h"
 #include "miscDesignDlg.h"
 
@@ -30,13 +31,13 @@ typedef struct
 
 /* LOCAL CONSTANT DEFINITIONS *************************************************/
 
-#define MISCDLG_WIDGET_MAIN     "miscDesignDlgMain"
-#define MISCDLG_ENTRY_SAMPLE    "entrySampleF"  /**< Sampling frequency entry */
-#define MISCDLG_SPIN_DEGREE     "spinDegree" /**< Degree of filter entry/spin */
-#define MISCDLG_COMBO_TYPE      "comboType"      /**< Type of filter combobox */
-#define MISCDLG_LABEL_DESC      "labelDesc"        /**< Description of filter */
-#define MISCDLG_FRAME_DESC      "frameDesc"     /**< Description frame widget */
-#define MISCDLG_UNIT_SAMPLE     "unitSampleF" /**< Sampling frequency unit label */
+#define MISCDLG_OBJREF_WIDGET_MAIN      DLG_MAKE_OBJREF("miscDesignDlgMain")
+#define MISCDLG_OBJREF_ENTRY_SAMPLE     DLG_MAKE_OBJREF("entrySampleF") /**< Sampling frequency entry */
+#define MISCDLG_OBJREF_SPIN_ORDER       DLG_MAKE_OBJREF("spinOrder") /**< Order of filter entry/spin */
+#define MISCDLG_OBJREF_COMBO_TYPE       DLG_MAKE_OBJREF("comboType") /**< Type of filter combobox */
+#define MISCDLG_OBJREF_LABEL_DESC       DLG_MAKE_OBJREF("labelDesc") /**< Description of filter */
+#define MISCDLG_OBJREF_FRAME_DESC       DLG_MAKE_OBJREF("frameDesc") /**< Description frame widget */
+#define MISCDLG_OBJREF_UNIT_SAMPLE      DLG_MAKE_OBJREF("unitSampleF") /**< Sampling frequency unit label */
 
 
 /* LOCAL VARIABLE DEFINITIONS *************************************************/
@@ -132,8 +133,7 @@ static void updateLayout (GtkWidget *topWidget, GtkWidget *combo, int index);
 static void createDialog (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
                           const CFG_GENERAL_SETTINGS* pPrefs)
 {
-    GtkWidget *widget, *label, *combo, *table, *frame;
-    GtkAdjustment *spinAdjust;
+    GtkWidget *label, *combo, *table, *frame;
 
     /* frame "Type" (caller must provide border) */
     GtkWidget *miscDesignContainer = gtk_frame_new (NULL);
@@ -142,83 +142,82 @@ static void createDialog (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
                         FALSE, FALSE, 0);
     gtk_frame_set_shadow_type (GTK_FRAME (miscDesignContainer), GTK_SHADOW_NONE);
     gtk_box_reorder_child (GTK_BOX (boxDesignDlg), miscDesignContainer, 1);
-    GLADE_HOOKUP_OBJECT (topWidget, miscDesignContainer, MISCDLG_WIDGET_MAIN);
+    HOOKUP_OBJREF (topWidget, miscDesignContainer, MISCDLG_OBJREF_WIDGET_MAIN);
 
-    table = gtk_grid_new ();                /* gtk_table_new (4, 3, FALSE); */
-    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
-    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
-    gtk_container_set_border_width (GTK_CONTAINER (table), GUI_DIALOG_BORDER_WIDTH);
+    table = dlgNewTable (GUI_DIALOG_BORDER_WIDTH); /* gtk_table_new (4, 3, FALSE); */
     gtk_container_add (GTK_CONTAINER (miscDesignContainer), table);
 
-    /* type of filter combobox (spans full width of table) */
-    combo = gtk_combo_box_text_new ();
-    gtk_grid_attach (GTK_GRID (table), combo, 0, 0, 3, 1);
+    { /* type of filter combobox (spans full width of table) */
+        static const DLG_COMBO_ATTACH comboSysType =
+        {
+            .left = 0, .top = 0, .width = 3,
+            .front = NULL,
+            .tooltip = N_("Type of system"),
+            .objref = MISCDLG_OBJREF_COMBO_TYPE,
+            .num = 0,
+            .items = {}
+        };
+
+        combo = dlgNewComboOnTable (topWidget, table, &comboSysType);
+    }
+
+    label = dlgNewLabel (_("<b>_Type</b>"), GTK_ALIGN_FILL, combo);
+    gtk_frame_set_label_widget (GTK_FRAME (miscDesignContainer), label);
+
     g_signal_connect_after ((gpointer) combo, "changed",
                             G_CALLBACK (miscDlgOnTypeComboChanged),
                             NULL);
-    GLADE_HOOKUP_OBJECT (topWidget, combo, MISCDLG_COMBO_TYPE);
 
-    label = gtk_label_new_with_mnemonic (_("<b>_Type</b>"));
-    gtk_frame_set_label_widget (GTK_FRAME (miscDesignContainer), label);
-    gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), combo);
+    { /* "Order" spin button */
+        static const DLG_EDIT_ATTACH spinSystemOrder =
+        {
+            .left = 0, .top = 1,
+            .front = N_("_Order"),
+            .tooltip = N_("Order of system"),
+            .objref = MISCDLG_OBJREF_SPIN_ORDER,
+            .hexpand = FALSE,
+            .back = NULL,
+            .lower = FLT_DEGREE_MIN,
+            .upper = FLT_DEGREE_MAX,
+        };
 
-    /* sampling frequency (label, entry, unit) */
-    label = gtk_label_new_with_mnemonic (_("f<sub>_Sample</sub>"));
-    gtk_grid_attach (GTK_GRID (table), label, 0, 2, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
-    gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
+        (void) dlgNewSpinOnTable (topWidget, table, 1, &spinSystemOrder);
+    }
 
-    widget = gtk_entry_new ();
-    gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 2, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("Sampling frequency"));
-    gtk_entry_set_width_chars (GTK_ENTRY (widget), GUI_ENTRY_FLOAT_WIDTH);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
-    GLADE_HOOKUP_OBJECT (topWidget, widget, MISCDLG_ENTRY_SAMPLE);
+    { /* sampling frequency (label, entry, unit) */
+        static const DLG_EDIT_ATTACH sampleFreqDesc =
+        {
+            .left = 0, .top = 2, .chwidth = GUI_ENTRY_FLOAT_WIDTH,
+            .front = N_("f<sub>_Sample</sub>"),
+            .tooltip = N_("Sampling frequency"),
+            .objref = MISCDLG_OBJREF_ENTRY_SAMPLE,
+            .hexpand = TRUE,
+            .back = MISCDLG_OBJREF_UNIT_SAMPLE
+        };
 
-    label = gtk_label_new (pPrefs->frequUnit.name);
-    gtk_grid_attach (GTK_GRID (table), label, 2, 2, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_START);
-    GLADE_HOOKUP_OBJECT (topWidget, label, MISCDLG_UNIT_SAMPLE);
+        gtk_widget_set_margin_bottom (
+            dlgNewEditOnTable (topWidget, table, "", &sampleFreqDesc),
+            GUI_DIALOG_BORDER_WIDTH);
 
-    /* "Order" spin button */
-    label = gtk_label_new_with_mnemonic (_("_Order"));
-    gtk_grid_attach (GTK_GRID (table), label, 0, 1, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_END);
-
-    spinAdjust = gtk_adjustment_new (1, FLT_DEGREE_MIN, FLT_DEGREE_MAX, 1, 10, 0);
-    widget = gtk_spin_button_new (spinAdjust, 1, 0);
-    gtk_entry_set_activates_default (GTK_ENTRY (widget), TRUE);
-    gtk_grid_attach (GTK_GRID (table), widget, 1, 1, 1, 1);
-    gtk_widget_set_tooltip_text (widget, _("Order of system"));
-    gtk_spin_button_set_numeric (GTK_SPIN_BUTTON (widget), TRUE);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), widget);
-    GLADE_HOOKUP_OBJECT (topWidget, widget, MISCDLG_SPIN_DEGREE);
+        gtk_label_set_text (
+            GTK_LABEL (HOOKUP_OBJFIND (topWidget, MISCDLG_OBJREF_UNIT_SAMPLE)),
+            pPrefs->frequUnit.name);
+    }
 
     /* "Description:" (frame, labels) */
-    frame = gtk_frame_new (NULL);
-    gtk_frame_set_shadow_type (GTK_FRAME (frame), GTK_SHADOW_NONE);
-    gtk_widget_set_margin_top (GTK_WIDGET (frame), GUI_DIALOG_BORDER_WIDTH);
+    frame = dlgNewFrame (_("<i>Description</i>:"), -1);
     gtk_grid_attach (GTK_GRID (table), frame, 0, 3, 3, 1);
-    GLADE_HOOKUP_OBJECT (topWidget, frame, MISCDLG_FRAME_DESC);
+    HOOKUP_OBJREF (topWidget, frame, MISCDLG_OBJREF_FRAME_DESC);
 
-    label = gtk_label_new (_("<i>Description</i>:"));
-    gtk_frame_set_label_widget (GTK_FRAME (frame), label);
-    gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
-
-    label = gtk_label_new ("");                         /* description text */
+    label = gtk_label_new (NULL);                       /* description text */
     gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
     gtk_label_set_line_wrap (GTK_LABEL (label), TRUE);
     gtk_label_set_selectable (GTK_LABEL (label), TRUE);
     gtk_label_set_max_width_chars (GTK_LABEL (label), 40);
-    /* NOTE: there is no gtk_container_set_border_width() for a label */
-    gtk_widget_set_margin_start (label, GUI_DIALOG_BORDER_WIDTH);
-    /* gtk_widget_set_margin_end (label, GUI_DIALOG_BORDER_WIDTH); */
-    gtk_widget_set_margin_top (label, GUI_DIALOG_BORDER_WIDTH);
-    /* gtk_widget_set_margin_bottom (label, GUI_DIALOG_BORDER_WIDTH); */
+    gtk_widget_set_margin_start (label, GUI_DIALOG_CHILD_HSPACING);
+    gtk_widget_set_margin_top (label, GUI_DIALOG_CHILD_VSPACING);
     gtk_container_add (GTK_CONTAINER (frame), label);
-    GLADE_HOOKUP_OBJECT (topWidget, label, MISCDLG_LABEL_DESC);
+    HOOKUP_OBJREF (topWidget, label, MISCDLG_OBJREF_LABEL_DESC);
 
     gtk_widget_show_all (miscDesignContainer);
 
@@ -248,7 +247,7 @@ static void updateLayout (GtkWidget *topWidget, GtkWidget *combo, int index)
         index = 0;                               /* set default startup value */
     } /* if */
 
-    widget = lookup_widget (topWidget, MISCDLG_SPIN_DEGREE);
+    widget = HOOKUP_OBJFIND (topWidget, MISCDLG_OBJREF_SPIN_ORDER);
 
     if (index < MISCFLT_SIZE)                    /* misc filters (hard coded) */
     {
@@ -264,12 +263,14 @@ static void updateLayout (GtkWidget *topWidget, GtkWidget *combo, int index)
         gtk_widget_set_sensitive (widget, FALSE);
     } /* else */
 
-    widget = lookup_widget (topWidget, MISCDLG_FRAME_DESC);
+    widget = HOOKUP_OBJFIND (topWidget, MISCDLG_OBJREF_FRAME_DESC);
 
     if ((desc != NULL) && (g_utf8_strlen (desc, -1) > 0)) /* show description if available */
     {
-        gtk_label_set_markup (GTK_LABEL (lookup_widget (topWidget, MISCDLG_LABEL_DESC)),
-                              gettext (desc));
+        gtk_label_set_markup (
+            GTK_LABEL (HOOKUP_OBJFIND (topWidget, MISCDLG_OBJREF_LABEL_DESC)),
+            gettext (desc));
+
         gtk_widget_show_all (widget);
     } /* if */
     else
@@ -343,11 +344,11 @@ static gboolean miscDlgComboSeparator(GtkTreeModel *model, GtkTreeIter *iter, gp
 void miscDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
                           const CFG_GENERAL_SETTINGS* pPrefs)
 {
-    const gchar* filename;
-    gchar* path;                            /* path to filters sub-directory */
+    const char* filename;
+    char* path;                            /* path to filters sub-directory */
     DFCPRJ_FILTER prj;
     GDir* dir;
-    GtkRequisition size;                      /* requisition size of combobox */
+    GtkRequisition size;                    /* requisition size of combobox */
     GtkWidget* combo;
     MISCDLG_FILTER_DESC raw;
     int count;
@@ -357,7 +358,7 @@ void miscDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     /* 1st step: create dialog layout
      */
     createDialog (topWidget, boxDesignDlg, pPrefs);
-    combo = lookup_widget (topWidget, MISCDLG_COMBO_TYPE);
+    combo = HOOKUP_OBJFIND (topWidget, MISCDLG_OBJREF_COMBO_TYPE);
     ASSERT (combo != NULL);
 
     /* 2nd step: insert misc filters
@@ -440,9 +441,9 @@ void miscDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
     {
         g_error_free (err);
 
-        dlgError (topWidget,
-                  _("Could not load predefined filter(s) from '%s'"),
-                  path);
+        msgBoxError (topWidget,
+                     _("Could not load predefined filter(s) from '%s'"),
+                     path);
     } /* else */
 
 
@@ -455,8 +456,8 @@ void miscDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
      * combobox.
      */
     gtk_widget_get_preferred_size (combo, NULL, &size);
-    gtk_widget_set_size_request (lookup_widget (topWidget, MISCDLG_LABEL_DESC),
-                                 size.width, -1);
+    gtk_widget_set_size_request (
+        HOOKUP_OBJFIND (topWidget, MISCDLG_OBJREF_LABEL_DESC), size.width, -1);
 
     gtk_combo_box_set_active (GTK_COMBO_BOX (combo), 0);
 
@@ -477,17 +478,18 @@ void miscDesignDlgPreset (GtkWidget *topWidget, const MISCFLT_DESIGN *pDesign,
                           const FLTCOEFF *pFilter,
                           const CFG_GENERAL_SETTINGS* pPrefs)
 {
-    GtkWidget *widget = lookup_widget (topWidget, MISCDLG_SPIN_DEGREE);
-    gtk_label_set_text (GTK_LABEL (lookup_widget (topWidget, MISCDLG_UNIT_SAMPLE)),
-                        pPrefs->frequUnit.name);                  /* set unit */
+    GtkWidget *widget = HOOKUP_OBJFIND (topWidget, MISCDLG_OBJREF_SPIN_ORDER);
+    gtk_label_set_text (
+        GTK_LABEL (HOOKUP_OBJFIND (topWidget, MISCDLG_OBJREF_UNIT_SAMPLE)),
+        pPrefs->frequUnit.name);                                /* set unit */
 
-    dlgSetDouble (topWidget, MISCDLG_ENTRY_SAMPLE,        /* sample frequency */
+    dlgSetFloat (topWidget, MISCDLG_OBJREF_ENTRY_SAMPLE,     /* sample rate */
                   pPrefs->frequUnit.multiplier, pFilter->f0);
 
     if ((pDesign->type >= 0) && (pDesign->type < MISCFLT_SIZE)) /* known design? */
-    {                                                          /* show degree */
-        gtk_combo_box_set_active(
-            GTK_COMBO_BOX (lookup_widget (topWidget, MISCDLG_COMBO_TYPE)),
+    {                                                        /* show degree */
+        gtk_combo_box_set_active (
+            GTK_COMBO_BOX (HOOKUP_OBJFIND (topWidget, MISCDLG_OBJREF_COMBO_TYPE)),
             pDesign->type);
 
         gtk_spin_button_set_value (GTK_SPIN_BUTTON (widget), pDesign->order);
@@ -527,7 +529,7 @@ void miscDesignDlgDestroy (GtkWidget *topWidget)
     int i;
     MISCDLG_FILTER_DESC raw;
 
-    GtkWidget* widget = lookup_widget (topWidget, MISCDLG_WIDGET_MAIN);
+    GtkWidget* widget = HOOKUP_OBJFIND (topWidget, MISCDLG_OBJREF_WIDGET_MAIN);
 
     if (widget != NULL)
     {
@@ -547,12 +549,12 @@ void miscDesignDlgDestroy (GtkWidget *topWidget)
 
         /* remove all references
          */
-        GLADE_HOOKUP_OBJECT_NO_REF (topWidget, NULL, MISCDLG_WIDGET_MAIN);
-        GLADE_HOOKUP_OBJECT_NO_REF (topWidget, NULL, MISCDLG_ENTRY_SAMPLE);
-        GLADE_HOOKUP_OBJECT_NO_REF (topWidget, NULL, MISCDLG_COMBO_TYPE);
-        GLADE_HOOKUP_OBJECT_NO_REF (topWidget, NULL, MISCDLG_SPIN_DEGREE);
-        GLADE_HOOKUP_OBJECT_NO_REF (topWidget, NULL, MISCDLG_FRAME_DESC);
-        GLADE_HOOKUP_OBJECT_NO_REF (topWidget, NULL, MISCDLG_LABEL_DESC);
+        HOOKUP_OBJUNREF (topWidget, NULL, MISCDLG_OBJREF_WIDGET_MAIN);
+        HOOKUP_OBJUNREF (topWidget, NULL, MISCDLG_OBJREF_ENTRY_SAMPLE);
+        HOOKUP_OBJUNREF (topWidget, NULL, MISCDLG_OBJREF_COMBO_TYPE);
+        HOOKUP_OBJUNREF (topWidget, NULL, MISCDLG_OBJREF_SPIN_ORDER);
+        HOOKUP_OBJUNREF (topWidget, NULL, MISCDLG_OBJREF_FRAME_DESC);
+        HOOKUP_OBJUNREF (topWidget, NULL, MISCDLG_OBJREF_LABEL_DESC);
         gtk_widget_destroy (widget);
     } /* if */
 
@@ -570,7 +572,7 @@ void miscDesignDlgDestroy (GtkWidget *topWidget)
  ******************************************************************************/
 BOOL miscDesignDlgActive (GtkWidget *topWidget)
 {
-    GtkWidget* widget = lookup_widget (topWidget, MISCDLG_WIDGET_MAIN);
+    GtkWidget* widget = HOOKUP_OBJFIND (topWidget, MISCDLG_OBJREF_WIDGET_MAIN);
 
     return (widget != NULL);
 } /* miscDesignDlgActive() */
@@ -593,7 +595,8 @@ int miscDesignDlgApply (GtkWidget *topWidget,
     DFCPRJ_FILTER prj;                                      /* filter project */
 
     int err = FLTERR_FAIL_DLGMSG;
-    GtkComboBox *combo = GTK_COMBO_BOX (lookup_widget (topWidget, MISCDLG_COMBO_TYPE));
+    GtkComboBox *combo = GTK_COMBO_BOX (
+        HOOKUP_OBJFIND (topWidget, MISCDLG_OBJREF_COMBO_TYPE));
 
     if (combo != NULL)                        /* normally combox should exist */
     {
@@ -601,13 +604,13 @@ int miscDesignDlgApply (GtkWidget *topWidget,
 
         if (index >= 0)                  /* anything selected (sanity check)? */
         {
-            if (dlgGetDouble (topWidget, MISCDLG_ENTRY_SAMPLE, FLT_SAMPLE_MIN,
-                              FLT_SAMPLE_MAX, pPrefs->frequUnit.multiplier,
-                              &prj.filter.f0))
+            if (dlgGetFloat (topWidget, MISCDLG_OBJREF_ENTRY_SAMPLE, FLT_SAMPLE_MIN,
+                             FLT_SAMPLE_MAX, pPrefs->frequUnit.multiplier,
+                             &prj.filter.f0))
             {
                 if (index < MISCFLT_SIZE)       /* misc filter (with design)? */
                 {
-                    if (dlgGetInt (topWidget, MISCDLG_SPIN_DEGREE, FLT_DEGREE_MIN,
+                    if (dlgGetInt (topWidget, MISCDLG_OBJREF_SPIN_ORDER, FLT_DEGREE_MIN,
                                    FLT_DEGREE_MAX, &prj.design.miscFlt.order))
                     {
                         prj.design.miscFlt.type = index;
@@ -637,9 +640,11 @@ int miscDesignDlgApply (GtkWidget *topWidget,
                     } /* if */
                     else
                     {
-                        dlgErrorFile (topWidget,
-                                      _("Could not load predefined filter from '%s'"),
-                                      raw.fname, gerr);
+                        msgBoxFileErr (
+                            topWidget,
+                            _("Could not load predefined filter from '%s'"),
+                            raw.fname, gerr);
+
                         g_error_free (gerr);
                     } /* else */
                 } /* else */

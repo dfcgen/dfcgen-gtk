@@ -7,11 +7,10 @@
 
 /* INCLUDE FILES **************************************************************/
 
-#include "gui.h"
+#include "msgBox.h"
 #include "filterResponse.h"
 #include "dfcProject.h"
 #include "cfgSettings.h" /* cfgGetGeneralPrefs() */
-#include "dialogSupport.h" /* dlgError() */
 
 #include "filterPrint.h"
 
@@ -254,7 +253,8 @@ static gboolean filterPrintPreview (GtkPrintOperation *op,
                                     GtkPrintContext *ctx,
                                     GtkWindow *parent, gpointer ref)
 {
-    dlgError (GTK_WIDGET (parent), _("Print preview is currently not supported (sorry)."));
+    msgBoxError (GTK_WIDGET (parent),
+                 _("Print preview is currently not supported (sorry)."));
 
     return FALSE;
 } /* filterPrintPreview() */

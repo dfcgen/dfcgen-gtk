@@ -61,6 +61,7 @@ dfcgen_gtk_SOURCES = \
 	projectFile.c \
 	miscFilter.c \
 	dialogSupport.c \
+	msgBox.c \
 	responsePlot.c \
 	linFirDesignDlg.c \
 	linFirFilter.c \

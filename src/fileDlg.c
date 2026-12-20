@@ -9,7 +9,7 @@
 
 #include "gui.h"
 #include "fileDlg.h"
-#include "dialogSupport.h"
+#include "msgBox.h"
 #include "projectFile.h"
 #include "dfcProject.h"
 #include "mainDlg.h"
@@ -107,7 +107,7 @@ static void previewUpdate (GtkFileChooser *chooser, gpointer labelWidget)
  * \param btn2          Stock ID or text to go in the first button.
  * \param resp2         Response ID to \a btn2 press.
  *
- *  \return             A new \e GtkFileChooserDialog widget.
+ *  \return             A new \c GtkFileChooserDialog widget.
  ******************************************************************************/
 static GtkWidget* createFileDialog (const gchar *title, GtkWindow *parent,
                                     GtkFileChooserAction action,
@@ -212,7 +212,8 @@ void fileDlgOpenActivate (GtkWidget* srcWidget, gpointer user_data)
         } /* if */
         else
         {
-            dlgErrorFile (topWidget, _("Error loading project file '%s'."), fname, err),
+            msgBoxFileErr (topWidget, _("Error loading project file '%s'."),
+                           fname, err),
             g_error_free (err);
             g_free (fname);
         } /* if */
@@ -242,8 +243,9 @@ void fileDlgSaveActivate (GtkWidget* srcWidget, gpointer user_data)
             return;
         } /* if */
 
-        dlgErrorFile (gtk_widget_get_toplevel (srcWidget),
-                      _("Error saving project file '%s'."), dfcPrjFileName, NULL);
+        msgBoxFileErr (gtk_widget_get_toplevel (srcWidget),
+                       _("Error saving project file '%s'."),
+                       dfcPrjFileName, NULL);
     } /* if */
 
 
@@ -310,7 +312,8 @@ void fileDlgSaveAsActivate (GtkWidget* srcWidget, gpointer user_data)
         } /* if */
         else
         {
-            dlgErrorFile (topWidget, _("Error saving project file '%s'."), fname, NULL);
+            msgBoxFileErr (topWidget, _("Error saving project file '%s'."),
+                           fname, NULL);
             g_free (fname);
         } /* else */
     } /* if */
@@ -335,7 +338,7 @@ void fileDlgSaveAsActivate (GtkWidget* srcWidget, gpointer user_data)
 void fileDlgExportActivate (GtkWidget* srcWidget, gpointer user_data)
 {
     gchar* fname;
-    GtkWidget *widget;
+    GtkWidget *label;
     GtkFileFilter* filter;
 
     GtkWidget* dialog =
@@ -347,13 +350,13 @@ void fileDlgExportActivate (GtkWidget* srcWidget, gpointer user_data)
 
     gtk_file_chooser_set_local_only (GTK_FILE_CHOOSER (dialog), TRUE);
 
-    widget = gtk_label_new (_("<b>Choose the file extension according to your preferred format:</b>\n\n"
-                              "<tt>\t*.txt\t->\t</tt>plain text\n"
-                              "<tt>\t*.c\t\t->\t</tt>\"C\" language\n"
-                              "<tt>\t*.m\t\t->\t</tt>MATLAB script"));
+    label = gtk_label_new (_("<b>Choose the file extension according to your preferred format:</b>\n\n"
+                             "<tt>\t*.txt\t->\t</tt>plain text\n"
+                             "<tt>\t*.c\t\t->\t</tt>\"C\" language\n"
+                             "<tt>\t*.m\t\t->\t</tt>MATLAB script"));
 
-    gtk_label_set_use_markup (GTK_LABEL (widget), TRUE);
-    gtk_file_chooser_set_extra_widget (GTK_FILE_CHOOSER (dialog), widget);
+    gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
+    gtk_file_chooser_set_extra_widget (GTK_FILE_CHOOSER (dialog), label);
 
     filter = gtk_file_filter_new ();
     gtk_file_filter_set_name (filter, _("All files (*)"));
@@ -412,9 +415,9 @@ void fileDlgExportActivate (GtkWidget* srcWidget, gpointer user_data)
         } /* if */
         else
         {
-            dlgErrorFile (gtk_widget_get_toplevel (srcWidget),
-                          _("Error exporting to file '%s'."),
-                          fname, NULL);
+            msgBoxFileErr (gtk_widget_get_toplevel (srcWidget),
+                           _("Error exporting to file '%s'."),
+                           fname, NULL);
             g_free (fname);
         } /* else */
     } /* if */

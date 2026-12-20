@@ -407,7 +407,7 @@ int responsePlotDraw (cairo_t* cr, RESPONSE_TYPE type, PLOT_DIAG *pDiag)
         pDiag->sampleFunc = pResponse->sampleFunc;
         pDiag->endFunc = pResponse->endFunc;
 
-        pDiag->x.prec = pDiag->y.prec = pPrefs->outPrec;
+        pDiag->x.prec = pDiag->y.prec = pPrefs->outPrec;         /* redundant */
         points = cairoPlot2d (cr, pDiag);
         pDiag->pData = pResponse->pData;     /* restore original data pointer */
 

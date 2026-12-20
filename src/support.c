@@ -1,7 +1,7 @@
 /**
  * \file        support.c
- * \brief       Support functions, defines and macros, mostly for \e gettext,
- *              widget and file handling.
+ * \brief       Small GDK/GTK support functions, defines and macros.
+ * \note        This file also includes some support for GNU \e gettext.
  * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
@@ -12,18 +12,22 @@
 
 
 /* FUNCTION *******************************************************************/
-/** \brief This function returns a widget in a component created by \e Glade.
+/**
+ *  \brief      Lookup for a widget from it's object reference string,
+ *              using the association list in the related top-level widget.
  *
- *         Call it with the toplevel widget in the component, or alternatively
+ *         Call it with the top-level widget in the component, or alternatively
  *         any widget in the component, and the name of the widget you want
- *         returned.
+ *         returned.  The function first traverses up to the top-level widget,
+ *         then uses \c g_object_get_data() to look-up \p name. This \e GLib
+ *         function gets a named field from the objects table of associations.
  *
- *  \param[in] widget   Top level widget pointer.
- *  \param[in] name     Name of widget to be searched for.
+ *  \param[in]  widget  Starting point widget to search the top-level widget.
+ *  \param[in]  name    Name of widget to be searched for.
  *
  *  \return             Pointer to widget, if found, else NULL.
  ******************************************************************************/
-GtkWidget* lookup_widget (GtkWidget* widget, const gchar* name)
+GtkWidget* lookupWidget (GtkWidget* widget, const gchar* name)
 {
     GtkWidget *parent;
 
@@ -40,11 +44,6 @@ GtkWidget* lookup_widget (GtkWidget* widget, const gchar* name)
 
         if (parent == NULL)
         {
-            parent = (GtkWidget*) g_object_get_data (G_OBJECT (widget), "GladeParentKey");
-        } /* if */
-
-        if (parent == NULL)
-        {
             break;
         } /* if */
 
@@ -52,7 +51,7 @@ GtkWidget* lookup_widget (GtkWidget* widget, const gchar* name)
     } /* for */
 
     return (GtkWidget*) g_object_get_data (G_OBJECT (widget), name);
-} /* lookup_widget() */
+} /* lookupWidget() */
 
 
 
@@ -112,109 +111,3 @@ gchar* getPackageDirectory (DIRECTORY_ID dir_id)
 
     return path;
 } /* getPackageDirectory() */
-
-
-
-/* FUNCTION *******************************************************************/
-/** \brief Create a \c GdkPixbuf from a pixmaps file.
- *
- *  \param[in] filename Pixmpas filename.
- *
- *  \return    A newly allocated \c GdkPixbuf, representing the pixmap file.
- ******************************************************************************/
-GdkPixbuf* createPixbufFromFile (const gchar* filename)
-{
-    gchar *path;
-    gchar *subdir;
-    GdkPixbuf *pixbuf;
-    GError *error = NULL;
-
-    ASSERT (filename != NULL);
-
-    subdir = getPackageDirectory (DIR_ID_PIXMAPS);
-    path = g_build_filename (subdir, filename, NULL);
-
-    if (path == NULL)
-    {
-        g_free (subdir);
-        g_warning (_("Couldn't find pixmap file '%s'"), filename);
-
-        return NULL;
-    } /* if */
-
-    pixbuf = gdk_pixbuf_new_from_file (path, &error);
-
-    if (pixbuf == NULL)
-    {
-        g_warning (_("Failed to create pixbuf from file '%s': %s"),
-                   path, error->message);
-        g_error_free (error);
-    } /* if */
-
-    g_free (path);
-    g_free (subdir);
-
-    return pixbuf;
-} /* createPixbufFromFile() */
-
-
-/* FUNCTION *******************************************************************/
-/** \brief Replacement for gtk_image_menu_item_new_from_stock() which is
- *         deprecated since GTK 3.10.
- *
- *  \param[in]      name    Label to be applied (translated by \e gettext).
- *  \param[in]      img     Icon image (file) name.
- *  \param[in,out]  accel_group   The accelerator group.
- *  \param[in]      accel_key     The accelerator key, or \c GDK_KEY_VoidSymbol
- *                          in case there is none.
- *
- *  \return    A newly created menu item.
- ******************************************************************************/
-GtkWidget* createImageMenuItem (const gchar* name, const gchar* img,
-                                GtkAccelGroup* accel_group, guint accel_key)
-{
-    GtkWidget *item = gtk_menu_item_new ();
-    GtkWidget *box = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, 6);
-    GtkWidget *icon = gtk_image_new_from_icon_name (img, GTK_ICON_SIZE_MENU);
-    GtkWidget *label = gtk_accel_label_new (name);
-
-    gtk_container_add (GTK_CONTAINER (box), icon);
-    gtk_label_set_use_underline (GTK_LABEL (label), TRUE);
-    gtk_label_set_xalign (GTK_LABEL (label), 0.0);
-
-    if (accel_key != GDK_KEY_VoidSymbol)
-    {
-        gtk_widget_add_accelerator (item, "activate", accel_group,
-                                    accel_key, GDK_CONTROL_MASK, GTK_ACCEL_VISIBLE);
-    }
-
-    gtk_accel_label_set_accel_widget (GTK_ACCEL_LABEL (label), item);
-    gtk_box_pack_end (GTK_BOX (box), label, TRUE, TRUE, 0);
-    gtk_container_add (GTK_CONTAINER (item), box);
-    gtk_widget_show_all (item);
-
-    return item;
-}
-
-
-/* FUNCTION *******************************************************************/
-/** \brief Replacement for gtk_button_new_from_stock() which is deprecated
- *         since GTK 3.10.
- *
- *  \param[in]      name    Label to be applied (translated by \e gettext).
- *  \param[in]      img     Icon image (file) name.
- *
- *  \return    A newly created \e GtkButton.
- ******************************************************************************/
-GtkWidget* createImageButton (const gchar* name, const gchar* img)
-{
-    GtkWidget *widget = gtk_button_new_from_icon_name (img, GTK_ICON_SIZE_BUTTON);
-    gtk_button_set_label (GTK_BUTTON (widget), name);
-    gtk_button_set_use_underline (GTK_BUTTON (widget), TRUE);
-
-#if GTK_CHECK_VERSION(3, 10, 0)     /* else button images not shown anymore */
-    gtk_button_set_always_show_image (GTK_BUTTON (widget), TRUE);
-#endif
-
-    return widget;
-}

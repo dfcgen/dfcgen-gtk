@@ -1,6 +1,6 @@
 /**
  * \file        mainDlg.c
- * \brief       Main dialog elements (right, bottom of window) handling.
+ * \brief       Main dialog elements handling.
  * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
@@ -22,6 +22,7 @@
 #include "filterSupport.h"
 #include "filterPrint.h"   /* filterPrintCoeffs() */
 #include "dialogSupport.h"
+#include "msgBox.h"
 
 
 /* LOCAL TYPE DECLARATIONS ****************************************************/
@@ -30,23 +31,21 @@
 
 /** Function that operates on selected coefficients.
  */
-typedef BOOL (* MAINDLG_COEFF_OPERATION) (FLTCOEFF *pFilter,
-                                          MATHPOLY *poly, int index);
+typedef BOOL (* MAINDLG_COEFF_OP) (FLTCOEFF *pFilter, MATHPOLY *poly, int index);
 
 
 
-/** Coefficients modification action descriptor 
+/** Coefficients modification action descriptor
  */
 typedef struct
 {
     GtkWidget *btn;             /**< \c GtkButton associated with this action */
     GtkWidget *menu;          /**< \c GtkMenuItem associated with this action */
-    MAINDLG_COEFF_OPERATION op;
+    MAINDLG_COEFF_OP op;
     char *label;          /**< label text of menuitem (describing the action) */
     char *stock;                               /**< stock item identification */
     char *tooltip;
 } MAINDLG_COEFF_ACTION;
-
 
 
 /** Column identifiers for coefficients list GtkTreeview model.
@@ -60,10 +59,55 @@ typedef enum
 } MAINDLG_LIST_COLUMN;
 
 
+/**
+ * \brief   If \p callback is unequal to \c NULL describes a \c GtkToolItem,
+ *          else a \c GtkSeparatorToolItem.
+ */
+typedef struct
+{
+    const char* domain;                   /**< \e gettext domain of \p name */
+    const char* name;    /**< button label string (un-translated, \c MSGID) */
+    const char* image;                         /** button image (file) name */
+    const char* objref;                    /**< object reference (optional) */
+
+    GCallback callback;         /**< callback for event &quot;clicked&quot; */
+} MAINDLG_TOOLBTN_DESC;
+
+
+/**
+ * \brief   If \p callback is unequal to \c NULL describes a \c GtkMenuItem,
+ *          else a \c GtkSeparatorMenuItem.
+ */
+typedef struct
+{
+    const char* domain;                   /**< \e gettext domain of \p name */
+    const char* name;        /**< menu item label (un-translated, \c MSGID) */
+    const char* image;                      /** menu item image (file) name */
+    const char* objref;                    /**< object reference (optional) */
+    guint accel;                                             /**< accel key */
+    GCallback callback;         /**< callback for event &quot;clicked&quot; */
+} MAINDLG_MENUITEM_DESC;
+
+
+
+/* LOCAL CONSTANT DECLARATIONS ************************************************/
+
+#define MAINDLG_OBJREF_MENU_FILE_SAVE   DLG_MAKE_OBJREF("menuItemFileSave")
+#define MAINDLG_OBJREF_MENU_FILE_SAVEAS DLG_MAKE_OBJREF("menuItemFileSaveAs")
+#define MAINDLG_OBJREF_MENU_FILE_EXPORT DLG_MAKE_OBJREF("menuItemFileExport")
+#define MAINDLG_OBJREF_MENU_FILE_PRINT  DLG_MAKE_OBJREF("menuItemFilePrint")
+#define MAINDLG_OBJREF_MENU_HELP_MANUAL DLG_MAKE_OBJREF("menuItemHelpManual")
+#define MAINDLG_OBJREF_TOOLBTN_SAVE     DLG_MAKE_OBJREF("toolBtnSave")
+
 
 
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
 
+static GtkWidget* addToolButton (GtkWidget* toolbar,
+                                 const MAINDLG_TOOLBTN_DESC* desc);
+static GtkWidget* addSubMenu (GtkContainer* menu, const char* name,
+                              GtkAccelGroup* accelGroup,
+                              int num, const MAINDLG_MENUITEM_DESC* desc);
 static void mainDlgDestroy (GtkWidget* object, gpointer user_data);
 static void mainDlgQuit (GtkWidget* widget, gpointer user_data);
 static BOOL mainDlgCoeffEdit (FLTCOEFF *pFilter, MATHPOLY *poly, int index);
@@ -71,8 +115,8 @@ static BOOL mainDlgCoeffsRound (FLTCOEFF *pFilter, MATHPOLY *poly, int index);
 static BOOL mainDlgCoeffsFactor (FLTCOEFF *pFilter, MATHPOLY *poly, int index);
 static void allowCoeffActions (BOOL active);
 static int getSelectedCoeff (GtkTreeSelection *selection);
-static void treeSelectionCallback (GtkTreeSelection *treeselection, gpointer user_data);
-
+static void treeSelectionCallback (GtkTreeSelection *treeselection,
+                                   gpointer user_data);
 static GtkTreeView* coeffCreateListView (GtkTreeView **pOther);
 static void indexCellDataFunc (GtkTreeViewColumn *column, GtkCellRenderer *renderer,
                                GtkTreeModel *model, GtkTreeIter *iter, gpointer data);
@@ -86,7 +130,7 @@ static MATHPOLY *getSelectedPoly (FLTCOEFF* pFilter, int *pIndex);
 /* LOCAL CONSTANT DEFINITIONS *************************************************/
 
 
-#define MAINDLG_BTN_APPLY       "btnApply" /**< Name of \e Apply button widget */
+#define MAINDLG_OBJREF_BTN_APPLY        DLG_MAKE_OBJREF("btnApply") /**< Name of \e Apply button widget */
 
 
 
@@ -110,19 +154,114 @@ static MAINDLG_COEFF_ACTION mainDlgCoeffBtn[] =
         .btn = NULL, .menu = NULL, .op = mainDlgCoeffsFactor,
         .label = N_("Multiply"),
         .stock = GUI_BUTTON_IMAGE_COEFF_MULTIPLY,
-        .tooltip = N_("Multiply all coefficients with a factor")
+        .tooltip = N_("Multiply all coefficients (in selected list) with a factor")
     },
     {
         .btn = NULL, .menu = NULL, .op = mainDlgCoeffsRound,
         .label = N_("Round"),
         .stock = GUI_BUTTON_IMAGE_COEFF_ROUND,
-        .tooltip = N_("Round all coefficients")
+        .tooltip = N_("Round all coefficients (in selected list)")
     }
 };
 
 
 
 /* LOCAL FUNCTION DEFINITIONS *************************************************/
+
+
+/* FUNCTION *******************************************************************/
+/** Add a \c GtkToolButton to a toolbar, from a descriptor.
+ *
+ *  \param[in] toolbar  The \c GtkToolbar the tool button must be added to.
+ *  \param[in] desc     Descriptor for the tool button to be created.
+ *
+ *  \return             Newly created \c GtkToolButton.
+ ******************************************************************************/
+static GtkWidget* addToolButton (GtkWidget* toolbar,
+                                 const MAINDLG_TOOLBTN_DESC* desc)
+{
+    GtkWidget* button;
+
+    if (desc->callback == NULL)
+    {
+        button = GTK_WIDGET (gtk_separator_tool_item_new ());
+    } /* if */
+    else
+    {
+        button = GTK_WIDGET (gtk_tool_button_new (
+            gtk_image_new_from_icon_name (desc->image,
+                                          GTK_ICON_SIZE_LARGE_TOOLBAR),
+            dgettext (desc->domain, desc->name)));
+
+        gtk_tool_button_set_use_underline (GTK_TOOL_BUTTON (button), TRUE);
+
+        if (desc->objref != NULL)
+        {
+            ASSERT (topWidget != NULL);
+            HOOKUP_OBJREF (topWidget, button, desc->objref);
+        } /* if */
+
+        g_signal_connect (button, "clicked", G_CALLBACK (desc->callback), NULL);
+    } /* else */
+
+    gtk_container_add (GTK_CONTAINER (toolbar), button);
+
+    return button;
+} /* addToolButton() */
+
+
+
+/* FUNCTION *******************************************************************/
+/** Add a sub-menu to a menu container and fill with several \c GtkMenuItem,
+ *  from a descriptor.
+ *
+ *  \param[in] menu     Parent menu container the new sub-menu must be added to.
+ *  \param[in] name     Label name of new sub-menu (translated, \c MSGSTR)
+ *  \param[in,out] accelGroup Accelerator group.
+
+ *  \param num          Number of menu items in array \p desc.
+ *  \param[in] desc     Descriptor for the menu items inside the sub-menu.
+ *
+ *  \return             Newly created \c GtkToolButton.
+ ******************************************************************************/
+static GtkWidget* addSubMenu (GtkContainer* menu, const char* name,
+                              GtkAccelGroup* accelGroup,
+                              int num, const MAINDLG_MENUITEM_DESC* desc)
+{
+    int i;
+
+    GtkWidget* subItem = gtk_menu_item_new_with_mnemonic (name);
+    GtkWidget* subContainer = gtk_menu_new ();
+
+    gtk_container_add (menu, subItem);
+    gtk_menu_item_set_submenu (GTK_MENU_ITEM (subItem), subContainer);
+
+    for (i = 0; i < num; ++i, ++desc)
+    {
+        if (desc->callback == NULL)
+        {
+            subItem = gtk_separator_menu_item_new ();     /* separator line */
+        } /* if */
+        else
+        {
+            subItem = dlgNewImageMenuItem (dgettext (desc->domain, desc->name),
+                                           desc->image, accelGroup, desc->accel);
+            g_signal_connect ((gpointer) subItem, "activate",
+                              G_CALLBACK (desc->callback), NULL);
+
+            if (desc->objref != NULL)
+            {
+                ASSERT (topWidget != NULL);
+                HOOKUP_OBJREF (topWidget, subItem, desc->objref);
+            } /* if */
+        } /* else */
+
+        gtk_container_add (GTK_CONTAINER (subContainer), subItem);
+    } /* for */
+
+    return subContainer;
+} /* addSubMenu() */
+
 
 
 /* FUNCTION *******************************************************************/
@@ -143,7 +282,7 @@ static void mainDlgDestroy (GtkWidget* object, gpointer user_data)
 /** This function is called if either \e Quit is choosen from the main menu
  *  or the \e Exit button in toolbar clicked.
  *
- *  \param widget       \e GtkMenuItem or \e GtkToolItem for application quit.
+ *  \param widget       \c GtkMenuItem or \e GtkToolItem for application quit.
  *  \param user_data    User data as passed to function g_signal_connect (unused).
  *
  ******************************************************************************/
@@ -155,9 +294,9 @@ static void mainDlgQuit (GtkWidget* widget, gpointer user_data)
     if ((dfcPrjGetFilter () != NULL) &&
         !(dfcPrjGetFlags () & DFCPRJ_FLAG_SAVED))
     {
-        ack = dlgAsk (topWidget,
-                      _("The current filter/system has not been saved.\n"
-                        "Are you sure to quit now?"));
+        ack = msgBoxAsk (topWidget,
+                         _("The current filter/system has not been saved.\n"
+                           "Are you sure to quit now?"));
     } /* if */
 
     if (ack == GTK_RESPONSE_YES)
@@ -248,7 +387,7 @@ static MATHPOLY *getSelectedPoly (FLTCOEFF* pFilter, int *pIndex)
 
 /* FUNCTION *******************************************************************/
 /** Operation which is performed when the \e Edit button is clicked (called from
- *  function mainDlgCoeffAction(), type is MAINDLG_COEFF_OPERATION).
+ *  function mainDlgCoeffAction(), type is MAINDLG_COEFF_OP).
  *
  *  \param pFilter      Pointer to filter which is currently displayed in the
  *                      GtkTreeView coefficients list.
@@ -265,9 +404,9 @@ static BOOL mainDlgCoeffEdit (FLTCOEFF *pFilter, MATHPOLY *poly, int index)
         g_strdup_printf (_("Changes coefficient of tap z<sup>-%d</sup> in"
                            " the selected list to a new value."), index);
 
-    BOOL ret = dlgPopupDouble (topWidget,
-                               _("Edit coefficient"),
-                               _("_New"), intro, poly->coeff + index);
+    BOOL ret = msgBoxEditFloat (topWidget,
+                                _("Edit Coefficient"),
+                                _("_New"), intro, poly->coeff + index);
     g_free (intro);
 
     return ret;
@@ -277,7 +416,7 @@ static BOOL mainDlgCoeffEdit (FLTCOEFF *pFilter, MATHPOLY *poly, int index)
 
 /* FUNCTION *******************************************************************/
 /** Operation which is performed when the \e Factor button is clicked (called
- *  from function mainDlgCoeffAction(), type is MAINDLG_COEFF_OPERATION).
+ *  from function mainDlgCoeffAction(), type is MAINDLG_COEFF_OP).
  *
  *  \param pFilter      Pointer to filter which is currently displayed in the
  *                      GtkTreeView coefficients list.
@@ -293,12 +432,12 @@ static BOOL mainDlgCoeffsFactor (FLTCOEFF *pFilter, MATHPOLY *poly, int index)
     int i;
     double factor = 1.0;
 
-    BOOL ret = dlgPopupDouble (topWidget,
-                               _("Multiply coefficients"),
-                               _("_Factor"),
-                               _("Multiplies all coefficients in the"
-                                 " selected list with the given factor."),
-                               &factor);
+    BOOL ret = msgBoxEditFloat (topWidget,
+                                _("Multiply Coefficients"),
+                                _("_Factor"),
+                                _("Multiplies all coefficients in the"
+                                  " selected list with the given factor."),
+                                &factor);
     if (ret)
     {
         for (i = 0; i <= poly->degree; i++)
@@ -314,7 +453,7 @@ static BOOL mainDlgCoeffsFactor (FLTCOEFF *pFilter, MATHPOLY *poly, int index)
 
 /* FUNCTION *******************************************************************/
 /** Operation which is performed when the \e Round button is clicked (called
- *  from function mainDlgCoeffAction(), type is MAINDLG_COEFF_OPERATION).
+ *  from function mainDlgCoeffAction(), type is MAINDLG_COEFF_OP).
  *
  *  \param pFilter      Pointer to filter which is currently displayed in the
  *                      GtkTreeView coefficients list.
@@ -327,8 +466,8 @@ static BOOL mainDlgCoeffsFactor (FLTCOEFF *pFilter, MATHPOLY *poly, int index)
  ******************************************************************************/
 static BOOL mainDlgCoeffsRound (FLTCOEFF *pFilter, MATHPOLY *poly, int index)
 {
-    int i = dlgAsk (topWidget, _("Do you really want to round all"
-                                 " coefficients in the selected list?"));
+    int i = msgBoxAsk (topWidget, _("Do you really want to round all"
+                                    " coefficients in the selected list?"));
     if (i != GTK_RESPONSE_YES)                    /* user wants it (really) */
     {
         return FALSE;
@@ -366,7 +505,7 @@ static void mainDlgCoeffAction (GtkWidget *widget, gpointer user_data)
 
     if ((pFilter != NULL) && (poly != NULL))               /* sanity checks */
     {
-        topWidget = gtk_widget_get_toplevel (widget);
+        ASSERT (topWidget != NULL);
 
         if (filterDuplicate (&tmp, pFilter) == 0)      /* make temp. filter */
         {
@@ -391,9 +530,9 @@ static void mainDlgCoeffAction (GtkWidget *widget, gpointer user_data)
         } /* if */
         else
         {
-            dlgError (topWidget,
-                      _("Cannot perform the desired operation."
-                        " It seems that all the memory is exhausted."));
+            msgBoxError (topWidget,
+                         _("Cannot perform the desired operation."
+                           " It seems that all the memory is exhausted."));
         } /* else */
     } /* if */
 } /* mainDlgCoeffAction() */
@@ -658,22 +797,23 @@ void mainDlgCreate (GtkWidget *rootWin, const CFG_GENERAL_SETTINGS *pPrefs)
     BOOL noRootsAnlys; /* don't do roots calculation (for stability analysis) */
     MAINDLG_COEFF_ACTION *pAction;
     GtkRequisition size;
+    GtkPaned *vpane;
 
+    GtkWidget *boxDesignDlg, *boxFilterDlg, *comboFilterClass;
     GtkWidget *menuMain, *menuMainItem, *menuContainer, *submenuContainer;
     GtkWidget *toolbarMain, *menuItem;
-    GtkWidget *widget, *label, *table, *button;
-    GtkWidget *hbox1, *hbox2, *vbox1, *hboxFilterBtn, *vpaneFilter;
-    GtkWidget *boxDesignDlg, *boxFilterDlg, *comboFilterClass;
+    GtkWidget *widget, *label, *table, *button, *hbox, *vbox;
 
     GtkAccelGroup *accelGroup = gtk_accel_group_new ();
 
     topWidget = rootWin;                              /* save for later use */
+    ASSERT (topWidget != NULL);
 
 #ifndef G_OS_WIN32
     {
         /* On Win32 the compiled-in resource should be used as icon
          */
-        GdkPixbuf *iconPixbuf = createPixbufFromFile (PACKAGE_ICON);
+        GdkPixbuf *iconPixbuf = dlgNewPixbufFromFile (PACKAGE_ICON);
 
         if (iconPixbuf != NULL)
         {
@@ -687,277 +827,289 @@ void mainDlgCreate (GtkWidget *rootWin, const CFG_GENERAL_SETTINGS *pPrefs)
     g_signal_connect ((gpointer) topWidget, "destroy",
                       G_CALLBACK (mainDlgDestroy), NULL);
 
-    vbox1 = gtk_box_new (GTK_ORIENTATION_VERTICAL, GUI_DIALOG_CHILD_VSPACING);
-    gtk_container_set_border_width (GTK_CONTAINER (vbox1), GUI_DIALOG_BORDER_WIDTH);
-    gtk_container_add (GTK_CONTAINER (topWidget), vbox1);
+    vbox = gtk_box_new (GTK_ORIENTATION_VERTICAL, GUI_DIALOG_CHILD_VSPACING);
+    gtk_container_set_border_width (GTK_CONTAINER (vbox), GUI_DIALOG_BORDER_WIDTH);
+    gtk_container_add (GTK_CONTAINER (topWidget), vbox);
 
+    /* main menu bar */
     menuMain = gtk_menu_bar_new ();
-    gtk_box_pack_start (GTK_BOX (vbox1), menuMain, FALSE, FALSE, 0);
+    gtk_box_pack_start (GTK_BOX (vbox), menuMain, FALSE, FALSE, 0);
 
-    menuMainItem = gtk_menu_item_new_with_mnemonic (_("_File"));
-    gtk_container_add (GTK_CONTAINER (menuMain), menuMainItem);
+    { /* sub-menu "File" */
+        static const MAINDLG_MENUITEM_DESC fileMenuDesc[] =
+        {
+            {
+                .domain = GUI_MENU_LABEL_NEW_DOMAIN,
+                .name = GUI_MENU_LABEL_NEW_MSGID,
+                .image = GUI_MENU_IMAGE_NEW,
+                .objref = NULL,
+                .accel = GDK_KEY_n,
+                .callback = G_CALLBACK (fileDlgNewActivate)
+            },
+            {
+                .domain = GUI_MENU_LABEL_OPEN_DOMAIN,
+                .name = GUI_MENU_LABEL_OPEN_MSGID,
+                .image = GUI_MENU_IMAGE_OPEN,
+                .objref = NULL,
+                .accel = GDK_KEY_o,
+                .callback = G_CALLBACK (fileDlgOpenActivate)
+            },
+            {
+                .domain = GUI_MENU_LABEL_SAVE_DOMAIN,
+                .name = GUI_MENU_LABEL_SAVE_MSGID,
+                .image = GUI_MENU_IMAGE_SAVE,
+                .objref = MAINDLG_OBJREF_MENU_FILE_SAVE,
+                .accel = GDK_KEY_s,
+                .callback = G_CALLBACK (fileDlgSaveActivate)
+            },
+            {
+                .domain = GUI_MENU_LABEL_SAVEAS_DOMAIN,
+                .name = GUI_MENU_LABEL_SAVEAS_MSGID,
+                .image = GUI_MENU_IMAGE_SAVEAS,
+                .objref = MAINDLG_OBJREF_MENU_FILE_SAVEAS,
+                .accel = GDK_KEY_VoidSymbol,
+                .callback = G_CALLBACK (fileDlgSaveAsActivate)
+            },
+            {
+                .callback = NULL                          /* separator line */
+            },
+            {
+                .domain = GUI_MENU_LABEL_EXPORT_DOMAIN,
+                .name = GUI_MENU_LABEL_EXPORT_MSGID,
+                .image = GUI_MENU_IMAGE_EXPORT,
+                .objref = MAINDLG_OBJREF_MENU_FILE_EXPORT,
+                .accel = GDK_KEY_e,
+                .callback = G_CALLBACK (fileDlgExportActivate)
+            },
+            {
+                .domain = GUI_MENU_LABEL_PRINT_DOMAIN,
+                .name = GUI_MENU_LABEL_PRINT_MSGID,
+                .image = GUI_MENU_IMAGE_PRINT,
+                .objref = MAINDLG_OBJREF_MENU_FILE_PRINT,
+                .accel = GDK_KEY_p,
+                .callback = G_CALLBACK (filterPrintCoeffs)
+            },
+            {
+                .callback = NULL                          /* separator line */
+            },
+            {
+                .domain = GUI_MENU_LABEL_QUIT_DOMAIN,
+                .name = GUI_MENU_LABEL_QUIT_MSGID,
+                .image = GUI_MENU_IMAGE_QUIT,
+                .objref = NULL,
+                .accel = GDK_KEY_q,
+                .callback = G_CALLBACK (mainDlgQuit)
+            }
+        };
 
-    menuContainer = gtk_menu_new ();
-    gtk_menu_item_set_submenu (GTK_MENU_ITEM (menuMainItem), menuContainer);
+        (void) addSubMenu (GTK_CONTAINER (menuMain), _("_File"), accelGroup,
+                           N_ELEMENTS (fileMenuDesc), fileMenuDesc);
+    }
 
-    menuItem = createImageMenuItem (
-        GUI_MENU_LABEL_NEW, GUI_MENU_IMAGE_NEW, accelGroup, GDK_KEY_n);
-    gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
-    g_signal_connect ((gpointer) menuItem, "activate",
-                      G_CALLBACK (fileDlgNewActivate),
-                      NULL);
+    { /* sub-menu "Edit" */
+        static const MAINDLG_MENUITEM_DESC editMenuDesc[] =
+        {
+            {
+                .domain = GUI_MENU_LABEL_PREFS_DOMAIN,
+                .name = GUI_MENU_LABEL_PREFS_MSGID,
+                .image = GUI_MENU_IMAGE_PREFS,
+                .objref = NULL,
+                .accel = GDK_KEY_VoidSymbol,
+                .callback = G_CALLBACK (editDlgSettingsActivate)
+            },
+            {
+                .domain = GUI_MENU_LABEL_INFO_DOMAIN,
+                .name = GUI_MENU_LABEL_INFO_MSGID,
+                .image = GUI_MENU_IMAGE_INFO,
+                .objref = NULL,
+                .accel = GDK_KEY_VoidSymbol,
+                .callback = G_CALLBACK (editDlgInfoActivate)
+            }
+        };
 
-    menuItem = createImageMenuItem (
-        GUI_MENU_LABEL_OPEN, GUI_MENU_IMAGE_OPEN, accelGroup, GDK_KEY_o);
-    gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
-    g_signal_connect ((gpointer) menuItem, "activate",
-                      G_CALLBACK (fileDlgOpenActivate),
-                      NULL);
+        menuContainer = addSubMenu (GTK_CONTAINER (menuMain), _("_Edit"), accelGroup,
+                                    N_ELEMENTS (editMenuDesc), editMenuDesc);
+    }
 
-    menuItem = createImageMenuItem (
-        GUI_MENU_LABEL_SAVE, GUI_MENU_IMAGE_SAVE, accelGroup, GDK_KEY_s);
-    gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
-    g_signal_connect ((gpointer) menuItem, "activate",
-                      G_CALLBACK (fileDlgSaveActivate),
-                      NULL);
-    GLADE_HOOKUP_OBJECT (topWidget, menuItem, "menuItemFileSave");
-
-    menuItem = createImageMenuItem (
-        GUI_MENU_LABEL_SAVE_AS, GUI_MENU_IMAGE_SAVE_AS, accelGroup, GDK_KEY_VoidSymbol);
-    gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
-    g_signal_connect ((gpointer) menuItem, "activate",
-                      G_CALLBACK (fileDlgSaveAsActivate),
-                      NULL);
-    GLADE_HOOKUP_OBJECT (topWidget, menuItem, "menuItemFileSaveAs");
-
-    menuItem = gtk_separator_menu_item_new ();             /* separator line */
-    gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
-
-    menuItem = createImageMenuItem (
-        GUI_MENU_LABEL_EXPORT, GUI_MENU_IMAGE_EXPORT, accelGroup, GDK_KEY_e);
-    gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
-    g_signal_connect ((gpointer) menuItem, "activate",
-                      G_CALLBACK (fileDlgExportActivate),
-                      NULL);
-    GLADE_HOOKUP_OBJECT (topWidget, menuItem, "menuItemFileExport");
-
-    menuItem = createImageMenuItem (
-        GUI_MENU_LABEL_PRINT, GUI_MENU_IMAGE_PRINT, accelGroup, GDK_KEY_p);
-    gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
-    g_signal_connect ((gpointer) menuItem, "activate",
-                      G_CALLBACK (filterPrintCoeffs),
-                      NULL);
-    GLADE_HOOKUP_OBJECT (topWidget, menuItem, "menuItemFilePrint");
-
-    widget = gtk_separator_menu_item_new ();
-    gtk_container_add (GTK_CONTAINER (menuContainer), widget);
-    gtk_widget_set_sensitive (widget, FALSE);
-
-    menuItem = createImageMenuItem (
-        GUI_MENU_LABEL_QUIT, GUI_MENU_IMAGE_QUIT, accelGroup, GDK_KEY_q);
-    gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
-    g_signal_connect ((gpointer) menuItem, "activate",
-                      G_CALLBACK (mainDlgQuit),
-                      NULL);
-
-    menuMainItem = gtk_menu_item_new_with_mnemonic (_("_Edit"));
-    gtk_container_add (GTK_CONTAINER (menuMain), menuMainItem);
-
-    menuContainer = gtk_menu_new ();
-    gtk_menu_item_set_submenu (GTK_MENU_ITEM (menuMainItem), menuContainer);
-
-    menuItem = createImageMenuItem (
-        GUI_MENU_LABEL_INFO, GUI_MENU_IMAGE_INFO, accelGroup, GDK_KEY_VoidSymbol);
-    gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
-    g_signal_connect ((gpointer) menuItem, "activate",
-                      G_CALLBACK (editDlgInfoActivate), NULL);
-
-    widget = gtk_menu_item_new_with_mnemonic (_("Coefficient(s)"));
+    widget = gtk_menu_item_new_with_label (_("Coefficient(s)"));
     gtk_container_add (GTK_CONTAINER (menuContainer), widget);
     submenuContainer = gtk_menu_new ();
     gtk_menu_item_set_submenu (GTK_MENU_ITEM (widget), submenuContainer);
 
-    for (i = 0, pAction = mainDlgCoeffBtn;
-         i < N_ELEMENTS (mainDlgCoeffBtn);
+    for (i = 0, pAction = mainDlgCoeffBtn; i < N_ELEMENTS (mainDlgCoeffBtn);
          i++, pAction++)
     {
-        pAction->menu = createImageMenuItem (
+        pAction->menu = dlgNewImageMenuItem (
             gettext (pAction->label), pAction->stock, accelGroup, GDK_KEY_VoidSymbol);
         gtk_container_add (GTK_CONTAINER (submenuContainer), pAction->menu);
-        gtk_widget_set_sensitive (GTK_WIDGET(pAction->menu), FALSE);
+        gtk_widget_set_sensitive (GTK_WIDGET (pAction->menu), FALSE);
         g_signal_connect ((gpointer) pAction->menu, "activate",
                           G_CALLBACK (mainDlgCoeffAction), pAction);
     } /* for */
 
-    widget = gtk_separator_menu_item_new ();
-    gtk_container_add (GTK_CONTAINER (menuContainer), widget);
-    gtk_widget_set_sensitive (widget, FALSE);
-
-    menuItem = createImageMenuItem (GUI_MENU_LABEL_SETTINGS, GUI_MENU_IMAGE_PREFS,
-                                    accelGroup, GDK_KEY_VoidSymbol);
-    gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
-    g_signal_connect ((gpointer) menuItem, "activate",
-                      G_CALLBACK (editDlgSettingsActivate), NULL);
-
+    /* sub-menu "View" */
     menuMainItem = gtk_menu_item_new_with_mnemonic (_("_View"));
     gtk_container_add (GTK_CONTAINER (menuMain), menuMainItem);
 
     menuContainer = gtk_menu_new ();
     gtk_menu_item_set_submenu (GTK_MENU_ITEM (menuMainItem), menuContainer);
 
-    menuItem = gtk_check_menu_item_new_with_mnemonic (_("_Magnitude Response"));
-    gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
-    g_signal_connect ((gpointer) menuItem, "activate",
-                      G_CALLBACK (responseWinMenuActivate),
-                      GINT_TO_POINTER (RESPONSE_TYPE_MAGNITUDE));
+    {  /* view (check) menu items */
+        const char* chkMenuItemLabels[] =
+        {
+            [RESPONSE_TYPE_MAGNITUDE] = N_("_Magnitude Response"),
+            [RESPONSE_TYPE_ATTENUATION] = N_("_Attenuation Curve"),
+            [RESPONSE_TYPE_CHAR] = N_("_Characteristic Function"),
+            [RESPONSE_TYPE_PHASE] = N_("_Phase Response"),
+            [RESPONSE_TYPE_DELAY] = N_("Phase _Delay"),
+            [RESPONSE_TYPE_GROUP] = N_("_Group Delay"),
+            [RESPONSE_TYPE_IMPULSE] = N_("_Impulse Response"),
+            [RESPONSE_TYPE_STEP] = N_("_Step Response"),
+        };
 
-    menuItem = gtk_check_menu_item_new_with_mnemonic (_("_Attenuation Curve"));
-    gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
-    g_signal_connect ((gpointer) menuItem, "activate",
-                      G_CALLBACK (responseWinMenuActivate),
-                      GINT_TO_POINTER (RESPONSE_TYPE_ATTENUATION));
+        for (i = 0; i < N_ELEMENTS (chkMenuItemLabels); ++i)
+        {
+            menuItem = gtk_check_menu_item_new_with_mnemonic (
+                gettext (chkMenuItemLabels[i]));
+            gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
+            g_signal_connect ((gpointer) menuItem, "activate",
+                              G_CALLBACK (responseWinMenuActivate),
+                              GINT_TO_POINTER (i));
+        } /* for */
+    }
 
-    menuItem = gtk_check_menu_item_new_with_mnemonic (_("_Characteristic Function"));
-    gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
-    g_signal_connect ((gpointer) menuItem, "activate",
-                      G_CALLBACK (responseWinMenuActivate),
-                      GINT_TO_POINTER (RESPONSE_TYPE_CHAR));
+    { /* sub-menu "Help" */
 
-    menuItem = gtk_check_menu_item_new_with_mnemonic (_("_Phase Response"));
-    gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
-    g_signal_connect ((gpointer) menuItem, "activate",
-                      G_CALLBACK (responseWinMenuActivate),
-                      GINT_TO_POINTER (RESPONSE_TYPE_PHASE));
+        static const MAINDLG_MENUITEM_DESC helpMenuDesc[] =
+        {
+            {
+                .domain = GUI_MENU_LABEL_MANUAL_DOMAIN,
+                .name = GUI_MENU_LABEL_MANUAL_MSGID,
+                .image = GUI_MENU_IMAGE_HELP,
+                .objref = MAINDLG_OBJREF_MENU_HELP_MANUAL,
+                .accel = GDK_KEY_h,
+                .callback = G_CALLBACK (helpDlgMenuManualActivate)
+            },
+            {
+                .domain = GUI_MENU_LABEL_ABOUT_DOMAIN,
+                .name = GUI_MENU_LABEL_ABOUT_MSGID,
+                .image = GUI_MENU_IMAGE_ABOUT,
+                .objref = NULL,
+                .accel = GDK_KEY_VoidSymbol,
+                .callback = G_CALLBACK (helpDlgMenuAboutActivate)
+            }
+        };
 
-    menuItem = gtk_check_menu_item_new_with_mnemonic (_("Phase _Delay"));
-    gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
-    g_signal_connect ((gpointer) menuItem, "activate",
-                      G_CALLBACK (responseWinMenuActivate),
-                      GINT_TO_POINTER (RESPONSE_TYPE_DELAY));
+        menuContainer = addSubMenu (
+            GTK_CONTAINER (menuMain), GUI_MENU_LABEL_HELP_MSGSTR, accelGroup,
+            N_ELEMENTS (helpMenuDesc), helpMenuDesc);
+    }
 
-    menuItem = gtk_check_menu_item_new_with_mnemonic (_("_Group Delay"));
-    gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
-    g_signal_connect ((gpointer) menuItem, "activate",
-                      G_CALLBACK (responseWinMenuActivate),
-                      GINT_TO_POINTER (RESPONSE_TYPE_GROUP));
+    gtk_widget_set_sensitive (
+        HOOKUP_OBJFIND (topWidget, MAINDLG_OBJREF_MENU_HELP_MANUAL),
+        PACKAGE_HELP_ENABLE);
 
-    menuItem = gtk_check_menu_item_new_with_mnemonic (_("_Impulse Response"));
-    gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
-    g_signal_connect ((gpointer) menuItem, "activate",
-                      G_CALLBACK (responseWinMenuActivate),
-                      GINT_TO_POINTER (RESPONSE_TYPE_IMPULSE));
-
-    menuItem = gtk_check_menu_item_new_with_mnemonic (_("_Step Response"));
-    gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
-    g_signal_connect ((gpointer) menuItem, "activate",
-                      G_CALLBACK (responseWinMenuActivate),
-                      GINT_TO_POINTER (RESPONSE_TYPE_STEP));
-
-    menuMainItem = gtk_menu_item_new_with_mnemonic (GUI_MENU_LABEL_HELP);
-    gtk_container_add (GTK_CONTAINER (menuMain), menuMainItem);
-
-    menuContainer = gtk_menu_new ();
-    gtk_menu_item_set_submenu (GTK_MENU_ITEM (menuMainItem), menuContainer);
-
-    menuItem = createImageMenuItem (
-        GUI_MENU_LABEL_MANUAL, GUI_MENU_IMAGE_HELP, accelGroup, GDK_KEY_h);
-    gtk_widget_set_sensitive (menuItem, PACKAGE_HELP_ENABLE);
-    gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
-#if PACKAGE_HELP_ENABLE
-    g_signal_connect ((gpointer) menuItem, "activate",
-                      G_CALLBACK (helpDlgMenuManualActivate),
-                      NULL);
-#endif /* PACKAGE_HELP_ENABLE */
-    menuItem = createImageMenuItem (
-        GUI_MENU_LABEL_ABOUT, GUI_MENU_IMAGE_ABOUT, accelGroup, GDK_KEY_VoidSymbol);
-    gtk_container_add (GTK_CONTAINER (menuContainer), menuItem);
-    g_signal_connect ((gpointer) menuItem, "activate",
-                      G_CALLBACK (helpDlgMenuAboutActivate),
-                      NULL);
-
+    /* button toolbar */
     toolbarMain = gtk_toolbar_new ();
-    gtk_box_pack_start (GTK_BOX (vbox1), toolbarMain, FALSE, FALSE, 0);
+    gtk_box_pack_start (GTK_BOX (vbox), toolbarMain, FALSE, FALSE, 0);
     gtk_toolbar_set_style (GTK_TOOLBAR (toolbarMain), GTK_TOOLBAR_BOTH);
+
+    {
+        static const MAINDLG_TOOLBTN_DESC toolBtnDesc[] =
+        {
+            {
+                .domain = GUI_MENU_LABEL_OPEN_DOMAIN,
+                .name = GUI_MENU_LABEL_OPEN_MSGID,
+                .image = GUI_MENU_IMAGE_OPEN,
+                .objref = NULL,
+                .callback = G_CALLBACK (fileDlgOpenActivate)
+            },
+            {
+                .domain = GUI_MENU_LABEL_SAVE_DOMAIN,
+                .name = GUI_MENU_LABEL_SAVE_MSGID,
+                .image = GUI_MENU_IMAGE_SAVE,
+                .objref = MAINDLG_OBJREF_TOOLBTN_SAVE,
+                .callback = G_CALLBACK (fileDlgSaveActivate)
+            },
+            {
+                .domain = GUI_MENU_LABEL_NEW_DOMAIN,
+                .name = GUI_MENU_LABEL_NEW_MSGID,
+                .image = GUI_MENU_IMAGE_NEW,
+                .objref = NULL,
+                .callback = G_CALLBACK (fileDlgNewActivate)
+            },
+            {   /* separator */
+                .callback = NULL
+            },
+            {
+                .domain = GUI_MENU_LABEL_INFO_DOMAIN,
+                .name = GUI_MENU_LABEL_INFO_MSGID,
+                .image = GUI_MENU_IMAGE_INFO,
+                .objref = NULL,
+                .callback = G_CALLBACK (editDlgInfoActivate)
+            },
+            {
+                .domain = GUI_MENU_LABEL_PREFS_DOMAIN,
+                .name = GUI_MENU_LABEL_PREFS_MSGID,
+                .image = GUI_MENU_IMAGE_PREFS,
+                .objref = NULL,
+                .callback = G_CALLBACK (editDlgSettingsActivate)
+            },
+            {   /* separator */
+                .callback = NULL
+            },
+            {
+                .domain = GUI_MENU_LABEL_QUIT_DOMAIN,
+                .name = GUI_MENU_LABEL_QUIT_MSGID,
+                .image = GUI_MENU_IMAGE_QUIT,
+                .objref = NULL,
+                .callback = G_CALLBACK (mainDlgQuit)
+            }
+        };
+
+        for (i = 0; i < N_ELEMENTS (toolBtnDesc); ++i)
+        {
+            button = addToolButton (toolbarMain, &toolBtnDesc[i]);
+
+            if (toolBtnDesc[i].objref != NULL)
+            {                                 /* works, but ugly dependency */
+                gtk_widget_set_sensitive (button, FALSE);
+            } /* if */
+        } /* for */
+    }
 
     widget = (GtkWidget*) gtk_tool_item_new ();
     gtk_container_add (GTK_CONTAINER (toolbarMain), widget);
 
-    button = (GtkWidget*) gtk_tool_button_new (
-        gtk_image_new_from_icon_name (GUI_MENU_IMAGE_OPEN,
-                                      GTK_ICON_SIZE_LARGE_TOOLBAR),
-        GUI_MENU_LABEL_OPEN);
-    gtk_tool_button_set_use_underline (GTK_TOOL_BUTTON (button), TRUE);
-    gtk_container_add (GTK_CONTAINER (toolbarMain), button);
-    g_signal_connect ((gpointer) button, "clicked",
-                      G_CALLBACK (fileDlgOpenActivate),
-                      NULL);
+    /* horizontal box (left: design dialog, right: filter coefficients/roots) */
+    hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, GUI_DIALOG_CHILD_HSPACING);
+    gtk_box_pack_start (GTK_BOX (vbox), hbox, TRUE, TRUE, 0);
 
-    button = (GtkWidget*) gtk_tool_button_new (
-        gtk_image_new_from_icon_name (GUI_MENU_IMAGE_SAVE,
-                                      GTK_ICON_SIZE_LARGE_TOOLBAR),
-        GUI_MENU_LABEL_SAVE);
-    gtk_tool_button_set_use_underline (GTK_TOOL_BUTTON (button), TRUE);
-    gtk_container_add (GTK_CONTAINER (toolbarMain), button);
-    g_signal_connect ((gpointer) button, "clicked",
-                      G_CALLBACK (fileDlgSaveActivate),
-                      NULL);
-    GLADE_HOOKUP_OBJECT (topWidget, button, "toolBtnSave");
-
-    button = (GtkWidget*) gtk_tool_button_new (
-        gtk_image_new_from_icon_name (GUI_MENU_IMAGE_NEW,
-                                      GTK_ICON_SIZE_LARGE_TOOLBAR),
-        GUI_MENU_LABEL_NEW);
-    gtk_tool_button_set_use_underline (GTK_TOOL_BUTTON (button), TRUE);
-    gtk_container_add (GTK_CONTAINER (toolbarMain), button);
-    g_signal_connect ((gpointer) button, "clicked",
-                      G_CALLBACK (fileDlgNewActivate), NULL);
-
-    widget = (GtkWidget*) gtk_separator_tool_item_new ();
-    gtk_container_add (GTK_CONTAINER (toolbarMain), widget);
-
-    button = (GtkWidget*) gtk_tool_button_new (
-        gtk_image_new_from_icon_name (GUI_MENU_IMAGE_PREFS,
-                                      GTK_ICON_SIZE_LARGE_TOOLBAR),
-        GUI_MENU_LABEL_SETTINGS);
-    gtk_tool_button_set_use_underline (GTK_TOOL_BUTTON (button), TRUE);
-    gtk_container_add (GTK_CONTAINER (toolbarMain), button);
-    g_signal_connect ((gpointer) button, "clicked",
-                      G_CALLBACK (editDlgSettingsActivate), NULL);
-
-    widget = (GtkWidget*) gtk_separator_tool_item_new ();
-    gtk_container_add (GTK_CONTAINER (toolbarMain), widget);
-
-    button = (GtkWidget*) gtk_tool_button_new (
-        gtk_image_new_from_icon_name (GUI_MENU_IMAGE_QUIT,
-                                      GTK_ICON_SIZE_LARGE_TOOLBAR),
-        GUI_MENU_LABEL_QUIT);
-    gtk_tool_button_set_use_underline (GTK_TOOL_BUTTON (button), TRUE);
-    gtk_container_add (GTK_CONTAINER (toolbarMain), button);
-    g_signal_connect ((gpointer) button, "clicked", G_CALLBACK (mainDlgQuit), NULL);
-
-    hbox1 = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, GUI_DIALOG_CHILD_HSPACING);
-    gtk_box_pack_start (GTK_BOX (vbox1), hbox1, TRUE, TRUE, 0);
-
-    /* vertical design dialog box (inside hbox1) */
+    /* vertical design dialog box (inside hbox) */
     boxDesignDlg = gtk_box_new (GTK_ORIENTATION_VERTICAL, GUI_DIALOG_CHILD_VSPACING);
-    gtk_box_pack_start (GTK_BOX (hbox1), boxDesignDlg, FALSE, FALSE, 0);
+    gtk_box_pack_start (GTK_BOX (hbox), boxDesignDlg, FALSE, FALSE, 0);
+    HOOKUP_OBJREF (topWidget, boxDesignDlg, DESIGN_DLG_OBJREF_VBOX_DESIGN);
 
-    hbox2 = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, GUI_DIALOG_CHILD_HSPACING);
-    gtk_box_pack_start (GTK_BOX (boxDesignDlg), hbox2, FALSE, FALSE,
-                        GUI_DIALOG_CHILD_HSPACING);
+    /* "Class" table (two horizontal cells in boxDesignDlg) */
+    table = dlgNewTable (0);
+    gtk_box_pack_start (GTK_BOX (boxDesignDlg), table, FALSE, FALSE, GUI_DIALOG_BORDER_WIDTH);
 
-    /* "Class" combobox */
-    label = gtk_label_new_with_mnemonic (_("<b>_Class</b>"));
-    gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
-    gtk_box_pack_start (GTK_BOX (hbox2), label, FALSE, FALSE, 0);
+    { /* "Class" combobox */
+        static const DLG_COMBO_ATTACH comboClassDesc =
+        {
+            .left = 0, .top = 0, .width = 3,
+            .front = N_("<b>_Class</b>"),
+            .tooltip = N_("Class of filter/system"),
+            .objref = DESIGN_DLG_OBJREF_COMBO_CLASS,
+            .num = FLTCLASS_SIZE,
+            .items = {
+                [FLTCLASS_MISC] = N_("Miscellaneous"),
+                [FLTCLASS_LINFIR] = N_("Linear FIR"),
+                [FLTCLASS_STDIIR] = N_("Standard IIR") }
+        };
 
-    widget = gtk_event_box_new ();
-    gtk_box_pack_start (GTK_BOX (hbox2), widget, FALSE, FALSE, 0);
-    gtk_widget_set_tooltip_text (widget, _("Class of filter (or system)"));
-
-    comboFilterClass = gtk_combo_box_text_new ();
-    gtk_container_add (GTK_CONTAINER (widget), comboFilterClass);
-    gtk_label_set_mnemonic_widget (GTK_LABEL (label), comboFilterClass);
+        comboFilterClass = dlgNewComboOnTable (topWidget, table, &comboClassDesc);
+    }
 
     /* action buttons */
     widget = gtk_button_box_new (GTK_ORIENTATION_HORIZONTAL);
@@ -966,30 +1118,28 @@ void mainDlgCreate (GtkWidget *rootWin, const CFG_GENERAL_SETTINGS *pPrefs)
     gtk_box_pack_start (GTK_BOX (boxDesignDlg), widget, TRUE, TRUE, 0);
     gtk_button_box_set_layout (GTK_BUTTON_BOX (widget), GTK_BUTTONBOX_SPREAD);
 
-    button = createImageButton (GUI_BUTTON_LABEL_HELP, GUI_BUTTON_IMAGE_HELP);
+    button = dlgNewImageButton (
+        GUI_BUTTON_LABEL_HELP_MSGSTR, GUI_BUTTON_IMAGE_HELP);
     gtk_container_add (GTK_CONTAINER (widget), button);
     gtk_widget_set_tooltip_text (button, _("Help"));
     gtk_widget_set_sensitive (button, PACKAGE_HELP_ENABLE);
-#if PACKAGE_HELP_ENABLE
     g_signal_connect ((gpointer) button, "clicked",
                       G_CALLBACK (designDlgHelp), comboFilterClass);
-#endif /* PACKAGE_HELP_ENABLE */
-    button = createImageButton (GUI_BUTTON_LABEL_APPLY, GUI_BUTTON_IMAGE_APPLY);
+
+    button = dlgNewImageButton (
+        GUI_BUTTON_LABEL_APPLY_MSGSTR, GUI_BUTTON_IMAGE_APPLY);
     gtk_container_add (GTK_CONTAINER (widget), button);
     gtk_widget_set_can_default (button, TRUE);
     g_signal_connect ((gpointer) button, "clicked",
                       G_CALLBACK (designDlgApply), comboFilterClass);
     gtk_widget_set_tooltip_text (button, _("Apply input data"));
-    GLADE_HOOKUP_OBJECT (topWidget, button, MAINDLG_BTN_APPLY);
+    HOOKUP_OBJREF (topWidget, button, MAINDLG_OBJREF_BTN_APPLY);
 
     /* create right side (vertical) GtkBox used to display filter data */
     boxFilterDlg = gtk_box_new (GTK_ORIENTATION_VERTICAL, GUI_DIALOG_CHILD_VSPACING);
-    gtk_box_pack_start (GTK_BOX (hbox1), boxFilterDlg, TRUE, TRUE, 0);
+    gtk_box_pack_start (GTK_BOX (hbox), boxFilterDlg, TRUE, TRUE, 0);
 
-    table = gtk_grid_new ();  /* coefficients: gtk_table_new (2, 2, FALSE); */
-    gtk_grid_set_row_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_VSPACING);
-    gtk_grid_set_column_spacing (GTK_GRID (table), GUI_DIALOG_CHILD_HSPACING);
-    gtk_container_set_border_width (GTK_CONTAINER (table), GUI_DIALOG_BORDER_WIDTH);
+    table = dlgNewTable (GUI_DIALOG_BORDER_WIDTH); /* gtk_table_new (2, 2, FALSE); */
     gtk_grid_set_column_homogeneous (GTK_GRID (table), TRUE);
 
     noRootsAnlys = pPrefs->flags & CFG_PREFS_FLAG_ANLYS_NOROOTS;
@@ -1002,33 +1152,29 @@ void mainDlgCreate (GtkWidget *rootWin, const CFG_GENERAL_SETTINGS *pPrefs)
     {             /* create GtkPaned used to display roots and coefficients */
         GtkWidget *draw = rootsPlotCreate ();
 
-        vpaneFilter = gtk_paned_new (GTK_ORIENTATION_VERTICAL);
+        vpane = GTK_PANED (gtk_paned_new (GTK_ORIENTATION_VERTICAL));
 #if GTK_CHECK_VERSION(3, 16, 0)
-        gtk_paned_set_wide_handle (GTK_PANED (vpaneFilter), TRUE);
+        gtk_paned_set_wide_handle (vpane, TRUE);
 #endif
-        gtk_box_pack_start (GTK_BOX (boxFilterDlg), vpaneFilter, TRUE, TRUE, 0);
+        gtk_box_pack_start (GTK_BOX (boxFilterDlg), GTK_WIDGET (vpane),
+                            TRUE, TRUE, 0);
 
-        widget = gtk_frame_new (NULL);
+        widget = dlgNewFrame (_("<b>Roots</b>"), GUI_DIALOG_BORDER_WIDTH);
         gtk_container_set_border_width (GTK_CONTAINER (widget), GUI_DIALOG_BORDER_WIDTH);
-        gtk_paned_pack1 (GTK_PANED (vpaneFilter), widget, FALSE, FALSE);
+        gtk_paned_pack1 (vpane, widget, FALSE, FALSE);
         gtk_container_add (GTK_CONTAINER (widget), draw);
-        GLADE_HOOKUP_OBJECT (topWidget, draw, DESIGN_DLG_OBJREF_DRAW_ROOTS);
-
-        label = gtk_label_new (_("<b>Roots</b>"));
-        gtk_frame_set_label_widget (GTK_FRAME (widget), label);
-        gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
-
-        gtk_paned_pack2 (GTK_PANED (vpaneFilter), table, TRUE, TRUE);
+        HOOKUP_OBJREF (topWidget, draw, DESIGN_DLG_OBJREF_DRAW_ROOTS);
+        gtk_paned_pack2 (vpane, table, TRUE, TRUE);
     } /* else */
 
     widget = gtk_scrolled_window_new (NULL, NULL);
     gtk_grid_attach (GTK_GRID (table), widget, 1, 1, 1, 1);
-    gtk_widget_set_halign (widget, GTK_ALIGN_FILL);
     gtk_widget_set_hexpand (widget, TRUE);
-    gtk_widget_set_valign (widget, GTK_ALIGN_FILL);
     gtk_widget_set_vexpand (widget, TRUE);
-    gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (widget), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
-    gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (widget), GTK_SHADOW_IN);
+    gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (widget),
+                                    GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
+    gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (widget),
+                                         GTK_SHADOW_IN);
 
     treeDenominator = coeffCreateListView (&treeNumerator);
     gtk_container_add (GTK_CONTAINER (widget), GTK_WIDGET (treeDenominator));
@@ -1036,9 +1182,7 @@ void mainDlgCreate (GtkWidget *rootWin, const CFG_GENERAL_SETTINGS *pPrefs)
 
     widget = gtk_scrolled_window_new (NULL, NULL);
     gtk_grid_attach (GTK_GRID (table), widget, 0, 1, 1, 1);
-    gtk_widget_set_halign (widget, GTK_ALIGN_FILL);
     gtk_widget_set_hexpand (widget, TRUE);
-    gtk_widget_set_valign (widget, GTK_ALIGN_FILL);
     gtk_widget_set_vexpand (widget, TRUE);
     gtk_scrolled_window_set_policy (GTK_SCROLLED_WINDOW (widget), GTK_POLICY_AUTOMATIC, GTK_POLICY_AUTOMATIC);
     gtk_scrolled_window_set_shadow_type (GTK_SCROLLED_WINDOW (widget), GTK_SHADOW_IN);
@@ -1047,34 +1191,30 @@ void mainDlgCreate (GtkWidget *rootWin, const CFG_GENERAL_SETTINGS *pPrefs)
     gtk_container_add (GTK_CONTAINER (widget), GTK_WIDGET (treeNumerator));
     gtk_widget_set_tooltip_text (GTK_WIDGET (treeNumerator), _("Numerator coefficients"));
 
-    label = gtk_label_new (_("<b>Numerator</b>"));
+    label = dlgNewLabel (_("<b>Numerator</b>"), GTK_ALIGN_FILL, NULL);
     gtk_grid_attach (GTK_GRID (table), label, 0, 0, 1, 1);
-    gtk_widget_set_halign (label, GTK_ALIGN_FILL);
-    gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
     gtk_label_set_ellipsize (GTK_LABEL (label), PANGO_ELLIPSIZE_END);
 
-    label = gtk_label_new (_("<b>Denominator</b>"));
+    label = dlgNewLabel (_("<b>Denominator</b>"), GTK_ALIGN_FILL, NULL);
     gtk_grid_attach (GTK_GRID (table), label, 1, 0, 1, 1);
-    gtk_widget_set_halign (widget, GTK_ALIGN_FILL);
-    gtk_label_set_use_markup (GTK_LABEL (label), TRUE);
     gtk_label_set_ellipsize (GTK_LABEL (label), PANGO_ELLIPSIZE_END);
 
     /* coefficients buttons (with some extra space above) */
-    hboxFilterBtn = gtk_button_box_new (GTK_ORIENTATION_HORIZONTAL);
-    gtk_box_set_spacing (GTK_BOX (hboxFilterBtn), GUI_DIALOG_CHILD_HSPACING);
-    gtk_box_pack_start (GTK_BOX (boxFilterDlg), hboxFilterBtn, FALSE, FALSE, 0);
-    gtk_widget_set_margin_top (hboxFilterBtn, GUI_DIALOG_BORDER_WIDTH);
+    hbox = gtk_button_box_new (GTK_ORIENTATION_HORIZONTAL);
+    gtk_box_set_spacing (GTK_BOX (hbox), GUI_DIALOG_CHILD_HSPACING);
+    gtk_box_pack_start (GTK_BOX (boxFilterDlg), hbox, FALSE, FALSE, 0);
+    gtk_widget_set_margin_top (hbox, GUI_DIALOG_BORDER_WIDTH);
     /* align buttons left/right border with roots/table boundaries */
-    gtk_widget_set_margin_start (hboxFilterBtn, GUI_DIALOG_BORDER_WIDTH);
-    gtk_widget_set_margin_end (hboxFilterBtn, GUI_DIALOG_BORDER_WIDTH);
+    gtk_widget_set_margin_start (hbox, GUI_DIALOG_BORDER_WIDTH);
+    gtk_widget_set_margin_end (hbox, GUI_DIALOG_BORDER_WIDTH);
 
     for (i = 0, pAction = mainDlgCoeffBtn;
          i < N_ELEMENTS (mainDlgCoeffBtn);
          i++, pAction++)
     {
-        pAction->btn = createImageButton (gettext (pAction->label),
+        pAction->btn = dlgNewImageButton (gettext (pAction->label),
                                           pAction->stock);
-        gtk_container_add (GTK_CONTAINER (hboxFilterBtn), pAction->btn);
+        gtk_container_add (GTK_CONTAINER (hbox), pAction->btn);
         gtk_widget_set_sensitive (pAction->btn, FALSE);
         gtk_widget_set_tooltip_text (pAction->btn, gettext (pAction->tooltip));
 
@@ -1085,10 +1225,10 @@ void mainDlgCreate (GtkWidget *rootWin, const CFG_GENERAL_SETTINGS *pPrefs)
     /* statusbar with separator on top */
     widget = gtk_separator_new (GTK_ORIENTATION_HORIZONTAL);
     gtk_widget_set_margin_top (widget, GUI_DIALOG_BORDER_WIDTH);
-    gtk_box_pack_start (GTK_BOX (vbox1), widget, FALSE, FALSE, 0);
+    gtk_box_pack_start (GTK_BOX (vbox), widget, FALSE, FALSE, 0);
 
     statusbar = gtk_statusbar_new ();
-    gtk_box_pack_start (GTK_BOX (vbox1), statusbar, FALSE, FALSE, 0);
+    gtk_box_pack_start (GTK_BOX (vbox), statusbar, FALSE, FALSE, 0);
 
     g_signal_connect ((gpointer) boxDesignDlg, "realize",
                       G_CALLBACK (designDlgBoxRealize),
@@ -1096,10 +1236,6 @@ void mainDlgCreate (GtkWidget *rootWin, const CFG_GENERAL_SETTINGS *pPrefs)
     g_signal_connect ((gpointer) comboFilterClass, "changed",
                       G_CALLBACK (designDlgOnFilterComboChanged),
                       NULL);
-
-    /* store pointers to some widgets, for use with lookup_widget() */
-    GLADE_HOOKUP_OBJECT (topWidget, boxDesignDlg, DESIGN_DLG_OBJREF_VBOX_DESIGN);
-    GLADE_HOOKUP_OBJECT (topWidget, comboFilterClass, DESIGN_DLG_OBJREF_COMBO_CLASS);
 
     gtk_window_add_accel_group (GTK_WINDOW (topWidget), accelGroup);
     gtk_widget_show_all (topWidget);
@@ -1110,7 +1246,7 @@ void mainDlgCreate (GtkWidget *rootWin, const CFG_GENERAL_SETTINGS *pPrefs)
     if (!noRootsAnlys)
     {
         gtk_widget_get_preferred_size (boxDesignDlg, NULL, &size);
-        gtk_paned_set_position (GTK_PANED (vpaneFilter), size.height / 2);
+        gtk_paned_set_position (vpane, size.height / 2);
     } /* if */
 
 } /* mainDlgCreate() */
@@ -1145,10 +1281,11 @@ void mainDlgUpdateStatusbar ()
     } /* else */
 
 
+    ASSERT (topWidget != NULL);
     pFilter = dfcPrjGetFilter ();
 
     if ((pFilter != NULL) && /* roots calculation (stability anlys) enabled? */
-        (lookup_widget (topWidget, DESIGN_DLG_OBJREF_DRAW_ROOTS) != NULL))
+        (HOOKUP_OBJFIND (topWidget, DESIGN_DLG_OBJREF_DRAW_ROOTS) != NULL))
     {
         switch (isFilterStable (pFilter))
         {
@@ -1204,11 +1341,18 @@ void mainDlgUpdate ()
     FLTCOEFF* pFilter = dfcPrjGetFilter ();
     BOOL valid = (pFilter != NULL);
 
-    gtk_widget_set_sensitive (lookup_widget (topWidget, "toolBtnSave"), valid);
-    gtk_widget_set_sensitive (lookup_widget (topWidget, "menuItemFileSave"), valid);
-    gtk_widget_set_sensitive (lookup_widget (topWidget, "menuItemFileSaveAs"), valid);
-    gtk_widget_set_sensitive (lookup_widget (topWidget, "menuItemFileExport"), valid);
-    gtk_widget_set_sensitive (lookup_widget (topWidget, "menuItemFilePrint"), valid);
+    ASSERT (topWidget != NULL);
+
+    gtk_widget_set_sensitive (
+        HOOKUP_OBJFIND (topWidget, MAINDLG_OBJREF_TOOLBTN_SAVE), valid);
+    gtk_widget_set_sensitive (
+        HOOKUP_OBJFIND (topWidget, MAINDLG_OBJREF_MENU_FILE_SAVE), valid);
+    gtk_widget_set_sensitive (
+        HOOKUP_OBJFIND (topWidget, MAINDLG_OBJREF_MENU_FILE_SAVEAS), valid);
+    gtk_widget_set_sensitive (
+        HOOKUP_OBJFIND (topWidget, MAINDLG_OBJREF_MENU_FILE_EXPORT), valid);
+    gtk_widget_set_sensitive (
+        HOOKUP_OBJFIND (topWidget, MAINDLG_OBJREF_MENU_FILE_PRINT), valid);
 
     coeffRedrawListViews (pFilter);
     rootsPlotUpdate (pFilter);
@@ -1229,10 +1373,13 @@ void mainDlgUpdate ()
  ****************************************************************************/
 void mainDlgRedraw (const char* filename)
 {
+    ASSERT (topWidget != NULL);
+
     designDlgRedraw (topWidget); /* update design view from current project */
     mainDlgUpdate ();              /* force update of other dialog elements */
 
-    gtk_widget_grab_default (lookup_widget (topWidget, MAINDLG_BTN_APPLY));
+    gtk_widget_grab_default (
+        HOOKUP_OBJFIND (topWidget, MAINDLG_OBJREF_BTN_APPLY));
 
     if (filename != NULL)
     {

@@ -10,6 +10,7 @@
 #include "responsePlot.h"
 #include "responseWin.h"
 #include "responseDlg.h"
+#include "dialogSupport.h" /* dlgNewPixbufFromFile() */
 #include "dfcProject.h"  /* dfcPrjGetFilter() */
 #include "filterPrint.h" /* filterPrintResponse() */
 #include "cfgSettings.h" /* cfgSaveResponseSettings(), cfgRestoreResponseSettings */
@@ -28,7 +29,7 @@ typedef struct
     PLOT_DIAG diag;                                            /**< Plot data */
     GdkRGBA colors[PLOT_COLOR_SIZE];         /**< Allocated colors to be used */
     cairo_surface_t *surface;   /**< surface to store current painting (diag) */
-    int points;       /**< Number of points drawed on last responsePlotDraw() */
+    int points;        /**< Number of points drawn on last responsePlotDraw() */
     GdkRectangle zoom;                 /**< Zoom coordinates (last rectangle) */
 #if GTK_CHECK_VERSION(3, 20, 0)
     GdkSeat* grab;          /**< mouse grab in zoom mode, \c NULL if inactive */
@@ -48,6 +49,9 @@ typedef struct
 
 #define RESPONSE_WIN_GRAPH_THICKNESS    (2.0)           /**< Graph line width */
 
+#define RESPONSE_WIN_STATUS_POINTS_FMT  N_("[ %d points ]  ")
+#define RESPONSE_WIN_STATUS_COORD_FMT   N_("%.*G | %.*G")
+
 
 
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
@@ -56,13 +60,16 @@ static void plotToSurface (RESPONSE_WIN *pDesc, GtkWidget *widget);
 static void drawZoomRect (RESPONSE_WIN *pDesc, cairo_t* gc);
 static BOOL isCoordinateInsideDiag (RESPONSE_WIN* pDesc, int x, int y);
 static double worldCoordinate (PLOT_AXIS *pAxis, int start, int stop, int coordinate);
+static char* responseWinStatusStrdup (RESPONSE_WIN* pDesc, BOOL valid,
+                                      double wx, double wy);
 static BOOL responseWinStatusShow (RESPONSE_WIN* pDesc, int x, int y);
 static void cancelZoomMode (RESPONSE_WIN *pDesc);
 static void responseWinCreate (RESPONSE_WIN *pDesc);
 static gboolean responseWinDrawHandler (GtkWidget *widget, cairo_t *gc, gpointer user_data);
 static void responseWinExpose (RESPONSE_WIN* pDesc);
-static void responseWinMapped (GtkWidget* widget, gpointer user_data);
 static void responseWinDestroyed (GtkWidget* object, gpointer user_data);
+static void xAxisSettingsApplyOther (RESPONSE_TYPE src, const PLOT_AXIS* x);
+static void onCloseBtnClicked (GtkWidget* srcWidget, gpointer user_data);
 static void onSettingsBtnClicked (GtkButton *button, gpointer user_data);
 static void onPrintBtnClicked (GtkWidget* srcWidget, gpointer user_data);
 static gboolean onLeaveWindowEvent (GtkWidget *widget, GdkEventCrossing *event, gpointer user_data);
@@ -80,7 +87,7 @@ static PLOT_UNIT plotUnitDeg = {"°", 1.0};          /**< Constant degree unit *
 
 /** All predefined response plots (partially intialized).
  */
-static RESPONSE_WIN responseWidget[RESPONSE_TYPE_SIZE] =
+static RESPONSE_WIN responseWin[RESPONSE_TYPE_SIZE] =
 {
     [RESPONSE_TYPE_MAGNITUDE] =
     {
@@ -89,7 +96,7 @@ static RESPONSE_WIN responseWidget[RESPONSE_TYPE_SIZE] =
         {                                                             /* diag */
             .x = {.name = N_("<b>f</b>")},
             .y = {.name = N_("<b>H(f)</b>")},
-            .pData = &responseWidget[RESPONSE_TYPE_MAGNITUDE], /* pData (backward ptr) */
+            .pData = &responseWin[RESPONSE_TYPE_MAGNITUDE], /* pData (backward ptr) */
             .thickness = RESPONSE_WIN_GRAPH_THICKNESS,    /* graph thickness */
         },
     },
@@ -100,7 +107,7 @@ static RESPONSE_WIN responseWidget[RESPONSE_TYPE_SIZE] =
         {                                                             /* diag */
             .x = {.name = N_("<b>f</b>")},
             .y = {.name = N_("<b>A(f)</b>"), .pUnit = &plotUnitDB},
-            .pData = &responseWidget[RESPONSE_TYPE_ATTENUATION], /* pData (backward ptr) */
+            .pData = &responseWin[RESPONSE_TYPE_ATTENUATION], /* pData (backward ptr) */
             .thickness = RESPONSE_WIN_GRAPH_THICKNESS,    /* graph thickness */
         },
     },
@@ -111,7 +118,7 @@ static RESPONSE_WIN responseWidget[RESPONSE_TYPE_SIZE] =
         {                                                             /* diag */
             .x = {.name = N_("<b>f</b>")},
             .y = {.name = N_("<b>D(f)</b>")},
-            .pData = &responseWidget[RESPONSE_TYPE_CHAR], /* pData (backward ptr) */
+            .pData = &responseWin[RESPONSE_TYPE_CHAR], /* pData (backward ptr) */
             .thickness = RESPONSE_WIN_GRAPH_THICKNESS,    /* graph thickness */
         },
     },
@@ -122,7 +129,7 @@ static RESPONSE_WIN responseWidget[RESPONSE_TYPE_SIZE] =
         {                                                             /* diag */
             .x = {.name = N_("<b>f</b>")},
             .y = {.name = N_("<b>B(f)</b>"), .pUnit = &plotUnitDeg},
-            .pData = &responseWidget[RESPONSE_TYPE_PHASE], /* pData (backward ptr) */
+            .pData = &responseWin[RESPONSE_TYPE_PHASE], /* pData (backward ptr) */
             .thickness = RESPONSE_WIN_GRAPH_THICKNESS,    /* graph thickness */
         },
     },
@@ -133,7 +140,7 @@ static RESPONSE_WIN responseWidget[RESPONSE_TYPE_SIZE] =
         {                                                             /* diag */
             .x = {.name = N_("<b>f</b>")},
             .y = {.name = N_("<b>T<sub>p</sub>(f)</b>")},
-            .pData = &responseWidget[RESPONSE_TYPE_DELAY], /* pData (backward ptr) */
+            .pData = &responseWin[RESPONSE_TYPE_DELAY], /* pData (backward ptr) */
             .thickness = RESPONSE_WIN_GRAPH_THICKNESS,    /* graph thickness */
         }
     },
@@ -144,7 +151,7 @@ static RESPONSE_WIN responseWidget[RESPONSE_TYPE_SIZE] =
         {                                                             /* diag */
             .x = {.name = N_("<b>f</b>")},
             .y = {.name = N_("<b>T<sub>g</sub>(f)</b>")},
-            .pData = &responseWidget[RESPONSE_TYPE_GROUP], /* pData (backward ptr) */
+            .pData = &responseWin[RESPONSE_TYPE_GROUP], /* pData (backward ptr) */
             .thickness = RESPONSE_WIN_GRAPH_THICKNESS,    /* graph thickness */
         }
     },
@@ -155,7 +162,7 @@ static RESPONSE_WIN responseWidget[RESPONSE_TYPE_SIZE] =
         {                                                             /* diag */
             .x = {.name = N_("<b>t</b>")},
             .y = {.name = N_("<b>h(t)</b>")},
-            .pData = &responseWidget[RESPONSE_TYPE_IMPULSE], /* pData (backward ptr) */
+            .pData = &responseWin[RESPONSE_TYPE_IMPULSE], /* pData (backward ptr) */
             .thickness = RESPONSE_WIN_GRAPH_THICKNESS,    /* graph thickness */
         },
     },
@@ -166,11 +173,11 @@ static RESPONSE_WIN responseWidget[RESPONSE_TYPE_SIZE] =
         {                                                             /* diag */
             .x = {.name = N_("<b>t</b>")},
             .y = {.name = N_("<b>v(t)</b>")},
-            .pData = &responseWidget[RESPONSE_TYPE_STEP], /* pData (backward ptr) */
+            .pData = &responseWin[RESPONSE_TYPE_STEP], /* pData (backward ptr) */
             .thickness = RESPONSE_WIN_GRAPH_THICKNESS,    /* graph thickness */
         }
     }
-}; /* responseWidget[] */
+}; /* responseWin[] */
 
 
 
@@ -259,6 +266,46 @@ static double worldCoordinate (PLOT_AXIS *pAxis, int start, int stop, int coordi
 } /* worldCoordinate() */
 
 
+/**
+ * \brief   Creates a response window status string.
+ * \post    The caller must free allocated memory using \c g_free()
+ *          on returned status string.
+ *
+ * \param   pDesc       Pointer to response window description.
+ * \param   valid       Indicates whether values \p wx and \p wy are valid or not.
+ * \param   wx          World x-coordinate of (mouse) pointer.
+ * \param   wy          World y-coordinate of (mouse) pointer.
+ *
+ * \return  Status string.
+ */
+static char* responseWinStatusStrdup (RESPONSE_WIN* pDesc, BOOL valid,
+                                      double wx, double wy)
+{
+    char* status;
+    char* points = NULL;
+    char* coord = NULL;
+
+    if (pDesc->points >= 0)
+    {
+        points = g_strdup_printf (
+            gettext (RESPONSE_WIN_STATUS_POINTS_FMT), pDesc->points);
+    } /* if */
+
+    if (valid)
+    {
+        coord = g_strdup_printf (
+            gettext (RESPONSE_WIN_STATUS_COORD_FMT),
+            pDesc->diag.x.prec, wx, pDesc->diag.y.prec, wy);
+    } /* if */
+
+    status = g_strconcat (points, coord, NULL);
+    g_free (points);
+    g_free (coord);
+
+    return status;
+} /* responseWinStatusStrdup() */
+
+
 
 /**
  * \brief   Shows/Updates the response window status, regarding current mouse
@@ -268,40 +315,33 @@ static double worldCoordinate (PLOT_AXIS *pAxis, int start, int stop, int coordi
  * \param   x           x-coordinate of (mouse) event.
  * \param   y           y-coordinate of (mouse) event.
  *
- * \return  \c TRUE if coordinate is inside diag drawing area,
+ * \return  \c TRUE if coordinate is inside diagram drawing area,
  *          else returns\c FALSE.
  */
 static BOOL responseWinStatusShow (RESPONSE_WIN* pDesc, int x, int y)
 {
-    char status[128] = {'\0'};
-    int posxy = 0;                /* position of x/y-coordinate in status[] */
+    char* status;                                    /* final status string */
+    double wx, wy;                          /* associated world coordinates */
 
-    BOOL ret = isCoordinateInsideDiag (pDesc, x, y);   /* inside diag area? */
+    BOOL inside = isCoordinateInsideDiag (pDesc, x, y);  /* inside diagram? */
 
-    if (pDesc->points >= 0)
+    if (inside)
     {
-        posxy = g_snprintf (status, sizeof (status), _("[ %d points ]  "),
-                            pDesc->points);
+        wx = worldCoordinate (
+            &pDesc->diag.x, pDesc->diag.area.x,
+            pDesc->diag.area.x + pDesc->diag.area.width, x);
+
+        wy = worldCoordinate (
+            &pDesc->diag.y, pDesc->diag.area.y + pDesc->diag.area.height,
+            pDesc->diag.area.y, y);
     } /* if */
 
-    if (ret && (posxy < sizeof (status)))
-    {
-        double wx = worldCoordinate (&pDesc->diag.x, pDesc->diag.area.x,
-                                     pDesc->diag.area.x + pDesc->diag.area.width,
-                                     x);
-        double wy = worldCoordinate (&pDesc->diag.y,
-                                     pDesc->diag.area.y + pDesc->diag.area.height,
-                                     pDesc->diag.area.y, y);
-
-        posxy = g_snprintf (status + posxy, sizeof (status) - posxy,
-                            "%.*G | %.*G", pDesc->diag.x.prec, wx,
-                            pDesc->diag.y.prec, wy);
-    } /* if */
-
-    ASSERT (posxy < sizeof (status));
+    status = responseWinStatusStrdup (pDesc, inside, wx, wy);
+    ASSERT (status != NULL);
     gtk_label_set_text (GTK_LABEL (pDesc->labelStatus), status);
+    g_free (status);
 
-    return ret;
+    return inside;
 } /* responseWinStatusShow() */
 
 
@@ -342,7 +382,7 @@ static void drawZoomRect (RESPONSE_WIN *pDesc, cairo_t* gc)
 
 
 
-/** 
+/**
  * \brief   Cancels the zoom mode, then exposes the drawing widget.
  *
  * \param   pDesc       Pointer to response window/widget description.
@@ -364,6 +404,25 @@ static void cancelZoomMode (RESPONSE_WIN *pDesc)
 
 
 /**
+ * \brief   \e Clicked event callback emitted when the &quot;Close&quot;
+ *          button is pressed.
+ *
+ * \param   srcWidget   \c GtkButton on event \e clicked, which causes
+ *                      this call.
+ * \param   user_data   Pointer to response description (::RESPONSE_WIN) as
+ *                      supplied to function g_signal_connect().
+ */
+static void onCloseBtnClicked (GtkWidget* srcWidget, gpointer user_data)
+{
+    RESPONSE_WIN* pDesc = (RESPONSE_WIN*)user_data;
+
+    gtk_widget_destroy (GTK_WIDGET (pDesc->topWidget));
+
+} /* onCloseBtnClicked() */
+
+
+
+/**
  * \brief   \e Clicked event callback emitted when a print menuitem/button is pressed.
  *
  * \param   srcWidget   \c GtkToolButton on event \e clicked, which causes
@@ -375,7 +434,8 @@ static void onPrintBtnClicked (GtkWidget* srcWidget, gpointer user_data)
 {
     RESPONSE_WIN* pDesc = (RESPONSE_WIN*)user_data;
 
-    filterPrintResponse (gtk_widget_get_toplevel (srcWidget), &pDesc->diag, pDesc->type);
+    filterPrintResponse (
+        gtk_widget_get_toplevel (srcWidget), &pDesc->diag, pDesc->type);
 
 } /* onPrintBtnClicked() */
 
@@ -391,7 +451,7 @@ static void onPrintBtnClicked (GtkWidget* srcWidget, gpointer user_data)
  */
 static void responseWinCreate (RESPONSE_WIN *pDesc)
 {
-    GtkWidget *vbox, *hbox, *separator, *btnSettings;
+    GtkWidget *vbox, *hbox, *separator, *button;
     GdkPixbuf *iconPixbuf;
 
     pDesc->topWidget = gtk_window_new (GTK_WINDOW_TOPLEVEL);
@@ -402,7 +462,7 @@ static void responseWinCreate (RESPONSE_WIN *pDesc)
     gtk_window_set_destroy_with_parent (GTK_WINDOW (pDesc->topWidget), TRUE);
     gtk_window_set_focus_on_map (GTK_WINDOW (pDesc->topWidget), FALSE);
 
-    iconPixbuf = createPixbufFromFile (pDesc->iconFile);
+    iconPixbuf = dlgNewPixbufFromFile (pDesc->iconFile);
 
     if (iconPixbuf != NULL)
     {
@@ -429,20 +489,49 @@ static void responseWinCreate (RESPONSE_WIN *pDesc)
     hbox = gtk_box_new (GTK_ORIENTATION_HORIZONTAL, GUI_DIALOG_CHILD_VSPACING);
     gtk_box_pack_start (GTK_BOX (vbox), hbox, FALSE, FALSE, 0);
 
-    pDesc->labelStatus = gtk_label_new ("");
-    gtk_box_pack_start (GTK_BOX (hbox), pDesc->labelStatus, FALSE, FALSE, 0);
+    /* response window status (label) */
+    pDesc->labelStatus = dlgNewLabel ("", GTK_ALIGN_START, NULL);
     gtk_label_set_single_line_mode (GTK_LABEL (pDesc->labelStatus), TRUE);
+    gtk_box_pack_start (GTK_BOX (hbox), pDesc->labelStatus, TRUE, TRUE, 0);
 
-    pDesc->btnPrint = createImageButton (GUI_BUTTON_LABEL_PRINT, GUI_BUTTON_IMAGE_PRINT);
+    {                       /* calculate and request an initial label width */
+        int width;
+        PangoLayout* layout = pango_layout_new (
+            gtk_widget_get_pango_context (pDesc->labelStatus));
+        char* status = responseWinStatusStrdup (  /* use very width numbers */
+            pDesc, TRUE, 2.345678092345678E-10, 2.345678092345678E-10);
+
+        pango_layout_set_text (layout, status, -1);
+        pango_layout_get_size (layout, &width, NULL);
+        gtk_widget_set_size_request (pDesc->labelStatus, PANGO_PIXELS (width), -1);
+        g_free (status);
+        g_object_unref (layout);
+    }
+
+    /* "Print" button */
+    pDesc->btnPrint = dlgNewImageButton (
+        GUI_BUTTON_LABEL_PRINT_MSGSTR, GUI_BUTTON_IMAGE_PRINT);
     gtk_box_pack_end (GTK_BOX (hbox), pDesc->btnPrint, FALSE, FALSE, 0);
     gtk_widget_set_can_default (pDesc->btnPrint, TRUE);
     gtk_widget_set_tooltip_text (pDesc->btnPrint, _("Print this response plot"));
+    g_signal_connect ((gpointer) pDesc->btnPrint, "clicked",
+                      G_CALLBACK (onPrintBtnClicked), pDesc);
 
-    btnSettings = createImageButton (GUI_BUTTON_LABEL_SETTINGS,
-                                     GUI_BUTTON_IMAGE_PREFS);
-    gtk_box_pack_end (GTK_BOX (hbox), btnSettings, FALSE, FALSE, 0);
-    gtk_widget_set_can_default (btnSettings, TRUE);
-    gtk_widget_set_tooltip_text (btnSettings, _("Adjust response plot settings"));
+    button = dlgNewImageButton (GUI_BUTTON_LABEL_PREFS_MSGSTR,
+                                GUI_BUTTON_IMAGE_PREFS);
+    gtk_box_pack_end (GTK_BOX (hbox), button, FALSE, FALSE, 0);
+    gtk_widget_set_can_default (button, TRUE);
+    gtk_widget_set_tooltip_text (button, _("Adjust response plot settings"));
+    g_signal_connect ((gpointer) button, "clicked",
+                      G_CALLBACK (onSettingsBtnClicked), pDesc);
+
+    button = dlgNewImageButton (GUI_BUTTON_LABEL_CLOSE_MSGSTR,
+                                GUI_BUTTON_IMAGE_CLOSE);
+    gtk_box_pack_end (GTK_BOX (hbox), button, FALSE, FALSE, 0);
+    gtk_widget_set_can_default (button, TRUE);
+    gtk_widget_set_tooltip_text (button, _("Close this response plot"));
+    g_signal_connect ((gpointer) button, "clicked",
+                      G_CALLBACK (onCloseBtnClicked), pDesc);
 
     g_signal_connect ((gpointer) pDesc->draw, "button_press_event",
                       G_CALLBACK (onButtonPressEvent), pDesc);
@@ -455,22 +544,14 @@ static void responseWinCreate (RESPONSE_WIN *pDesc)
     g_signal_connect ((gpointer) pDesc->topWidget, "leave-notify-event",
                       G_CALLBACK (onLeaveWindowEvent), pDesc);
 
-    g_signal_connect ((gpointer) btnSettings, "clicked",
-                      G_CALLBACK (onSettingsBtnClicked), pDesc);
-    g_signal_connect ((gpointer) pDesc->btnPrint, "clicked",
-                      G_CALLBACK (onPrintBtnClicked), pDesc);
-
     g_signal_connect ((gpointer) pDesc->draw, "draw",
                       G_CALLBACK (responseWinDrawHandler), pDesc);
     g_signal_connect ((gpointer) pDesc->draw, "destroy",
                       G_CALLBACK (responseWinDestroyed), pDesc);
-    g_signal_connect ((gpointer) pDesc->draw, "map",
-                      G_CALLBACK (responseWinMapped), pDesc);
-
 
     gtk_widget_show_all (pDesc->topWidget);
-    gtk_widget_grab_focus (btnSettings);
-    gtk_widget_grab_default (btnSettings);
+    gtk_widget_grab_focus (button);                       /* "Close" button */
+    gtk_widget_grab_default (button);
 
 } /* responseWinCreate() */
 
@@ -478,7 +559,8 @@ static void responseWinCreate (RESPONSE_WIN *pDesc)
 
 /**
  * \brief   Invalidates the drawing area of a response window.
- *
+ * \note    If response window or drawing area do not exist then
+ *          this function does nothing.
  * \param   pDesc   Pointer to response window description.
  */
 static void responseWinExpose (RESPONSE_WIN* pDesc)
@@ -493,6 +575,45 @@ static void responseWinExpose (RESPONSE_WIN* pDesc)
 
 
 /**
+ * \brief   Apply x-axis settings from one response plot window to all other
+ *          (existing or non-existing) having the same x-axis type.
+ * \param   src     Source response window type.
+ * \param   pDiag   Associated response diagram of source (containing the
+ *                  mentioned x-axis values, and other setting).
+ */
+static void xAxisSettingsApplyOther (RESPONSE_TYPE src, const PLOT_AXIS* x)
+{
+    RESPONSE_TYPE i;
+
+    for (i = 0; i < RESPONSE_TYPE_SIZE; ++i)
+    {
+        RESPONSE_WIN* pDesc = &responseWin[i];
+        PLOT_DIAG* dest = &pDesc->diag;
+
+        if (i == src)
+            continue;
+
+        ASSERT ((x != NULL) && (x->name != NULL));
+        ASSERT (dest->x.name != NULL);
+
+        if (strcmp (x->name, dest->x.name) == 0)
+        {
+            cfgRestoreResponseSettings (i, dest);
+
+            dest->x.start = x->start;
+            dest->x.stop = x->stop;
+            dest->x.flags = x->flags;
+
+            cfgSaveResponseSettings (i, dest, pDesc->topWidget != NULL);
+            responseWinExpose (pDesc);
+        } /* if */
+    } /* for */
+
+} /* xAxisSettingsApplyOther() */
+
+
+
+/**
  * \brief   Redraws a response widget in case an \e draw event is received.
  *
  * \param   widget      Pointer to \c GtkDrawingArea widget, which has to be
@@ -503,7 +624,7 @@ static void responseWinExpose (RESPONSE_WIN* pDesc)
  *                      event.
  * \return  \c TRUE if the callback handled the signal, and no further
  *          handling is needed.
- * \see     Documentation of \e GtkDrawingArea.
+ * \see     Documentation of \c GtkDrawingArea.
  */
 static gboolean responseWinDrawHandler (GtkWidget *widget, cairo_t *gc,
                                         gpointer user_data)
@@ -560,34 +681,12 @@ static void responseWinDestroyed (GtkWidget* object, gpointer user_data)
 {
     RESPONSE_WIN* pDesc = user_data;
 
-    ASSERT(pDesc != NULL);
+    ASSERT (pDesc != NULL);
 
     pDesc->topWidget = NULL;
     gtk_check_menu_item_set_active (pDesc->menuref, FALSE);    /* update menu */
 
 } /* responseWinDestroyed() */
-
-
-
-/**
- * \brief   This function is called when a response widget is realized (becomes
- *          visible).
- *
- * \param   widget      Response widget (\e GtkDrawingArea) which was realized.
- * \param   user_data   Pointer to response description (of type RESPONSE_WIN)
- *                      as supplied to function g_signal_connect() for \e realize
- *                      event.
- */
-static void responseWinMapped (GtkWidget* widget, gpointer user_data)
-{
-    RESPONSE_WIN* pDesc = user_data;
-
-    ASSERT(pDesc != NULL);
-    pDesc->diag.colors = pDesc->colors;      /* set pointer for color restore */
-    cfgRestoreResponseSettings (pDesc->type, &pDesc->diag);
-
-} /* responseWinMapped() */
-
 
 
 /**
@@ -614,12 +713,21 @@ static void onSettingsBtnClicked (GtkButton *button, gpointer user_data)
             case GTK_RESPONSE_OK:
                 if (responseDlgApply (dialog, &pDesc->diag) == 0)
                 {
-                    cfgSaveResponseSettings (pDesc->type, &pDesc->diag);
+                    BOOL xApplyOther = pDesc->diag.x.flags & PLOT_AXIS_FLAG_USER;
+
+                    pDesc->diag.x.flags &= ~PLOT_AXIS_FLAG_USER;
+                    cfgSaveResponseSettings (pDesc->type, &pDesc->diag,
+                                             pDesc->topWidget != NULL);
                     responseWinRedraw (pDesc->type);
+
+                    if (xApplyOther)
+                    {
+                        xAxisSettingsApplyOther (pDesc->type, &pDesc->diag.x);
+                    } /* if */
                 } /* if */
                 else
                 {
-                    result = GTK_RESPONSE_APPLY;        /* dialog in progress */
+                    result = GTK_RESPONSE_APPLY;      /* dialog in progress */
                 } /* else */
 
                 break;
@@ -633,7 +741,7 @@ static void onSettingsBtnClicked (GtkButton *button, gpointer user_data)
                 break;
 #endif /* PACKAGE_HELP_ENABLE */
 
-            default:
+            default:                      /* GTK_RESPONSE_DELETE_EVENT, ... */
                 break;
         } /* switch */
     }
@@ -650,7 +758,7 @@ static void onSettingsBtnClicked (GtkButton *button, gpointer user_data)
 
 /**
  * \brief   Toggles visibility of a filter response widget/window.
- * \note    This function should be called if a \e GtkCheckMenuItem from the
+ * \note    This function should be called if a \c GtkCheckMenuItem from the
  *          \e View menu receives an \e activate event.
  *
  * \param   menuitem    Menu item which has received the \e activate event.
@@ -659,12 +767,10 @@ static void onSettingsBtnClicked (GtkButton *button, gpointer user_data)
  */
 void responseWinMenuActivate (GtkMenuItem* menuitem, gpointer user_data)
 {
-    RESPONSE_WIN *pDesc;
-    RESPONSE_TYPE type;
+    RESPONSE_TYPE type = GPOINTER_TO_INT (user_data); /* response window type */
+    RESPONSE_WIN *pDesc = &responseWin[type];
 
-    type = GPOINTER_TO_INT (user_data);            /* type of response window */
-    pDesc = &responseWidget[type];
-    pDesc->menuref = GTK_CHECK_MENU_ITEM(menuitem);        /* store reference */
+    pDesc->menuref = GTK_CHECK_MENU_ITEM (menuitem);       /* store reference */
 
     if (gtk_check_menu_item_get_active (pDesc->menuref))
     {
@@ -672,7 +778,10 @@ void responseWinMenuActivate (GtkMenuItem* menuitem, gpointer user_data)
         {
             pDesc->surface = NULL;
             pDesc->grab = NULL;
-            responseWinCreate (pDesc);                   /* and create window */
+            pDesc->diag.colors = pDesc->colors; /* define PLOT_DIAG::colors */
+
+            cfgRestoreResponseSettings (pDesc->type, &pDesc->diag);
+            responseWinCreate (pDesc);
 
             /* Because sometimes the expose event is missing after creation,
              * force redraw now.
@@ -714,12 +823,12 @@ void responseWinRedraw (RESPONSE_TYPE type)
 
     for (type = start; type <= stop; type++)
     {
-        if (responseWidget[type].topWidget != NULL)
+        if (responseWin[type].topWidget != NULL)
         {
-            gtk_widget_set_sensitive (responseWidget[type].btnPrint, filterValid);
+            gtk_widget_set_sensitive (responseWin[type].btnPrint, filterValid);
         } /* if */
 
-        responseWinExpose (&responseWidget[type]);
+        responseWinExpose (&responseWin[type]);
     } /* for */
 } /* responseWinRedraw() */
 
