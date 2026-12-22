@@ -96,7 +96,9 @@ typedef struct
 #define MAINDLG_OBJREF_MENU_FILE_SAVEAS DLG_MAKE_OBJREF("menuItemFileSaveAs")
 #define MAINDLG_OBJREF_MENU_FILE_EXPORT DLG_MAKE_OBJREF("menuItemFileExport")
 #define MAINDLG_OBJREF_MENU_FILE_PRINT  DLG_MAKE_OBJREF("menuItemFilePrint")
+#if PACKAGE_HELP_ENABLE
 #define MAINDLG_OBJREF_MENU_HELP_MANUAL DLG_MAKE_OBJREF("menuItemHelpManual")
+#endif /* PACKAGE_HELP_ENABLE */
 #define MAINDLG_OBJREF_TOOLBTN_SAVE     DLG_MAKE_OBJREF("toolBtnSave")
 
 
@@ -982,6 +984,7 @@ void mainDlgCreate (GtkWidget *rootWin, const CFG_GENERAL_SETTINGS *pPrefs)
 
         static const MAINDLG_MENUITEM_DESC helpMenuDesc[] =
         {
+#if PACKAGE_HELP_ENABLE
             {
                 .domain = GUI_MENU_LABEL_MANUAL_DOMAIN,
                 .name = GUI_MENU_LABEL_MANUAL_MSGID,
@@ -990,6 +993,7 @@ void mainDlgCreate (GtkWidget *rootWin, const CFG_GENERAL_SETTINGS *pPrefs)
                 .accel = GDK_KEY_h,
                 .callback = G_CALLBACK (helpDlgMenuManualActivate)
             },
+#endif
             {
                 .domain = GUI_MENU_LABEL_ABOUT_DOMAIN,
                 .name = GUI_MENU_LABEL_ABOUT_MSGID,
@@ -1004,10 +1008,6 @@ void mainDlgCreate (GtkWidget *rootWin, const CFG_GENERAL_SETTINGS *pPrefs)
             GTK_CONTAINER (menuMain), GUI_MENU_LABEL_HELP_MSGSTR, accelGroup,
             N_ELEMENTS (helpMenuDesc), helpMenuDesc);
     }
-
-    gtk_widget_set_sensitive (
-        HOOKUP_OBJFIND (topWidget, MAINDLG_OBJREF_MENU_HELP_MANUAL),
-        PACKAGE_HELP_ENABLE);
 
     /* button toolbar */
     toolbarMain = gtk_toolbar_new ();
@@ -1118,13 +1118,14 @@ void mainDlgCreate (GtkWidget *rootWin, const CFG_GENERAL_SETTINGS *pPrefs)
     gtk_box_pack_start (GTK_BOX (boxDesignDlg), widget, TRUE, TRUE, 0);
     gtk_button_box_set_layout (GTK_BUTTON_BOX (widget), GTK_BUTTONBOX_SPREAD);
 
+#if PACKAGE_HELP_ENABLE
     button = dlgNewImageButton (
         GUI_BUTTON_LABEL_HELP_MSGSTR, GUI_BUTTON_IMAGE_HELP);
     gtk_container_add (GTK_CONTAINER (widget), button);
     gtk_widget_set_tooltip_text (button, _("Help"));
-    gtk_widget_set_sensitive (button, PACKAGE_HELP_ENABLE);
     g_signal_connect ((gpointer) button, "clicked",
                       G_CALLBACK (designDlgHelp), comboFilterClass);
+#endif /* PACKAGE_HELP_ENABLE */
 
     button = dlgNewImageButton (
         GUI_BUTTON_LABEL_APPLY_MSGSTR, GUI_BUTTON_IMAGE_APPLY);

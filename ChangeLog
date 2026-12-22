@@ -1,3 +1,24 @@
+2026-12-22  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
+
+	Do not show Help buttons/menu in case PACKAGE_HELP_ENABLE is 0
+
+	* src/responseDlg.c (responseDlgCreate, actions): Conditional
+	exclude Help button from action buttons array.
+	* src/editDlg.c (createSettingsDlg, createInfoDlg): Ditto.
+
+	* src/designDlg.c (designDlgHelp): Do not compile function
+	if PACKAGE_HELP_ENABLE is 0.
+	* include/designDlg.h: Ditto.
+	* src/helpDlg.c (helpDlgMenuManualActivate): Ditto.
+	* include/helpDlg.h (helpDlgMenuManualActivate): Ditto.
+
+	* src/dialogSupport.c (dlgAddActionButtons): No need to call
+	gtk_widget_set_sensitive() if PACKAGE_HELP_ENABLE is 0.
+	* src/mainDlg.c (mainDlgCreate): Ditto.
+
+	* src/mainDlg.c (helpMenuDesc): Conditional exclude menu item
+	from Help menu.
+
 2026-12-21  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
 
 	Revision of dialog creation and re-structuring of GTK support

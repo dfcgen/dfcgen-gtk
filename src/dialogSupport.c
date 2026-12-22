@@ -658,10 +658,6 @@ void dlgAddActionButtons (GtkWidget* dialog, int grab,
             gtk_widget_grab_default (widget);
         } /* if */
 
-        if (btn->resp == GTK_RESPONSE_HELP)
-        {
-            gtk_widget_set_sensitive (widget, PACKAGE_HELP_ENABLE);
-        } /* if */
     } /* for */
 
 } /* dlgAddActionButtons() */

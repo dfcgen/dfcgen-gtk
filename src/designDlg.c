@@ -306,6 +306,8 @@ void designDlgApply (GtkButton *button, gpointer data)
 
 
 
+#if PACKAGE_HELP_ENABLE
+
 /* FUNCTION *******************************************************************/
 /** This function is called if the \e Help button emits the \e clicked signal.
  *
@@ -317,7 +319,6 @@ void designDlgApply (GtkButton *button, gpointer data)
  ******************************************************************************/
 void designDlgHelp (GtkButton *button, gpointer data)
 {
-#if PACKAGE_HELP_ENABLE
     char* uri;
 
     GtkComboBox* comboFltClass = GTK_COMBO_BOX (data);
@@ -336,11 +337,6 @@ void designDlgHelp (GtkButton *button, gpointer data)
         GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (button))),
         uri, GDK_CURRENT_TIME, NULL);
 
-#else
-
-    (void) button;
-    (void) data;
+} /* designDlgHelp() */
 
 #endif /* PACKAGE_HELP_ENABLE */
-
-} /* designDlgHelp() */

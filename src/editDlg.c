@@ -247,7 +247,9 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget,
     { /* action area (buttons) */
         static const DLG_ACTION_BTN actions[] =
         {
+#if PACKAGE_HELP_ENABLE
             {GUI_BUTTON_LABEL_HELP_MSGID, GUI_BUTTON_IMAGE_HELP, GTK_RESPONSE_HELP},
+#endif /* PACKAGE_HELP_ENABLE */
             {GUI_BUTTON_LABEL_CANCEL_MSGID, GUI_BUTTON_IMAGE_CANCEL, GTK_RESPONSE_CANCEL},
             {GUI_BUTTON_LABEL_OK_MSGID, GUI_BUTTON_IMAGE_OK, GTK_RESPONSE_OK}
         };
@@ -441,7 +443,9 @@ static GtkWidget* createInfoDlg (GtkWidget *topWidget, const DFCPRJ_INFO *pInfo)
     { /* action area (buttons) */
         static const DLG_ACTION_BTN actions[] =
         {
+#if PACKAGE_HELP_ENABLE
             {GUI_BUTTON_LABEL_HELP_MSGID, GUI_BUTTON_IMAGE_HELP, GTK_RESPONSE_HELP},
+#endif /* PACKAGE_HELP_ENABLE */
             {GUI_BUTTON_LABEL_CANCEL_MSGID, GUI_BUTTON_IMAGE_CANCEL, GTK_RESPONSE_CANCEL},
             {GUI_BUTTON_LABEL_OK_MSGID, GUI_BUTTON_IMAGE_OK, GTK_RESPONSE_OK}
         };

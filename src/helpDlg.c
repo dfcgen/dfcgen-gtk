@@ -60,6 +60,8 @@ void helpDlgMenuAboutActivate (GtkMenuItem* menuitem, gpointer user_data)
 
 
 
+#if PACKAGE_HELP_ENABLE
+
 /* FUNCTION *******************************************************************/
 /** \e Manual request (activated from menu item \e Help \e Manual).
  *
@@ -70,13 +72,10 @@ void helpDlgMenuAboutActivate (GtkMenuItem* menuitem, gpointer user_data)
  ******************************************************************************/
 void helpDlgMenuManualActivate (GtkMenuItem* menuitem, gpointer user_data)
 {
-
-#if PACKAGE_HELP_ENABLE
-
     gtk_show_uri_on_window (
         GTK_WINDOW (gtk_widget_get_toplevel (GTK_WIDGET (menuitem))),
         GUI_HELP_URI_MANUAL, GDK_CURRENT_TIME, NULL);
 
-#endif /* PACKAGE_HELP_ENABLE */
-
 } /* helpDlgMenuManualActivate() */
+
+#endif /* PACKAGE_HELP_ENABLE */
