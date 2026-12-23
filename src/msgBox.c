@@ -54,12 +54,30 @@ static gint msgBoxAnyVaList (
     msg = g_strdup_vprintf (format, args);
     dialog = gtk_message_dialog_new_with_markup (
         GTK_WINDOW (parent), GTK_DIALOG_DESTROY_WITH_PARENT,
-        type, buttons, NULL);
+        type, buttons, msg);
     gtk_window_set_title (GTK_WINDOW (dialog), title);
-    gtk_message_dialog_set_markup (GTK_MESSAGE_DIALOG (dialog), msg);
+    g_free (msg);
+
+#if GTK_CHECK_VERSION(3, 12, 0)
+G_GNUC_BEGIN_IGNORE_DEPRECATIONS
+    /*
+     * NOTE: Implements a workaround for weird GtkMessageDialog action area
+     *       buttons (very big, no border, no gap), since GTK 3.12.  On the
+     *       other hand gtk_dialog_get_action_area() is deprecated too (since
+     *       GTK 3.12), but will compile up to GTK 4.0, hopefully ;-)
+     */
+    {
+        GtkWidget *area = gtk_dialog_get_action_area (GTK_DIALOG (dialog));
+        gtk_widget_set_hexpand (area, FALSE);
+        gtk_container_set_border_width (
+            GTK_CONTAINER (area), GUI_DIALOG_BORDER_WIDTH);
+        gtk_button_box_set_layout (GTK_BUTTON_BOX (area), GTK_BUTTONBOX_SPREAD);
+G_GNUC_END_IGNORE_DEPRECATIONS
+    }
+#endif
+
     ack = gtk_dialog_run (GTK_DIALOG (dialog));
     gtk_widget_destroy (dialog);
-    g_free (msg);
 
     return ack;
 } /* msgBoxAnyVaList() */
