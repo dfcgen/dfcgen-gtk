@@ -604,7 +604,7 @@ static void xAxisSettingsApplyOther (RESPONSE_TYPE src, const PLOT_AXIS* x)
             dest->x.stop = x->stop;
             dest->x.flags = x->flags;
 
-            cfgSaveResponseSettings (i, dest, pDesc->topWidget != NULL);
+            cfgSaveResponseSettings (i, dest);
             responseWinExpose (pDesc);
         } /* if */
     } /* for */
@@ -716,8 +716,7 @@ static void onSettingsBtnClicked (GtkButton *button, gpointer user_data)
                     BOOL xApplyOther = pDesc->diag.x.flags & PLOT_AXIS_FLAG_USER;
 
                     pDesc->diag.x.flags &= ~PLOT_AXIS_FLAG_USER;
-                    cfgSaveResponseSettings (pDesc->type, &pDesc->diag,
-                                             pDesc->topWidget != NULL);
+                    cfgSaveResponseSettings (pDesc->type, &pDesc->diag);
                     responseWinRedraw (pDesc->type);
 
                     if (xApplyOther)

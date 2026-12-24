@@ -98,10 +98,9 @@ typedef struct
  *
  *  \param  type         Type of response plot.
  *  \param  pDiag        Response plot diagram which has the current settings.
- *  \param  exists       \c TRUE if plot window does exist, else \c FALSE.
  *
  ****************************************************************************/
-    void cfgSaveResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag, BOOL exists);
+    void cfgSaveResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag);
 
 
 
@@ -114,11 +113,8 @@ typedef struct
  *  \param  type        Type of response plot.
  *  \param  pDiag       Response plot diagram which gets the config settings.
  *
- *  \return             \c TRUE if the response window should be created,
- *                      else \c FALSE (last saved state was OFF).
- *
  ****************************************************************************/
-    BOOL cfgRestoreResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag);
+    void cfgRestoreResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag);
 
 
 

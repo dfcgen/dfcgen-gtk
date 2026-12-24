@@ -44,7 +44,6 @@ typedef struct
     CFG_AXIS_SETTINGS y;
     PLOT_STYLE style;                                   /**< Style of graph */
     int num;                                 /**< Number of samples to take */
-    unsigned int flags;                   /**< Flags, e.g. CFG_FLAG_VISIBLE */
     GdkRGBA colors[PLOT_COLOR_SIZE];                      /**< Colors array */
 } CFG_RESPONSE_SETTINGS;
 
@@ -55,7 +54,6 @@ typedef struct
 
 #define CFG_DEFAULT_F_STOP      10E3            /**< Default stop frequency */
 #define CFG_DEFAULT_T_STOP      (10 / CFG_DEFAULT_F_STOP) /**< Default stop time */
-#define CFG_FLAG_VISIBLE        1    /**< Flag: response plot window exists */
 
 
 /** \brief  Color format in config file
@@ -124,56 +122,56 @@ static CFG_RESPONSE_SETTINGS respSet[RESPONSE_TYPE_SIZE] =
         CFG_GROUP_WINDOW "Magnitude",
         {0.0, CFG_DEFAULT_F_STOP, PLOT_AXIS_FLAG_GRID},
         {0, 1, PLOT_AXIS_FLAG_GRID | PLOT_AXIS_FLAG_AUTO},
-        PLOT_STYLE_LINE_ONLY, 0, 0
+        PLOT_STYLE_LINE_ONLY, 0
     },
     [RESPONSE_TYPE_ATTENUATION] =
     {
         CFG_GROUP_WINDOW "Attenuation",
         {0.0, CFG_DEFAULT_F_STOP, PLOT_AXIS_FLAG_GRID},
         {0, 60, PLOT_AXIS_FLAG_GRID | PLOT_AXIS_FLAG_AUTO},
-        PLOT_STYLE_LINE_ONLY, 0, 0
+        PLOT_STYLE_LINE_ONLY, 0
     },
     [RESPONSE_TYPE_CHAR] =
     {
         CFG_GROUP_WINDOW "Char",
         {0.0, CFG_DEFAULT_F_STOP, PLOT_AXIS_FLAG_GRID},
         {0, 360, PLOT_AXIS_FLAG_GRID | PLOT_AXIS_FLAG_AUTO},
-        PLOT_STYLE_LINE_ONLY, 0, 0
+        PLOT_STYLE_LINE_ONLY, 0
     },
     [RESPONSE_TYPE_PHASE] =
     {
         CFG_GROUP_WINDOW "Phase",
         {0.0, CFG_DEFAULT_F_STOP, PLOT_AXIS_FLAG_GRID},
         {0, 360, PLOT_AXIS_FLAG_GRID | PLOT_AXIS_FLAG_AUTO},
-        PLOT_STYLE_LINE_ONLY, 0, 0
+        PLOT_STYLE_LINE_ONLY, 0
     },
     [RESPONSE_TYPE_DELAY] =
     {
         CFG_GROUP_WINDOW "Delay",
         {0.0, CFG_DEFAULT_F_STOP, PLOT_AXIS_FLAG_GRID},
         {0, CFG_DEFAULT_T_STOP, PLOT_AXIS_FLAG_GRID | PLOT_AXIS_FLAG_AUTO},
-        PLOT_STYLE_LINE_ONLY, 0, 0
+        PLOT_STYLE_LINE_ONLY, 0
     },
     [RESPONSE_TYPE_GROUP] =
     {
         CFG_GROUP_WINDOW "Group",
         {0.0, CFG_DEFAULT_F_STOP, PLOT_AXIS_FLAG_GRID},
         {0, CFG_DEFAULT_T_STOP, PLOT_AXIS_FLAG_GRID | PLOT_AXIS_FLAG_AUTO},
-        PLOT_STYLE_LINE_ONLY, 0, 0
+        PLOT_STYLE_LINE_ONLY, 0
     },
     [RESPONSE_TYPE_IMPULSE] =
     {
         CFG_GROUP_WINDOW "Impulse",
         {0.0, CFG_DEFAULT_T_STOP, PLOT_AXIS_FLAG_GRID},
         {0, 1, PLOT_AXIS_FLAG_GRID | PLOT_AXIS_FLAG_AUTO},
-        PLOT_STYLE_CIRCLE_SAMPLE, 0, 0
+        PLOT_STYLE_CIRCLE_SAMPLE, 0
     },
     [RESPONSE_TYPE_STEP] =
     {
         CFG_GROUP_WINDOW "Step",
         {0.0, CFG_DEFAULT_T_STOP, PLOT_AXIS_FLAG_GRID},
         {0, 1, PLOT_AXIS_FLAG_GRID | PLOT_AXIS_FLAG_AUTO},
-        PLOT_STYLE_CIRCLE_SAMPLE, 0, 0
+        PLOT_STYLE_CIRCLE_SAMPLE, 0
     }
 };
 
@@ -422,9 +420,6 @@ const CFG_GENERAL_SETTINGS* cfgCacheSettings (GtkWidget *widget)
          */
         for (i = 0, pSet = respSet; i < RESPONSE_TYPE_SIZE; i++, pSet++)
         {
-            cfgReadFlag (keyFile, pSet->key, CFG_KEY_VISIBLE,
-                         CFG_FLAG_VISIBLE, &pSet->flags);
-
             cfgReadInteger (keyFile, pSet->key, CFG_KEY_POINTS, &pSet->num);
             cfgReadInteger (keyFile, pSet->key, CFG_KEY_STYLE, (int *) &pSet->style);
 
@@ -510,7 +505,7 @@ int cfgFlushSettings ()
     {
         err = errno;
         DEBUG_LOG("Cannot open configuration file '%s' (error %d)", fname, err);
-        g_free(fname);
+        g_free (fname);
 
         return err;
     } /* if */
@@ -547,8 +542,8 @@ int cfgFlushSettings ()
      */
     for (i = 0, pSet = respSet; i < RESPONSE_TYPE_SIZE; i++, pSet++)
     {
-        g_key_file_set_boolean (keyFile, pSet->key, CFG_KEY_VISIBLE,
-                                pSet->flags & CFG_FLAG_VISIBLE);
+        /* not supported anymore (old flag CFG_FLAG_VISIBLE) */
+        g_key_file_set_boolean (keyFile, pSet->key, CFG_KEY_VISIBLE, FALSE);
 
         g_key_file_set_integer (keyFile, pSet->key, CFG_KEY_POINTS, pSet->num);
         g_key_file_set_integer (keyFile, pSet->key, CFG_KEY_STYLE, pSet->style);
@@ -605,7 +600,7 @@ int cfgFlushSettings ()
     } /* if */
 
     DEBUG_LOG("Wrote configuration file '%s' successfully", fname);
-    g_free(fname);
+    g_free (fname);
 
     return 0;
 } /* cfgFlushSettings() */
@@ -620,10 +615,9 @@ int cfgFlushSettings ()
  *
  *  \param  type         Type of response plot.
  *  \param  pDiag        Response plot diagram which has the current settings.
- *  \param  exists       \c TRUE if plot window does exist, else \c FALSE.
  *
  ****************************************************************************/
-void cfgSaveResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag, BOOL exists)
+void cfgSaveResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag)
 {
     CFG_RESPONSE_SETTINGS* pSet = &respSet[type];
 
@@ -636,15 +630,6 @@ void cfgSaveResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag, BOOL exists)
 
     pSet->style = pDiag->style;
     pSet->num = pDiag->num;
-
-    if (exists)
-    {
-        pSet->flags |= CFG_FLAG_VISIBLE;
-    } /* if */
-    else
-    {
-        pSet->flags &= ~CFG_FLAG_VISIBLE;
-    } /* else */
 
     if (pDiag->colors != NULL)
     {
@@ -664,11 +649,8 @@ void cfgSaveResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag, BOOL exists)
  *  \param  type        Type of response plot.
  *  \param  pDiag       Response plot diagram which gets the config settings.
  *
- *  \return             \c TRUE if the response window should be created,
- *                      else \c FALSE (last saved state was OFF).
- *
  ****************************************************************************/
-BOOL cfgRestoreResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag)
+void cfgRestoreResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag)
 {
     CFG_RESPONSE_SETTINGS* pSet = &respSet[type];
 
@@ -691,7 +673,6 @@ BOOL cfgRestoreResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag)
                 PLOT_COLOR_SIZE * sizeof (pSet->colors[0]));
     } /* if */
 
-    return (pSet->flags & CFG_FLAG_VISIBLE);
 } /* cfgRestoreResponseSettings() */
 
 
