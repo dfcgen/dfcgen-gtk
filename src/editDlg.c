@@ -72,11 +72,11 @@ static const PLOT_UNIT unitT[] =
 
 static char *dupInfoStr (const char* info);
 static GtkWidget* createInfoDlg (GtkWidget *topWidget, const DFCPRJ_INFO *pInfo);
-static GtkWidget* createSettingsDlg (GtkWidget *topWidget,
-                                     const CFG_GENERAL_SETTINGS* pPrefs);
+static GtkWidget* createPreferencesDlg (GtkWidget *topWidget,
+                                        const CFG_GENERAL_PREFS* pPrefs);
 static int searchUnit (const PLOT_UNIT* units, int size, const char* unitName);
-static GtkResponseType editDlgSettingsAccept (GtkWidget* dialog,
-                                              unsigned int prefFlagsOld);
+static GtkResponseType editDlgPreferencesAccept (GtkWidget* dialog,
+                                                 unsigned int prefFlagsOld);
 
 
 
@@ -84,19 +84,19 @@ static GtkResponseType editDlgSettingsAccept (GtkWidget* dialog,
 
 
 /* FUNCTION *******************************************************************/
-/** Application settings dialog creation function.
+/** Application preferences dialog creation function.
  *
  *  \param topWidget    Parent widget.
  *  \param pPrefs       Pointer to general preferences.
  *
- *  \return Settings dialog widget pointer.
+ *  \return Preferences dialog widget pointer.
  ******************************************************************************/
-static GtkWidget* createSettingsDlg (GtkWidget *topWidget,
-                                     const CFG_GENERAL_SETTINGS* pPrefs)
+static GtkWidget* createPreferencesDlg (GtkWidget *topWidget,
+                                        const CFG_GENERAL_PREFS* pPrefs)
 {
     GtkWidget *widget, *label, *box, *table, *notebook;
 
-    char* title = g_strdup_printf ("%s %s", PACKAGE, _("Settings"));
+    char* title = g_strdup_printf ("%s %s", PACKAGE, _("Preferences"));
     GtkWidget *dialog = dlgNewDialog (topWidget, title);
 
     g_free (title);
@@ -261,7 +261,7 @@ static GtkWidget* createSettingsDlg (GtkWidget *topWidget,
     gtk_widget_show_all (dialog);
 
     return dialog;
-} /* createSettingsDlg() */
+} /* createPreferencesDlg() */
 
 
 /* FUNCTION *******************************************************************/
@@ -293,17 +293,17 @@ static int searchUnit (const PLOT_UNIT* units, int size, const char* unitName)
 
 
 /* FUNCTION *******************************************************************/
-/** Reads and possibly accepts all values from a \e Settings dialog.
+/** Reads and possibly accepts all values from a \e Preferences dialog.
  *
  *  \param dialog       Dialog widget handle.
- *  \param prefFlagsOld Old general settings flags (from time before dialog).
+ *  \param prefFlagsOld Old general preferences flags (from time before dialog).
  *
  *  \return             GTK_RESPONSE_OK on success, else GTK_RESPONSE_REJECT.
  ******************************************************************************/
-static GtkResponseType editDlgSettingsAccept (GtkWidget* dialog,
-                                              unsigned int prefFlagsOld)
+static GtkResponseType editDlgPreferencesAccept (GtkWidget* dialog,
+                                                 unsigned int prefFlagsOld)
 {
-    CFG_GENERAL_SETTINGS prefs;
+    CFG_GENERAL_PREFS prefs;
 
     int idxTime = gtk_combo_box_get_active (
         GTK_COMBO_BOX (HOOKUP_OBJFIND (dialog,
@@ -345,7 +345,7 @@ static GtkResponseType editDlgSettingsAccept (GtkWidget* dialog,
     } /* if */
 
     return GTK_RESPONSE_REJECT;
-} /* editDlgSettingsAccept() */
+} /* editDlgPreferencesAccept() */
 
 
 
@@ -494,23 +494,23 @@ static char *dupInfoStr (const char* info)
 
 
 /* FUNCTION *******************************************************************/
-/** \e Activate event callback emitted when the \e Settings menuitem is selected
+/** \e Activate event callback emitted when the \e Preferences menuitem is selected
  *  from \e Edit menu.
  *
- *  \param widget       \e Edit \e Settings widget (\c GtkMenuItem on event
+ *  \param widget       \e Edit \e Preferences widget (\c GtkMenuItem on event
  *                      \e activate or GtkToolButton on event \e clicked),
  *                      which causes this call.
  *  \param user_data    User data set when the signal handler was connected (unused).
  *
  ******************************************************************************/
-void editDlgSettingsActivate (GtkWidget* widget, gpointer user_data)
+void editDlgPreferencesActivate (GtkWidget* widget, gpointer user_data)
 {
     gint result;
 
-    const CFG_GENERAL_SETTINGS* pPrefs = cfgGetGeneralPrefs ();
+    const CFG_GENERAL_PREFS* pPrefs = cfgGetGeneralPrefs ();
     unsigned prefFlagsOld = pPrefs->flags;
 
-    GtkWidget *dialog = createSettingsDlg (
+    GtkWidget *dialog = createPreferencesDlg (
         gtk_widget_get_toplevel (widget), pPrefs);
 
     do
@@ -520,7 +520,7 @@ void editDlgSettingsActivate (GtkWidget* widget, gpointer user_data)
         switch (result)
         {
             case GTK_RESPONSE_OK:
-                result = editDlgSettingsAccept (dialog, prefFlagsOld);
+                result = editDlgPreferencesAccept (dialog, prefFlagsOld);
                 break;
 
 #if PACKAGE_HELP_ENABLE
@@ -541,7 +541,7 @@ void editDlgSettingsActivate (GtkWidget* widget, gpointer user_data)
 
     gtk_widget_destroy (dialog);
 
-} /* editDlgSettingsActivate() */
+} /* editDlgPreferencesActivate() */
 
 
 

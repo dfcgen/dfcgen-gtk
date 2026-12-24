@@ -90,7 +90,7 @@ static const gboolean ftrEntryEnable[FTR_SIZE][5] =
 
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
 
-static void updateAllUnits (GtkWidget* topWidget, const CFG_GENERAL_SETTINGS* pPrefs);
+static void updateAllUnits (GtkWidget* topWidget, const CFG_GENERAL_PREFS* pPrefs);
 static void filterTypeChanged (GtkRadioButton* radiobutton, gpointer user_data);
 static void transformTypeChanged (GtkComboBox *combobox, gpointer user_data);
 
@@ -99,13 +99,13 @@ static void transformTypeChanged (GtkComboBox *combobox, gpointer user_data);
 
 
 /* FUNCTION *******************************************************************/
-/** Update all edit field units in design dialog from passed-in settings.
+/** Update all edit field units in design dialog from passed-in preferences.
  *
  *  \param topWidget    Toplevel widget.
  *  \param pPrefs       Pointer to general preferences.
  *
  ******************************************************************************/
-static void updateAllUnits (GtkWidget* topWidget, const CFG_GENERAL_SETTINGS* pPrefs)
+static void updateAllUnits (GtkWidget* topWidget, const CFG_GENERAL_PREFS* pPrefs)
 {
     const char* unit = pPrefs->frequUnit.name;
 
@@ -228,7 +228,7 @@ static void transformTypeChanged (GtkComboBox *combobox, gpointer user_data)
  *
  ******************************************************************************/
 void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
-                            const CFG_GENERAL_SETTINGS* pPrefs)
+                            const CFG_GENERAL_PREFS* pPrefs)
 {
     int i;
     STDIIR_TYPE type;
@@ -462,7 +462,7 @@ void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
  ******************************************************************************/
 void stdIirDesignDlgPreset (GtkWidget *topWidget, const STDIIR_DESIGN *pDesign,
                             const FLTCOEFF *pFilter,
-                            const CFG_GENERAL_SETTINGS* pPrefs)
+                            const CFG_GENERAL_PREFS* pPrefs)
 {
     updateAllUnits (topWidget, pPrefs);
 
@@ -592,7 +592,7 @@ BOOL stdIirDesignDlgActive (GtkWidget *topWidget)
  *                      else a failure indication from \ref flterr.
  ******************************************************************************/
 int stdIirDesignDlgApply (GtkWidget *topWidget,
-                          const CFG_GENERAL_SETTINGS* pPrefs)
+                          const CFG_GENERAL_PREFS* pPrefs)
 {
     GtkWidget *combo;
     FLTCOEFF filter;

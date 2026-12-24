@@ -11,7 +11,7 @@
 /* INCLUDE FILES **************************************************************/
 
 #include "gui.h"
-#include "cfgSettings.h" /* CFG_GENERAL_SETTINGS */
+#include "cfgSettings.h" /* CFG_GENERAL_PREFS */
 
 
 #ifdef  __cplusplus
@@ -29,7 +29,7 @@ extern "C" {
  *  \param pPrefs       Pointer to general preferences.
  *
  ******************************************************************************/
-    void mainDlgCreate (GtkWidget *rootWin, const CFG_GENERAL_SETTINGS *pPrefs);
+    void mainDlgCreate (GtkWidget *rootWin, const CFG_GENERAL_PREFS *pPrefs);
 
 
 /* FUNCTION *******************************************************************/

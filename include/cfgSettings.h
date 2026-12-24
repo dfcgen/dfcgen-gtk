@@ -40,12 +40,12 @@ typedef struct
     unsigned flags;                                             /**< Flags */
 
     /**
-     * This define is used within CFG_GENERAL_SETTINGS::flags, indicating
+     * This define is used within CFG_GENERAL_PREFS::flags, indicating
      * "Suppress roots calculation for stability analysis".
      */
 #define CFG_PREFS_FLAG_ANLYS_NOROOTS    1
 
-} CFG_GENERAL_SETTINGS;
+} CFG_GENERAL_PREFS;
 
 
 /* EXPORTED FUNCTIONS *********************************************************/
@@ -59,7 +59,7 @@ typedef struct
  *
  *  \return    Pointer to current general settings.
  ******************************************************************************/
-    const CFG_GENERAL_SETTINGS* cfgCacheSettings (GtkWidget *widget);
+    const CFG_GENERAL_PREFS* cfgCacheSettings (GtkWidget *widget);
 
 
 /* FUNCTION *******************************************************************/
@@ -77,7 +77,7 @@ typedef struct
  *
  *  \return    Pointer to general preferences.
  ******************************************************************************/
-    const CFG_GENERAL_SETTINGS* cfgGetGeneralPrefs (void);
+    const CFG_GENERAL_PREFS* cfgGetGeneralPrefs (void);
 
 
 /* FUNCTION *******************************************************************/
@@ -86,7 +86,7 @@ typedef struct
  *  \param newPrefs     Pointer to new preferences.
  *
  ******************************************************************************/
-    void cfgSetGeneralPrefs (CFG_GENERAL_SETTINGS* newPrefs);
+    void cfgSetGeneralPrefs (CFG_GENERAL_PREFS* newPrefs);
 
 
 

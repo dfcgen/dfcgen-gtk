@@ -22,14 +22,14 @@
 
 typedef void (*DESIGNDLG_CREATE_FUNC)(GtkWidget *topWidget,
                                       GtkWidget *boxWidget,
-                                      const CFG_GENERAL_SETTINGS* pPrefs);
+                                      const CFG_GENERAL_PREFS* pPrefs);
 typedef void (*DESIGNDLG_PRESET_FUNC)(GtkWidget *topWidget,
                                       const DESIGNDLG *pDesign,
                                       const FLTCOEFF *pFilter,
-                                      const CFG_GENERAL_SETTINGS* pPrefs);
+                                      const CFG_GENERAL_PREFS* pPrefs);
 typedef void (*DESIGNDLG_DESTROY_FUNC)(GtkWidget *topWidget);
 typedef int (*DESIGNDLG_APPLY_FUNC)(GtkWidget *topWidget,
-                                    const CFG_GENERAL_SETTINGS* pPrefs);
+                                    const CFG_GENERAL_PREFS* pPrefs);
 typedef BOOL (*DESIGNDLG_ACTIVE_FUNC)(GtkWidget *topWidget);
 
 

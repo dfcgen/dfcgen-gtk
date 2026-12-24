@@ -35,7 +35,7 @@ extern "C" {
  *
  ******************************************************************************/
     void stdIirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
-                                const CFG_GENERAL_SETTINGS* pPrefs);
+                                const CFG_GENERAL_PREFS* pPrefs);
 
 
 /* FUNCTION *******************************************************************/
@@ -50,7 +50,7 @@ extern "C" {
  ******************************************************************************/
 void stdIirDesignDlgPreset (GtkWidget *topWidget, const STDIIR_DESIGN *pDesign,
                             const FLTCOEFF *pFilter,
-                            const CFG_GENERAL_SETTINGS* pPrefs);
+                            const CFG_GENERAL_PREFS* pPrefs);
 
 
 /* FUNCTION *******************************************************************/
@@ -86,7 +86,7 @@ void stdIirDesignDlgPreset (GtkWidget *topWidget, const STDIIR_DESIGN *pDesign,
  *                      else a failure indication from \ref flterr.
  ******************************************************************************/
     int stdIirDesignDlgApply (GtkWidget *topWidget,
-                              const CFG_GENERAL_SETTINGS* pPrefs);
+                              const CFG_GENERAL_PREFS* pPrefs);
 
 
 #ifdef  __cplusplus

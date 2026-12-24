@@ -106,7 +106,7 @@ static const gboolean ftrEntryEnable[FTR_SIZE][5] =
 
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
 
-static void updateAllUnits (GtkWidget* topWidget, const CFG_GENERAL_SETTINGS* pPrefs);
+static void updateAllUnits (GtkWidget* topWidget, const CFG_GENERAL_PREFS* pPrefs);
 static void filterWindowChanged (GtkRadioButton* radiobutton, gpointer user_data);
 static void transformTypeChanged (GtkComboBox *combobox, gpointer user_data);
 
@@ -122,7 +122,7 @@ static void transformTypeChanged (GtkComboBox *combobox, gpointer user_data);
  *  \param pPrefs       Pointer to general preferences.
  *
  ******************************************************************************/
-static void updateAllUnits (GtkWidget* topWidget, const CFG_GENERAL_SETTINGS* pPrefs)
+static void updateAllUnits (GtkWidget* topWidget, const CFG_GENERAL_PREFS* pPrefs)
 {
     const char* unit = pPrefs->frequUnit.name;
 
@@ -235,7 +235,7 @@ static void transformTypeChanged (GtkComboBox *combobox, gpointer user_data)
  *
  ******************************************************************************/
 void linFirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
-                            const CFG_GENERAL_SETTINGS* pPrefs)
+                            const CFG_GENERAL_PREFS* pPrefs)
 {
     int i;
     LINFIR_TYPE type;
@@ -459,7 +459,7 @@ void linFirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
  ******************************************************************************/
 void linFirDesignDlgPreset (GtkWidget *topWidget, const LINFIR_DESIGN *pDesign,
                             const FLTCOEFF *pFilter,
-                            const CFG_GENERAL_SETTINGS* pPrefs)
+                            const CFG_GENERAL_PREFS* pPrefs)
 {
     updateAllUnits (topWidget, pPrefs);
 
@@ -582,7 +582,7 @@ BOOL linFirDesignDlgActive (GtkWidget *topWidget)
  *                      else a failure indication from \ref flterr.
  ******************************************************************************/
 int linFirDesignDlgApply (GtkWidget *topWidget,
-                          const CFG_GENERAL_SETTINGS* pPrefs)
+                          const CFG_GENERAL_PREFS* pPrefs)
 {
     GtkWidget *combo;
     FLTCOEFF filter;

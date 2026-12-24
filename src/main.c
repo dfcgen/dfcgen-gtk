@@ -18,7 +18,7 @@
 int main (int argc, char *argv[])
 {
     GtkWidget *topWidget;
-    const CFG_GENERAL_SETTINGS *pPrefs;
+    const CFG_GENERAL_PREFS *pPrefs;
 
 #ifdef ENABLE_NLS
     gchar* localedir = getPackageDirectory (DIR_ID_LOCALE);
@@ -41,13 +41,13 @@ int main (int argc, char *argv[])
   gtk_init (&argc, &argv);
   topWidget = gtk_window_new (GTK_WINDOW_TOPLEVEL);
 
-  pPrefs = cfgCacheSettings (topWidget); /* get general settings from config file */
+  pPrefs = cfgCacheSettings (topWidget); /* get general preferences from config file */
   filterSupportSetOptions (pPrefs->zeroCoeff);
   dlgSupportSetOptions (pPrefs->outPrec);
 
   mainDlgCreate (topWidget, pPrefs);
   gtk_widget_show (topWidget);
-  designDlgRedraw (topWidget);         /* adopt layout to restored settings */
+  designDlgRedraw (topWidget);      /* adopt layout to restored preferences */
   gtk_main ();
   cfgFlushSettings ();
 

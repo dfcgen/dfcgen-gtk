@@ -1,7 +1,7 @@
 /**
  * \file        editDlg.h
  * \brief       Interface to dialog functions of \e Edit menu.
- * \copyright   Copyright (C) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+ * \copyright   Copyright (C) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
  */
 
 #ifndef EDITDLG_H
@@ -18,32 +18,20 @@ extern "C" {
 #endif
 
 
-/* GLOBAL TYPE DECLARATIONS ***************************************************/
-
-
-/* GLOBAL CONSTANT DECLARATIONS ***********************************************/
-
-
-/* GLOBAL VARIABLE DECLARATIONS ***********************************************/
-
-
-/* GLOBAL MACRO DEFINITIONS ***************************************************/
-
-
 /* EXPORTED FUNCTIONS *********************************************************/
 
 
 /* FUNCTION *******************************************************************/
-/** \e Activate event callback emitted when the \e Settings menuitem is selected
+/** \e Activate event callback emitted when the \e Preferences menuitem is selected
  *  from \e Edit menu.
  *
- *  \param widget       \e Edit \e Settings widget (GtkMenuItem on event
+ *  \param widget       \e Edit \e Preferences widget (GtkMenuItem on event
  *                      \e activate or GtkToolButton on event \e clicked),
  *                      which causes this call.
  *  \param user_data    User data set when the signal handler was connected (unused).
  *
  ******************************************************************************/
-    void editDlgSettingsActivate (GtkWidget* widget, gpointer user_data);
+    void editDlgPreferencesActivate (GtkWidget* widget, gpointer user_data);
 
 
 
@@ -67,8 +55,3 @@ extern "C" {
 
 
 #endif /* EDITDLG_H */
-
-
-/******************************************************************************/
-/* END OF FILE                                                                */
-/******************************************************************************/

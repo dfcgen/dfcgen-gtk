@@ -370,7 +370,7 @@ int responsePlotDraw (cairo_t* cr, RESPONSE_TYPE type, PLOT_DIAG *pDiag)
 {
     int points = 0;
     RESPONSE_PLOT *pResponse = &responsePlot[type];
-    const CFG_GENERAL_SETTINGS* pPrefs = cfgGetGeneralPrefs ();
+    const CFG_GENERAL_PREFS* pPrefs = cfgGetGeneralPrefs ();
 
     ASSERT (type < RESPONSE_TYPE_SIZE);
     pResponse->pFilter = dfcPrjGetFilter ();

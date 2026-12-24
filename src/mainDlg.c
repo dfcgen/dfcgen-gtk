@@ -793,7 +793,7 @@ static void coeffRedrawListViews (FLTCOEFF *pFilter)
  *  \param pPrefs       Pointer to general preferences.
  *
  ******************************************************************************/
-void mainDlgCreate (GtkWidget *rootWin, const CFG_GENERAL_SETTINGS *pPrefs)
+void mainDlgCreate (GtkWidget *rootWin, const CFG_GENERAL_PREFS *pPrefs)
 {
     int i;
     BOOL noRootsAnlys; /* don't do roots calculation (for stability analysis) */
@@ -917,7 +917,7 @@ void mainDlgCreate (GtkWidget *rootWin, const CFG_GENERAL_SETTINGS *pPrefs)
                 .image = GUI_MENU_IMAGE_PREFS,
                 .objref = NULL,
                 .accel = GDK_KEY_VoidSymbol,
-                .callback = G_CALLBACK (editDlgSettingsActivate)
+                .callback = G_CALLBACK (editDlgPreferencesActivate)
             },
             {
                 .domain = GUI_MENU_LABEL_INFO_DOMAIN,
@@ -1053,7 +1053,7 @@ void mainDlgCreate (GtkWidget *rootWin, const CFG_GENERAL_SETTINGS *pPrefs)
                 .name = GUI_MENU_LABEL_PREFS_MSGID,
                 .image = GUI_MENU_IMAGE_PREFS,
                 .objref = NULL,
-                .callback = G_CALLBACK (editDlgSettingsActivate)
+                .callback = G_CALLBACK (editDlgPreferencesActivate)
             },
             {   /* separator */
                 .callback = NULL

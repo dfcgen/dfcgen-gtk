@@ -47,7 +47,7 @@ extern "C" {
  *
  ******************************************************************************/
     void miscDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
-                              const CFG_GENERAL_SETTINGS* pPrefs);
+                              const CFG_GENERAL_PREFS* pPrefs);
 
 
 /* FUNCTION *******************************************************************/
@@ -63,7 +63,7 @@ extern "C" {
     void miscDesignDlgPreset (GtkWidget *topWidget,
                               const MISCFLT_DESIGN *pDesign,
                               const FLTCOEFF *pFilter,
-                              const CFG_GENERAL_SETTINGS* pPrefs);
+                              const CFG_GENERAL_PREFS* pPrefs);
 
 
 /* FUNCTION *******************************************************************/
@@ -98,7 +98,7 @@ extern "C" {
  *                      else a failure indication from \ref flterr.
  ******************************************************************************/
     int miscDesignDlgApply (GtkWidget *topWidget,
-                            const CFG_GENERAL_SETTINGS* pPrefs);
+                            const CFG_GENERAL_PREFS* pPrefs);
 
 
 #ifdef  __cplusplus

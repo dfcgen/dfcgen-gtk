@@ -115,7 +115,7 @@ static GArray* rawFilterList = NULL;
 static gboolean miscDlgComboSeparator(GtkTreeModel *model, GtkTreeIter *iter, gpointer data);
 static void miscDlgOnTypeComboChanged (GtkComboBox *combo, gpointer user_data);
 static void createDialog (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
-                          const CFG_GENERAL_SETTINGS* pPrefs);
+                          const CFG_GENERAL_PREFS* pPrefs);
 static void updateLayout (GtkWidget *topWidget, GtkWidget *combo, int index);
 
 
@@ -131,7 +131,7 @@ static void updateLayout (GtkWidget *topWidget, GtkWidget *combo, int index);
  *  \param pPrefs       Pointer to general preferences.
   ******************************************************************************/
 static void createDialog (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
-                          const CFG_GENERAL_SETTINGS* pPrefs)
+                          const CFG_GENERAL_PREFS* pPrefs)
 {
     GtkWidget *label, *combo, *table, *frame;
 
@@ -342,7 +342,7 @@ static gboolean miscDlgComboSeparator(GtkTreeModel *model, GtkTreeIter *iter, gp
  *
  ******************************************************************************/
 void miscDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
-                          const CFG_GENERAL_SETTINGS* pPrefs)
+                          const CFG_GENERAL_PREFS* pPrefs)
 {
     const char* filename;
     char* path;                            /* path to filters sub-directory */
@@ -476,7 +476,7 @@ void miscDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
  ******************************************************************************/
 void miscDesignDlgPreset (GtkWidget *topWidget, const MISCFLT_DESIGN *pDesign,
                           const FLTCOEFF *pFilter,
-                          const CFG_GENERAL_SETTINGS* pPrefs)
+                          const CFG_GENERAL_PREFS* pPrefs)
 {
     GtkWidget *widget = HOOKUP_OBJFIND (topWidget, MISCDLG_OBJREF_SPIN_ORDER);
     gtk_label_set_text (
@@ -589,7 +589,7 @@ BOOL miscDesignDlgActive (GtkWidget *topWidget)
  *                      else a failure indication from \ref flterr.
  ******************************************************************************/
 int miscDesignDlgApply (GtkWidget *topWidget,
-                        const CFG_GENERAL_SETTINGS* pPrefs)
+                        const CFG_GENERAL_PREFS* pPrefs)
 {
     int index;
     DFCPRJ_FILTER prj;                                      /* filter project */

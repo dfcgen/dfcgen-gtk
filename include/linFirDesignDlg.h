@@ -33,7 +33,7 @@ extern "C" {
  *
  ******************************************************************************/
     void linFirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
-                                const CFG_GENERAL_SETTINGS* pPrefs);
+                                const CFG_GENERAL_PREFS* pPrefs);
 
 
 /* FUNCTION *******************************************************************/
@@ -49,7 +49,7 @@ extern "C" {
  ******************************************************************************/
     void linFirDesignDlgPreset (GtkWidget *topWidget, const LINFIR_DESIGN *pDesign,
                                 const FLTCOEFF *pFilter,
-                                const CFG_GENERAL_SETTINGS* pPrefs);
+                                const CFG_GENERAL_PREFS* pPrefs);
 
 
 
@@ -75,7 +75,7 @@ extern "C" {
  *                      else a failure indication from \ref flterr.
  ******************************************************************************/
     int linFirDesignDlgApply (GtkWidget *topWidget,
-                              const CFG_GENERAL_SETTINGS* pPrefs);
+                              const CFG_GENERAL_PREFS* pPrefs);
 
 
 

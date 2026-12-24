@@ -102,7 +102,7 @@ typedef struct
 
 /** General configuration settings (initialized with defaults).
  */
-static CFG_GENERAL_SETTINGS deskPrefs =
+static CFG_GENERAL_PREFS deskPrefs =
 {
     .timeUnit = {"µs", GSL_CONST_NUM_MICRO},                    /* timeUnit */
     .frequUnit = {"kHz", GSL_CONST_NUM_KILO},                  /* frequUnit */
@@ -370,7 +370,7 @@ static void cfgReadFlag (GKeyFile *keyFile, const gchar *group, const gchar *key
  *
  *  \return    Pointer to current general settings.
  ******************************************************************************/
-const CFG_GENERAL_SETTINGS* cfgCacheSettings (GtkWidget *widget)
+const CFG_GENERAL_PREFS* cfgCacheSettings (GtkWidget *widget)
 {
     CFG_RESPONSE_SETTINGS* pSet;
     RESPONSE_TYPE i;
@@ -683,7 +683,7 @@ void cfgRestoreResponseSettings (RESPONSE_TYPE type, PLOT_DIAG* pDiag)
  *  \param newPrefs     Pointer to new preferences.
  *
  ******************************************************************************/
-void cfgSetGeneralPrefs (CFG_GENERAL_SETTINGS* newPrefs)
+void cfgSetGeneralPrefs (CFG_GENERAL_PREFS* newPrefs)
 {
     memcpy (&deskPrefs, newPrefs, sizeof (deskPrefs));
 } /* cfgSetGeneralPrefs() */
@@ -695,7 +695,7 @@ void cfgSetGeneralPrefs (CFG_GENERAL_SETTINGS* newPrefs)
  *
  *  \return    Pointer to general preferences.
  ******************************************************************************/
-const CFG_GENERAL_SETTINGS* cfgGetGeneralPrefs ()
+const CFG_GENERAL_PREFS* cfgGetGeneralPrefs ()
 {
     return &deskPrefs;
 } /* cfgGetGeneralPrefs() */

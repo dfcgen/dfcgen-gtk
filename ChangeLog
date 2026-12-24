@@ -1,3 +1,68 @@
+2026-12-26  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
+
+	* include/cfgSettings.h (CFG_GENERAL_SETTINGS): Rename
+	CFG_GENERAL_SETTINGS to CFG_GENERAL_PREFS.
+	* src/responsePlot.c (responsePlotDraw): Ditto.
+	* src/mainDlg.c (mainDlgCreate): Ditto.
+	* src/main.c (main): Ditto.
+	* src/stdIirDesignDlg.c (stdIirDesignDlgCreate)
+	(stdIirDesignDlgPreset, stdIirDesignDlgApply): Ditto.
+	* src/linFirDesignDlg.c (updateAllUnits, linFirDesignDlgCreate)
+	(linFirDesignDlgPreset, linFirDesignDlgApply): Ditto.
+	* src/designDlg.c (DESIGNDLG_CREATE_FUNC, DESIGNDLG_PRESET_FUNC)
+	(DESIGNDLG_APPLY_FUNC, DESIGNDLG_DESTROY_FUNC): Ditto.
+	* include/mainDlg.h: Ditto.
+	* include/miscDesignDlg.h: Ditto.
+	* include/stdIirDesignDlg.h: Ditto.
+	* include/linFirDesignDlg.h: Ditto.
+
+	* src/editDlg.c (createPreferencesDlg, editDlgPreferencesAccept)
+	(editDlgPreferencesActivate, editDlgPreferencesActivate):
+	Renamed from old "Settings" functions.
+	* include/editDlg.h: Ditto.
+
+	* src/responseDlg.c (responseDlgCreate): Change dialog title to
+	"Response Plot Preferences".
+
+2026-12-25  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
+
+	* src/cfgSettings.c: No save/restore of active response plot
+	windows in preferences.
+	(CFG_RESPONSE_SETTINGS): Removed member 'flags'.
+	(CFG_FLAG_VISIBLE): Remove this un-needed define.
+	(cfgCacheSettings): Never restore CFG_FLAG_VISIBLE from prefs.
+	(cfgFlushSettings): Save boolean CFG_FLAG_VISIBLE always FALSE.
+	(cfgSaveResponseSettings): Removed 'exist' param from interface.
+	(cfgRestoreResponseSettings): Make function void return.
+
+	* src/responseWin.c (xAxisSettingsApplyOther)
+	(onSettingsBtnClicked): Adopt to changed interface of
+	cfgSaveResponseSettings().
+
+2026-12-24  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
+
+	msgBoxFileErr() interface changed, using msgBoxErr() internally.
+
+	* src/msgBox.c:
+	(msgBoxAnyVaList): Added secondary dialog parameter.
+	(msgBoxAsk, msgBoxWarn, msgBoxError): Adopted to changed
+	interface of msgBoxAnyVaList().
+	(msgBoxAny): New function.
+	(msgBoxFileErr): Using msgBoxErr() internally.
+
+	* include/msgBox.h (msgBoxFileErr): Interface changed.
+
+	* src/miscDesignDlg.c (miscDesignDlgApply): Adopted to changed
+	interface of function msgBoxFileErr().
+	* src/fileDlg.c (fileDlgOpenActivate, fileDlgSaveActivate)
+	(fileDlgSaveAsActivate, fileDlgExportActivate): Ditto.
+
+	* po/de.po: Minor revision of file error strings.
+	* src/projectFile.c (prjFileExport, prjFileRead): Ditto.
+	* src/fileDlg.c (fileDlgOpenActivate, fileDlgSaveActivate)
+	(fileDlgSaveAsActivate, fileDlgExportActivate): Ditto.
+	* src/miscDesignDlg.c (miscDesignDlgCreate): Ditto.
+
 2026-12-23  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
 
 	* src/msgBox.c (msgBoxAnyVaList): Workaround for weird

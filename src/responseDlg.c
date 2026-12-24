@@ -253,7 +253,7 @@ GtkWidget* responseDlgCreate (GtkWidget *topWidget, PLOT_DIAG *pDiag)
     GtkWidget *widget, *label, *combo, *vbox, *hbox, *frame, *table, *colorSel;
     char *axisName;
 
-    GtkWidget *dialog = dlgNewDialog (topWidget, _("Response Plot Settings"));
+    GtkWidget *dialog = dlgNewDialog (topWidget, _("Response Plot Preferences"));
     gtk_window_set_icon_name (GTK_WINDOW (dialog), GUI_ICON_IMAGE_PREFS);
     vbox = gtk_dialog_get_content_area (GTK_DIALOG (dialog));
 
