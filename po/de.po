@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dfcgen-gtk 0.7\n"
 "Report-Msgid-Bugs-To: dfcgen@gmail.com\n"
-"POT-Creation-Date: 2026-12-21 13:24+0100\n"
-"PO-Revision-Date: 2026-12-21 13:25+0100\n"
+"POT-Creation-Date: 2026-12-24 15:53+0100\n"
+"PO-Revision-Date: 2026-12-24 15:53+0100\n"
 "Last-Translator: Ralf Hoppe <ralf.hoppe@dfcgen.de>\n"
 "Language-Team: German <ralf.hoppe@dfcgen.de>\n"
 "Language: de\n"
@@ -25,7 +25,7 @@ msgstr "Handbuch"
 msgid "_Export"
 msgstr "_Export"
 
-#: include/gui.h:197 include/gui.h:198 src/editDlg.c:364
+#: include/gui.h:197 include/gui.h:198 src/editDlg.c:366
 msgid "Project Info"
 msgstr "Projektinfo"
 
@@ -74,33 +74,33 @@ msgstr ""
 "erzeugen. Bitte prüfen Sie die Werte für die Ordnung, die Abtastfrequenz "
 "sowie alle weiteren Parameter."
 
-#: src/mainDlg.c:149
+#: src/mainDlg.c:151
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: src/mainDlg.c:151
+#: src/mainDlg.c:153
 msgid "Edit a single coefficient"
 msgstr "Einen einzelnen Koeffizienten ändern"
 
-#: src/mainDlg.c:155
+#: src/mainDlg.c:157
 msgid "Multiply"
 msgstr "Multiplizieren"
 
-#: src/mainDlg.c:157
+#: src/mainDlg.c:159
 msgid "Multiply all coefficients (in selected list) with a factor"
 msgstr ""
 "Multipliziert alle Koeffizienten (in der ausgewählten Liste) mit einem "
 "Faktor."
 
-#: src/mainDlg.c:161
+#: src/mainDlg.c:163
 msgid "Round"
 msgstr "Runden"
 
-#: src/mainDlg.c:163
+#: src/mainDlg.c:165
 msgid "Round all coefficients (in selected list)"
 msgstr "Alle Koeffizienten (in der ausgewählten Liste) runden"
 
-#: src/mainDlg.c:298
+#: src/mainDlg.c:300
 msgid ""
 "The current filter/system has not been saved.\n"
 "Are you sure to quit now?"
@@ -108,7 +108,7 @@ msgstr ""
 "Das aktuelle Filter/System wurde noch nicht gespeichert.\n"
 "Wollen Sie trotzdem beenden?"
 
-#: src/mainDlg.c:404
+#: src/mainDlg.c:406
 #, c-format
 msgid ""
 "Changes coefficient of tap z<sup>-%d</sup> in the selected list to a new "
@@ -117,35 +117,35 @@ msgstr ""
 "Ändert den Koeffizient von Abzweig z<sup>-%d</sup> in der ausgewählten Liste"
 
 # Tooltip
-#: src/mainDlg.c:408
+#: src/mainDlg.c:410
 msgid "Edit Coefficient"
 msgstr "Koeffizient Bearbeiten"
 
-#: src/mainDlg.c:409
+#: src/mainDlg.c:411
 msgid "_New"
 msgstr "_Neu"
 
 # Tooltip
-#: src/mainDlg.c:436
+#: src/mainDlg.c:438
 msgid "Multiply Coefficients"
 msgstr "Koeffizienten Multiplizieren"
 
-#: src/mainDlg.c:437
+#: src/mainDlg.c:439
 msgid "_Factor"
 msgstr "_Faktor"
 
-#: src/mainDlg.c:438
+#: src/mainDlg.c:440
 msgid "Multiplies all coefficients in the selected list with the given factor."
 msgstr ""
 "Multipliziert alle Koeffizienten in der ausgewählten Liste mit dem "
 "eingegebenen Faktor."
 
-#: src/mainDlg.c:469
+#: src/mainDlg.c:471
 msgid "Do you really want to round all coefficients in the selected list?"
 msgstr ""
 "Wollen Sie wirklich alle Koeffizienten in der ausgewählten Liste runden?"
 
-#: src/mainDlg.c:518
+#: src/mainDlg.c:520
 msgid ""
 "Cannot implement such a filter.\n"
 "Maybe the result of such an operation leads to vanishing coefficients at all."
@@ -154,7 +154,7 @@ msgstr ""
 "Möglicherweise führt die Operation zu einem Ergebnis, in dem alle "
 "Koeffizienten annähernd Null sind."
 
-#: src/mainDlg.c:534
+#: src/mainDlg.c:536
 msgid ""
 "Cannot perform the desired operation. It seems that all the memory is "
 "exhausted."
@@ -162,59 +162,59 @@ msgstr ""
 "Kann die gewünschte Operation nicht ausführen. Es scheint, als ob Ihr "
 "Hauptspeicher nicht ausreicht."
 
-#: src/mainDlg.c:697
+#: src/mainDlg.c:699
 msgid "Tap"
 msgstr "Abzw."
 
-#: src/mainDlg.c:708
+#: src/mainDlg.c:710
 msgid "Coefficient"
 msgstr "Koeffizient"
 
-#: src/mainDlg.c:905
+#: src/mainDlg.c:907
 msgid "_File"
 msgstr "_Datei"
 
-#: src/mainDlg.c:930
+#: src/mainDlg.c:932
 msgid "_Edit"
 msgstr "_Bearbeiten"
 
-#: src/mainDlg.c:934
+#: src/mainDlg.c:936
 msgid "Coefficient(s)"
 msgstr "Koeffizient(en)"
 
-#: src/mainDlg.c:951
+#: src/mainDlg.c:953
 msgid "_View"
 msgstr "_Ansicht"
 
-#: src/mainDlg.c:960
+#: src/mainDlg.c:962
 msgid "_Magnitude Response"
 msgstr "_Amplitudengang"
 
-#: src/mainDlg.c:961
+#: src/mainDlg.c:963
 msgid "_Attenuation Curve"
 msgstr "_Dämpfungsverlauf"
 
-#: src/mainDlg.c:962
+#: src/mainDlg.c:964
 msgid "_Characteristic Function"
 msgstr "D_rosselung"
 
-#: src/mainDlg.c:963
+#: src/mainDlg.c:965
 msgid "_Phase Response"
 msgstr "_Phasengang"
 
-#: src/mainDlg.c:964
+#: src/mainDlg.c:966
 msgid "Phase _Delay"
 msgstr "Phasen_laufzeit"
 
-#: src/mainDlg.c:965
+#: src/mainDlg.c:967
 msgid "_Group Delay"
 msgstr "_Gruppenlaufzeit"
 
-#: src/mainDlg.c:966
+#: src/mainDlg.c:968
 msgid "_Impulse Response"
 msgstr "_Impulsantwort"
 
-#: src/mainDlg.c:967
+#: src/mainDlg.c:969
 msgid "_Step Response"
 msgstr "_Sprungantwort"
 
@@ -241,48 +241,48 @@ msgid "Standard IIR"
 msgstr "Standard IIR"
 
 # Tooltip for help button
-#: src/mainDlg.c:1124
+#: src/mainDlg.c:1125
 msgid "Help"
 msgstr "Hilfe"
 
 # Tooltip
-#: src/mainDlg.c:1135
+#: src/mainDlg.c:1136
 msgid "Apply input data"
 msgstr "Eingabe anwenden"
 
-#: src/mainDlg.c:1162
+#: src/mainDlg.c:1163
 msgid "<b>Roots</b>"
 msgstr "<b>Wurzeln</b>"
 
 # Tooltip
-#: src/mainDlg.c:1181
+#: src/mainDlg.c:1182
 msgid "Denominator coefficients"
 msgstr "Nennerkoeffizienten"
 
 # Tooltip
-#: src/mainDlg.c:1192
+#: src/mainDlg.c:1193
 msgid "Numerator coefficients"
 msgstr "Zählerkoeffizienten"
 
-#: src/mainDlg.c:1194
+#: src/mainDlg.c:1195
 msgid "<b>Numerator</b>"
 msgstr "<b>Zähler</b>"
 
-#: src/mainDlg.c:1198
+#: src/mainDlg.c:1199
 msgid "<b>Denominator</b>"
 msgstr "<b>Nenner</b>"
 
-#: src/mainDlg.c:1293
+#: src/mainDlg.c:1294
 msgid "system stability good"
 msgstr "System ist stabil"
 
-#: src/mainDlg.c:1297
+#: src/mainDlg.c:1298
 msgid "system NOT stable"
 msgstr "System ist NICHT stabil"
 
 # Displayed if title, author or filename (may be a conversion error from filesystem
 # into UTF-8 coding) are unknown.
-#: src/mainDlg.c:1390 src/fileDlg.c:69 src/fileDlg.c:74 src/msgBox.c:155
+#: src/mainDlg.c:1391 src/fileDlg.c:69 src/fileDlg.c:74 src/msgBox.c:219
 msgid "<i>Unknown</i>"
 msgstr "<i>Unbekannt</i>"
 
@@ -398,7 +398,7 @@ msgstr ""
 msgid "Project files (*%s)"
 msgstr "Projektdateien (*%s)"
 
-#: src/fileDlg.c:135 src/fileDlg.c:362
+#: src/fileDlg.c:135 src/fileDlg.c:361
 msgid "All files (*)"
 msgstr "Alle Dateien (*)"
 
@@ -408,28 +408,36 @@ msgstr "Projektdatei Laden"
 
 #: src/fileDlg.c:215
 #, c-format
-msgid "Error loading project file '%s'."
-msgstr "Fehler beim Laden der Projektdatei '%s'."
+msgid ""
+"Error loading project file:\n"
+"%s"
+msgstr ""
+"Fehler beim Laden der Projektdatei:\n"
+"%s"
 
-#: src/fileDlg.c:247 src/fileDlg.c:315
+#: src/fileDlg.c:247 src/fileDlg.c:314
 #, c-format
-msgid "Error saving project file '%s'."
-msgstr "Fehler beim Speichern der Projektdatei '%s'."
+msgid ""
+"Error saving project file:\n"
+"%s"
+msgstr ""
+"Fehler beim Speichern der Projektdatei:\n"
+"%s"
 
-#: src/fileDlg.c:274
+#: src/fileDlg.c:273
 msgid "Save Project File"
 msgstr "Projektdatei Speichern"
 
-#: src/fileDlg.c:281
+#: src/fileDlg.c:280
 msgid "untitled"
 msgstr "unbenannt"
 
 # Tooltip
-#: src/fileDlg.c:345
+#: src/fileDlg.c:344
 msgid "Export Coefficients"
 msgstr "Koeffizienten Exportieren"
 
-#: src/fileDlg.c:353
+#: src/fileDlg.c:352
 msgid ""
 "<b>Choose the file extension according to your preferred format:</b>\n"
 "\n"
@@ -443,26 +451,30 @@ msgstr ""
 "<tt>\t*.c\t\t->\t</tt>Programmiersprache \"C\"\n"
 "<tt>\t*.m\t\t->\t</tt>MATLAB Script"
 
-#: src/fileDlg.c:367
+#: src/fileDlg.c:366
 msgid "Plain (*.txt)"
 msgstr "Text (*.txt)"
 
-#: src/fileDlg.c:372
+#: src/fileDlg.c:371
 msgid "MATLAB (*.m)"
 msgstr "MATLAB (*.m)"
 
-#: src/fileDlg.c:377
+#: src/fileDlg.c:376
 msgid "C (*.c)"
 msgstr "C (*.c)"
 
-#: src/fileDlg.c:384
+#: src/fileDlg.c:383
 msgid "untitled.txt"
 msgstr "unbenannt.txt"
 
-#: src/fileDlg.c:419
+#: src/fileDlg.c:418
 #, c-format
-msgid "Error exporting to file '%s'."
-msgstr "Fehler beim Exportieren in die Datei '%s'."
+msgid ""
+"Error exporting to file:\n"
+"%s"
+msgstr ""
+"Fehler beim Exportieren in die Datei:\n"
+"%s"
 
 #: src/responseDlg.c:142
 #, c-format
@@ -470,7 +482,7 @@ msgid "Range (start, stop) for axis '%s' is invalid."
 msgstr "Intervall (Start, Stop) für Achse '%s' ist ungültig."
 
 #: src/responseDlg.c:256
-msgid "Response Plot Settings"
+msgid "Response Plot Preferences"
 msgstr "Diagramm-Einstellungen"
 
 #: src/responseDlg.c:266 src/responseDlg.c:356
@@ -605,7 +617,7 @@ msgid "Units"
 msgstr "Einheiten"
 
 #: src/editDlg.c:99
-msgid "Settings"
+msgid "Preferences"
 msgstr "Einstellungen"
 
 #: src/editDlg.c:122
@@ -669,7 +681,7 @@ msgstr ""
 msgid "_Analysis"
 msgstr "_Analyse"
 
-#: src/editDlg.c:330
+#: src/editDlg.c:332
 msgid ""
 "You have changed the analysis option \"Avoid roots calculation\".\n"
 "\n"
@@ -681,28 +693,28 @@ msgstr ""
 "Bitte beachten Sie, dass Sie die Anwendung neu starten müssen, damit diese "
 "Einstellung wirksam wird!"
 
-#: src/editDlg.c:382
+#: src/editDlg.c:384
 msgid "_Author"
 msgstr "_Autor"
 
 # Tooltip
-#: src/editDlg.c:383
+#: src/editDlg.c:385
 msgid "Author of filter/system"
 msgstr "Autor des Filters/Systems"
 
-#: src/editDlg.c:399
+#: src/editDlg.c:401
 msgid "_Title"
 msgstr "_Titel"
 
-#: src/editDlg.c:400
+#: src/editDlg.c:402
 msgid "Project title"
 msgstr "Projekttitel"
 
-#: src/editDlg.c:423
+#: src/editDlg.c:425
 msgid "Project description"
 msgstr "Projektbeschreibung"
 
-#: src/editDlg.c:438
+#: src/editDlg.c:440
 msgid "_Description"
 msgstr "_Beschreibung"
 
@@ -974,8 +986,12 @@ msgstr "<i>Beschreibung</i>:"
 
 #: src/miscDesignDlg.c:445
 #, c-format
-msgid "Could not load predefined filter(s) from '%s'"
-msgstr "Konnte das vordefinierte Filter von '%s' nicht laden"
+msgid ""
+"Could not load predefined filter(s) from:\n"
+"%s"
+msgstr ""
+"Konnte das vordefinierte Filter nicht laden:\n"
+"%s"
 
 #: src/miscDesignDlg.c:507
 msgid ""
@@ -988,10 +1004,14 @@ msgstr ""
 "<i>Beschreibung</i> nicht aktualisiert (natürlich aber die angezeigten "
 "Koeffizienten)."
 
-#: src/miscDesignDlg.c:645
+#: src/miscDesignDlg.c:644
 #, c-format
-msgid "Could not load predefined filter from '%s'"
-msgstr "Konnte das vor definierte Filter nicht von '%s' laden"
+msgid ""
+"Could not load predefined filter from:\n"
+"%s"
+msgstr ""
+"Konnte das vordefinierte Filter nicht laden:\n"
+"%s"
 
 #: src/projectFile.c:687
 #, c-format
@@ -1015,8 +1035,12 @@ msgstr "Unbekannte Frequenztransformation %d"
 
 #: src/projectFile.c:1531
 #, c-format
-msgid "Something seems wrong with the project in '%s'"
-msgstr "Irgendetwas scheint mit dem Projekt in '%s' nicht in Ordnung."
+msgid ""
+"Something seems wrong with the project in:\n"
+"%s"
+msgstr ""
+"Irgendetwas scheint nicht in Ordnung mit dem Projekt:\n"
+"%s"
 
 #: src/dialogSupport.c:56
 #, c-format
@@ -1033,15 +1057,15 @@ msgstr "Konnte Bilddatei '%s' nicht finden"
 msgid "Failed to create pixbuf from file '%s': %s"
 msgstr "Konnte Bild nicht aus Datei '%s' erzeugen: %s"
 
-#: src/msgBox.c:89
+#: src/msgBox.c:151
 msgid "Question"
 msgstr "Frage"
 
-#: src/msgBox.c:110
+#: src/msgBox.c:172
 msgid "Warning"
 msgstr "Warnung"
 
-#: src/msgBox.c:129
+#: src/msgBox.c:191 src/msgBox.c:223
 msgid "Error"
 msgstr "Fehler"
 
@@ -1146,4 +1170,6 @@ msgstr "Druckvorschau wird leider nicht unterstützt."
 #: src/filterPrint.c:297
 #, c-format
 msgid "Error printing: %s"
-msgstr "Fehler beim Drucken: %s"
+msgstr ""
+"Fehler beim Drucken:\n"
+"%s"

@@ -212,8 +212,8 @@ void fileDlgOpenActivate (GtkWidget* srcWidget, gpointer user_data)
         } /* if */
         else
         {
-            msgBoxFileErr (topWidget, _("Error loading project file '%s'."),
-                           fname, err),
+            msgBoxFileErr (topWidget, err, _("Error loading project file:\n%s"),
+                           fname),
             g_error_free (err);
             g_free (fname);
         } /* if */
@@ -243,9 +243,8 @@ void fileDlgSaveActivate (GtkWidget* srcWidget, gpointer user_data)
             return;
         } /* if */
 
-        msgBoxFileErr (gtk_widget_get_toplevel (srcWidget),
-                       _("Error saving project file '%s'."),
-                       dfcPrjFileName, NULL);
+        msgBoxFileErr (gtk_widget_get_toplevel (srcWidget), NULL,
+                       _("Error saving project file:\n%s"), dfcPrjFileName);
     } /* if */
 
 
@@ -312,8 +311,8 @@ void fileDlgSaveAsActivate (GtkWidget* srcWidget, gpointer user_data)
         } /* if */
         else
         {
-            msgBoxFileErr (topWidget, _("Error saving project file '%s'."),
-                           fname, NULL);
+            msgBoxFileErr (topWidget, NULL, _("Error saving project file:\n%s"),
+                           fname);
             g_free (fname);
         } /* else */
     } /* if */
@@ -415,9 +414,8 @@ void fileDlgExportActivate (GtkWidget* srcWidget, gpointer user_data)
         } /* if */
         else
         {
-            msgBoxFileErr (gtk_widget_get_toplevel (srcWidget),
-                           _("Error exporting to file '%s'."),
-                           fname, NULL);
+            msgBoxFileErr (gtk_widget_get_toplevel (srcWidget), NULL,
+                           _("Error exporting to file:\n%s"), fname);
             g_free (fname);
         } /* else */
     } /* if */

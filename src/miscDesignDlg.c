@@ -442,7 +442,7 @@ void miscDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
         g_error_free (err);
 
         msgBoxError (topWidget,
-                     _("Could not load predefined filter(s) from '%s'"),
+                     _("Could not load predefined filter(s) from:\n%s"),
                      path);
     } /* else */
 
@@ -640,10 +640,9 @@ int miscDesignDlgApply (GtkWidget *topWidget,
                     } /* if */
                     else
                     {
-                        msgBoxFileErr (
-                            topWidget,
-                            _("Could not load predefined filter from '%s'"),
-                            raw.fname, gerr);
+                        msgBoxFileErr (topWidget, gerr,
+                            _("Could not load predefined filter from:\n%s"),
+                            raw.fname);
 
                         g_error_free (gerr);
                     } /* else */

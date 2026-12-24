@@ -14,11 +14,17 @@
 #include <stdarg.h>
 
 
+
 /* LOCAL FUNCTION DECLARATIONS **********************************************/
+
+static gint msgBoxAny (
+    GtkWidget* parent, GtkMessageType type, GtkButtonsType buttons,
+    const char* title, const char* secondary, const char* format, ...);
 
 static gint msgBoxAnyVaList (
     GtkWidget* parent, GtkMessageType type, GtkButtonsType buttons,
-    const char* title, const char* format, va_list args);
+    const char* title, const char* secondary, const char* format, va_list args);
+
 
 
 /* LOCAL CONSTANT DEFINITIONS ***********************************************/
@@ -37,15 +43,46 @@ static gint msgBoxAnyVaList (
  *  \param type         GTK dialog type.
  *  \param buttons      GTK buttons to show/regard.
  *  \param title        Window title.
+ *  \param secondary    Secondary text, which might be \c NULL.
  *  \param format       Printf like format string.
  *  \param ...          Arguments associated with format string.
  *
  *  \return             GTK response values from gtk_dialog_run(),
  *                      for example \c GTK_RESPONSE_YES.
  ****************************************************************************/
+static gint msgBoxAny (
+    GtkWidget* parent, GtkMessageType type, GtkButtonsType buttons,
+    const char* title, const char* secondary, const char* format, ...)
+{
+    gint ack;
+    va_list args;
+
+    va_start (args, format);
+    ack = msgBoxAnyVaList (parent, type, buttons, title, secondary, format, args);
+    va_end (args);
+
+    return ack;
+} /* msgBoxAny() */
+
+
+
+/* FUNCTION *****************************************************************/
+/** Base ask/warn/error dialog.
+ *
+ *  \param parent       Parent (top-level) widget.
+ *  \param type         GTK dialog type.
+ *  \param buttons      GTK buttons to show/regard.
+ *  \param title        Window title.
+ *  \param secondary    Secondary text, which might be \c NULL.
+ *  \param format       Printf like format string.
+ *  \param args         \c va_list arguments associated with format string.
+ *
+ *  \return             GTK response values from gtk_dialog_run(),
+ *                      for example \c GTK_RESPONSE_YES.
+ ****************************************************************************/
 static gint msgBoxAnyVaList (
     GtkWidget* parent, GtkMessageType type, GtkButtonsType buttons,
-    const char* title, const char* format, va_list args)
+    const char* title, const char* secondary, const char* format, va_list args)
 {
     int ack;
     char* msg;
@@ -55,8 +92,15 @@ static gint msgBoxAnyVaList (
     dialog = gtk_message_dialog_new_with_markup (
         GTK_WINDOW (parent), GTK_DIALOG_DESTROY_WITH_PARENT,
         type, buttons, msg);
-    gtk_window_set_title (GTK_WINDOW (dialog), title);
     g_free (msg);
+
+    gtk_window_set_title (GTK_WINDOW (dialog), title);
+
+    if (secondary != NULL)
+    {
+        gtk_message_dialog_format_secondary_text (
+            GTK_MESSAGE_DIALOG (dialog), "%s", secondary);
+    } /* if */
 
 #if GTK_CHECK_VERSION(3, 12, 0)
 G_GNUC_BEGIN_IGNORE_DEPRECATIONS
@@ -104,7 +148,7 @@ gint msgBoxAsk (GtkWidget* parent, const char* format, ...)
 
     va_start (args, format);
     ack = msgBoxAnyVaList (parent, GTK_MESSAGE_WARNING, GTK_BUTTONS_YES_NO,
-                           _("Question"), format, args);
+                           _("Question"), NULL, format, args);
     va_end (args);
 
     return ack;
@@ -125,7 +169,7 @@ void msgBoxWarn (GtkWidget* parent, const char* format, ...)
 
     va_start (args, format);
     msgBoxAnyVaList (parent, GTK_MESSAGE_WARNING, GTK_BUTTONS_CLOSE,
-                     _("Warning"), format, args);
+                     _("Warning"), NULL, format, args);
     va_end (args);
 } /* msgBoxWarn() */
 
@@ -144,7 +188,7 @@ void msgBoxError (GtkWidget* parent, const char* format, ...)
 
     va_start (args, format);
     msgBoxAnyVaList (parent, GTK_MESSAGE_ERROR, GTK_BUTTONS_CLOSE,
-                     _("Error"), format, args);
+                     _("Error"), NULL, format, args);
     va_end (args);
 } /* msgBoxError() */
 
@@ -154,37 +198,29 @@ void msgBoxError (GtkWidget* parent, const char* format, ...)
 /** File error message box.
  *
  *  \param parent       Parent (top-level) widget.
- *  \param format       Printf like format string.
+ *  \param err          GLib error pointer, which might be \c NULL.
+ *  \param format       Printf like format string, contaning a single '%s'.
  *  \param filename     Filename in filesystem coding (must not be UTF-8),
- *                      which is used as first argument into the format string
- *                      (needs %s format coding).
- *  \param err          GLib error pointer.
+ *                      which is used as argument into the format string.
  *
  ****************************************************************************/
-void msgBoxFileErr (GtkWidget* parent, char* format, char *filename,
-                    GError *err)
+void msgBoxFileErr (GtkWidget* parent, const GError *err, const char* format,
+                    const char* filename)
 {
-    GtkWidget *dialog;
+    char* utf8name = NULL;
 
-    char *utf8name = g_filename_to_utf8 (filename, -1, NULL, NULL, NULL);
+    if (filename != NULL)
+    {
+        utf8name = g_filename_to_utf8 (filename, -1, NULL, NULL, NULL);
+    } /* if */
 
     if (utf8name == NULL)               /* may be an UTF-8 conversion error */
     {
         utf8name = g_strdup (_("<i>Unknown</i>"));
     } /* if */
 
-    dialog = gtk_message_dialog_new_with_markup (
-        GTK_WINDOW (parent), GTK_DIALOG_DESTROY_WITH_PARENT,
-        GTK_MESSAGE_ERROR, GTK_BUTTONS_CLOSE, format, utf8name);
-
-    if (err != NULL)
-    {
-        gtk_message_dialog_format_secondary_text (GTK_MESSAGE_DIALOG (dialog),
-                                                  "%s", err->message);
-    } /* if */
-
-    gtk_dialog_run (GTK_DIALOG (dialog));
-    gtk_widget_destroy (dialog);
+    msgBoxAny (parent, GTK_MESSAGE_ERROR, GTK_BUTTONS_CLOSE,
+               _("Error"), err ? err->message : NULL, format, utf8name);
 
     g_free (utf8name);
 } /* msgBoxFileErr() */

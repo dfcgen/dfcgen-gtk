@@ -64,15 +64,15 @@ extern "C" {
 /** File error message box.
  *
  *  \param parent       Parent (top-level) widget.
- *  \param format       Printf like format string.
+ *  \param err          GLib error pointer, which might be \c NULL.
+ *  \param format       Printf like format string, contaning a single '%s'.
  *  \param filename     Filename in filesystem coding (must not be UTF-8),
- *                      which is used as first argument into the format string
- *                      (needs %s format coding).
- *  \param err          GLib error pointer.
+ *                      which is used as argument into the format string.
  *
  ****************************************************************************/
-    void msgBoxFileErr (GtkWidget* parent, char* format, char *filename,
-                        GError *err);
+    void msgBoxFileErr (GtkWidget* parent, const GError *err,
+                        const char* format, const char* filename);
+
 
 
 /* FUNCTION *****************************************************************/

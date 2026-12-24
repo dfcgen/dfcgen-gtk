@@ -1528,7 +1528,8 @@ void prjFileRead (const char *filename, DFCPRJ_FILTER *pProject, GError **err)
         {
             g_set_error (err, G_MARKUP_ERROR,
                          G_MARKUP_ERROR_INVALID_CONTENT,
-                         _("Something seems wrong with the project in '%s'"), filename);
+                         _("Something seems wrong with the project in:\n%s"),
+                         filename);
         } /* else */
     } /* if */
 
