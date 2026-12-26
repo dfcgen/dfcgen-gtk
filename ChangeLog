@@ -1,3 +1,8 @@
+2026-12-27  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
+
+	* src/rootsPlot.c (rootsPlotRedraw, rootsPlotCreate)
+	(rootsPlotUpdate): Fix roots plot re-draw.
+
 2026-12-26  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
 
 	* include/cfgSettings.h (CFG_GENERAL_SETTINGS): Rename

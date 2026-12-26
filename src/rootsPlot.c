@@ -19,8 +19,8 @@
 /* LOCAL VARIABLE DEFINITIONS *************************************************/
 
 
-static int plotRootIndex;                     /**< Index of next root to plot */
-static GdkWindow *rootsPlotWindow = NULL; /**< window of roots plot \c GtkDrawingArea */
+static int plotRootIndex;                  /**< Index of next root to plot. */
+static GtkWidget* rootsPlotArea = NULL;  /**< Roots plot \c GtkDrawingArea. */
 
 
 /* LOCAL FUNCTION DECLARATIONS ************************************************/
@@ -76,7 +76,15 @@ static int rootsPlotInit (double start, double stop, void *pData)
  ******************************************************************************/
 static void rootsPlotRedraw ()
 {
-    gdk_window_invalidate_rect (rootsPlotWindow, NULL, FALSE);
+    GdkWindow* window;
+
+    ASSERT (rootsPlotArea != NULL);
+    window = gtk_widget_get_window (rootsPlotArea);
+
+    if (window != NULL)                                        /* realized? */
+    {
+        gdk_window_invalidate_rect (window, NULL, FALSE);
+    } /* if */
 } /* rootsPlotRedraw() */
 
 
@@ -406,12 +414,10 @@ static gboolean rootsPlotDrawHandler (GtkWidget *widget, cairo_t *gc,
  ******************************************************************************/
 GtkWidget *rootsPlotCreate ()
 {
-    GtkWidget* widget = gtk_drawing_area_new ();
-
-    rootsPlotWindow = gtk_widget_get_window (widget);
-    g_signal_connect ((gpointer) widget, "draw",
+    rootsPlotArea = gtk_drawing_area_new ();
+    g_signal_connect ((gpointer) rootsPlotArea, "draw",
                       G_CALLBACK (rootsPlotDrawHandler), NULL);
-    return widget;
+    return rootsPlotArea;
 } /* rootsPlotCreate() */
 
 
@@ -426,7 +432,7 @@ GtkWidget *rootsPlotCreate ()
  ****************************************************************************/
 void rootsPlotUpdate (FLTCOEFF *pFilter)
 {
-    if (rootsPlotWindow != NULL)    /* roots display not required/permitted */
+    if (rootsPlotArea != NULL)           /* rootsPlotCreate() never called? */
     {
         if ((pFilter != NULL) &&                         /* filter invalid? */
             (pFilter->factor == 0.0))                     /* roots invalid? */
@@ -434,7 +440,11 @@ void rootsPlotUpdate (FLTCOEFF *pFilter)
             (void) calcFilterRoots (pFilter);               /* ignore error */
         } /* if */
 
+        DEBUG_LOG ("Force re-draw of roots plot");
         rootsPlotRedraw ();
     } /* if */
-
+    else
+    {
+        DEBUG_LOG ("Ignoring roots plot re-draw request");
+    } /* else */
 } /* rootsPlotUpdate() */
