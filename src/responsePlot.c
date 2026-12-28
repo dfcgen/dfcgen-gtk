@@ -157,7 +157,6 @@ static double plotAttenuation (double *f, void *pData)
  *  \return             Calculated phase (real-world y-coordinate) on success. If
  *                      there is no value at \p x resp. frequency (may be a
  *                      singularity), then it returns GSL_POSINF or GSL_NEGINF.
- *  \todo               Check phase response of linear FIR filters and improve the graph layout.
  ******************************************************************************/
 static double plotPhase (double *f, void *pData)
 {

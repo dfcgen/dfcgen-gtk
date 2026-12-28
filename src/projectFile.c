@@ -1255,8 +1255,6 @@ static gint exportConvertCoeff (char* buffer, gint bufsize, gdouble val)
  *  \param pProject     Pointer to project data.
  *
  *  \return             Zero on succes, else an error number from errno.h.
- *  \todo               Create and use an export precision (for coefficients)
- *                      instead of using the output precision.
  *
  ******************************************************************************/
 int prjFileExport (PRJFILE_EXPORT_TYPE type, const char *filename, DFCPRJ_FILTER *pProject)
@@ -1374,7 +1372,7 @@ int prjFileExport (PRJFILE_EXPORT_TYPE type, const char *filename, DFCPRJ_FILTER
                         case PRJF_IDKEY_NUM_COEFF:
                             poly = &pProject->filter.num;
                             written = exportConvertCoeff (outptr, bufsize,
-                                                        poly->coeff[repcnt]);
+                                                          poly->coeff[repcnt]);
                             break; /* PRJF_IDKEY_NUM_COEFF */
 
                         case PRJF_IDKEY_DEN_DEGREE:
@@ -1390,7 +1388,7 @@ int prjFileExport (PRJFILE_EXPORT_TYPE type, const char *filename, DFCPRJ_FILTER
                         case PRJF_IDKEY_DEN_COEFF:
                             poly = &pProject->filter.den;
                             written = exportConvertCoeff (outptr, bufsize,
-                                                        poly->coeff[repcnt]);
+                                                          poly->coeff[repcnt]);
                             break; /* PRJF_IDKEY_DEN_COEFF */
 
 

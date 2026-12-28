@@ -379,24 +379,26 @@ int normFilterCoeffs (FLTCOEFF *pFilter)
 
     double *pCoeff, normCoeff = pFilter->den.coeff[0];
 
-    for(i = 0, pCoeff = pFilter->den.coeff; i <= pFilter->den.degree; i++, pCoeff++)
+    for (i = 0, pCoeff = pFilter->den.coeff;
+         i <= pFilter->den.degree; ++i, ++pCoeff)
     {
         *pCoeff = mathTryDiv (*pCoeff, normCoeff);
 
-        if (gsl_isinf(*pCoeff))
+        if (gsl_isinf (*pCoeff))
         {
-            return ERANGE;
+            return FLTERR_FAIL_COEFFS;
         } /* if */
     } /* for */
 
 
-    for (i = 0, pCoeff = pFilter->num.coeff; i <= pFilter->num.degree; i++, pCoeff++)
+    for (i = 0, pCoeff = pFilter->num.coeff;
+         i <= pFilter->num.degree; ++i, ++pCoeff)
     {
         *pCoeff = mathTryDiv (*pCoeff, normCoeff);
 
-        if (gsl_isinf(*pCoeff))
+        if (gsl_isinf (*pCoeff))
         {
-            return ERANGE;
+            return FLTERR_FAIL_COEFFS;
         } /* if */
     } /* for */
 
@@ -435,14 +437,14 @@ int normFilterMagnitude (FLTCOEFF *pFilter, double f, double refgain)
 
     if (gsl_isinf (magnitude))                    /* magnitude singularity? */
     {
-        return ERANGE;
+        return FLTERR_FAIL_COEFFS;
     } /* if */
 
     magnitude = mathTryDiv (refgain, magnitude);
 
     if (gsl_isinf (magnitude))
     {
-        return (ERANGE);
+        return FLTERR_FAIL_COEFFS;
     } /* if */
 
 

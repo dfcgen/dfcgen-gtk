@@ -83,17 +83,17 @@ static gsl_complex evalPolyZ(double omega, const MATHPOLY *poly)
 
     int i = poly->degree;
     double reOld = 0.0;               /* real part of last value in iteration */
-    double sinOmega = sin(omega);
-    double cosOmega = cos(omega);
+    double sinOmega = sin (omega);
+    double cosOmega = cos (omega);
 
-    GSL_SET_COMPLEX(&result, 0.0, 0.0);
+    GSL_SET_COMPLEX (&result, 0.0, 0.0);
 
     for (pCoeff = &poly->coeff[poly->degree]; i >= 0; i--, pCoeff--)
     {
-        GSL_SET_COMPLEX(&result,
-                        reOld * cosOmega + GSL_IMAG(result) * sinOmega + *pCoeff,
-                        GSL_IMAG(result) * cosOmega - reOld * sinOmega);
-        reOld = GSL_REAL(result);
+        GSL_SET_COMPLEX (&result,
+                         reOld * cosOmega + GSL_IMAG (result) * sinOmega + *pCoeff,
+                        GSL_IMAG (result) * cosOmega - reOld * sinOmega);
+        reOld = GSL_REAL (result);
     } /* for */
 
     return result;
@@ -157,8 +157,8 @@ static double evalPolyGroupZ(double omega, const MATHPOLY *poly)
 
     for (i = 0, pCoeff = poly->coeff; i <= poly->degree; i++, pCoeff++)
     {
-        cosOmega = cos(i * omega);
-        sinOmega = sin(i * omega);
+        cosOmega = cos (i * omega);
+        sinOmega = sin (i * omega);
         rpart += *pCoeff * cosOmega;
         ipart += *pCoeff * sinOmega;
         rdiff += *pCoeff * i * sinOmega;
@@ -206,8 +206,8 @@ static double timeResponseGetNext (double xtime, FLTSIGNAL sig)
  *  \return             The currently calculated output sample value. If that
  *                      value is GSL_POSINF or GSL_NEGINF further calls to
  *                      function timeResponseProcNext() shall not occur.
- *                      Check this situation for example by the help of
- *                      function gsl_isinf() or gsl_finite().
+ *                      Check this situation for example by using function
+ *                      gsl_isinf() or gsl_finite().
   ******************************************************************************/
 static double timeResponseProcNext (FLTRESP_TIME_WORKSPACE *pWorkspace)
 {
@@ -222,25 +222,25 @@ static double timeResponseProcNext (FLTRESP_TIME_WORKSPACE *pWorkspace)
     p = pWorkspace->pCurIn;                             /* hold pointer to it */
     poly = &pWorkspace->pFilter->num;                    /* for faster access */
 
-    FLTRESP_DEC(pWorkspace->pCurIn, pWorkspace->pInBuf, poly->degree);
+    FLTRESP_DEC (pWorkspace->pCurIn, pWorkspace->pInBuf, poly->degree);
 
     for (i = 0; i <= poly->degree; i++)
     {
         osample += *p * poly->coeff[i];
-        FLTRESP_INC(p, pWorkspace->pInBuf, poly->degree);
+        FLTRESP_INC (p, pWorkspace->pInBuf, poly->degree);
     } /* for */
 
     p = pWorkspace->pLastOut;
-    poly = &pWorkspace->pFilter->den;                    /* for faster access */
+    poly = &pWorkspace->pFilter->den;                  /* for faster access */
 
     for (i = 1; i <= poly->degree; i++)
     {
         osample -= *p * poly->coeff[i];
-        FLTRESP_INC(p, pWorkspace->pOutBuf, poly->degree);
+        FLTRESP_INC (p, pWorkspace->pOutBuf, poly->degree);
     } /* for */
 
     osample = mathTryDiv (osample, poly->coeff[0]);
-    FLTRESP_DEC(pWorkspace->pLastOut, pWorkspace->pOutBuf, poly->degree);
+    FLTRESP_DEC (pWorkspace->pLastOut, pWorkspace->pOutBuf, poly->degree);
     *pWorkspace->pLastOut = osample;
 
     return osample;
@@ -270,7 +270,7 @@ static double timeResponseProcNext (FLTRESP_TIME_WORKSPACE *pWorkspace)
  ******************************************************************************/
 double filterResponsePoly (double omega, const MATHPOLY *poly)
 {
-    return gsl_complex_abs (evalPolyZ(omega, poly));
+    return gsl_complex_abs (evalPolyZ (omega, poly));
 } /* filterResponsePoly() */
 
 
@@ -336,8 +336,8 @@ double filterResponseAttenuation (double f, FLTCOEFF* pFilter)
 double filterResponsePhase (double f, FLTCOEFF* pFilter)
 {
     double omega = 2.0 * M_PI * f / pFilter->f0;
-    double angle_num = evalPolyAngleZ(omega, &pFilter->num);
-    double angle_den = evalPolyAngleZ(omega, &pFilter->den);
+    double angle_num = evalPolyAngleZ (omega, &pFilter->num);
+    double angle_den = evalPolyAngleZ (omega, &pFilter->den);
 
     if (gsl_finite (angle_num) && gsl_finite (angle_den))
     {
@@ -383,8 +383,8 @@ double filterResponsePhaseDelay (double f, FLTCOEFF* pFilter)
 double filterResponseGroupDelay (double f, FLTCOEFF* pFilter)
 {
     double omega = 2.0 * M_PI * f / pFilter->f0;
-    double tg1 = evalPolyGroupZ(omega, &pFilter->num);           /* numerator */
-    double tg2 = evalPolyGroupZ(omega, &pFilter->den);         /* denominator */
+    double tg1 = evalPolyGroupZ (omega, &pFilter->num);        /* numerator */
+    double tg2 = evalPolyGroupZ (omega, &pFilter->den);      /* denominator */
 
     if (gsl_finite (tg1) && gsl_finite (tg2))
     {
@@ -419,7 +419,7 @@ double filterResponseChar (double f, FLTCOEFF* pFilter)
 
     if (gsl_finite (magnitude))
     {
-        result = mathTryDiv(1.0, magnitude * magnitude);
+        result = mathTryDiv (1.0, magnitude * magnitude);
 
         if (gsl_finite (result))
         {
@@ -560,8 +560,8 @@ double filterResponseTimeNext (FLTRESP_TIME_WORKSPACE *pWorkspace, double *pTime
  ******************************************************************************/
 void filterResponseTimeFree (FLTRESP_TIME_WORKSPACE *pWorkspace)
 {
-    g_free(pWorkspace->pInBuf);
-    g_free(pWorkspace->pOutBuf);
-    g_free(pWorkspace);
+    g_free (pWorkspace->pInBuf);
+    g_free (pWorkspace->pOutBuf);
+    g_free (pWorkspace);
 
 } /* filterResponseTimeFree() */

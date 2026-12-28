@@ -223,8 +223,7 @@ static double evalPolyAbsLaplace(double omega, MATHPOLY *poly)
 
 
 /* FUNCTION *******************************************************************/
-/** \e Laplace domain magnitude evaluation of a LTI-system by their
- *  coefficients.
+/** \e Laplace domain magnitude evaluation of a LTI-system by coefficients.
  *
  *  \param omega        Angular frequency in rad/s.
  *  \param pFilter      Representation of system in \e Laplace domain.
@@ -235,8 +234,8 @@ static double evalPolyAbsLaplace(double omega, MATHPOLY *poly)
  ******************************************************************************/
 static double magnitudeLaplace (double omega, FLTCOEFF *pFilter)
 {
-    return mathTryDiv(evalPolyAbsLaplace(omega, &pFilter->num),
-                      evalPolyAbsLaplace(omega, &pFilter->den));
+    return mathTryDiv (evalPolyAbsLaplace (omega, &pFilter->num),
+                       evalPolyAbsLaplace (omega, &pFilter->den));
 
 } /* magnitudeLaplace() */
 
@@ -260,7 +259,7 @@ static double cutoffMagnitude (double omega, void *pFilter)
 
     if (gsl_isinf (magnitude))
     {
-        return magnitude;                       /* stop iteration immediately */
+        return magnitude;
     } /* if */
 
     return magnitude - M_SQRT1_2;

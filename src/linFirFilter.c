@@ -489,7 +489,7 @@ static double ftrHighpass (FLTCOEFF *pFilter)
     MATHPOLY *poly = &pFilter->num;
     double magnitude = gsl_poly_eval (poly->coeff, poly->degree + 1, 1.0);
 
-    ASSERT(GSL_IS_EVEN(poly->degree));
+    ASSERT (GSL_IS_EVEN (poly->degree));
     poly->coeff[poly->degree / 2] -= magnitude;
 
     return pFilter->f0 / 2.0 - DBL_EPSILON;
@@ -535,7 +535,7 @@ static double ftrBandpass (FLTCOEFF *pFilter, double fc, double bw, BOOL geometr
     MATHPOLY *poly = &pFilter->num;
     double deg2 = poly->degree / 2.0;                     /* half of degree */
 
-    ASSERT(GSL_IS_EVEN(poly->degree));
+    ASSERT (GSL_IS_EVEN (poly->degree));
 
     if (geometric)
     {
@@ -570,8 +570,8 @@ static double ftrBandpass (FLTCOEFF *pFilter, double fc, double bw, BOOL geometr
  *                      arithmetic.
  *
  *  \return             The frequency where the magnitude response has it's
- *                      maximum.
- *  \todo Handle GSL_POSINF for call to filterResponsePoly()
+ *                      maximum; or GSL_NAN, GSL_POSINF, GSL_NEGINF on error.
+ *                      Use function gsl_finite() for (not) error checking.
  ******************************************************************************/
 static double ftrBandstop (FLTCOEFF *pFilter, double fc, double bw, BOOL geometric)
 {
@@ -579,13 +579,18 @@ static double ftrBandstop (FLTCOEFF *pFilter, double fc, double bw, BOOL geometr
 
     MATHPOLY *poly = &pFilter->num;
 
-    ASSERT(GSL_IS_EVEN(poly->degree));
+    ASSERT (GSL_IS_EVEN (poly->degree));
 
     fc = ftrBandpass (pFilter, fc, bw, geometric);
     magnitude = filterResponsePoly (2.0 * M_PI * fc / pFilter->f0, poly);
-    poly->coeff[poly->degree / 2] -= magnitude;
 
-    return pFilter->f0 / 2.0 - DBL_EPSILON;
+    if (gsl_finite (magnitude))              /* no INF/NAN error condition? */
+    {
+        poly->coeff[poly->degree / 2] -= magnitude;
+        magnitude = pFilter->f0 / 2.0 - DBL_EPSILON;
+    } /* if */
+
+    return magnitude;
 } /* ftrBandstop() */
 
 
@@ -645,8 +650,8 @@ int linFirFilterGen (LINFIR_DESIGN *pDesign, FLTCOEFF *pFilter)
     gsl_error_handler_t *oldHandler;
     double fnorm;                                   /* unity norm frequency */
 
-    ASSERT(GSL_IS_EVEN(pDesign->order) ||
-           (pDesign->ftr.type == FTR_NON));
+    ASSERT (GSL_IS_EVEN (pDesign->order) ||
+            (pDesign->ftr.type == FTR_NON));
 
     /* Memory allocation for coefficients and roots space in numerator and
      * denominator polynomial.
@@ -706,7 +711,7 @@ int linFirFilterGen (LINFIR_DESIGN *pDesign, FLTCOEFF *pFilter)
      */
     switch (pDesign->ftr.type)
     {
-        case FTR_BANDSTOP:                /* lowpass->bandstop transformation */
+        case FTR_BANDSTOP:              /* lowpass->bandstop transformation */
             fnorm = ftrBandstop (pFilter, pDesign->ftr.fc, pDesign->ftr.bw,
                                  pDesign->ftr.flags & FTRDESIGN_FLAG_CENTER_GEOMETRIC);
             break;
@@ -716,11 +721,11 @@ int linFirFilterGen (LINFIR_DESIGN *pDesign, FLTCOEFF *pFilter)
                                  pDesign->ftr.flags & FTRDESIGN_FLAG_CENTER_GEOMETRIC);
             break;
 
-        case FTR_HIGHPASS:                /* lowpass->highpass transformation */
+        case FTR_HIGHPASS:              /* lowpass->highpass transformation */
             fnorm = ftrHighpass (pFilter);
             break;
 
-        case FTR_NON:                                              /* lowpass */
+        case FTR_NON:                                            /* lowpass */
             fnorm = 0.0;
             break;
 
@@ -729,8 +734,14 @@ int linFirFilterGen (LINFIR_DESIGN *pDesign, FLTCOEFF *pFilter)
             break;
     } /* switch */
 
-
-    err = normFilterMagnitude (pFilter, fnorm, 1.0);
+    if (gsl_finite (fnorm))       /* regard error return from ftrBandpass() */
+    {
+        err = normFilterMagnitude (pFilter, fnorm, 1.0);
+    } /* if */
+    else
+    {
+        err = FLTERR_FAIL_COEFFS;
+    } /* else */
 
     if (FLTERR_FAILURE (err))
     {
