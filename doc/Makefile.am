@@ -1,6 +1,6 @@
 ## -*- mode: makefile-automake -*-
 ##
-## Copyright (c) 2006-2022 Ralf Hoppe <dfcgen@rho62.de>
+## Copyright (c) 2006-2026 Ralf Hoppe <ralf.hoppe@dfcgen.de>
 ##
 
 EXTRA_DIST =\

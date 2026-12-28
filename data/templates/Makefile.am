@@ -1,6 +1,6 @@
 ## -*- mode: makefile-automake -*-
 ##
-## Copyright (C) 2012, 2013, 2019, 2022 Ralf Hoppe <dfcgen@rho62.de>
+## Copyright (C) 2012, 2013, 2019, 2022 Ralf Hoppe <ralf.hoppe@dfcgen.de>
 ##
 
 templatesdir = $(pkgtemplatesdir)
