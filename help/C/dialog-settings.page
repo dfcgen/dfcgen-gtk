@@ -46,10 +46,10 @@
 
     <terms>
       <item>
-        <title><gui>Coefficient(s) zero threshold</gui></title>
-        <p>Coefficients below this value are treated as zero.  Allowed
-        values must be in the range from 0 (which turns this feature off)
-        to 0.5 (maximum).</p>
+        <title><gui>Lead. coeff(s) zero threshold</gui></title>
+        <p>Leading coefficient(s) below this value are treated as zero.
+        Allowed values must be in the range from 0 (which turns this feature
+        off) to 0.5 (maximum).</p>
 
         <note style="important">
           <p>Changes to this value will only take effect during the next

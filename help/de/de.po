@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: dfcgen-gtk 0.7\n"
-"POT-Creation-Date: 2026-12-19 21:24+0100\n"
-"PO-Revision-Date: 2026-12-19 21:31+0100\n"
+"POT-Creation-Date: 2026-12-28 13:35+0100\n"
+"PO-Revision-Date: 2026-12-28 13:37+0100\n"
 "Last-Translator: Ralf Hoppe <ralf.hoppe@dfcgen.de>\n"
 "Language-Team: German <ralf.hoppe@dfcgen.de>\n"
 "Language: de\n"
@@ -879,18 +879,15 @@ msgstr "<gui>Synthese</gui>-Einstellungen"
 
 #. (itstool) path: item/title
 #: C/dialog-settings.page:49
-msgid "<gui>Coefficient(s) zero threshold</gui>"
-msgstr "<gui>Null-Schwelle für Koeffizient(en)</gui>"
+msgid "<gui>Lead. coeff(s) zero threshold</gui>"
+msgstr "<gui>Null-Schwelle führender Koeffizient(en)</gui>"
 
 #. (itstool) path: item/p
 #: C/dialog-settings.page:50
 msgid ""
-"Coefficients below this value are treated as zero. Allowed values must be in "
-"the range from 0 (which turns this feature off) to 0.5 (maximum)."
-msgstr ""
-"Koeffizienten kleiner als diese Schwelle werden zu Null gesetzt.  Zulässige "
-"Werte müssen im Bereich von 0 (wodurch diese Funktion deaktiviert wird) bis "
-"0,5 (Maximalwert) liegen."
+"Leading coefficient(s) below this value are treated as zero. Allowed values "
+"must be in the range from 0 (which turns this feature off) to 0.5 (maximum)."
+msgstr "Führende Koeffizienten kleiner als diese Schwelle werden zu Null gesetzt.  Zulässige Werte müssen im Bereich von 0 (wodurch diese Funktion deaktiviert wird) bis 0,5 (Maximalwert) liegen."
 
 #. (itstool) path: note/p
 #: C/dialog-settings.page:55
@@ -1260,7 +1257,9 @@ msgstr "(nur X-Achse)"
 msgid ""
 "If active then applies all x-axis settings to each axes with same name, in "
 "every response plot window."
-msgstr "Wenn aktiviert, dann werden die Einstellungen für die x-Achse auf alle anderen Diagramme mit derselben Achse angewendet."
+msgstr ""
+"Wenn aktiviert, dann werden die Einstellungen für die x-Achse auf alle "
+"anderen Diagramme mit derselben Achse angewendet."
 
 #. (itstool) path: item/title
 #: C/dialog-plot.page:80
@@ -1305,7 +1304,9 @@ msgstr ""
 msgid ""
 "This spin button is disabled for response plots which have only discrete "
 "time values, as for example the impulse response plot."
-msgstr "Dieses Dialogelement ist dekativert für Digramme, die zeitdiskrete Werte anzeigen, wie z.B. die Impulsantwort."
+msgstr ""
+"Dieses Dialogelement ist dekativert für Digramme, die zeitdiskrete Werte "
+"anzeigen, wie z.B. die Impulsantwort."
 
 #. (itstool) path: page/title
 #: C/dialog-synthesis.page:11

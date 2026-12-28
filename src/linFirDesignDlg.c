@@ -428,7 +428,7 @@ void linFirDesignDlgCreate (GtkWidget *topWidget, GtkWidget *boxDesignDlg,
         {
             .left = 1, .top = 4, .chwidth = GUI_ENTRY_FLOAT_WIDTH,
             .front = N_("α="),
-            .tooltip = N_("Parameter of Kaiser window"),
+            .tooltip = N_("Parameter of Kaiser window (in range 2..10)"),
             .objref = LINFIRDLG_OBJREF_ENTRY_KAISER,
             .hexpand = FALSE,
             .back = NULL,

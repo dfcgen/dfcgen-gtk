@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: dfcgen-gtk 0.7\n"
 "Report-Msgid-Bugs-To: dfcgen@gmail.com\n"
-"POT-Creation-Date: 2026-12-24 15:53+0100\n"
-"PO-Revision-Date: 2026-12-24 15:53+0100\n"
+"POT-Creation-Date: 2026-12-28 14:09+0100\n"
+"PO-Revision-Date: 2026-12-28 14:10+0100\n"
 "Last-Translator: Ralf Hoppe <ralf.hoppe@dfcgen.de>\n"
 "Language-Team: German <ralf.hoppe@dfcgen.de>\n"
 "Language: de\n"
@@ -25,7 +25,7 @@ msgstr "Handbuch"
 msgid "_Export"
 msgstr "_Export"
 
-#: include/gui.h:197 include/gui.h:198 src/editDlg.c:366
+#: include/gui.h:197 include/gui.h:198 src/editDlg.c:367
 msgid "Project Info"
 msgstr "Projektinfo"
 
@@ -652,22 +652,23 @@ msgid "_In-/Output"
 msgstr "_Ein-/Ausgabe"
 
 #: src/editDlg.c:197
-msgid "Coefficient(s) _zero threshold"
-msgstr "_Null-Schwelle für Koeffizient(en)"
+msgid "Lead. coeff(s) _zero threshold"
+msgstr "_Null-Schwelle führender Koeffizient(en)"
 
 #: src/editDlg.c:198
-msgid "Coefficients below this value are treated as zero"
-msgstr "Koeffizienten kleiner als diese Schwelle werden zu Null gesetzt."
+msgid "Leading coefficient(s) below this value are treated as zero"
+msgstr ""
+"Führende Koeffizienten kleiner als diese Schwelle werden zu Null gesetzt."
 
-#: src/editDlg.c:211
+#: src/editDlg.c:212
 msgid "_Synthesis"
 msgstr "_Synthese"
 
-#: src/editDlg.c:228
+#: src/editDlg.c:229
 msgid "_Avoid roots calculation"
 msgstr "Pole/Nullstellen _nicht berechnen"
 
-#: src/editDlg.c:229
+#: src/editDlg.c:230
 msgid ""
 "Suppress roots calculation and do not display them (for stability "
 "analysis).\n"
@@ -677,11 +678,11 @@ msgstr ""
 "(zur Stabilitätsanalyse) gewünscht.\n"
 "Sie müssen die Anwendung neu starten, damit diese Einstellung wirksam wird!"
 
-#: src/editDlg.c:242
+#: src/editDlg.c:243
 msgid "_Analysis"
 msgstr "_Analyse"
 
-#: src/editDlg.c:332
+#: src/editDlg.c:333
 msgid ""
 "You have changed the analysis option \"Avoid roots calculation\".\n"
 "\n"
@@ -693,28 +694,28 @@ msgstr ""
 "Bitte beachten Sie, dass Sie die Anwendung neu starten müssen, damit diese "
 "Einstellung wirksam wird!"
 
-#: src/editDlg.c:384
+#: src/editDlg.c:385
 msgid "_Author"
 msgstr "_Autor"
 
 # Tooltip
-#: src/editDlg.c:385
+#: src/editDlg.c:386
 msgid "Author of filter/system"
 msgstr "Autor des Filters/Systems"
 
-#: src/editDlg.c:401
+#: src/editDlg.c:402
 msgid "_Title"
 msgstr "_Titel"
 
-#: src/editDlg.c:402
+#: src/editDlg.c:403
 msgid "Project title"
 msgstr "Projekttitel"
 
-#: src/editDlg.c:425
+#: src/editDlg.c:426
 msgid "Project description"
 msgstr "Projektbeschreibung"
 
-#: src/editDlg.c:440
+#: src/editDlg.c:441
 msgid "_Description"
 msgstr "_Beschreibung"
 
@@ -1033,7 +1034,7 @@ msgstr "Pflicht-Tag '%s' nicht gefunden."
 msgid "Unknown frequency transform type %d"
 msgstr "Unbekannte Frequenztransformation %d"
 
-#: src/projectFile.c:1531
+#: src/projectFile.c:1529
 #, c-format
 msgid ""
 "Something seems wrong with the project in:\n"
@@ -1114,18 +1115,18 @@ msgid "α="
 msgstr "α="
 
 #: src/linFirDesignDlg.c:431
-msgid "Parameter of Kaiser window"
-msgstr "Parameter des Kaiser-Fensters"
+msgid "Parameter of Kaiser window (in range 2..10)"
+msgstr "Parameter des Kaiser-Fensters (im Wertebereich 2..10)"
 
 #: src/linFirDesignDlg.c:631
 msgid "Order must be even for frequency transformation."
 msgstr "Für eine Frequenztransformation muß die Ordnung gerade sein."
 
-#: src/rootsPlot.c:252
+#: src/rootsPlot.c:260
 msgid "Re(z)"
 msgstr "Re(z)"
 
-#: src/rootsPlot.c:253
+#: src/rootsPlot.c:261
 msgid "Im(z)"
 msgstr "Im(z)"
 

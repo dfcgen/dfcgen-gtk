@@ -190,12 +190,13 @@ static GtkWidget* createPreferencesDlg (GtkWidget *topWidget,
     table = dlgNewTable (0);
     gtk_container_add (GTK_CONTAINER (box), table);
 
-    { /* zero threshold for coefficients */
+    { /* zero threshold for leading coefficient(s) */
         static const DLG_EDIT_ATTACH editZeroCoeff =
         {
             .left = 0, .top = 0, .chwidth = GUI_ENTRY_FLOAT_WIDTH,
-            .front = N_("Coefficient(s) _zero threshold"),
-            .tooltip = N_("Coefficients below this value are treated as zero"),
+            .front = N_("Lead. coeff(s) _zero threshold"),
+            .tooltip = N_("Leading coefficient(s) below this value "
+                          "are treated as zero"),
             .objref = EDITSETDLG_OBJREF_ENTRY_ZERO_COEFF,
             .hexpand = TRUE,
             .back = NULL,

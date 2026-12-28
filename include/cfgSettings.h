@@ -34,7 +34,7 @@ typedef struct
     int outPrec;                      /**< Output precision (see \c printf) */
 
     /* synthesis settings */
-    double zeroCoeff;            /**< Treat coeff zero if below this value */
+    double zeroCoeff;  /**< Treat leading coeff as zero if below this value */
 
     /* analysis settings */
     unsigned flags;                                             /**< Flags */
