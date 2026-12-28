@@ -1,5 +1,11 @@
 2026-12-29  Ralf Hoppe  <ralf.hoppe@dfcgen.de>
 
+	* .clang_complete: Removed IDE file(s).
+	* .project: Ditto.
+	* .cproject: Ditto.
+	* dfcgen-gtk2.glade: Ditto.
+	* dfcgen-gtk.gladep: Ditto.
+
 	* src/filterSupport.c (normFilterCoeffs, normFilterMagnitude):
 	Correct error code return.
 
