@@ -1,3 +1,47 @@
+dfcgen-gtk (0.7-1) unstable; urgency=medium
+
+  * Remove obsolete IDE project files from source code
+  * Display system stability in status bar
+  * Minor changes in header of filter export templates
+  * Add a dfcgen-gtk metainfo file (fixes an issue in Appstream report)
+  * Add a Mallard XML based manual
+  * Add help buttons functionality (can be disabled with "--disable-help")
+  * Throw an error message on print preview (unsupported)
+  * Fix a bug in Standard IIR synthesis of band-pass / band-stop
+  * Fix the problem of missing button images (since GTK 3.10)
+  * Fix the problem of missing menu item images (since GTK 3.10)
+  * Fix a memory leak in File dialog
+  * Fix some internal error codes and function returns
+  * Implement a workaround for weird message box action area buttons
+  * Extend application preferences by a "synthesis" and "analysis" tab
+  * Add a preference check button to disable roots display and calculation
+  * Add a preferences value for leading zero coefficients threshold
+  * Revise GTK dialog elements creation und handling internally
+  * Improved all dialog layouts
+  * Add a "Close" button to response plot windows
+  * Add response plot preferences check button "For each compat. axis"
+  * Improve wording of some texts and error strings
+  * Update and improve German translations
+  * Add some debug logs, enabled with configure option "--enable-debug"
+  * Reformat README using some markdown
+
+ -- Ralf Hoppe <ralf.hoppe@dfcgen.de>  Thu, 29 Dec 2026 19:51:00 +0200
+
+dfcgen-gtk (0.6-3) unstable; urgency=medium
+
+  * Update upstream contact and homepage details
+  * Update debian/copyright
+  * Use https for upstream URLs now that it is available
+  * Bump Standards-Version to 4.7.4, no changes
+
+ -- Graham Inggs <ginggs@debian.org>  Sat, 04 Apr 2026 17:38:04 +0000
+
+dfcgen-gtk (0.6-2) unstable; urgency=medium
+
+  * Update upstream contact and homepage details
+
+ -- Graham Inggs <ginggs@debian.org>  Sat, 10 Dec 2022 12:39:22 +0000
+
 dfcgen-gtk (0.6-1) unstable; urgency=medium
 
   * Migration to GTK 3.18, up to 3.24 (Closes: #967310)
